@@ -1,0 +1,40 @@
+{
+ "topic": "Myth vs fact / peptides your body makes: stress doesn't start with cortisol. The HPA chain: the hypothalamus (paraventricular nucleus) releases CRH, which stimulates the anterior pituitary to release ACTH; ACTH acts on the adrenal cortex to make cortisol; cortisol gives negative feedback on CRH and ACTH; cortisol peaks near waking and is lowest at night (Kaur, Gandhi & Sharma, StatPearls 'Physiology, Cortisol' 2025). Cortisol is a steroid made from cholesterol in the adrenal cortex (same). CRH characterised as a 41-residue ovine (sheep) hypothalamic peptide (Vale, Spiess, Rivier & Rivier, Science 1981;213:1394). ACTH is a 39-amino-acid peptide cut from the precursor POMC in pituitary corticotroph cells (StatPearls 'Physiology, Adrenocorticotropic Hormone (ACTH)').",
+ "style": "Risograph print: off-white #F3EFE6 paper with fine grain noise, two fluorescent inks (pink #FF4FA3 and teal #00A3A0) printed with multiply blending and slight misregistration offset shadows, Anton condensed uppercase headlines in ink #1D1A2B, Space Grotesk 500/700 body, Space Mono 700 labels, halftone dot panel on hook, 3-node chain tracker (BRAIN / PITUITARY / ADRENALS) at the top of step cards, full-pink hook card",
+ "transition": "slideleft",
+ "music": {
+  "mood": "hiphop",
+  "seed": 285424148
+ },
+ "css": "@font-face{font-family:'Anton';src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2);font-weight:400} @font-face{font-family:'SG';src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2);font-weight:500} @font-face{font-family:'SG';src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2);font-weight:700} @font-face{font-family:'SM';src:url(node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2);font-weight:700} .card{background:#F3EFE6;color:#1D1A2B;font-family:'SG';font-weight:500} .card::before{content:'';position:absolute;inset:0;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\");pointer-events:none;z-index:5} .blob{position:absolute;border-radius:50%;mix-blend-mode:multiply} .b1{width:760px;height:760px;background:#FF4FA3;opacity:.22;right:-260px;top:-180px} .b2{width:620px;height:620px;background:#00A3A0;opacity:.2;left:-240px;bottom:-140px} .lbl{font:700 38px 'SM';letter-spacing:2px;text-transform:uppercase;margin:0 0 30px;color:#1D1A2B} .lbl i{font-style:normal;background:#00A3A0;color:#F3EFE6;padding:6px 16px} h1{font-family:'Anton';font-weight:400;font-size:150px;line-height:.98;text-transform:uppercase;margin:0;letter-spacing:1px;text-shadow:7px 6px 0 rgba(0,163,160,.55)} h2{font-family:'Anton';font-weight:400;font-size:176px;line-height:1;text-transform:uppercase;margin:0 0 30px;text-shadow:6px 5px 0 rgba(255,79,163,.6)} p.t{font-size:60px;line-height:1.22;margin:0 0 26px;max-width:830px} p.t b{font-weight:700;background:linear-gradient(transparent 55%,rgba(255,79,163,.45) 55%)} .chain{display:flex;align-items:center;gap:0;margin:0 0 60px} .chain span{font:700 34px 'SM';padding:12px 16px;border:4px solid #1D1A2B;background:#F3EFE6;letter-spacing:1px} .chain span.on{background:#FF4FA3;box-shadow:6px 6px 0 #00A3A0} .chain span.done{background:#00A3A0;color:#F3EFE6} .chain em{font-style:normal;font:700 34px 'SM';padding:0 8px} .num{font-family:'Anton';font-size:300px;line-height:.9;color:#FF4FA3;mix-blend-mode:multiply;text-shadow:9px 7px 0 rgba(0,163,160,.6);margin:0 0 6px} .num small{font-family:'SG';font-weight:700;font-size:60px;color:#1D1A2B;text-shadow:none;margin-left:14px;letter-spacing:0} .card-1{background:#FF6FB4} .card-1 .dots{position:absolute;left:0;right:0;bottom:0;height:640px;background-image:radial-gradient(#00A3A0 32%,transparent 34%);background-size:44px 44px;opacity:.55;mix-blend-mode:multiply} .card-1 h1{font-size:182px;line-height:.95;text-shadow:10px 8px 0 rgba(0,163,160,.75)} .card-1 .lbl i{background:#1D1A2B} .vs{border:5px solid #1D1A2B;padding:34px 38px;margin:0 0 34px;background:#F3EFE6;box-shadow:12px 12px 0 #00A3A0} .vs.f{box-shadow:12px 12px 0 #FF4FA3} .vs .tag{font:700 36px 'SM';letter-spacing:2px;margin:0 0 12px} .vs .x{font-family:'Anton';font-size:108px;line-height:1.05;text-transform:uppercase;margin:0} .vs .s{font-size:58px;line-height:1.25;margin:0} .end h1{font-size:130px} .end .handle{font:700 56px 'SG';margin-top:56px;display:inline-block;background:#1D1A2B;color:#F3EFE6;padding:14px 26px;box-shadow:8px 8px 0 #FF4FA3} .card-6 h2{font-size:150px} .nw{white-space:nowrap}",
+ "cards": [
+  {
+   "html": "<div class='dots'></div><div class='safe'><p class='lbl'><i>Myth vs fact</i></p><h1>Stress doesn't start with cortisol.</h1></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='blob b1'></div><div class='blob b2'></div><div class='safe'><div class='vs step'><p class='tag'>MYTH</p><p class='x'>Cortisol is the stress switch.</p></div><div class='vs f step'><p class='tag'>FACT</p><p class='s'>Cortisol is the <b>last step</b> of a <span class='nw'>3-part</span> chain. Two peptides fire first.</p></div></div>",
+   "hold": 0.5
+  },
+  {
+   "html": "<div class='blob b1'></div><div class='safe'><div class='chain'><span class='on'>BRAIN</span><em>→</em><span>PITUITARY</span><em>→</em><span>ADRENALS</span></div><h2>CRH</h2><p class='num step'>41<small>amino acids</small></p><p class='t step'>A peptide from your brain. It tells the pituitary: <b>go.</b></p></div>",
+   "hold": 0.25
+  },
+  {
+   "html": "<div class='blob b2'></div><div class='safe'><div class='chain'><span class='done'>BRAIN</span><em>→</em><span class='on'>PITUITARY</span><em>→</em><span>ADRENALS</span></div><h2>ACTH</h2><p class='num step'>39<small>amino acids</small></p><p class='t step'>Cut from a bigger protein, POMC. It travels in your <b>blood.</b></p></div>",
+   "hold": 0.25
+  },
+  {
+   "html": "<div class='blob b1'></div><div class='safe'><div class='chain'><span class='done'>BRAIN</span><em>→</em><span class='done'>PITUITARY</span><em>→</em><span class='on'>ADRENALS</span></div><h2>Cortisol</h2><p class='t step'>Made from <b>cholesterol.</b></p><p class='t step'>It's a steroid, not a peptide. It arrives last.</p></div>",
+   "hold": 0.25
+  },
+  {
+   "html": "<div class='blob b2'></div><div class='blob b1'></div><div class='safe'><p class='lbl'><i>The brake</i></p><h2>The chain stops itself.</h2><p class='t step'>Cortisol switches off <b>CRH</b> and <b>ACTH.</b></p><p class='t step'>Cortisol peaks near waking. Lowest at night.</p></div>",
+   "hold": 0.25
+  },
+  {
+   "html": "<div class='blob b1'></div><div class='blob b2'></div><div class='safe end'><h1>Save this for your endocrine exam.</h1><p class='handle'>Follow @peptidesnepal</p></div>",
+   "hold": 1.2
+  }
+ ]
+}
