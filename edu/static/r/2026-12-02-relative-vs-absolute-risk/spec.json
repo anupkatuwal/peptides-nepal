@@ -1,0 +1,35 @@
+{
+ "topic": "Spot the hype / how evidence works: relative vs absolute risk. Worked arithmetic example (labelled as an example): risk falling from 2 in 1,000 to 1 in 1,000 is a 50% relative risk reduction but 1 fewer case per 1,000 people in absolute terms. Akl et al., Cochrane Database Syst Rev 2011 (CD006776): relative risk reduction was perceived as larger and was more persuasive than absolute risk reduction (SMD 0.66) with little or no difference in understanding. FDA 'Communicating Risks and Benefits: An Evidence-Based User's Guide' (2011), ch. 7 Fagerlin & Peters: 'Provide absolute risks, not just relative risks.' Angle: ask '50% of what? out of how many people?'",
+ "style": "Swiss minimal: pure white page with faint #ECECEC vertical grid lines, strict left-aligned grid, 'PEPTIDES NEPAL 0n/07' header with 4 px black rule, Inter Tight 800/900 tight headlines in #111, Inter 400/500/700 body, single yellow #FFD400 accent (square label bullets, highlighter spans, solid yellow blocks, yellow left-bar quote lines), two-column RELATIVE/ABSOLUTE ruled rows",
+ "transition": "slideleft",
+ "music": {
+  "mood": "rock",
+  "seed": 1589261644
+ },
+ "css": "\n@font-face{font-family:'IT';src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-900-normal.woff2);font-weight:900}\n@font-face{font-family:'IT';src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2);font-weight:800}\n@font-face{font-family:'IN';src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2);font-weight:400}\n@font-face{font-family:'IN';src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2);font-weight:500}\n@font-face{font-family:'IN';src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2);font-weight:700}\n.card{background:#FFFFFF;color:#111111;font-family:'IN';}\n.grid{position:absolute;top:0;bottom:0;width:2px;background:#ECECEC;}\n.hdr{position:absolute;left:80px;right:140px;top:236px;display:flex;justify-content:space-between;font:700 30px 'IN';letter-spacing:4px;border-bottom:4px solid #111;padding-bottom:16px;}\n.hdr:before{content:'PEPTIDES NEPAL';} .hdr:after{content:attr(data-n);}\n.safe{justify-content:center;padding-top:60px;}\n.lab{font:700 34px 'IN';letter-spacing:4px;text-transform:uppercase;margin:0 0 34px;display:flex;align-items:center;gap:18px;}\n.lab:before{content:'';width:34px;height:34px;background:#FFD400;display:inline-block;}\nh1{font:900 124px/.95 'IT';letter-spacing:-4px;margin:0 0 46px;}\nh1.s{font-size:112px;}\np{font:500 58px/1.25 'IN';margin:0 0 30px;}\np b{font-weight:700;}\n.y{background:#FFD400;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}\n.blk{background:#FFD400;padding:34px 38px;margin-top:20px;}\n.blk p{margin:0;font-weight:700;}\n.big{font:900 176px/1 'IT';letter-spacing:-6px;white-space:nowrap;margin:0 0 20px;}\n.row{display:grid;grid-template-columns:330px 1fr;gap:20px;border-top:4px solid #111;padding:30px 0 34px;align-items:start;}\n.row .k{font:700 34px 'IN';letter-spacing:3px;text-transform:uppercase;padding-top:14px;}\n.row .v{font:800 70px/1.05 'IT';letter-spacing:-2px;}\n.row .v small{display:block;font:500 50px/1.25 'IN';letter-spacing:0;margin-top:12px;}\n.q{font:900 100px/1 'IT';letter-spacing:-3px;border-left:16px solid #FFD400;padding-left:30px;margin:0 0 40px;}\n.src{font:500 46px/1.3 'IN';color:#444;margin-top:10px;}\n.handle{font:800 72px 'IT';letter-spacing:-1px;margin-top:20px;}\n",
+ "cards": [
+  {
+   "html": "<div class='grid' style='left:80px'></div><div class='grid' style='left:540px'></div><div class='grid' style='left:938px'></div><div class='hdr' data-n='01/07'></div><div class='safe'><div class='lab'>Spot the hype</div><h1>“50% lower risk” can mean almost nothing.</h1></div>",
+   "hold": 0.6
+  },
+  {
+   "html": "<div class='grid' style='left:80px'></div><div class='grid' style='left:540px'></div><div class='grid' style='left:938px'></div><div class='hdr' data-n='02/07'></div><div class='safe'><div class='lab'>Example · no treatment</div><div class='step'><p class='big'>2 in 1,000</p><p>people get sick.</p></div><p class='step'>With it: <span class='y'><b>1 in 1,000.</b></span></p></div>"
+  },
+  {
+   "html": "<div class='grid' style='left:80px'></div><div class='grid' style='left:540px'></div><div class='grid' style='left:938px'></div><div class='hdr' data-n='03/07'></div><div class='safe'><div class='lab'>Same numbers, two ways</div><div class='row step'><div class='k'>Relative</div><div class='v'>“50% lower risk!”<small>Sounds huge.</small></div></div><div class='row step'><div class='k'>Absolute</div><div class='v'>1 fewer case per 1,000 people.</div></div></div>"
+  },
+  {
+   "html": "<div class='grid' style='left:80px'></div><div class='grid' style='left:540px'></div><div class='grid' style='left:938px'></div><div class='hdr' data-n='04/07'></div><div class='safe'><div class='lab'>Both are true</div><h1 class='s'>But one feels bigger.</h1><p class='step'>A 2011 Cochrane review: people find <span class='y'><b>relative</b></span> numbers more persuasive.</p></div>"
+  },
+  {
+   "html": "<div class='grid' style='left:80px'></div><div class='grid' style='left:540px'></div><div class='grid' style='left:938px'></div><div class='hdr' data-n='05/07'></div><div class='safe'><div class='lab'>What the FDA guide says</div><h1 class='s'>“Provide absolute risks, not just relative risks.”</h1><p class='src'>FDA risk guide, 2011</p></div>"
+  },
+  {
+   "html": "<div class='grid' style='left:80px'></div><div class='grid' style='left:540px'></div><div class='grid' style='left:938px'></div><div class='hdr' data-n='06/07'></div><div class='safe'><div class='lab'>Next time you see a big %</div><p class='q step'>“50% of what?”</p><p class='q step'>“Out of how many people?”</p></div>"
+  },
+  {
+   "html": "<div class='grid' style='left:80px'></div><div class='grid' style='left:540px'></div><div class='grid' style='left:938px'></div><div class='hdr' data-n='07/07'></div><div class='safe'><div class='lab'>Save this</div><h1 class='s'>For the next “new study shows” headline.</h1><div class='blk step'><p class='handle' style='margin:0'>Follow @peptidesnepal</p></div></div>",
+   "hold": 1.2
+  }
+ ]
+}
