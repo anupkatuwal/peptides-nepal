@@ -1,0 +1,32 @@
+{
+ "topic": "Peptides your body makes: erythropoietin (EPO), the kidney's own hormone that makes more red blood cells at altitude. Low oxygen -> HIF -> EPO (Nobel 2019 press release: EPO produced by cells in the kidney). EPO: 165-amino-acid glycoprotein, ~40% carbohydrate; after birth kidney is main source; peaks about one day after ascent then falls to a plateau; targets bone marrow erythroid progenitors, preventing apoptosis; reticulocytosis after about 3-4 days (Jelkmann, Med Sport 2007). 7 lowlanders at 3,454 m: plasma EPO peak 3.3-fold on day 1, still 1.5-fold at day 26; kidney main source (Lundby et al., Eur J Appl Physiol 2014). Haemoglobin mass +5.26% after 4 weeks at 3,454 m, plateau after ~3 weeks, back to baseline within 2 weeks after return (Siebenmann et al., J Appl Physiol 2015). Tibetan highlanders: EPAS1 variants associated with lower haemoglobin (Beall et al., PNAS 2010).",
+ "style": "Trail map: sand paper #EFE4CC with faint topographic contour lines (bg.svg, #B9A57E), forest green #2F5D3A and signal orange #E8571E, Barlow Condensed 800 uppercase headlines, Barlow 500/700 body, orange/green rounded label tags, cream timeline rows with ink outline and green offset shadow, 'PEPTIDES NEPAL \u00b7 TRAIL NOTES 0n/07' header rule, full-green hook card with a line-drawn mountain peak",
+ "transition": "slideleft",
+ "music": {
+  "mood": "hiphop",
+  "seed": 362625757
+ },
+ "css": "\n@font-face{font-family:'BC';src:url(node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2);font-weight:800}\n@font-face{font-family:'BC';src:url(node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2);font-weight:700}\n@font-face{font-family:'BA';src:url(node_modules/@fontsource/barlow/files/barlow-latin-500-normal.woff2);font-weight:500}\n@font-face{font-family:'BA';src:url(node_modules/@fontsource/barlow/files/barlow-latin-700-normal.woff2);font-weight:700}\n.card{background:#EFE4CC url(bg.svg) no-repeat;color:#1F2A1F;font-family:'BA';}\n.hdr{position:absolute;left:80px;right:140px;top:232px;display:flex;justify-content:space-between;font:700 32px 'BC';letter-spacing:5px;color:#2F5D3A;border-bottom:5px solid #2F5D3A;padding-bottom:14px;}\n.hdr:before{content:'PEPTIDES NEPAL \u00b7 TRAIL NOTES';} .hdr:after{content:attr(data-n);}\n.safe{padding-top:70px;}\n.tag{align-self:flex-start;background:#E8571E;color:#FFF6E6;font:700 40px 'BC';letter-spacing:3px;text-transform:uppercase;padding:10px 24px 8px;margin:0 0 36px;border-radius:6px;}\n.tag.g{background:#2F5D3A;}\nh1{font:800 142px/.92 'BC';text-transform:uppercase;letter-spacing:-1px;margin:0 0 40px;color:#1F2A1F;}\nh1 em{font-style:normal;color:#E8571E;}\np{font:500 60px/1.25 'BA';margin:0 0 30px;}\np b{font-weight:700;color:#2F5D3A;}\n.or{color:#E8571E;font-weight:700;}\n.row{display:flex;gap:30px;align-items:center;background:#FFF8EA;border:5px solid #1F2A1F;border-radius:14px;padding:22px 28px;margin:0 0 26px;box-shadow:10px 10px 0 #2F5D3A;}\n.row .k{font:800 70px/1 'BC';color:#E8571E;min-width:250px;white-space:nowrap;text-transform:uppercase;}\n.row .v{font:500 50px/1.22 'BA';}\n.arrow{font:800 70px/1 'BC';color:#E8571E;margin:-6px 0 14px 24px;}\n.peak{position:absolute;right:140px;top:330px;width:330px;}\n.card-1{background:#2F5D3A url(bg.svg) no-repeat;color:#FFF6E6;}\n.card-1 h1{color:#FFF6E6;font-size:158px;}\n.card-1 .hdr{color:#F3C58A;border-color:#F3C58A;}\n.card-1 p{color:#F3E7CF;}\n.note{font:500 44px/1.3 'BA';color:#5A5040;margin-top:6px;}\n.end h1{font-size:124px;}\n.handle{display:inline-block;align-self:flex-start;background:#1F2A1F;color:#FFF6E6;font:700 60px 'BC';letter-spacing:2px;padding:14px 30px;border-radius:8px;margin-top:20px;}\n.card-1 h1 em{color:#FF9A5C;}",
+ "cards": [
+  {
+   "html": "<div class='hdr' data-n='01/06'></div><svg class='peak' viewBox='0 0 330 200'><polygon points='0,200 110,60 160,110 230,10 330,200' fill='none' stroke='#F3C58A' stroke-width='10' stroke-linejoin='round'/><polygon points='206,50 230,10 254,50 242,44 230,56 218,44' fill='#F3C58A'/></svg><div class='safe'><span class='tag'>Trek science</span><h1>Up high, your kidneys order <em>more blood</em>.</h1></div>",
+   "hold": 0.4
+  },
+  {
+   "html": "<div class='hdr' data-n='02/06'></div><div class='safe'><span class='tag'>Step 1 \u00b7 The sensor</span><h1 class='step'>Less oxygen up high.</h1><p class='step'>Cells in your <b>kidneys</b> sense the drop.</p><p class='step'>A switch called <b>HIF</b> turns on the EPO gene.</p></div>"
+  },
+  {
+   "html": "<div class='hdr' data-n='03/06'></div><div class='safe'><span class='tag'>Step 2 \u00b7 The message</span><h1 class='step'>EPO is <em>released</em>.</h1><p class='step'><b>Erythropoietin</b>: a hormone of 165 amino acids.</p><p class='step'>It tells your <b>bone marrow</b>: make more red cells.</p></div>"
+  },
+  {
+   "html": "<div class='hdr' data-n='04/06'></div><div class='safe'><span class='tag'>Timeline at 3,454 m</span><div class='row step'><span class='k'>Day 1</span><span class='v'>EPO peaks, about <span class='or'>3\u00d7</span> higher.</span></div><div class='row step'><span class='k'>Day 3\u20134</span><span class='v'>New red cells appear.</span></div><div class='row step'><span class='k'>Week 3\u20134</span><span class='v'>Haemoglobin up about <span class='or'>5%</span>.</span></div></div>"
+  },
+  {
+   "html": "<div class='hdr' data-n='05/06'></div><div class='safe'><span class='tag g'>Highland twist</span><h1 class='step'>Not everyone just makes <em>more</em>.</h1><p class='step'>Many <b>Tibetan highlanders</b> carry an <b>EPAS1</b> variant linked to <b>lower</b> haemoglobin.</p></div>"
+  },
+  {
+   "html": "<div class='hdr' data-n='06/06'></div><div class='safe end'><span class='tag'>Before your next trek</span><h1>Save this for your <em>next trek</em>.</h1><p>Send it to the friend planning one.</p><span class='handle'>Follow @peptidesnepal</span></div>",
+   "hold": 0.8
+  }
+ ]
+}
