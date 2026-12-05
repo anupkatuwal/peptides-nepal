@@ -1,0 +1,36 @@
+{
+ "topic": "Myth vs fact / peptides your body makes: why chilli 'burns'. Capsaicin from chilli peppers induces a burning sensation; David Julius used capsaicin to identify TRPV1, an ion channel activated by painful heat (Nobel Prize in Physiology or Medicine 2021 press release). Activation of TRPV1 by capsaicin causes burning pain; most TRPV1-positive neurons express substance P and CGRP; capsaicin desensitizes the neuron, rendering it 'silent' (Fischer, Ciotu & Szallasi, Front Physiol 2020). Substance P is an undecapeptide (11 amino acids), released by sensory neurons, role in pain perception, potent vasodilator (Graefe & Mohiuddin, StatPearls 'Biochemistry, Substance P'). TRPV1 activation releases SP and CGRP (O'Neill et al., Pharmacol Rev 2012). Substance P first described by von Euler & Gaddum 1931 in extracts of equine brain and intestine; sequence established 1971 (Chang, Leeman & Niall, Nature New Biology 1971).",
+ "style": "Sticky-note board: kraft/cork #C49A6C background with two-tone dot speckle, tilted sticky notes in yellow #FFE873, pink #FFB3CF, mint #B5EBD2, white #FFFDF6 and chilli red #D7261E, each with a red CSS pushpin and hard brown drop shadow, Permanent Marker headlines, Atkinson Hyperlegible 400/700 body, Space Mono 700 labels and 'PEPTIDES NEPAL · BOARD 0n/07' header, red highlight and red underline accents, red/yellow 11-bead amino-acid chain",
+ "music": {
+  "mood": "hiphop",
+  "seed": 823331346
+ },
+ "transition": "slideleft",
+ "css": "\n@font-face{font-family:'PM';src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2);}\n@font-face{font-family:'AH';font-weight:400;src:url(node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2);}\n@font-face{font-family:'AH';font-weight:700;src:url(node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2);}\n@font-face{font-family:'SM';font-weight:700;src:url(node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2);}\n.card{background-color:#C49A6C;background-image:radial-gradient(rgba(90,55,25,.22) 2px,transparent 2.6px),radial-gradient(rgba(255,240,215,.18) 1.5px,transparent 2px);background-size:26px 26px,17px 17px;background-position:0 0,9px 13px;color:#1F1A14;font-family:'AH';}\n.safe{display:flex;flex-direction:column;justify-content:center;gap:64px;}\n.hdr:before{content:attr(data-l);} .hdr:after{content:attr(data-n);} .hdr{position:absolute;top:236px;left:80px;right:150px;display:flex;justify-content:space-between;font:700 30px 'SM';letter-spacing:2px;color:#2E2014;}\n.note{position:relative;padding:72px 58px 60px;box-shadow:8px 12px 0 rgba(40,25,10,.35);}\n.note:before{content:'';position:absolute;top:-18px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#D7261E;border:5px solid #7A120D;}\n.y{background:#FFE873;} .p{background:#FFB3CF;} .m{background:#B5EBD2;} .w{background:#FFFDF6;} .r{background:#D7261E;color:#FFFDF6;}\n.r:before{background:#FFE873;border-color:#8A6A00;}\n.t1{transform:rotate(-2deg);} .t2{transform:rotate(1.6deg);} .t3{transform:rotate(-1deg);}\nh1{font-family:'PM';font-weight:400;font-size:132px;line-height:1.06;margin:0;}\nh2{font-family:'PM';font-weight:400;font-size:132px;line-height:1.05;margin:0 0 18px;}\np{font-size:68px;line-height:1.22;margin:0;}\nb{font-weight:700;}\n.lab{font:700 42px 'SM';letter-spacing:1px;margin:0 0 16px;display:block;}\n.hl{background:#D7261E;color:#FFFDF6;padding:0 10px;}\n.u{text-decoration:underline;text-decoration-thickness:7px;text-decoration-color:#D7261E;text-underline-offset:8px;}\n.card-1 h1{font-size:140px;} .card-1 .safe{padding-top:60px;}\n.chain{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px;}\n.chain i{width:64px;height:64px;border-radius:50%;background:#D7261E;border:5px solid #1F1A14;display:block;}\n.chain i:nth-child(odd){background:#FFFDF6;} .card-3 .safe{gap:42px;padding-top:70px;} .card-3 .note{padding:62px 54px 50px;} .card-4 h2{font-size:116px;white-space:nowrap;} .card-4 .chain{gap:9px;flex-wrap:nowrap;} .card-4 .chain i{width:54px;height:54px;}\n",
+ "cards": [
+  {
+   "html": "<div class='hdr' data-l='PEPTIDES NEPAL · BOARD' data-n='01/06'></div><div class='safe'><div class='note r t1'><span class='lab'>MYTH CHECK 🌶️</span><h1>Chilli doesn't burn you.</h1></div><div class='note y t2 step'><h1>Your nerves fake it.</h1></div></div>",
+   "hold": 0.5
+  },
+  {
+   "html": "<div class='hdr' data-l='PEPTIDES NEPAL · BOARD' data-n='02/06'></div><div class='safe'><div class='note y t2'><span class='lab'>CHILLI'S HOT MOLECULE</span><h2>Capsaicin</h2></div><div class='note w t1 step'><p>It fits <b class='u'>TRPV1</b>, a sensor on your <b>pain nerves</b>.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='hdr' data-l='PEPTIDES NEPAL · BOARD' data-n='03/06'></div><div class='safe'><div class='note m t1'><span class='lab'>THE TRICK</span><p>TRPV1 opens for <b>painful heat</b>.</p></div><div class='note p t2 step'><p>Capsaicin opens it too. Brain reads <span class='hl'><b>FIRE</b></span>. No real heat.</p></div><div class='note w t3 step'><p><b>Nobel Prize 2021</b> for this sensor.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='hdr' data-l='PEPTIDES NEPAL · BOARD' data-n='04/06'></div><div class='safe'><div class='note y t3'><span class='lab'>YOUR BODY'S PEPTIDE</span><h2>Substance P</h2><div class='chain'><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class='step'><b>11 amino acids.</b> Found in 1931.</p></div><div class='note w t2 step'><p>Pain nerves release it. It passes on pain and <b>widens blood vessels</b>.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='hdr' data-l='PEPTIDES NEPAL · BOARD' data-n='05/06'></div><div class='safe'><div class='note w t2'><span class='lab'>ONE MORE THING</span><p>Lots of capsaicin can make these nerves <b>go quiet for a while</b>.</p></div><div class='note y t1 step'><p>That is called <b class='u'>desensitisation</b>.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='hdr' data-l='PEPTIDES NEPAL · BOARD' data-n='06/06'></div><div class='safe'><div class='note r t1'><h1>Save this for your next momo achar 🌶️</h1></div><div class='note y t2 step'><p><b>Follow @peptidesnepal</b></p><p>Sources in the caption.</p></div></div>",
+   "hold": 1.2
+  }
+ ]
+}
