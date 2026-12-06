@@ -1,0 +1,40 @@
+{
+ "topic": "Peptides your body makes: gastrin, the stomach's own acid switch. Gastrin is in G cells of the gastric antrum and duodenum; released in response to vagal and GRP stimulation, ingested peptides/amino acids, gastric distention and raised pH; decreased by low pH and paracrine somatostatin (Prosapio, Sankar & Jialal, StatPearls 'Physiology, Gastrin' 2023). Primary human pathway of gastrin-induced acid is paracrine histamine release from ECL cells via CCK2R, direct effect on parietal cells likely minor; luminal acid stimulates antral D-cell somatostatin, which inhibits acid (Engevik, Kaji & Goldenring, Physiol Rev 2020). Edkins 1905 proposed gastrin; claims largely dismissed in favour of histamine; Gregory and Tracy identified a pair of heptadecapeptides, gastrin I and II (Duan, Rico & Merchant, Function 2021). Gregory & Tracy, Gut 1964: two gastrins extracted from hog antral mucosa.",
+ "style": "Bold editorial: pure white page, huge black Kit Display (Bricolage Grotesque 800) headlines, Kit Sans body, one hot orange #FF4D00 colour block (full-orange hook card, orange highlight spans, orange solid callout block, orange numerals and arrows), black uppercase label tags, thick 6-8 px black rules, 'PEPTIDES NEPAL 0n/07' header",
+ "transition": "slideleft",
+ "music": {
+  "mood": "rock",
+  "seed": 2131272028
+ },
+ "css": "\n.card{background:#FFFFFF;color:#0D0D0D;font-family:'Kit Sans';}\n.safe{inset:340px 140px 440px 80px;display:flex;flex-direction:column;justify-content:center;}\n.top{position:absolute;top:240px;left:80px;right:160px;display:flex;justify-content:space-between;font:700 34px 'Kit Sans';letter-spacing:3px;text-transform:uppercase;border-bottom:8px solid #0D0D0D;padding-bottom:14px;}\n.top i{font-style:normal;background:#FF4D00;color:#fff;padding:2px 14px;}\nh1{font-family:'Kit Display';font-weight:800;font-size:150px;line-height:.93;letter-spacing:-4px;margin:0;}\nh1 em{font-style:normal;background:#FF4D00;color:#fff;padding:0 14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}\n.lbl{font:400 58px/1.26 'Kit Sans';margin:36px 0 0;max-width:820px;}\n.lbl b{font-weight:700;}\n.tag{display:inline-block;align-self:flex-start;background:#0D0D0D;color:#fff;font:700 42px 'Kit Sans';letter-spacing:2px;text-transform:uppercase;padding:12px 22px;margin-bottom:44px;}\n.row{display:flex;gap:34px;align-items:center;border-top:6px solid #0D0D0D;padding:44px 0;}\n.row:last-of-type{border-bottom:6px solid #0D0D0D;}\n.row b{font-family:'Kit Display';font-size:110px;line-height:1;min-width:120px;color:#FF4D00;}\n.row span{font:700 62px/1.15 'Kit Sans';}\n.row span small{display:block;font:400 44px/1.25 'Kit Sans';margin-top:6px;}\n.block{background:#FF4D00;color:#fff;padding:44px 48px;margin-top:40px;}\n.block p{margin:0;font:700 60px/1.2 'Kit Sans';}\n.chain{display:flex;flex-direction:column;gap:0;}\n.node{font-family:'Kit Display';font-size:96px;line-height:1;padding:22px 0;border-top:6px solid #0D0D0D;}\n.node small{display:block;font:400 48px/1.2 'Kit Sans';margin-top:10px;letter-spacing:0;}\n.node.hot{background:#FF4D00;color:#fff;padding:24px 30px;border-top:none;}\n.arrow{font-family:'Kit Display';font-size:64px;line-height:1;color:#FF4D00;padding:6px 0 6px 6px;}\n.year{font-family:'Kit Display';font-size:200px;line-height:.9;letter-spacing:-5px;margin:0;}\n.year.hot{color:#FF4D00;}\n.card-1{background:#FF4D00;color:#fff;}\n.card-1 .top{border-color:#fff;color:#fff;}\n.card-1 .top i{background:#fff;color:#FF4D00;}\n.card-1 h1{font-size:168px;}\n.card-1 h1 span{display:block;background:#fff;color:#0D0D0D;padding:6px 20px;margin-top:22px;align-self:flex-start;width:fit-content;}\n.card-1 .lbl{font-weight:700;}\n.end h1{font-size:140px;}\n.end .handle{font:700 58px 'Kit Sans';margin-top:50px;background:#0D0D0D;color:#fff;align-self:flex-start;padding:18px 28px;}\n\n.top span::before{content:'Peptides Nepal';} .top i::before{content:attr(data-n);}",
+ "cards": [
+  {
+   "html": "<div class='top'><span></span><i data-n='01/07'></i></div><div class='safe'><h1>Your stomach makes its own <span>acid switch.</span></h1><p class='lbl step'>It's a peptide hormone called gastrin.</p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='top'><span></span><i data-n='02/07'></i></div><div class='safe'><span class='tag'>Where it's made</span><h1 class='step'><em>G cells</em></h1><p class='lbl step'>Mostly in your <b>lower stomach</b> and upper gut.</p></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'><span></span><i data-n='03/07'></i></div><div class='safe'><span class='tag'>What switches it on</span><div class='row step'><b>1</b><span>Protein in your meal</span></div><div class='row step'><b>2</b><span>A stretched, full stomach</span></div><div class='row step'><b>3</b><span>Signals from the vagus nerve</span></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'><span></span><i data-n='04/07'></i></div><div class='safe'><span class='tag'>How it makes acid</span><div class='chain'><div class='node step'>Gastrin<small>travels in your blood</small></div><div class='step'><div class='arrow'>\u2193</div><div class='node'>ECL cells<small>release histamine</small></div></div><div class='step'><div class='arrow'>\u2193</div><div class='node hot'>Parietal cells<small>pump out acid</small></div></div></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'><span></span><i data-n='05/07'></i></div><div class='safe'><span class='tag'>The off switch</span><h1 class='step'>Too acidic? <em>Stop.</em></h1><div class='block step'><p>D cells sense it and release somatostatin. Gastrin drops.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'><span></span><i data-n='06/07'></i></div><div class='safe'><span class='tag'>Discovery</span><div class='step'><p class='year'>1905</p><p class='lbl'>John Edkins proposed gastrin. Few believed him.</p></div><div class='step' style='margin-top:50px'><p class='year hot'>1964</p><p class='lbl'>Gregory &amp; Tracy finally isolated it.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'><span></span><i data-n='07/07'></i></div><div class='safe end'><h1>Save this for your next <em>physiology</em> exam.</h1><p class='handle step'>Follow @peptidesnepal</p></div>",
+   "hold": 1.0
+  }
+ ]
+}
