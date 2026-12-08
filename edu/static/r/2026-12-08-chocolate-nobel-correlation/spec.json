@@ -1,0 +1,40 @@
+{
+ "topic": "Spot the hype / how evidence works: correlation is not causation, shown with the chocolate and Nobel Prize study. Messerli FH, 'Chocolate consumption, cognitive function, and Nobel laureates', N Engl J Med 2012;367:1562-4: across 23 countries, chocolate consumption per capita correlated with Nobel laureates per 10 million people, r = 0.791, P < 0.0001; Switzerland highest on both (as summarised in the BMJ/PMC editors' pick PMC3544694, which notes the chicken-or-egg problem and that Messerli suggested a randomised trial). Doi, Heeren & Maurage, PLoS ONE 2014 (e92612): number of publications and research expenditure (% of GDP) were the strongest predictors of Nobel awards; nutritional factors including cacao had 'a very modest influence'. Sundaram et al., Indian J Thorac Cardiovasc Surg 2022: randomisation makes groups comparable for unknown or unmeasured factors; observational studies are hypothesis generating and limited by confounding. Angle: ask 'what else is different?' about 'people who take X' claims.",
+ "style": "Terminal: near-black #0A0A0A with faint CRT scanlines, lime #C8FF4D JetBrains Mono 800 headlines and 400 body in pale #EAF7D0, terminal window title bar 'peptidesnepal@lab:~/check 0n/07' with red/amber/green dots, '$ command' prompt lines, lime label blocks, lime left-bar rows, amber #FFB000 and red #FF5A5A accents (red 'NO.' stamp), block cursor, full-lime hook and end cards with black type",
+ "music": {
+  "mood": "rock",
+  "seed": 262013073
+ },
+ "transition": "slideleft",
+ "css": "@font-face{font-family:'JB';font-weight:400;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2);}@font-face{font-family:'JB';font-weight:700;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2);}@font-face{font-family:'JB';font-weight:800;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2);}\n.card{background:#0A0A0A;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px);color:#C8FF4D;font-family:'JB';font-weight:400;}\n.bar{position:absolute;top:236px;left:80px;right:140px;height:64px;border:3px solid #2E3B1A;border-bottom:none;display:flex;align-items:center;gap:16px;padding:0 24px;background:#141A0C;font:700 30px 'JB';color:#7E9E3C;}\n.bar i{width:22px;height:22px;border-radius:50%;display:inline-block;background:#FF5F57;} .bar i:nth-child(2){background:#FFBD2E;} .bar i:nth-child(3){background:#28C840;margin-right:14px;}\n.bar span{margin-left:auto;color:#C8FF4D;}\n.safe{inset:330px 140px 440px 80px;gap:40px;justify-content:center;}\n.p{font:700 40px/1.2 'JB';color:#7E9E3C;margin:0;} .p b{color:#C8FF4D;}\nh1{font:800 112px/1.02 'JB';letter-spacing:-5px;margin:0;color:#C8FF4D;}\n.t{font:400 46px/1.32 'JB';margin:0;color:#EAF7D0;} .t b{color:#C8FF4D;font-weight:800;}\n.tag{align-self:flex-start;background:#C8FF4D;color:#0A0A0A;font:800 40px 'JB';padding:10px 22px;}\n.big{font:800 170px/1 'JB';letter-spacing:-8px;margin:0;color:#C8FF4D;}\n.amb{color:#FFB000 !important;} .red{color:#FF5A5A !important;}\n.stamp{align-self:flex-start;border:6px solid #FF5A5A;color:#FF5A5A;font:800 120px/1 'JB';padding:12px 30px;letter-spacing:-4px;}\n.row{display:flex;gap:26px;align-items:baseline;border-left:8px solid #C8FF4D;padding:6px 0 6px 28px;}\n.row .t{font-size:46px;}\n.cur{display:inline-block;width:.55em;height:.9em;background:#C8FF4D;vertical-align:-0.08em;margin-left:10px;}\n.hook{background-color:#C8FF4D;background-image:none;} .hook h1{color:#0A0A0A;font-size:124px;} .hook .p{color:#3D5410;} .hook .p b{color:#0A0A0A;} .hook .t{color:#0A0A0A;font-weight:700;} .hook .cur{background:#0A0A0A;}\n.hook .bar{background:#0A0A0A;border-color:#0A0A0A;}\n.end h1{font-size:110px;} .handle{font:800 56px 'JB';color:#0A0A0A;background:#C8FF4D;align-self:flex-start;padding:12px 24px;}\n\n.bar:before{content:attr(data-l);} .bar:after{content:attr(data-n);margin-left:auto;color:#C8FF4D;}\n.frame{position:absolute;top:300px;left:80px;right:140px;bottom:420px;border:3px solid #2E3B1A;}\n.hook .frame{border-color:#0A0A0A;}\n\n.bar{left:44px;right:104px;} .bar i{order:-1;} .frame{left:44px;right:104px;}\n",
+ "cards": [
+  {
+   "html": "<div class='hook' style='position:absolute;inset:0'><div class='bar' data-l='peptidesnepal@lab:~/check' data-n='01/07'><i></i><i></i><i></i></div><div class='frame'></div><div class='safe'><p class='p'>$ <b>cat claim.txt</b></p><h1>More<br>chocolate,<br>more Nobel<br>Prizes.</h1><p class='t'>Real journal.<span class='cur'></span></p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='bar' data-l='peptidesnepal@lab:~/check' data-n='02/07'><i></i><i></i><i></i></div><div class='frame'></div><div class='safe'><p class='p'>$ <b>check --source</b></p><span class='tag'>NEJM \u00b7 2012 \u00b7 23 countries</span><p class='t step'>More chocolate eaten per person \u2192 more Nobel winners.</p><p class='big step'>r = 0.79</p><p class='t step'><b>Switzerland</b> topped both lists.</p></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='bar' data-l='peptidesnepal@lab:~/check' data-n='03/07'><i></i><i></i><i></i></div><div class='frame'></div><div class='safe'><p class='p'>$ <b>conclude</b></p><h1>Eat chocolate,<br>win a Nobel?</h1><span class='stamp step'>NO.</span><p class='t step'>A link is <b>not</b> proof that one causes the other.</p></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='bar' data-l='peptidesnepal@lab:~/check' data-n='04/07'><i></i><i></i><i></i></div><div class='frame'></div><div class='safe'><p class='p'>$ <b>find --hidden-factor</b></p><span class='tag'>PLoS ONE \u00b7 2014</span><div class='row step'><p class='t'><b>Research spending</b> and <b>papers</b> predicted Nobels best.</p></div><div class='row step' style='border-color:#FFB000'><p class='t'>Chocolate's part: <b class='amb'>very small.</b></p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='bar' data-l='peptidesnepal@lab:~/check' data-n='05/07'><i></i><i></i><i></i></div><div class='frame'></div><div class='safe'><p class='p'>$ <b>grep \"people who take\"</b></p><h1>Same trick<br>online.</h1><p class='t step amb'>\"People who take X look fitter.\"</p><p class='t step'>What else is different?<br><b>Training. Diet. Money. Genes.</b></p></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='bar' data-l='peptidesnepal@lab:~/check' data-n='06/07'><i></i><i></i><i></i></div><div class='frame'></div><div class='safe'><p class='p'>$ <b>fix --randomise</b></p><h1>Randomise.</h1><div class='row step'><p class='t'>Split people <b>by chance.</b></p></div><div class='row step'><p class='t'>Hidden differences even out.</p></div><div class='row step'><p class='t'>Then a gap can point to a <b>cause.</b></p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='hook end' style='position:absolute;inset:0'><div class='bar' data-l='peptidesnepal@lab:~/check' data-n='07/07'><i></i><i></i><i></i></div><div class='frame'></div><div class='safe'><p class='p'>$ <b>save</b></p><h1>Save this for the next \"new study shows\" post.</h1><p class='handle' style='background:#0A0A0A;color:#C8FF4D'>Follow @peptidesnepal<span class='cur' style='background:#C8FF4D'></span></p></div></div>",
+   "hold": 1.2
+  }
+ ]
+}
