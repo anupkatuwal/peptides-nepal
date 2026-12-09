@@ -1,0 +1,35 @@
+{
+ "topic": "Peptides your body makes: cholecystokinin (CCK), the gut hormone that squeezes your gallbladder. CCK is made by I cells in the small intestine; fat and protein trigger release (StatPearls 'Biochemistry, Cholecystokinin', Okonkwo, Zezoff & Adeyinka 2023; Cleveland Clinic). Name means 'move the gallbladder'; it contracts the gallbladder to release bile, makes the pancreas release enzymes, slows stomach emptying, and reduces appetite via vagal nerves (Cleveland Clinic). Discovered in 1928 in jejunal extracts as a gallbladder contraction factor (Ivy & Oldberg); 1973 Gibbs, Young & Smith showed CCK inhibits food intake (Rehfeld, Front Endocrinol 2017). Dog cross-circulation experiment; pancreozymin (Harper & Raper 1943) proved to be the same peptide; cerebral CCK neurons are more abundant than neurons of any other neuropeptide (Rehfeld, Endocr Connect 2021).",
+ "style": "Lab notebook: cream grid paper #FBF8EE with pale blue-grey 60 px grid lines and a red #E0483E margin rule on the left, Caveat 700 handwritten headlines in ink #1D2A44, Kit Sans 400/700 body, Space Mono 700 uppercase label tabs with 'LAB NOTES p.0n' page header, yellow #FFE45C highlighter marks and pink #FF9EC4 highlighter on key words, taped index-card callouts with grey tape strips, hand-drawn style arrow, full-yellow hook card",
+ "transition": "slideleft",
+ "music": {
+  "mood": "hiphop",
+  "seed": 360119989
+ },
+ "css": "@font-face{font-family:'Hand';font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2) format('woff2');} @font-face{font-family:'Mono';font-weight:700;src:url(node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2) format('woff2');} .card{background-color:#FBF8EE;background-image:linear-gradient(#D9E4E8 2px,transparent 2px),linear-gradient(90deg,#D9E4E8 2px,transparent 2px);background-size:60px 60px;color:#1D2A44;font-family:'Kit Sans';} .card::before{content:'';position:absolute;left:96px;top:0;bottom:0;width:5px;background:#E0483E;} .card-1{background-color:#FFE45C;background-image:linear-gradient(rgba(29,42,68,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(29,42,68,.10) 2px,transparent 2px);} .safe{padding-left:150px !important;} .hdr{font:700 30px 'Mono';letter-spacing:2px;text-transform:uppercase;margin:0 0 40px;color:#1D2A44;opacity:.75;} h1{font-family:'Hand';font-weight:700;font-size:165px;line-height:.98;margin:0 0 30px;} h2{font-family:'Hand';font-weight:700;font-size:130px;line-height:1;margin:0 0 30px;} p{font-size:58px;line-height:1.28;margin:0 0 36px;max-width:790px;} .hl{background:#FFE45C;padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;} .pk{background:#FF9EC4;padding:0 8px;} .tab{display:inline-block;align-self:flex-start;background:#1D2A44;color:#FBF8EE;font:700 40px 'Mono';text-transform:uppercase;letter-spacing:2px;padding:12px 22px;margin-bottom:40px;} .note{position:relative;background:#FFFFFF;border:3px solid #1D2A44;padding:36px 40px;margin:16px 0 34px;max-width:780px;box-shadow:10px 10px 0 #1D2A44;} .note::before{content:'';position:absolute;top:-22px;left:40%;width:160px;height:44px;background:rgba(160,160,150,.55);transform:rotate(-4deg);} .note p{margin:0;} .row{display:flex;gap:30px;align-items:baseline;border-bottom:3px dashed #1D2A44;padding:30px 0;max-width:800px;} .row b{font-family:'Hand';font-size:120px;min-width:80px;color:#E0483E;line-height:1;} .row span{font-size:58px;line-height:1.25;} .arrow{font-family:'Hand';font-size:120px;color:#E0483E;line-height:.8;margin:0 0 10px;} .big{font-family:'Hand';font-weight:700;font-size:290px;line-height:.9;margin:0 0 20px;color:#E0483E;} .end h1{font-size:150px;} .handle{font:700 62px 'Kit Sans';margin-top:30px;} .card-2 h2{font-size:260px;line-height:.9;}",
+ "cards": [
+  {
+   "html": "<div class='safe'><p class='hdr'>Peptides Nepal · p.01</p><h1>Your gut makes a hormone that squeezes your gallbladder.</h1></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>Lab notes p.02</p><span class='tab'>Meet the peptide</span><h2 class='step'>CCK</h2><p class='step'>= <span class='hl'>cholecystokinin</span>, meaning <span class='pk'>“move the gallbladder”</span>.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>Lab notes p.03</p><span class='tab'>The trigger</span><div class='note step'><p><span class='hl'>Fat or protein</span> reaches your small intestine.</p></div><p class='arrow step'>↓</p><p class='step'>Gut <b>I cells</b> release CCK into your blood.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>Lab notes p.04</p><span class='tab'>What CCK does</span><div class='row step'><b>1</b><span>Gallbladder squeezes out <span class='hl'>bile</span> for fat</span></div><div class='row step'><b>2</b><span>Pancreas releases enzymes</span></div><div class='row step'><b>3</b><span>Stomach empties slower</span></div></div>"
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>Lab notes p.05</p><span class='tab'>Bonus job</span><h2 class='step'>It helps you feel full.</h2><p class='step'>CCK signals your brain through the <span class='hl'>vagus nerve</span>.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>Lab notes p.06</p><span class='tab'>Found in</span><p class='big step'>1928</p><p class='step'>In <span class='hl'>dog experiments</span>.</p><div class='note step'><p>Your brain has more CCK neurons than any other <span class='pk'>neuropeptide</span>.</p></div></div>"
+  },
+  {
+   "html": "<div class='safe end'><p class='hdr'>Lab notes p.07</p><h1>Save this for your physiology exam.</h1><p class='handle'>Follow @peptidesnepal</p></div>",
+   "hold": 0.8
+  }
+ ]
+}
