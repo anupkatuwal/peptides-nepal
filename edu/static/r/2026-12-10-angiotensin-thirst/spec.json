@@ -1,0 +1,35 @@
+{
+ "topic": "Peptides your body makes / discovery story: angiotensin II, the 8-amino-acid hormone your liver, kidneys and lungs build together. Liver makes angiotensinogen constantly; kidney juxtaglomerular cells release renin when renal perfusion or salt delivery falls; renin cuts angiotensinogen into angiotensin I (no known activity); ACE, mostly on lung blood-vessel lining, removes 2 amino acids to make angiotensin II; Ang II narrows arterioles, triggers aldosterone (salt kept) and vasopressin release; half-life under 60 seconds (Kaur & Rout, StatPearls 'Physiology, Renin Angiotensin System', updated 2026). Ang I decapeptide, Ang II octapeptide (Hypertension Research 2011, hr201124). Ang II is a powerful stimulus to thirst, acting on the subfornical organ and other brain areas outside the blood-brain barrier (Fitzsimons, Physiol Rev 1998; Simpson & Routtenberg, Science 1973). Discovered by two teams: Buenos Aires 'hypertensin', USA (Page) 'angiotonin'; renin named by Tigerstedt & Bergman 1898 (Basso & Terragno, Hypertension 2001); 1958 Braun-Menendez & Page proposed the hybrid name angiotensin (Nature 1958).",
+ "style": "Nepali heritage: cream handmade-paper #F6EBD9 cards with a Dhaka-pattern band (maroon #7A1E22, gold #D9A62E, ink #2A1712, terracotta #C0532F diamonds, dhaka.svg) along the top and bottom and a thin maroon left rule, Yeseva One serif headlines in maroon, Mukta 500/800 body in ink #2A1712, terracotta label tags with cream text, gold underline highlights, numbered 3-stop organ route (LIVER / KIDNEYS / LUNGS) with gold circle numerals, full-maroon hook and end cards with gold headlines, 'PEPTIDES NEPAL · 0n/07' header",
+ "transition": "slideleft",
+ "music": {
+  "mood": "rock",
+  "seed": 1209160343
+ },
+ "css": "@font-face{font-family:'Yeseva';font-weight:400;src:url(node_modules/@fontsource/yeseva-one/files/yeseva-one-latin-400-normal.woff2) format('woff2');} @font-face{font-family:'Mukta';font-weight:500;src:url(node_modules/@fontsource/mukta/files/mukta-latin-500-normal.woff2) format('woff2');} @font-face{font-family:'Mukta';font-weight:800;src:url(node_modules/@fontsource/mukta/files/mukta-latin-800-normal.woff2) format('woff2');} .card{background:#F6EBD9;color:#2A1712;font-family:'Mukta';font-weight:500;} .card::before{content:'';position:absolute;left:0;right:0;top:0;height:128px;background:url(dhaka.svg) repeat-x;background-size:192px 128px;} .card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:128px;background:url(dhaka.svg) repeat-x;background-size:192px 128px;} .card-1,.card-7{background:#7A1E22;color:#F6EBD9;} .safe{padding-left:30px;} .hdr{font:800 30px 'Mukta';letter-spacing:4px;text-transform:uppercase;margin:0 0 36px;color:#C0532F;} .card-1 .hdr,.card-7 .hdr{color:#D9A62E;} h1{font-family:'Yeseva';font-weight:400;font-size:132px;line-height:1.02;margin:0 0 30px;color:#7A1E22;} .card-1 h1,.card-7 h1{color:#D9A62E;font-size:138px;} h2{font-family:'Yeseva';font-weight:400;font-size:128px;line-height:1.02;margin:0 0 30px;color:#7A1E22;} p{font-size:64px;line-height:1.28;margin:0 0 30px;max-width:820px;} .card-1 p{color:#F6EBD9;} b{font-weight:800;} .u{box-shadow:inset 0 -18px 0 #E9C46A;} .tag{display:inline-block;align-self:flex-start;background:#C0532F;color:#F6EBD9;font:800 38px 'Mukta';letter-spacing:2px;text-transform:uppercase;padding:10px 24px 6px;margin-bottom:34px;} .stop{display:flex;align-items:center;gap:34px;margin:0 0 34px;} .num{flex:none;width:120px;height:120px;border-radius:50%;background:#D9A62E;color:#2A1712;border:5px solid #2A1712;font:400 70px/112px 'Yeseva';text-align:center;} .stop h2{margin:0;} .row{display:flex;gap:26px;align-items:baseline;border-top:4px solid #7A1E22;padding:22px 0;max-width:840px;} .row b{font-family:'Yeseva';font-weight:400;font-size:80px;color:#C0532F;min-width:70px;line-height:1;} .row span{font-size:60px;line-height:1.22;} .box{background:#FFF8EC;border:4px solid #2A1712;box-shadow:12px 12px 0 #7A1E22;padding:30px 36px;margin:10px 0 30px;max-width:800px;} .box p{margin:0;} .big{font-family:'Yeseva';font-size:250px;line-height:.9;color:#C0532F;margin:0 0 10px;} .vs{display:flex;gap:26px;margin:0 0 30px;} .vs div{flex:1;background:#FFF8EC;border:4px solid #2A1712;padding:24px 26px;} .vs small{display:block;font:800 34px 'Mukta';letter-spacing:2px;color:#C0532F;text-transform:uppercase;} .vs strong{display:block;font:400 68px/1.1 'Yeseva';color:#7A1E22;margin-top:8px;} .card-7 p{color:#F6EBD9;} .handle{font:800 64px 'Mukta';color:#D9A62E;margin-top:20px;} .row strong{font-weight:800;} .card-7 h1{font-size:150px;}",
+ "cards": [
+  {
+   "html": "<div class='safe'><p class='hdr'>Peptides Nepal</p><h1>Your liver, kidneys and lungs build one hormone together.</h1></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>02/07</p><div class='stop'><div class='num'>1</div><h2>Liver</h2></div><p class='step'>Your liver makes a big, inactive protein all day:</p><p class='step'><b class='u'>angiotensinogen</b>.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>03/07</p><div class='stop'><div class='num'>2</div><h2>Kidneys</h2></div><p class='step'>Low blood flow or salt? Kidneys release <b class='u'>renin</b>.</p><p class='step'>It cuts out <b>angiotensin I</b>. Still inactive.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>04/07</p><div class='stop'><div class='num'>3</div><h2>Lungs</h2></div><p class='step'>The enzyme <b>ACE</b>, mostly in lung blood vessels, snips off 2 more.</p><div class='box step'><p>Now it works: <b class='u'>angiotensin II</b>. Just <b>8 amino acids</b>.</p></div></div>"
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>05/07</p><span class='tag'>What it does</span><div class='row step'><b>1</b><span>Tightens small blood vessels</span></div><div class='row step'><b>2</b><span>Triggers aldosterone: you keep salt</span></div><div class='row step'><b>3</b><span>Releases the water-saving hormone</span></div><div class='row step'><b>4</b><span>Makes you <strong class='u'>thirsty</strong></span></div></div>"
+  },
+  {
+   "html": "<div class='safe'><p class='hdr'>06/07</p><span class='tag'>Found twice, around 1940</span><div class='vs step'><div><small>Argentina</small><strong>“Hyper­tensin”</strong></div><div><small>USA</small><strong>“Angio­tonin”</strong></div></div><p class='step'>In 1958, they agreed on one name:</p><h2 class='step'>angio<span style='color:#C0532F'>tensin</span>.</h2></div>"
+  },
+  {
+   "html": "<div class='safe end'><p class='hdr'>07/07</p><h1>Save this for your kidney physiology exam.</h1><p class='handle'>Follow @peptidesnepal</p></div>",
+   "hold": 1.0
+  }
+ ]
+}
