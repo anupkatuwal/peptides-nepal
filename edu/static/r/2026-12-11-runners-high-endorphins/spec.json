@@ -1,0 +1,40 @@
+{
+ "topic": "Myth vs fact / peptides your body makes: runner's high is not just endorphins. Running raises beta-endorphin (an opioid peptide) and anandamide in blood; beta-endorphin cannot cross the blood-brain barrier; in mice, anxiolysis and analgesia after running depend on cannabinoid (CB1) receptors and were not blocked by naloxone (Fuss et al., PNAS 2015). Boecker et al., Cereb Cortex 2008: PET with [18F]FDPN in 10 athletes after ~2 h running showed reduced opioid receptor availability in prefrontal/limbic areas, inversely correlated with euphoria (supports opioid theory). Siebers et al., Psychoneuroendocrinology 2021: 63 participants, double-blind RCT, opioid antagonist naltrexone vs placebo, 45 min moderate running vs walking: running raised euphoria, cut anxiety and raised plasma AEA and 2-AG; naltrexone blocked none of these; runner's high equally frequent; endocannabinoids the stronger candidate. Angle: the 'endorphin rush' gym claim, checked.",
+ "style": "Soft pastel cards: peach #FFE6D6 page with soft dot pattern, mint #BDEBD6 hook and end cards, Fraunces 900 serif headlines in ink #22302B, Nunito 600/900 body, rounded mint/white/pink #FFC6BA boxes with 5 px ink border and hard ink offset shadow, ink/coral #FF6B57/green #1E7A5A pill labels, yellow #FFF07A highlight, big coral Fraunces numerals, numbered ink dots, 'PEPTIDES NEPAL 0n/07' header",
+ "transition": "slideleft",
+ "music": {
+  "mood": "hiphop",
+  "seed": 157754253
+ },
+ "css": "\n@font-face{font-family:'Fr';src:url(node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2);font-weight:900}\n@font-face{font-family:'Nu';src:url(node_modules/@fontsource/nunito/files/nunito-latin-600-normal.woff2);font-weight:600}\n@font-face{font-family:'Nu';src:url(node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2);font-weight:800}\n@font-face{font-family:'Nu';src:url(node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2);font-weight:900}\n.card{background:#FFE6D6;color:#22302B;font-family:'Nu';}\n.card::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#F7CDB5 3px,transparent 3.5px);background-size:46px 46px;opacity:.55}\n.top{position:absolute;top:232px;left:80px;right:140px;display:flex;justify-content:space-between;font:900 32px 'Nu';letter-spacing:3px;color:#22302B;opacity:.75}\n.safe{justify-content:center;gap:30px}\n.pill{align-self:flex-start;background:#22302B;color:#FFE6D6;font:900 36px 'Nu';letter-spacing:2px;padding:12px 28px;border-radius:999px;text-transform:uppercase}\n.pill.coral{background:#FF6B57;color:#fff}\n.pill.green{background:#1E7A5A;color:#fff}\nh1{font-family:'Fr';font-weight:900;font-size:124px;line-height:.98;margin:0;letter-spacing:-2px}\nh2{font-family:'Fr';font-weight:900;font-size:120px;line-height:1;margin:0;letter-spacing:-1px}\n.box{background:#CFF2E2;border-radius:44px;padding:40px 46px;border:5px solid #22302B;box-shadow:12px 12px 0 #22302B}\n.box.peach{background:#FFFFFF}\n.box.coral{background:#FFC6BA}\np{font:600 64px/1.22 'Nu';margin:0}\np b,.hl{font-weight:900}\n.hl{background:#FFF07A;padding:0 10px;border-radius:12px}\n.u{color:#D9432F;font-weight:900}\n.g{color:#1E7A5A;font-weight:900}\n.num{font-family:'Fr';font-weight:900;font-size:260px;line-height:.85;color:#FF6B57}\n.row{display:flex;gap:26px;align-items:center}\n.dot{flex:0 0 74px;height:74px;border-radius:50%;background:#22302B;color:#FFE6D6;font:900 40px/74px 'Nu';text-align:center}\n.card-1{background:#BDEBD6}\n.card-1::before{background-image:radial-gradient(#A3DFC4 3px,transparent 3.5px)}\n.card-1 h1{font-size:150px}\n.card-7{background:#BDEBD6}\n.card-7::before{background-image:radial-gradient(#A3DFC4 3px,transparent 3.5px)}\n.handle{font:900 56px 'Nu';color:#1E7A5A}\n.top::before{content:'PEPTIDES NEPAL'}.card-1 .top::after{content:'1/07'}.card-2 .top::after{content:'2/07'}.card-3 .top::after{content:'3/07'}.card-4 .top::after{content:'4/07'}.card-5 .top::after{content:'5/07'}.card-6 .top::after{content:'6/07'}.card-7 .top::after{content:'7/07'}.safe{gap:36px}.card-1 h1{font-size:144px}.nw{white-space:nowrap}",
+ "cards": [
+  {
+   "html": "<div class='top'></div><div class='safe'><span class='pill coral'>Myth check</span><h1>Runner's high is <span class='hl'>not just</span> endorphins.</h1></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='top'></div><div class='safe'><span class='pill'>The gym claim</span><div class='box peach step'><p>“Running floods your brain with <b>endorphins</b>.”</p></div><p class='step'>Endorphins: painkiller <b class='g'>peptides</b> your body makes.</p></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'></div><div class='safe'><span class='pill'>The catch</span><p class='step'>Running raises <b class='nw'>beta-endorphin</b> in your blood.</p><div class='box step'><p>But it <span class='u'>can’t cross</span> the blood–brain barrier.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'></div><div class='safe'><span class='pill green'>2008 · Brain scans</span><div class='num'>10</div><p>runners scanned after a <b class='nw'>2-hour run</b>.</p><div class='box step'><p>Their brains <b>did</b> release opioids. More euphoria, more release.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'></div><div class='safe'><span class='pill coral'>2021 · The real test</span><div class='num'>63</div><p>people ran 45 minutes. Some got a pill that <b>blocks opioids</b>.</p><div class='box coral step'><p>Their high <span class='u'>stayed.</span></p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'></div><div class='safe'><span class='pill green'>The other suspect</span><h2>Endo&shy;cannabinoids</h2><div class='row step'><div class='dot'>1</div><p>Fat-based messengers. <b>Not peptides.</b></p></div><div class='row step'><div class='dot'>2</div><p>Running raises them. They reach the brain.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='top'></div><div class='safe'><span class='pill coral'>Verdict</span><h2>Not just endorphins.</h2><div class='box peach step'><p><b>Save this</b> for your next run.</p><p class='handle'>Follow @peptidesnepal</p></div></div>",
+   "hold": 1.2
+  }
+ ]
+}
