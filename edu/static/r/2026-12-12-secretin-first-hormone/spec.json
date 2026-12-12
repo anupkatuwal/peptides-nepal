@@ -1,0 +1,40 @@
+{
+ "topic": "Discovery story / peptides your body makes: secretin, the first hormone ever discovered (1902). Bayliss & Starling, London, 16 Jan 1902: acid in duodenum makes the pancreas secrete; in a dog, a jejunal loop with nerves cut still caused pancreatic secretion when acid was added; jejunal mucosa rubbed with sand in weak HCl, filtered, injected into the jugular vein gave a much greater secretion (Hirst, J Physiol 2004). Starling introduced the word 'hormone' in the 1905 Croonian Lectures, from Greek 'I arouse to activity', suggested by W. B. Hardy (Hirst 2004). Secretin 'the first hormone' (Scand J Clin Lab Invest 2000;60:463-71). 27 amino acids, S cells of the duodenum, gastric acid stimulates release, increases pancreatic and biliary bicarbonate (DiGregorio & Sharma, StatPearls 2023; Afroze et al., Ann Transl Med 2013). Angle: send to a medical/nursing/pharmacy classmate.",
+ "style": "Old journal page: stone paper #EEE7D8 with a double-rule frame border, masthead 'PEPTIDES NEPAL \u00b7 No. 0n/07' over a double rule, Playfair Display 900 headlines in ink #1B1712 with oxblood #8E1B14 Playfair italic accents, Libre Franklin 500/800 body, IBM Plex Mono uppercase oxblood label tags and 'Fig. 1' caption, numbered oxblood serif numerals on ruled rows, full-oxblood hook and end cards with cream type and gold #F2C46B italic accents",
+ "transition": "slideleft",
+ "music": {
+  "mood": "rock",
+  "seed": 1037218284
+ },
+ "css": "\n@font-face{font-family:PF;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}\n@font-face{font-family:PF;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}\n@font-face{font-family:LF;font-weight:500;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-500-normal.woff2)}\n@font-face{font-family:LF;font-weight:800;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-800-normal.woff2)}\n@font-face{font-family:PM;font-weight:600;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2)}\n.card{background:#EEE7D8;color:#1B1712;font-family:LF}\n.card::before{content:'';position:absolute;inset:40px;border:3px solid #1B1712;outline:1px solid #1B1712;outline-offset:-14px}\n.mast{position:absolute;top:110px;left:80px;right:140px;display:flex;justify-content:space-between;font:600 30px PM;letter-spacing:2px;border-bottom:6px double #1B1712;padding-bottom:14px}\n.safe{justify-content:center}\n.tag{align-self:flex-start;font:600 36px PM;letter-spacing:3px;text-transform:uppercase;color:#EEE7D8;background:#8E1B14;padding:10px 20px;margin-bottom:44px}\nh1{font:900 120px/1.0 PF;margin:0 0 40px;letter-spacing:-2px}\nh2{font:900 116px/1.0 PF;margin:0 0 36px;letter-spacing:-1px}\np{font:500 58px/1.25 LF;margin:0 0 40px}\nem{font:700 italic 1.05em PF;color:#8E1B14}\nb{font-weight:800}\n.rule{border-top:3px solid #1B1712;padding-top:30px}\n.fig{font:600 34px PM;letter-spacing:2px;color:#8E1B14;margin:0 0 18px;text-transform:uppercase}\n.step-row{display:flex;gap:30px;align-items:flex-start;border-top:3px solid #1B1712;padding:28px 0 6px}\n.step-row .n{font:900 110px/0.9 PF;color:#8E1B14;min-width:80px}\n.step-row p{margin:0}\n.big{font:900 300px/1.0 PF;color:#8E1B14;margin:0 0 30px;letter-spacing:-6px}\n.card-1,.card-7{background:#8E1B14;color:#F3ECDD}\n.card-1::before,.card-7::before{border-color:#F3ECDD;outline-color:#F3ECDD}\n.card-1 .mast,.card-7 .mast{border-color:#F3ECDD}\n.card-1 h1{font-size:132px}\n.card-1 em,.card-7 em{color:#F2C46B}\n.card-7 .tag{background:#F3ECDD;color:#8E1B14}\n.handle{font:800 56px LF;margin-top:30px;border-top:3px solid #F3ECDD;padding-top:30px}\n.mast::before{content:'PEPTIDES NEPAL'}.card-1 .mast::after{content:'No. 01/07'}.card-2 .mast::after{content:'No. 02/07'}.card-3 .mast::after{content:'No. 03/07'}.card-4 .mast::after{content:'No. 04/07'}.card-5 .mast::after{content:'No. 05/07'}.card-6 .mast::after{content:'No. 06/07'}.card-7 .mast::after{content:'No. 07/07'}.card-1 .tag{background:#F3ECDD;color:#8E1B14}.sub{font-size:56px}.card-5 h1{font-size:150px}",
+ "cards": [
+  {
+   "html": "<div class='mast'></div><div class='safe'><span class='tag'>Est. 1902</span><h1>The first hormone ever found came from your <em>gut.</em></h1></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='mast'></div><div class='safe'><span class='tag'>London \u00b7 1902</span><h2>The puzzle</h2><p class='step rule'>Stomach acid reaches the gut. The pancreas responds. <b>How does the message travel?</b></p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='mast'></div><div class='safe'><span class='tag'>Experiment 1</span><div class='step-row step'><span class='n'>1</span><p>Cut every nerve to a loop of dog gut. Add acid.</p></div><div class='step-row step'><span class='n'>2</span><p><b>The pancreas still responds.</b></p></div></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='mast'></div><div class='safe'><span class='tag'>Experiment 2</span><p class='step'>Gut lining extract, injected into the blood:</p><h2 class='step rule'>The pancreas pours out juice.</h2><p class='step'>A blood messenger: <b>secretin.</b></p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='mast'></div><div class='safe'><span class='tag'>1905 \u00b7 a new word</span><h1 class='step'>\u201cHormone\u201d</h1><p class='step rule'>Greek for <em>\u201cI arouse to activity.\u201d</em></p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='mast'></div><div class='safe'><span class='tag'>Secretin today</span><p class='big step'>27</p><p class='step'>amino acids, made in your duodenum. It makes your pancreas release <b>bicarbonate</b> to neutralise acid.</p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='mast'></div><div class='safe'><span class='tag'>Save this</span><h2>Save this for your <em>physiology exam.</em></h2><p class='handle'>Follow @peptidesnepal</p></div>",
+   "hold": 1.0
+  }
+ ]
+}
