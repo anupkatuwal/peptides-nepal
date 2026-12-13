@@ -1,0 +1,35 @@
+{
+ "topic": "Peptides your body makes / discovery story: glucagon, the pancreas's own sugar-raising hormone (29 amino acids, alpha cells). Opposite partner of insulin. Released when blood sugar drops (fasting, exercise, illness — NIDDK). Tells the liver to break down glycogen and make new glucose (gluconeogenesis). Found 1923 by Kimball & Murlin, named from 'glucose agonist'; sequence 1957 (Bromer, Lilly); first glucagon gene identified 1982 from anglerfish (NIDDK).",
+ "style": "Split-screen versus: hard horizontal split, top half cream #F5F0E6 and bottom half hot orange #FF6A2B divided by a 24 px black bar, black VS disc on the comparison card, Archivo Black headlines + Archivo 400/700 body, black ruled numbered rows, black/orange highlight spans",
+ "transition": "slideleft",
+ "music": {
+  "mood": "hiphop",
+  "seed": 1111432104
+ },
+ "css": "\n@font-face{font-family:'AB';src:url(node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2);}\n@font-face{font-family:'AR';src:url(node_modules/@fontsource/archivo/files/archivo-latin-400-normal.woff2);font-weight:400}\n@font-face{font-family:'AR';src:url(node_modules/@fontsource/archivo/files/archivo-latin-700-normal.woff2);font-weight:700}\n@font-face{font-family:'AR';src:url(node_modules/@fontsource/archivo/files/archivo-latin-900-normal.woff2);font-weight:900}\n.card{background:#F5F0E6;color:#141414;font-family:'AR';}\n.card:after{content:'';position:absolute;left:0;right:0;top:960px;bottom:0;background:#FF6A2B;z-index:0;}\n.mid{position:absolute;left:0;right:0;top:948px;height:24px;background:#141414;z-index:2;}\n.vs{position:absolute;left:80px;top:906px;width:108px;height:108px;border-radius:54px;background:#141414;color:#F5F0E6;font:400 44px/108px 'AB';text-align:center;z-index:3;}\n.top,.bot{position:absolute;left:80px;right:140px;z-index:1;display:flex;flex-direction:column;}\n.top{top:240px;height:680px;justify-content:flex-end;}\n.bot{top:1010px;height:460px;justify-content:flex-start;}\n.tag{font:700 44px 'AR';letter-spacing:5px;text-transform:uppercase;margin:0 0 26px;}\n.tag.dk{color:#141414;}\nh1{font:400 118px/1.0 'AB';letter-spacing:-3px;margin:0;}\nh1.xl{font-size:150px;letter-spacing:-4px;}\nh1.m{font-size:104px;}\np{font:700 56px/1.22 'AR';margin:0 0 18px;}\np.r{font-weight:400;}\n.hl{background:#141414;color:#FF6A2B;padding:0 14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}\n.hl2{background:#FF6A2B;color:#141414;padding:0 12px;}\n.li{display:flex;gap:28px;align-items:baseline;border-top:5px solid #141414;padding:20px 0 14px;}\n.li b{font:400 70px 'AB';min-width:70px;}\n.li span{font:700 62px/1.15 'AR';}\n.yr{font:400 130px/1 'AB';letter-spacing:-3px;margin:0 0 12px;}\n.handle{font:400 80px/1.05 'AB';letter-spacing:-2px;margin:0;}\n",
+ "cards": [
+  {
+   "html": "<div class='mid'></div><div class='top'><h1 class='m'>Your pancreas makes a hormone that</h1></div><div class='bot'><h1 class='xl'>RAISES blood sugar.</h1></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='mid'></div><div class='top'><div class='tag'>Its name</div><h1 class='xl'>Glucagon</h1></div><div class='bot'><p class='step'>29 amino acids. Made by alpha cells in your pancreas.</p></div>"
+  },
+  {
+   "html": "<div class='mid'></div><div class='vs'>VS</div><div class='top'><div class='tag'>Beta cells make</div><h1>Insulin ↓</h1><p class='r' style='margin-top:20px'>Lowers blood sugar.</p></div><div class='bot'><div class='step'><div class='tag dk' style='margin-top:40px'>Alpha cells make</div><h1>Glucagon ↑</h1><p class='r' style='margin-top:20px'>Raises blood sugar.</p></div></div>"
+  },
+  {
+   "html": "<div class='mid'></div><div class='top'><div class='tag'>When does it switch on?</div><h1>When blood sugar drops.</h1></div><div class='bot'><div class='step'><div class='li'><b>1</b><span>Fasting</span></div><div class='li'><b>2</b><span>Exercise</span></div><div class='li'><b>3</b><span>Illness</span></div></div></div>"
+  },
+  {
+   "html": "<div class='mid'></div><div class='top'><div class='tag'>The message goes to</div><h1 class='xl'>Your liver</h1></div><div class='bot'><div class='li step'><b>1</b><span>Break down stored sugar (glycogen)</span></div><div class='li step'><b>2</b><span>Make brand-new glucose</span></div></div>"
+  },
+  {
+   "html": "<div class='mid'></div><div class='top'><p class='yr'>1923</p><p>Found in pancreas extracts. Named for “glucose agonist”: <span class='hl2'>glucagon.</span></p></div><div class='bot'><div class='step'><p class='yr' style='margin-top:30px'>1982</p><p>The first glucagon gene was found in an anglerfish.</p></div></div>"
+  },
+  {
+   "html": "<div class='mid'></div><div class='top'><div class='tag'>Save this</div><h1 class='m'>for your next physiology exam.</h1></div><div class='bot'><p class='handle step' style='margin-top:40px'>Follow @peptidesnepal</p></div>",
+   "hold": 0.9
+  }
+ ]
+}
