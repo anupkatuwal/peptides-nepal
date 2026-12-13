@@ -151,8 +151,12 @@ function mergeInstagram(items, known, byUrl, skipped) {
     const alts = [];
     let poster;
     try {
+      // SKIP_VIDEO=1 keeps the repo small: a reel is stored as its cover image only,
+      // and its page links to Instagram for the video.
+      const skipVideo = process.env.SKIP_VIDEO === "1";
       kids.forEach((k, i) => {
         const video = k.media_type === "VIDEO";
+        if (video && skipVideo) return;
         const name = `${i + 1}.${video ? "mp4" : "jpg"}`;
         download(k.media_url, join(dir, name), video ? "video/" : "image/");
         images.push(`${site}/${name}`);
@@ -161,6 +165,7 @@ function mergeInstagram(items, known, byUrl, skipped) {
       if (it.media_type === "VIDEO" && it.thumbnail_url) {
         download(it.thumbnail_url, join(dir, "poster.jpg"), "image/");
         poster = `${site}/poster.jpg`;
+        if (!images.length) { images.push(poster); alts.push(""); }
       }
     } catch (e) {
       rmSync(dir, { recursive: true, force: true });

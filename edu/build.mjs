@@ -189,7 +189,7 @@ function thumb(it, eager = false) {
   const visual = img
     ? `<img src="${esc(img)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async" width="1080" height="1350">`
     : `<span class="reel-tile" aria-hidden="true"><span>Reel</span></span>`;
-  return `<li class="post-item"><a href="/posts/${it.slug}/">${visual}<span class="meta">${fmtDate(it.date)}${img ? '' : ', reel'}</span><span class="t">${esc(it.title)}</span></a></li>`;
+  return `<li class="post-item"><a href="/posts/${it.slug}/">${visual}<span class="meta">${fmtDate(it.date)}${img && !it.poster ? '' : ', reel'}</span><span class="t">${esc(it.title)}</span></a></li>`;
 }
 
 const pill = p => `<span class="pill ${p.status}">${esc(p.statusLabel)}</span>`;
@@ -349,7 +349,7 @@ items.forEach((it, i) => {
   <div class="prose">${bodyHtml(it.body)}</div>
   ${it.sources.length ? `<section class="sources" aria-labelledby="src"><h2 id="src">Sources</h2><ol>${it.sources.map(s => `<li>${linkify(s.replace(/^\d+[.)]\s*/, ''))}</li>`).join('')}</ol></section>` : ''}
   <p class="note">Education only. Not medical advice.</p>
-  <p><a href="${esc(it.url)}" rel="noopener">See this post on Instagram</a></p>
+  <p>${it.poster ? `<a class="button" href="${esc(it.url)}" rel="noopener">▶ Watch the reel on Instagram</a>` : `<a href="${esc(it.url)}" rel="noopener">See this post on Instagram</a>`}</p>
   ${askBox()}
   <nav class="pager" aria-label="More posts">${newer ? `<a href="/posts/${newer.slug}/"><span>Newer</span>${esc(newer.title)}</a>` : '<span></span>'}${older ? `<a class="older" href="/posts/${older.slug}/"><span>Older</span>${esc(older.title)}</a>` : ''}</nav>
 </article>`,
