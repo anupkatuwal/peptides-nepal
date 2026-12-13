@@ -1,0 +1,284 @@
+{
+  "_note": "Learn-site only. Extra peptides plus per-peptide additions (specialist, Nepali summary, overrides) merged on top of ../data/guide.json by edu/build.mjs. Education only: no doses, no sellers, no prices.",
+  "lastReviewed": "December 2026",
+  "statusOrder": ["approved", "limited", "trials", "not-approved"],
+  "legendExtra": { "status": "limited", "text": "Licensed only in a few countries, or no longer sold." },
+  "enrich": {
+    "semaglutide": {
+      "specialist": "Endocrinologist (hormone and diabetes specialist) or a general physician",
+      "keywords": "Ozempic Nepal, Wegovy Nepal, weight loss injection Nepal",
+      "ne": "सेमाग्लुटाइड (ओजेम्पिक, वेगोभी) टाइप २ डायबिटिज र तौल घटाउन स्वीकृत औषधि हो। यो डाक्टरको प्रेस्क्रिप्सनमा मात्र लिनुपर्छ।"
+    },
+    "tirzepatide": {
+      "specialist": "Endocrinologist (hormone and diabetes specialist) or a general physician",
+      "keywords": "Mounjaro Nepal, Zepbound, weight loss injection Nepal",
+      "ne": "टिर्जेपाटाइड (माउन्जारो) डायबिटिज र तौल व्यवस्थापनका लागि स्वीकृत औषधि हो। डाक्टरको प्रेस्क्रिप्सन चाहिन्छ।"
+    },
+    "retatrutide": {
+      "keywords": "retatrutide Nepal, triple G, Lilly retatrutide",
+      "ne": "रेटाट्रुटाइड अझै परीक्षणमै छ। यो कुनै पनि देशमा स्वीकृत भएको छैन, त्यसैले अहिले बिक्रीमा भएको 'रेटाट्रुटाइड' नक्कली वा अनियन्त्रित हुन्छ।",
+      "factOverrides": {
+        "Evidence": "Promising. Five Phase 3 trials (the TRIUMPH program) reported positive results in 2026, and Lilly plans to ask the US FDA for approval in early 2027. It is not approved anywhere yet.",
+        "Where to get it": "Only inside a registered clinical trial. Anything sold as “retatrutide” today is unapproved and untested."
+      },
+      "extraSources": [
+        { "title": "Lilly: retatrutide TRIUMPH-2 and TRIUMPH-3 results, July 2026", "url": "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-successful-two-additional" }
+      ]
+    },
+    "tesamorelin": {
+      "specialist": "HIV specialist or endocrinologist",
+      "ne": "टेसामोरेलिन HIV भएका केही बिरामीको पेटभित्रको बोसो घटाउन अमेरिकामा स्वीकृत औषधि हो। खेलकुदमा प्रतिबन्धित छ।"
+    },
+    "bremelanotide": {
+      "specialist": "Gynecologist",
+      "keywords": "PT-141 Nepal, Vyleesi",
+      "ne": "ब्रेमेलानोटाइड (PT-141) अमेरिकामा केही महिलाको यौन इच्छा कम हुने समस्याका लागि स्वीकृत छ। डाक्टरको प्रेस्क्रिप्सन चाहिन्छ।"
+    },
+    "bpc-157": {
+      "keywords": "BPC-157 Nepal, BPC 157 injection, BPC-157 research",
+      "ne": "BPC-157 मानिसमा प्रयोगका लागि कुनै पनि देशमा स्वीकृत छैन। यसका धेरैजसो अध्ययन जनावर र प्रयोगशालामा मात्र भएका छन्, र खेलकुदमा प्रतिबन्धित छ।"
+    },
+    "tb-500": {
+      "keywords": "TB-500 Nepal, thymosin beta-4",
+      "ne": "TB-500 मानिसमा प्रयोगका लागि स्वीकृत छैन। ठूला मानव अध्ययन भएका छैनन्, र खेलकुदमा प्रतिबन्धित छ।"
+    },
+    "cjc-1295-and-ipamorelin": {
+      "keywords": "CJC-1295 Nepal, ipamorelin Nepal",
+      "ne": "CJC-1295 र इपामोरेलिन स्वीकृत औषधि होइनन्, र खेलकुदमा सधैं प्रतिबन्धित छन्।"
+    },
+    "ghk-cu": {
+      "keywords": "GHK-Cu Nepal, copper peptide serum",
+      "ne": "GHK-Cu (कपर पेप्टाइड) छालाका क्रिम र सिरममा प्रयोग हुने कस्मेटिक तत्त्व हो, औषधि होइन।"
+    }
+  },
+  "extra": [
+    {
+      "id": "growth-hormone-hgh",
+      "name": "Growth hormone (HGH, somatropin)",
+      "aka": "Somatropin. Brands include Genotropin, Norditropin, Omnitrope and Humatrope",
+      "status": "approved",
+      "statusLabel": "Approved",
+      "specialist": "Endocrinologist (hormone specialist), or a pediatric endocrinologist for children",
+      "keywords": "HGH Nepal, growth hormone injection Nepal, somatropin Nepal",
+      "ne": "ग्रोथ हर्मोन (HGH) बच्चा र वयस्कमा ग्रोथ हर्मोनको कमी उपचार गर्न स्वीकृत औषधि हो। रगत जाँच र हर्मोन विशेषज्ञको प्रेस्क्रिप्सन चाहिन्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+      "facts": [
+        { "label": "What it is", "text": "A lab-made copy of the growth hormone your pituitary gland makes. It is approved to treat growth hormone deficiency in children and adults, and some genetic conditions such as Turner syndrome and Prader-Willi syndrome." },
+        { "label": "Evidence", "text": "Strong for the approved uses. It is not approved for anti-aging, fat loss or muscle building in healthy adults." },
+        { "label": "Common side effects", "text": "Joint and muscle pain, fluid retention and swelling, carpal tunnel symptoms, and higher blood sugar." },
+        { "label": "Sport", "text": "Banned at all times under the WADA Prohibited List (S2, peptide hormones)." },
+        { "label": "Where to get it", "text": "Only with a prescription, after blood tests and an assessment by a hormone specialist." }
+      ],
+      "sources": [
+        { "title": "Official US drug labels for somatropin (DailyMed)", "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=somatropin" },
+        { "title": "WADA Prohibited List", "url": "https://www.wada-ama.org/en/prohibited-list" }
+      ]
+    },
+    {
+      "id": "hcg",
+      "name": "HCG (human chorionic gonadotropin)",
+      "aka": "Pregnyl, Novarel. A lab-made version is choriogonadotropin alfa (Ovidrel)",
+      "status": "approved",
+      "statusLabel": "Approved",
+      "specialist": "Fertility specialist, gynecologist, urologist or endocrinologist",
+      "keywords": "HCG injection Nepal, HCG fertility Nepal",
+      "ne": "HCG बाँझोपनको उपचार र केही पुरुषमा हुने हर्मोनको कमीमा प्रयोग हुने स्वीकृत औषधि हो। तौल घटाउन यसले काम गर्छ भन्ने प्रमाण छैन। विशेषज्ञ डाक्टरको प्रेस्क्रिप्सन चाहिन्छ।",
+      "facts": [
+        { "label": "What it is", "text": "A pregnancy hormone. Doctors use it in fertility treatment to trigger ovulation, and in men whose low testosterone comes from a pituitary problem (hypogonadotropic hypogonadism)." },
+        { "label": "Evidence", "text": "Strong for fertility uses. US drug labels state it has not been shown to help with weight loss." },
+        { "label": "Common side effects", "text": "Headache, tiredness, mood changes, and breast swelling in men. In women it can cause ovarian hyperstimulation syndrome, which can be serious." },
+        { "label": "Sport", "text": "Banned for male athletes under the WADA Prohibited List (S2)." },
+        { "label": "Where to get it", "text": "With a prescription from a specialist, usually as part of a monitored fertility or hormone plan." }
+      ],
+      "sources": [
+        { "title": "Official US drug labels for chorionic gonadotropin (DailyMed)", "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=chorionic+gonadotropin" },
+        { "title": "WADA Prohibited List", "url": "https://www.wada-ama.org/en/prohibited-list" }
+      ]
+    },
+    {
+      "id": "liraglutide",
+      "name": "Liraglutide",
+      "aka": "Victoza, Saxenda",
+      "status": "approved",
+      "statusLabel": "Approved",
+      "specialist": "Endocrinologist or a general physician",
+      "keywords": "Saxenda Nepal, Victoza Nepal",
+      "ne": "लिराग्लुटाइड (भिक्टोजा, स्याक्सेन्डा) दिनमा एक पटक लगाइने पुरानो GLP-1 औषधि हो। डायबिटिज र तौल व्यवस्थापनका लागि स्वीकृत छ।",
+      "facts": [
+        { "label": "What it is", "text": "An older GLP-1 medicine, injected once a day. Victoza is approved for type 2 diabetes, and Saxenda, a higher dose, for weight management." },
+        { "label": "Evidence", "text": "Strong. Large randomized trials, including LEADER (heart outcomes) and SCALE (weight)." },
+        { "label": "Common side effects", "text": "Nausea, diarrhea, constipation and vomiting. Listed warnings include pancreatitis and gallbladder problems." },
+        { "label": "Where to get it", "text": "Only with a doctor's prescription from a licensed pharmacy." }
+      ],
+      "sources": [
+        { "title": "Official US drug labels for liraglutide (DailyMed)", "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=liraglutide" },
+        { "title": "SCALE trial, Pi-Sunyer et al., NEJM 2015 (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Pi-Sunyer+liraglutide+SCALE+2015" }
+      ]
+    },
+    {
+      "id": "oxytocin",
+      "name": "Oxytocin",
+      "aka": "Pitocin, Syntocinon",
+      "status": "approved",
+      "statusLabel": "Approved (hospital use)",
+      "specialist": "Obstetrician (doctor for pregnancy and birth)",
+      "ne": "अक्सिटोसिन मस्तिष्कले बनाउने हर्मोन हो। औषधिको रूपमा यो अस्पतालमा मात्र, सुत्केरी गराउन र सुत्केरीपछिको रक्तस्राव रोक्न प्रयोग हुन्छ।",
+      "facts": [
+        { "label": "What it is", "text": "A 9-amino-acid hormone made in the brain. As a medicine it is given in hospital to start or strengthen labor contractions and to control bleeding after birth." },
+        { "label": "Evidence", "text": "Strong for those hospital uses. Nasal sprays for mood, trust or autism symptoms are still research, with mixed results." },
+        { "label": "Safety", "text": "Too much can overstimulate the womb, which is why it is only given with monitoring." },
+        { "label": "Where to get it", "text": "Used by doctors and midwives in hospital. It is not a take-home medicine." }
+      ],
+      "sources": [
+        { "title": "Official US drug labels for oxytocin (DailyMed)", "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=oxytocin" },
+        { "title": "Intranasal oxytocin research (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=intranasal+oxytocin+randomized" }
+      ]
+    },
+    {
+      "id": "sermorelin",
+      "name": "Sermorelin",
+      "aka": "Geref, GRF 1-29",
+      "status": "limited",
+      "statusLabel": "Was approved, now discontinued",
+      "ne": "सर्मोरेलिन पहिले अमेरिकामा स्वीकृत थियो, तर २००८ देखि त्यहाँ बिक्री बन्द छ। खेलकुदमा प्रतिबन्धित छ।",
+      "facts": [
+        { "label": "What it is", "text": "A copy of the first 29 amino acids of growth hormone-releasing hormone. It tells the pituitary gland to release growth hormone." },
+        { "label": "History", "text": "It was FDA-approved (as Geref) to test and treat growth hormone deficiency in children. The maker stopped selling it in the US in 2008." },
+        { "label": "Sport", "text": "Banned at all times under the WADA Prohibited List (S2, growth hormone-releasing factors)." },
+        { "label": "Where to get it", "text": "There is no approved product on the market. Online “sermorelin” is unregulated." }
+      ],
+      "sources": [
+        { "title": "Sermorelin research and reviews (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=sermorelin+review" },
+        { "title": "WADA Prohibited List", "url": "https://www.wada-ama.org/en/prohibited-list" }
+      ]
+    },
+    {
+      "id": "thymosin-alpha-1",
+      "name": "Thymosin alpha-1",
+      "aka": "Thymalfasin, Zadaxin",
+      "status": "limited",
+      "statusLabel": "Licensed in some countries",
+      "ne": "थाइमोसिन अल्फा-१ केही देशमा हेपाटाइटिस बी र प्रतिरक्षा सहयोगका लागि दर्ता भएको छ, तर अमेरिका र युरोपमा स्वीकृत छैन।",
+      "facts": [
+        { "label": "What it is", "text": "A 28-amino-acid peptide first found in the thymus gland. It acts on immune cells." },
+        { "label": "Status", "text": "Licensed in some countries, mostly in Asia, for hepatitis B and as an immune add-on. Not approved by the US FDA or the EU's EMA." },
+        { "label": "Evidence", "text": "Mixed. Trials in hepatitis and sepsis have given inconsistent results." },
+        { "label": "Where to get it", "text": "Only where it is licensed, on a prescription. Ask a doctor whether it is registered in Nepal before anything else." }
+      ],
+      "sources": [
+        { "title": "Thymalfasin clinical trials (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=thymalfasin+randomized" }
+      ]
+    },
+    {
+      "id": "melanotan-ii",
+      "name": "Melanotan II",
+      "aka": "MT-II, the “tanning injection”",
+      "status": "not-approved",
+      "statusLabel": "Not approved",
+      "ne": "मेलानोटान II (छाला कालो पार्ने सुई) कुनै पनि देशमा स्वीकृत छैन। यसले नयाँ कोठी (मोल) निकाल्न सक्छ, र धेरै देशका नियामकले यसको प्रयोग नगर्न चेतावनी दिएका छन्।",
+      "facts": [
+        { "label": "What it is", "text": "A lab-made peptide that darkens the skin and can cause sexual arousal. It has never been approved anywhere." },
+        { "label": "Evidence", "text": "Only small, early human studies." },
+        { "label": "Safety", "text": "Nausea, flushing, and darkening or new moles, which can make skin cancer harder to spot. Medicine regulators in several countries, including the UK and Australia, have warned people not to use it." },
+        { "label": "Approved cousin", "text": "Afamelanotide (Scenesse) is approved for a rare light-sensitivity disease, erythropoietic protoporphyria. Specialists give it as an implant." },
+        { "label": "Where to get it", "text": "There is no legal medical source for melanotan II." }
+      ],
+      "sources": [
+        { "title": "European Medicines Agency: Scenesse (afamelanotide)", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/scenesse" },
+        { "title": "Melanotan II case reports and reviews (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=melanotan+II+melanoma+nevi" }
+      ]
+    },
+    {
+      "id": "aod-9604",
+      "name": "AOD-9604",
+      "aka": "HGH fragment 176-191 (modified)",
+      "status": "not-approved",
+      "statusLabel": "Not approved",
+      "ne": "AOD-9604 ग्रोथ हर्मोनको एउटा टुक्रा हो। मानिसमा गरिएका तौल घटाउने परीक्षणले राम्रो नतिजा नदिएपछि यसको विकास रोकियो। यो स्वीकृत औषधि होइन।",
+      "facts": [
+        { "label": "What it is", "text": "A modified fragment of growth hormone, developed as a fat-loss drug." },
+        { "label": "Evidence", "text": "Human trials for obesity did not show meaningful weight loss, and drug development stopped." },
+        { "label": "Sport", "text": "Anti-doping agencies treat it as prohibited (WADA S0, non-approved substances)." },
+        { "label": "Where to get it", "text": "There is no approved medicine. Products sold online are unregulated." }
+      ],
+      "sources": [
+        { "title": "AOD-9604 trials and reviews (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=AOD9604" },
+        { "title": "WADA Prohibited List", "url": "https://www.wada-ama.org/en/prohibited-list" }
+      ]
+    },
+    {
+      "id": "semax-and-selank",
+      "name": "Semax and Selank",
+      "aka": "Nasal “nootropic” peptides",
+      "status": "limited",
+      "statusLabel": "Licensed in Russia only",
+      "ne": "सेमाक्स र सेलान्क रुसमा विकास गरिएका नाकबाट लिने पेप्टाइड हुन्। यी रुसमा मात्र दर्ता छन्; नेपाल, अमेरिका वा युरोपमा स्वीकृत छैनन्।",
+      "facts": [
+        { "label": "What they are", "text": "Two short peptides developed in Russia and used there as nasal drops. Semax is based on a piece of the hormone ACTH; Selank is based on tuftsin, an immune peptide." },
+        { "label": "Evidence", "text": "Mostly small studies from Russian groups, with little independent research." },
+        { "label": "Where to get them", "text": "Not approved in Nepal, the US or the EU." }
+      ],
+      "sources": [
+        { "title": "Semax research (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=semax+peptide" },
+        { "title": "Selank research (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=selank" }
+      ]
+    },
+    {
+      "id": "epitalon",
+      "name": "Epitalon",
+      "aka": "Epithalon, AEDG peptide",
+      "status": "not-approved",
+      "statusLabel": "Not approved",
+      "ne": "एपिटालोन 'उमेर रोक्ने' भनेर प्रचार गरिने ४ एमिनो एसिडको पेप्टाइड हो। यसको ठूलो मानव परीक्षण भएको छैन र यो स्वीकृत छैन।",
+      "facts": [
+        { "label": "What it is", "text": "A 4-amino-acid peptide (alanine, glutamic acid, aspartic acid, glycine) promoted for anti-aging." },
+        { "label": "Evidence", "text": "Mostly lab, animal and small human studies from one research group in Russia. No large, independent human trials." },
+        { "label": "Where to get it", "text": "There is no approved medicine." }
+      ],
+      "sources": [
+        { "title": "Epitalon research (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=epitalon" }
+      ]
+    },
+    {
+      "id": "mots-c",
+      "name": "MOTS-c",
+      "aka": "Mitochondrial-derived peptide",
+      "status": "not-approved",
+      "statusLabel": "Not approved",
+      "ne": "MOTS-c माइटोकन्ड्रियाको DNA ले बनाउने पेप्टाइड हो। यसका अध्ययन धेरैजसो जनावरमा मात्र भएका छन्। यो स्वीकृत औषधि होइन।",
+      "facts": [
+        { "label": "What it is", "text": "A 16-amino-acid peptide coded by DNA in the mitochondria, the cell's power stations. Studied for metabolism and exercise." },
+        { "label": "Evidence", "text": "Animal and early lab data. No completed large human trials." },
+        { "label": "Where to get it", "text": "There is no approved medicine." }
+      ],
+      "sources": [
+        { "title": "MOTS-c research (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MOTS-c" }
+      ]
+    },
+    {
+      "id": "kisspeptin",
+      "name": "Kisspeptin",
+      "aka": "Kisspeptin-10, kisspeptin-54",
+      "status": "trials",
+      "statusLabel": "In trials",
+      "ne": "किसपेप्टिन प्रजनन हर्मोन सुरु गराउने प्राकृतिक हर्मोन हो। यसलाई IVF र बाँझोपनको अनुसन्धानमा परीक्षण गरिँदैछ, तर अझै स्वीकृत छैन।",
+      "facts": [
+        { "label": "What it is", "text": "A natural hormone that switches on the body's reproductive hormone system." },
+        { "label": "Evidence", "text": "Early human trials in fertility research, including triggering egg maturation in IVF. Not yet approved." },
+        { "label": "Where to get it", "text": "Only inside clinical research." }
+      ],
+      "sources": [
+        { "title": "Kisspeptin in IVF trials (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=kisspeptin+IVF+trial" }
+      ]
+    }
+  ],
+  "hospitals": [
+    { "name": "Bhaktapur Hospital", "area": "Doodhpati, Bhaktapur", "type": "Government hospital", "note": "Start at the general medicine OPD and ask for a referral." },
+    { "name": "Kathmandu Medical College Teaching Hospital", "area": "Sinamangal, Kathmandu", "type": "Teaching hospital", "note": "Specialist OPDs, including medicine and gynecology." },
+    { "name": "B&B Hospital", "area": "Gwarko, Lalitpur", "type": "Private hospital", "note": "Specialist OPDs." },
+    { "name": "Patan Hospital", "area": "Lagankhel, Lalitpur", "type": "Academy hospital (PAHS)", "note": "Specialist OPDs." },
+    { "name": "Civil Service Hospital", "area": "Minbhawan, Kathmandu", "type": "Government hospital", "note": "Specialist OPDs." },
+    { "name": "Bir Hospital", "area": "Mahaboudha, Kathmandu", "type": "Government hospital (NAMS)", "note": "Large public hospital with specialist clinics." },
+    { "name": "Tribhuvan University Teaching Hospital", "area": "Maharajgunj, Kathmandu", "type": "Teaching hospital", "note": "Specialist clinics, including endocrinology." },
+    { "name": "Grande International Hospital", "area": "Dhapasi, Kathmandu", "type": "Private hospital", "note": "Specialist OPDs." }
+  ]
+}
