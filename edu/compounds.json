@@ -1,0 +1,3881 @@
+{
+ "_note": "Draft education profiles for the learn site. Education only: no doses, no cycles, no sellers, no brands of unlicensed products, no prices, no sourcing. Reviewed December 2026.",
+ "compounds": [
+  {
+   "id": "gonadorelin",
+   "name": "Gonadorelin",
+   "aka": "Synthetic GnRH (LHRH). Former US brands: Factrel, Lutrepulse",
+   "kind": "Peptide hormone, 10 amino acids",
+   "status": "limited",
+   "statusLabel": "No longer sold in many countries",
+   "summary": "A lab-made copy of GnRH, the brain hormone that tells the pituitary gland to release LH and FSH. Doctors have used it to test the pituitary and to treat some kinds of infertility.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "US brands discontinued"
+    },
+    {
+     "k": "In Nepal",
+     "v": "No registered product found"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned for men (WADA)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Fertility studies"
+    }
+   ],
+   "diagram": "gnrh",
+   "how": [
+    "Your hypothalamus, at the base of the brain, releases GnRH in short bursts. Each burst tells the pituitary gland to release two hormones: LH and FSH.",
+    "In men, LH tells the testes to make testosterone and FSH supports sperm production. In women, the same two hormones grow an egg follicle and trigger ovulation.",
+    "Gonadorelin has the same 10-amino-acid sequence as natural GnRH. Enzymes break it down within a few minutes, so each dose acts briefly.",
+    "The pattern matters more than the amount. Bursts keep the pituitary responsive. Steady, constant exposure does the opposite and switches the pituitary off. That switch-off is how long-acting GnRH drugs lower testosterone in prostate cancer."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "We could not find a registered gonadorelin product. A medicine that isn't registered can only come in through the Department of Drug Administration's import process, at a doctor's request."
+    },
+    {
+     "place": "United States",
+     "text": "No FDA-approved gonadorelin is sold today. Factrel, a diagnostic test, and Lutrepulse, a pump for ovulation, have both been discontinued."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Some specialist fertility centres still use GnRH pumps, for example in Switzerland."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times for male athletes under the WADA Prohibited List (S2, GnRH and its analogues)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 3,
+     "label": "Clinical studies",
+     "text": "In men born without normal GnRH (congenital hypogonadotropic hypogonadism), pump treatment starts sperm production in about 75 to 80 percent, similar to hCG plus FSH injections. Sperm counts usually stay below the normal range."
+    },
+    {
+     "level": "observational",
+     "strength": 3,
+     "label": "Observational data",
+     "text": "A 25-year Swiss cohort of 66 women whose periods stopped because of low GnRH found ovulation in 96 percent of pump cycles and a live birth in 66 percent of treatments, with twins no more common than usual. It had no comparison group."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Testosterone therapy",
+     "text": "Some clinics give gonadorelin alongside testosterone to try to keep the testes working. We found no published controlled trial showing this works. Occasional injections are very different from the pump used in the studies above. hCG is the option with published data for this."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Forum and gym reports can't separate a real effect from placebo or from other drugs taken at the same time."
+    }
+   ],
+   "uses": [
+    "Testing how well the pituitary gland responds, in suspected hormone problems",
+    "Inducing ovulation in women whose hypothalamus doesn't release enough GnRH",
+    "Starting sperm production in men with congenital hypogonadotropic hypogonadism, in specialist centres"
+   ],
+   "sideCommon": [
+    "Itching, pain, redness or swelling where it's injected",
+    "Headache, nausea or lightheadedness",
+    "Brief flushing"
+   ],
+   "sideSerious": [
+    "Allergic reactions, including trouble breathing and a fast heartbeat",
+    "Hives or hardening of the skin with repeated doses",
+    "Products labelled \"research use only\" aren't checked by any regulator for content or sterility"
+   ],
+   "labs": [
+    {
+     "test": "LH and FSH",
+     "why": "Shows whether the pituitary is responding"
+    },
+    {
+     "test": "Testosterone (men) or estradiol (women)",
+     "why": "Shows whether the testes or ovaries are responding"
+    },
+    {
+     "test": "Semen analysis",
+     "why": "Tracks sperm production during fertility treatment in men"
+    },
+    {
+     "test": "Ultrasound and pregnancy test",
+     "why": "Tracks follicle growth and confirms ovulation and pregnancy in women"
+    }
+   ],
+   "specialist": "Endocrinologist (hormone specialist), or a fertility specialist",
+   "ne": "गोनाडोरेलिन मस्तिष्कको GnRH हर्मोनको प्रयोगशालामा बनाइएको प्रतिलिपि हो। यसलाई पिट्युटरी ग्रन्थि जाँच्न र केही बाँझोपनको उपचारमा प्रयोग गरिन्छ। अमेरिकामा यसका ब्रान्डहरू बन्द भइसकेका छन्, र पुरुष खेलाडीका लागि यो प्रतिबन्धित छ। विशेषज्ञ डाक्टरको सल्लाहमा मात्र प्रयोग गर्नुहोस्।",
+   "sources": [
+    {
+     "title": "Gonadorelin: uses, side effects and US discontinuation (Drugs.com, Micromedex)",
+     "url": "https://www.drugs.com/cons/gonadorelin.html"
+    },
+    {
+     "title": "Ehlers and Halvorson, GnRH and the GnRH receptor: half-life and pulsatile versus continuous exposure (GLOWM, 2013)",
+     "url": "https://www.glowm.com/section-view/heading/Gonadotropin-releasing%2520Hormone%2520%28GnRH%29%2520and%2520the%2520GnRH%2520Receptor%2520%28GnRHR%29/item/284"
+    },
+    {
+     "title": "Current landscape of fertility induction in males with congenital hypogonadotropic hypogonadism (Ann N Y Acad Sci, 2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39190467/"
+    },
+    {
+     "title": "Quaas et al., pulsatile GnRH in functional hypothalamic amenorrhea: a 25-year cohort (J Assist Reprod Genet, 2022)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9790838/"
+    },
+    {
+     "title": "S2 peptide hormones: GnRH (gonadorelin) in males, WADA Prohibited List (German Sport University Cologne summary)",
+     "url": "https://www.dshs-koeln.de/en/universitaet/organisation/institute-einrichtungen/department-of-biochemistry/doping-substances/prohibited-classes-of-substances-and-methods/s2-peptide-hormones-growth-factors-etc"
+    },
+    {
+     "title": "DDA Medicine Registration Guidance 2073 (import of non-registered medicines)",
+     "url": "https://nepalindata.com/media/resources/bulkuploaded/Drug_Registration_Guidance_2073_Eng_Jan18.pdf"
+    }
+   ]
+  },
+  {
+   "id": "igf-1-lr3",
+   "name": "IGF-1 LR3",
+   "aka": "Long R3 IGF-1, LR3-IGF-1",
+   "kind": "Modified growth factor, 83 amino acids",
+   "status": "not-approved",
+   "statusLabel": "Not approved anywhere",
+   "summary": "A lab-modified version of IGF-1, the growth factor your liver makes in response to growth hormone. It was built as a research tool and has never been tested as a medicine in people.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Not approved anywhere"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA)"
+    },
+    {
+     "k": "Human studies",
+     "v": "None published"
+    }
+   ],
+   "diagram": "igf",
+   "how": [
+    "Growth hormone tells your liver to make IGF-1. IGF-1 then acts on IGF-1 receptors throughout the body to make cells grow and divide. It also lowers blood sugar, a little like insulin.",
+    "Most IGF-1 in the blood is held by binding proteins (IGFBPs). They act as a brake, controlling how much IGF-1 is free to reach cells.",
+    "LR3 has two changes: one amino acid swapped at position 3, and 13 extra amino acids added to the front. These changes make it bind the brake proteins much more weakly.",
+    "So more of it stays free and active. In lab tests that makes it far more potent than natural IGF-1, which is why it's used to grow cells in research labs."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold for human use."
+    },
+    {
+     "place": "United States",
+     "text": "Not approved by the FDA for any use in people."
+    },
+    {
+     "place": "Approved cousin",
+     "text": "Mecasermin (Increlex), natural-sequence IGF-1, is approved in the US and EU only for children with severe primary IGF-1 deficiency."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S2, IGF-1 and its analogues)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Human trials",
+     "text": "We found no published human trial of IGF-1 LR3."
+    },
+    {
+     "level": "observational",
+     "strength": 1,
+     "label": "Animal studies",
+     "text": "In growing pigs, a 4-day infusion actually reduced weight gain and food intake, and cut natural growth hormone by 23 percent."
+    },
+    {
+     "level": "case",
+     "strength": 2,
+     "label": "Lab studies",
+     "text": "Cell and structure studies confirm it is a potent IGF-1 analog with weak binding to the brake proteins. That shows how it works, not whether it's safe or useful in people."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Muscle-building claims come from forums and gym reports. They can't be separated from placebo, training or other drugs."
+    }
+   ],
+   "uses": [
+    "None. IGF-1 LR3 has no approved medical use.",
+    "Its cousin mecasermin treats growth failure in children with severe primary IGF-1 deficiency."
+   ],
+   "sideCommon": [
+    "No human safety data exist for IGF-1 LR3",
+    "With approved IGF-1 (mecasermin): low blood sugar, sometimes severe enough to cause seizures",
+    "With approved IGF-1: enlarged tonsils and adenoids, snoring and sleep apnea"
+   ],
+   "sideSerious": [
+    "With approved IGF-1: raised pressure inside the skull, with headache, vision changes and vomiting",
+    "With approved IGF-1: tumours, benign and cancerous. An EU review found more than expected, mostly with off-label use or above the maximum dose",
+    "Nothing suggests LR3's risks are smaller, since it is more potent and stays active longer"
+   ],
+   "labs": [
+    {
+     "test": "Blood glucose before meals",
+     "why": "Low blood sugar is the most common serious problem with approved IGF-1"
+    },
+    {
+     "test": "Eye exam (fundus)",
+     "why": "Checks for raised pressure inside the skull"
+    },
+    {
+     "test": "Tonsil and adenoid checks",
+     "why": "Looks for enlargement and sleep apnea"
+    },
+    {
+     "test": "Watch for any new lump or growth",
+     "why": "Approved IGF-1 is stopped if a tumour appears"
+    }
+   ],
+   "labsNote": "These are the checks doctors use for approved IGF-1 (mecasermin). No monitoring plan exists for LR3, because it has never been studied in people.",
+   "specialist": "Endocrinologist (hormone specialist)",
+   "ne": "IGF-1 LR3 प्रयोगशालामा परिवर्तन गरिएको IGF-1 हो। यो अनुसन्धानका लागि बनाइएको हो र मानिसमा कहिल्यै परीक्षण गरिएको छैन। यो कुनै पनि देशमा औषधिको रूपमा स्वीकृत छैन, र खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Laajoki et al., Solution structure of long-[Arg3]IGF-I (J Biol Chem, 2000)",
+     "url": "https://doi.org/10.1074/jbc.275.14.10009"
+    },
+    {
+     "title": "Francis et al., IGF analogues that bind the brake proteins weakly, including [Arg3]IGF-I (Biochem J, 1993)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1134424"
+    },
+    {
+     "title": "Long [R3] IGF-I reduces growth and growth hormone in pigs (J Endocrinol, 1997)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/9488001/"
+    },
+    {
+     "title": "Increlex (mecasermin) US prescribing information, 2025 (FDA)",
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/021839s033lbl.pdf"
+    },
+    {
+     "title": "MHRA Drug Safety Update: mecasermin and risk of benign and malignant neoplasia (2020)",
+     "url": "https://www.gov.uk/drug-safety-update/mecasermin-increlex-risk-of-benign-and-malignant-neoplasia"
+    },
+    {
+     "title": "S2 growth factors: IGF-1 and its analogues, WADA Prohibited List (German Sport University Cologne summary)",
+     "url": "https://www.dshs-koeln.de/en/universitaet/organisation/institute-einrichtungen/department-of-biochemistry/doping-substances/prohibited-classes-of-substances-and-methods/s2-peptide-hormones-growth-factors-etc"
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "name": "Testosterone",
+   "aka": "Testosterone propionate, cypionate, enanthate, suspension, and mixed-ester blends. These are one hormone with different release speeds",
+   "kind": "Anabolic-androgenic steroid",
+   "status": "approved",
+   "statusLabel": "Approved for low testosterone",
+   "summary": "The main male sex hormone. As a medicine it replaces testosterone in men whose bodies don't make enough. Using it to build muscle in healthy people is not an approved use.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Approved, prescription only"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Prescription medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Large trials in men with low testosterone"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Testosterone enters muscle and other cells and binds the androgen receptor. The receptor then switches on genes that build muscle protein and drive male traits.",
+    "Some testosterone is turned into estradiol (an estrogen) and some into DHT, a stronger androgen that acts on skin, hair and the prostate.",
+    "The esters (propionate, enanthate, cypionate) only change how slowly testosterone is released from the injection. Once released, it is the same hormone.",
+    "Your brain watches testosterone levels. When outside testosterone raises them, the pituitary stops sending LH and FSH, so the testes make less testosterone and fewer sperm."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "A prescription-only medicine. Only products registered with the Department of Drug Administration can be sold, by licensed pharmacies. The DDA confiscates unregistered products."
+    },
+    {
+     "place": "United States",
+     "text": "Approved for men with confirmed low testosterone. A Schedule III controlled substance, so possessing it without a prescription is a crime."
+    },
+    {
+     "place": "Label change, 2025",
+     "text": "The FDA removed the boxed heart-risk warning after the TRAVERSE trial, and added a class-wide warning that testosterone raises blood pressure."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 3,
+     "label": "Clinical trials",
+     "text": "TRAVERSE followed 5,198 men aged 45 to 80 with low testosterone and heart risk for about 33 months. Heart attacks, strokes and heart deaths were no more common than with placebo (7.0% vs 7.3%). Atrial fibrillation and acute kidney injury were more common."
+    },
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Healthy men",
+     "text": "A 10-week trial in 43 healthy young men found testosterone above the normal range increased muscle size and strength, with the biggest gains when combined with weight training."
+    },
+    {
+     "level": "observational",
+     "strength": 2,
+     "label": "Non-medical users",
+     "text": "A study of 86 long-term steroid users and 54 non-users found weaker heart pumping and more coronary plaque in users. It shows a link, not proof of cause, and most users took several drugs."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Gym reports about specific esters or blends can't be separated from training, diet and other drugs."
+    }
+   ],
+   "uses": [
+    "Replacing testosterone in men with confirmed low levels from testicular or pituitary disease",
+    "Starting puberty in boys with delayed puberty, under a specialist",
+    "Not approved for age-related low testosterone, bodybuilding or performance"
+   ],
+   "sideCommon": [
+    "Acne and oily skin",
+    "Higher red blood cell count (thicker blood)",
+    "Higher blood pressure",
+    "Breast tissue growth in men, from conversion to estrogen",
+    "Smaller testes and lower sperm count, sometimes infertility"
+   ],
+   "sideSerious": [
+    "Blood clots in the legs or lungs",
+    "Lower HDL (good) cholesterol",
+    "Heart muscle weakness and coronary plaque in long-term non-medical users",
+    "Low testosterone, low mood and severe depression after stopping long-term use",
+    "Permanent voice deepening, body hair and clitoral growth in women"
+   ],
+   "labs": [
+    {
+     "test": "Morning testosterone, on two days",
+     "why": "Confirms low testosterone before treatment starts"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Checks for thick blood (polycythemia)"
+    },
+    {
+     "test": "Blood pressure",
+     "why": "Testosterone raises it, class-wide"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "Androgens can lower HDL and raise LDL"
+    },
+    {
+     "test": "PSA",
+     "why": "Prostate check in older men, with a urology referral if it rises"
+    }
+   ],
+   "specialist": "Endocrinologist (hormone specialist) or urologist",
+   "ne": "टेस्टोस्टेरोन पुरुषको मुख्य यौन हर्मोन हो। औषधिको रूपमा यो टेस्टोस्टेरोन कम भएका पुरुषका लागि मात्र स्वीकृत छ, र डाक्टरको प्रेस्क्रिप्सन चाहिन्छ। मांसपेशी बनाउन प्रयोग गर्दा रगत बाक्लो हुने, रक्तचाप बढ्ने, शुक्रकीट घट्ने र मुटुमा असर पर्न सक्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Testosterone cypionate injection, US prescribing information (DailyMed)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5ca67491-4b30-4a47-af0a-be250215d1f0"
+    },
+    {
+     "title": "FDA issues class-wide labeling changes for testosterone products (Feb 2025)",
+     "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-issues-class-wide-labeling-changes-testosterone-products"
+    },
+    {
+     "title": "TRAVERSE trial summary, Lincoff et al. NEJM 2023 (American Family Physician)",
+     "url": "https://www.aafp.org/pubs/afp/issues/2023/1100/poems-testosterone.html"
+    },
+    {
+     "title": "Bhasin et al., supraphysiologic testosterone and muscle size and strength in normal men (NEJM 1996)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8637535/"
+    },
+    {
+     "title": "Baggish et al., cardiovascular toxicity of illicit anabolic steroid use (Circulation 2017)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614517"
+    },
+    {
+     "title": "Endocrine Society guideline: testosterone therapy in men with hypogonadism (2018)",
+     "url": "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "Kathmandu Post: DDA warns pharmacies against unregistered products (Jan 2025)",
+     "url": "https://kathmandupost.com/national/2025/01/11/nepal-drug-regulator-tells-pharmacies-to-stop-selling-illegal-food-supplements-and-cosmetics"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "nandrolone",
+   "name": "Nandrolone",
+   "aka": "Nandrolone decanoate and nandrolone phenylpropionate (NPP). Same drug, different release speeds",
+   "kind": "Anabolic-androgenic steroid",
+   "status": "limited",
+   "statusLabel": "Approved in some countries",
+   "summary": "A steroid close to testosterone, with one carbon atom removed. It was approved to treat anemia from kidney failure and has been studied for muscle wasting.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Old US approval, little sold"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Prescription medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Small trials in dialysis patients"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Nandrolone binds the androgen receptor, like testosterone, and switches on muscle-building genes.",
+    "It differs from testosterone by a missing carbon atom. Because of this, the prostate enzyme turns it into a weaker androgen rather than a stronger one.",
+    "It raises red blood cell production, which is why it was used for anemia in kidney failure.",
+    "It shuts down the brain's LH and FSH signals, so the testes make less testosterone and fewer sperm while it is used."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "A prescription-only medicine. Only products registered with the Department of Drug Administration can be sold, by licensed pharmacies."
+    },
+    {
+     "place": "United States",
+     "text": "Nandrolone decanoate was approved for anemia of kidney failure. The last US label listed is from 2007, and its product codes are inactive. A Schedule III controlled substance."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Licensing varies by country. Check your country's medicine register."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Clinical trials",
+     "text": "A 6-month placebo-controlled trial in 29 dialysis patients found nandrolone added about 4.5 kg of lean mass versus 1.9 kg on placebo, and improved walking and stair-climbing times."
+    },
+    {
+     "level": "observational",
+     "strength": 1,
+     "label": "Non-medical users",
+     "text": "Studies of long-term steroid users show heart and hormone problems, but users usually take several drugs, so nandrolone's own share isn't clear."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Case reports",
+     "text": "Liver cysts (peliosis hepatis) and liver tumours are listed in the label from reports with androgens like nandrolone."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Joint-pain relief and other gym claims are unproven."
+    }
+   ],
+   "uses": [
+    "Anemia caused by kidney failure (the US approved use)",
+    "Studied, but not standard, for muscle wasting in dialysis and HIV",
+    "Not approved for bodybuilding or performance"
+   ],
+   "sideCommon": [
+    "Acne, fluid retention",
+    "Smaller testes and lower sperm count",
+    "Lower HDL (good) cholesterol",
+    "Low libido and erection problems after stopping, while natural testosterone recovers"
+   ],
+   "sideSerious": [
+    "Peliosis hepatis (blood-filled liver cysts) and liver tumours",
+    "Blood lipid changes that raise the risk of artery disease",
+    "Permanent voice deepening and other masculine changes in women",
+    "Not for use in pregnancy, or in men with breast or prostate cancer"
+   ],
+   "labs": [
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Nandrolone raises red cell mass"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "HDL often falls"
+    },
+    {
+     "test": "Liver function tests",
+     "why": "Screens for liver problems listed in the label"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows how far natural hormone production is suppressed and recovering"
+    }
+   ],
+   "specialist": "Nephrologist (kidney specialist) or endocrinologist",
+   "ne": "नान्ड्रोलोन टेस्टोस्टेरोनसँग मिल्दो स्टेरोइड हो। यो मिर्गौला फेल भएका बिरामीको रक्तअल्पताका लागि स्वीकृत थियो। यसले कलेजो, कोलेस्ट्रोल र प्राकृतिक हर्मोनमा असर गर्न सक्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Nandrolone decanoate injection, US label, 2007 (DailyMed)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=nandrolone+decanoate"
+    },
+    {
+     "title": "Johansen et al., nandrolone decanoate in dialysis patients: randomized controlled trial (JAMA 1999)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10208142/"
+    },
+    {
+     "title": "Baggish et al., cardiovascular toxicity of illicit anabolic steroid use (Circulation 2017)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614517"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "trenbolone",
+   "name": "Trenbolone",
+   "aka": "Trenbolone acetate, enanthate, hexahydrobenzylcarbonate and suspension",
+   "kind": "Anabolic-androgenic steroid",
+   "status": "not-approved",
+   "statusLabel": "Never approved for people",
+   "summary": "A powerful steroid made for veterinary use. It has never been approved or properly tested as a medicine for humans anywhere.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Veterinary only"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a human medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Human studies",
+     "v": "None. Case reports only"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Trenbolone binds the androgen receptor very strongly and switches on muscle-building genes.",
+    "Unlike testosterone, it is not turned into estrogen, but it also acts on the progesterone receptor.",
+    "It strongly shuts down the brain's LH and FSH signals, so natural testosterone and sperm production fall while it is used.",
+    "Its esters change only how fast it is released from the injection."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "No human trenbolone product exists to register, so it can't legally be sold for people."
+    },
+    {
+     "place": "United States",
+     "text": "Used only in veterinary medicine. A Schedule III controlled substance."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Not approved as a human medicine in any country."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Human trials",
+     "text": "We found no human clinical trial of trenbolone."
+    },
+    {
+     "level": "observational",
+     "strength": 1,
+     "label": "Non-medical users",
+     "text": "Studies of long-term steroid users show weaker heart pumping and more coronary plaque, but users take several drugs at once."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Case reports",
+     "text": "A 30-year-old bodybuilder developed severe heart failure, kidney failure and atrial fibrillation; doctors said recently adding trenbolone to other steroids may have contributed. His heart recovered over 15 months after stopping."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Reports of insomnia, night sweats, coughing fits after injection and aggression come from forums, not studies."
+    }
+   ],
+   "uses": [
+    "None in people",
+    "Used only in veterinary medicine"
+   ],
+   "sideCommon": [
+    "No human safety data from trials",
+    "Expected from any strong androgen: acne, smaller testes, lower sperm count",
+    "Lower HDL (good) cholesterol"
+   ],
+   "sideSerious": [
+    "Heart failure in published case reports involving trenbolone with other steroids",
+    "Kidney injury and raised liver enzymes in the same reports",
+    "Long-lasting low testosterone after stopping",
+    "Products made for animals or illegal labs aren't made to human medicine standards"
+   ],
+   "labs": [
+    {
+     "test": "No monitoring plan exists",
+     "why": "It has never been tested as a human medicine"
+    },
+    {
+     "test": "Heart scan (echocardiogram) and ECG",
+     "why": "Doctors use these when steroid users have chest pain, breathlessness or palpitations"
+    },
+    {
+     "test": "Kidney and liver tests",
+     "why": "Problems were found in the published case reports"
+    },
+    {
+     "test": "Hematocrit and lipids",
+     "why": "Standard checks for anyone exposed to androgens"
+    }
+   ],
+   "specialist": "Cardiologist or endocrinologist, if you have used it and have symptoms",
+   "ne": "ट्रेनबोलोन पशुका लागि बनाइएको शक्तिशाली स्टेरोइड हो। यो मानिसका लागि कुनै पनि देशमा स्वीकृत छैन र मानिसमा परीक्षण गरिएको छैन। यसलाई अरू स्टेरोइडसँग प्रयोग गर्दा मुटु फेल भएको घटना प्रकाशित छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (trenbolone veterinary only)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "Han, Farouque and Hare, steroid-induced cardiomyopathy (Med J Aust 2015)",
+     "url": "https://www.mja.com.au/journal/2015/203/5/steroid-induced-cardiomyopathy"
+    },
+    {
+     "title": "Baggish et al., cardiovascular toxicity of illicit anabolic steroid use (Circulation 2017)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614517"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "oxandrolone",
+   "name": "Oxandrolone",
+   "aka": "Former US brand Oxandrin. Tablets and injectable forms circulate illegally",
+   "kind": "Oral anabolic-androgenic steroid",
+   "status": "limited",
+   "statusLabel": "Withdrawn in the US, 2023",
+   "summary": "An oral steroid once approved to help people regain weight after surgery, trauma or burns. The FDA withdrew its approval in June 2023.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "US approval withdrawn 2023"
+    },
+    {
+     "k": "In Nepal",
+     "v": "No registered product found"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Trials in burned children"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Oxandrolone binds the androgen receptor and switches on muscle-building genes, with weaker masculinizing effects than testosterone.",
+    "A chemical change at one carbon (17-alpha methylation) lets it survive the liver when swallowed. That same change puts extra strain on the liver.",
+    "It lowers HDL (good) cholesterol, as oral steroids tend to.",
+    "It suppresses the brain's LH and FSH signals, so natural testosterone production falls."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "We could not find a registered oxandrolone product. Unregistered medicines can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "FDA withdrew approval of Oxandrin and all generic tablets on June 28, 2023, at the makers' request. A 1984 FDA advisory committee had found no evidence that it was effective."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Not widely licensed. Some burn centres have used it off-label."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Clinical trials",
+     "text": "A 12-month placebo-controlled trial in 61 severely burned children improved lean mass, bone mineral and muscle strength during treatment. The gains in lean mass and bone were no longer significant 6 to 12 months after stopping."
+    },
+    {
+     "level": "observational",
+     "strength": 1,
+     "label": "Non-medical users",
+     "text": "Oral steroid users show lower HDL and liver strain, but most also use other drugs."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Case reports",
+     "text": "Peliosis hepatis (blood-filled liver cysts) and liver tumours, sometimes fatal, are listed in the withdrawn label."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Its reputation as a 'mild' or 'safe' steroid comes from gyms, not from safety studies in healthy people."
+    }
+   ],
+   "uses": [
+    "Formerly in the US: regaining weight after surgery, infection or trauma, and bone pain with osteoporosis",
+    "Studied off-label in severe burns",
+    "No approved use in the US since 2023"
+   ],
+   "sideCommon": [
+    "Lower HDL (good) cholesterol and higher LDL",
+    "Raised liver enzymes",
+    "Acne, lower sperm count, smaller testes"
+   ],
+   "sideSerious": [
+    "Peliosis hepatis, sometimes with liver failure or internal bleeding",
+    "Liver tumours, sometimes fatal",
+    "Blood lipid changes that raise the risk of artery disease",
+    "Voice deepening and other masculine changes in women"
+   ],
+   "labs": [
+    {
+     "test": "Liver function tests",
+     "why": "Oral 17-alpha-methyl steroids strain the liver"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "HDL can fall sharply"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows suppression of natural hormone production"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Standard check with androgens"
+    }
+   ],
+   "specialist": "Endocrinologist or hepatologist (liver specialist)",
+   "ne": "अक्सान्ड्रोलोन खाने स्टेरोइड हो। अमेरिकाले सन् २०२३ मा यसको स्वीकृति फिर्ता लियो। यसले कलेजोमा असर गर्न र राम्रो कोलेस्ट्रोल (HDL) घटाउन सक्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "FDA: withdrawal of approval of Oxandrin and generic oxandrolone tablets (Federal Register, June 28, 2023)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2023-06-28/html/2023-13733.htm"
+    },
+    {
+     "title": "Przkora et al., long-term oxandrolone in severely burned children (Ann Surg 2005)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1357746"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "clenbuterol",
+   "name": "Clenbuterol",
+   "aka": "Sold as tablets, liquids and injections. Not a steroid",
+   "kind": "Beta-2 agonist (airway drug)",
+   "status": "limited",
+   "statusLabel": "Asthma drug in some countries",
+   "summary": "A long-acting airway-opening drug, related to salbutamol. Some countries prescribe it for asthma. It is not approved for people in the US or Australia, and poison centres report serious heart effects from misuse.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Not approved in US for people"
+    },
+    {
+     "k": "In Nepal",
+     "v": "No registered product found"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Poison centre reports"
+    }
+   ],
+   "diagram": "beta2",
+   "how": [
+    "Clenbuterol activates beta-2 receptors. In the airways this relaxes the muscle and opens the breathing tubes.",
+    "The same receptors in the heart, blood vessels and muscles raise heart rate and cause tremor.",
+    "It pushes potassium into cells, so blood potassium can fall, and it raises blood sugar.",
+    "It lasts much longer than salbutamol, so side effects from too much can last for days."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "We could not find a registered clenbuterol product. Unregistered medicines can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Not approved by the FDA for human use."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Prescribed for asthma and COPD in some countries. In Australia it is registered for veterinary use only."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, other anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Human trials",
+     "text": "It has asthma data in countries that license it. We found no trial showing fat loss or muscle gain in people. Those effects have been shown only in animals."
+    },
+    {
+     "level": "observational",
+     "strength": 2,
+     "label": "Poison centre data",
+     "text": "An Australian poison centre logged 63 clenbuterol exposures, rising from 3 in 2008 to 27 in 2012. At least 84% needed hospital care. Most were for slimming or bodybuilding."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Case reports",
+     "text": "Cardiac arrest in a 21-year-old man, seizures and heart attacks have been reported after misuse."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Fat-loss claims from gyms aren't supported by human studies."
+    }
+   ],
+   "uses": [
+    "Asthma and COPD, only in countries that license it",
+    "Not approved for weight loss or muscle building anywhere"
+   ],
+   "sideCommon": [
+    "Fast heartbeat and palpitations",
+    "Tremor and anxiety",
+    "Nausea and stomach upset"
+   ],
+   "sideSerious": [
+    "Low blood potassium and high blood sugar",
+    "Heart damage (raised troponin) and heart attack",
+    "Seizures and cardiac arrest",
+    "Symptoms can last 1 to 8 days because it stays in the body"
+   ],
+   "labs": [
+    {
+     "test": "Potassium",
+     "why": "It can fall low enough to disturb heart rhythm"
+    },
+    {
+     "test": "Blood glucose",
+     "why": "It raises blood sugar"
+    },
+    {
+     "test": "ECG and heart monitoring",
+     "why": "Checks for fast or abnormal rhythms"
+    },
+    {
+     "test": "Troponin",
+     "why": "Checks for heart muscle damage"
+    }
+   ],
+   "labsNote": "These are the checks emergency doctors use after clenbuterol poisoning. If you have palpitations or chest pain after taking it, go to an emergency department.",
+   "specialist": "Pulmonologist (chest specialist) for asthma, or emergency care for poisoning symptoms",
+   "ne": "क्लेनबुटेरोल स्टेरोइड होइन, श्वासप्रश्वास खोल्ने औषधि हो। केही देशमा दमका लागि प्रयोग हुन्छ, तर अमेरिकामा मानिसका लागि स्वीकृत छैन। तौल घटाउन प्रयोग गर्दा मुटुको धड्कन बढ्ने, पोटासियम घट्ने र हृदयघात हुन सक्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Poison Control (US): Clenbuterol, unapproved and unsafe",
+     "url": "https://www.poison.org/articles/clenbuterol-unapproved-and-unsafe-201"
+    },
+    {
+     "title": "Brett, Dawson and Brown, clenbuterol toxicity: a NSW Poisons Information Centre experience (Med J Aust 2014)",
+     "url": "https://www.mja.com.au/journal/2014/200/4/clenbuterol-toxicity-nsw-poisons-information-centre-experience"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "boldenone",
+   "name": "Boldenone",
+   "aka": "Boldenone undecylenate. Former US veterinary brand Equipoise",
+   "kind": "Anabolic-androgenic steroid",
+   "status": "not-approved",
+   "statusLabel": "Veterinary only",
+   "summary": "A steroid close to testosterone, approved only for animals. In the US its label is for debilitated horses. It has never been approved for people.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Horses only (US)"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a human medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Human studies",
+     "v": "None"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Boldenone differs from testosterone by one extra double bond. It binds the androgen receptor and switches on muscle-building genes.",
+    "Part of it can be turned into estrogen, at a lower rate than testosterone.",
+    "The undecylenate ester releases it slowly from the injection.",
+    "Like other androgens, it shuts down the brain's LH and FSH signals, so natural testosterone and sperm production fall."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "No human boldenone product exists to register, so it can't legally be sold for people."
+    },
+    {
+     "place": "United States",
+     "text": "Approved only for debilitated horses, by a vet, and never for horses meant for food. A Schedule III controlled substance."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Not approved as a human medicine in any country."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Human trials",
+     "text": "We found no human clinical trial of boldenone."
+    },
+    {
+     "level": "observational",
+     "strength": 1,
+     "label": "Non-medical users",
+     "text": "Studies of long-term steroid users show heart and hormone harms, but users take several drugs, so boldenone's own share isn't known."
+    },
+    {
+     "level": "case",
+     "strength": 0,
+     "label": "Case reports",
+     "text": "We found no well-documented human case report that isolates boldenone."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Claims about appetite, endurance or red-cell effects come from forums, not studies."
+    }
+   ],
+   "uses": [
+    "None in people",
+    "Debilitated horses, under a vet (US)"
+   ],
+   "sideCommon": [
+    "No human safety data from trials",
+    "Expected from any androgen: acne, smaller testes, lower sperm count",
+    "Lower HDL (good) cholesterol"
+   ],
+   "sideSerious": [
+    "Heart muscle weakness and coronary plaque seen in long-term steroid users",
+    "Long-lasting low testosterone after stopping",
+    "Veterinary products aren't made to human medicine standards"
+   ],
+   "labs": [
+    {
+     "test": "No monitoring plan exists",
+     "why": "It has never been tested as a human medicine"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Standard check for anyone exposed to androgens"
+    },
+    {
+     "test": "Cholesterol (lipids) and blood pressure",
+     "why": "Androgens lower HDL and raise blood pressure"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows suppression and recovery of natural hormone production"
+    }
+   ],
+   "specialist": "Endocrinologist, if you have used it",
+   "ne": "बोल्डेनोन घोडाका लागि मात्र स्वीकृत स्टेरोइड हो। यो मानिसका लागि कुनै पनि देशमा स्वीकृत छैन र मानिसमा परीक्षण गरिएको छैन। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "21 CFR 522.204: boldenone undecylenate, approved for horses (US)",
+     "url": "https://www.law.cornell.edu/cfr/text/21/522.204"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (boldenone veterinary only)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "Baggish et al., cardiovascular toxicity of illicit anabolic steroid use (Circulation 2017)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614517"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "drostanolone",
+   "name": "Drostanolone",
+   "aka": "Drostanolone propionate and enanthate. Often called Masteron or Mast",
+   "kind": "Anabolic-androgenic steroid (DHT-derived)",
+   "status": "limited",
+   "statusLabel": "No longer in use",
+   "summary": "A steroid made from DHT. It was once used to treat advanced breast cancer in some postmenopausal women. It is not an approved medicine in the US today.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Old cancer drug, not current"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Human studies",
+     "v": "Old breast cancer use only"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Drostanolone is a modified form of DHT, the strong androgen made from testosterone. It binds the androgen receptor.",
+    "It can't be turned into estrogen. It was once used by injection against advanced breast cancer.",
+    "The propionate ester releases quickly and the enanthate ester slowly. The drug released is the same.",
+    "Like other androgens, it shuts down the brain's LH and FSH signals."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Not among the anabolic steroids prescribed in the US today. A Schedule III controlled substance."
+    },
+    {
+     "place": "Medical history",
+     "text": "Used by injection to ease advanced, inoperable breast cancer in some postmenopausal women. Modern hormone drugs replaced it."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Clinical studies",
+     "text": "Its only medical evidence is old breast cancer treatment. No modern trials exist."
+    },
+    {
+     "level": "observational",
+     "strength": 1,
+     "label": "Non-medical users",
+     "text": "Long-term steroid users show heart and hormone harms, but its own share isn't separated from other drugs."
+    },
+    {
+     "level": "case",
+     "strength": 0,
+     "label": "Case reports",
+     "text": "We found no well-documented case report isolating drostanolone."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Claims of a 'dry, hard look' or estrogen control come from forums."
+    }
+   ],
+   "uses": [
+    "Formerly: advanced breast cancer in some postmenopausal women",
+    "No current approved use in the US"
+   ],
+   "sideCommon": [
+    "Acne, oily skin, hair loss in men prone to it, as a DHT-type androgen",
+    "Lower HDL (good) cholesterol",
+    "Smaller testes and lower sperm count"
+   ],
+   "sideSerious": [
+    "Voice deepening and other masculine changes in women, which can be permanent",
+    "Heart muscle weakness and coronary plaque in long-term steroid users",
+    "Long-lasting low testosterone after stopping"
+   ],
+   "labs": [
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "HDL often falls"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Androgens raise red cell levels"
+    },
+    {
+     "test": "Blood pressure",
+     "why": "Androgens can raise it"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows suppression of natural hormone production"
+    }
+   ],
+   "specialist": "Endocrinologist, if you have used it",
+   "ne": "ड्रोस्टानोलोन DHT बाट बनेको स्टेरोइड हो। पहिले केही महिलाको स्तन क्यान्सरमा प्रयोग हुन्थ्यो, तर अहिले अमेरिकामा स्वीकृत औषधि होइन। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "SEER*Rx (US National Cancer Institute): drostanolone in advanced breast cancer",
+     "url": "https://seer.cancer.gov/seertools/seerrx/rx/53c44aff102c1290262dc75f"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "Baggish et al., cardiovascular toxicity of illicit anabolic steroid use (Circulation 2017)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614517"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "methenolone",
+   "name": "Methenolone",
+   "aka": "Metenolone enanthate (injection) and acetate (tablet). Former brand Primobolan",
+   "kind": "Anabolic-androgenic steroid",
+   "status": "limited",
+   "statusLabel": "No longer sold",
+   "summary": "A steroid first made in 1960 and sold in Germany as Primobolan. It is no longer commercially available as a medicine and was never approved in the US.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Discontinued"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Human studies",
+     "v": "Little modern data"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Methenolone binds the androgen receptor and switches on muscle-building genes.",
+    "It isn't turned into estrogen.",
+    "The tablet form (acetate) is not 17-alpha-methylated, so it strains the liver less than most oral steroids, but it is weaker when swallowed.",
+    "Like other androgens, it shuts down the brain's LH and FSH signals."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Never approved. A Schedule III controlled substance."
+    },
+    {
+     "place": "Germany",
+     "text": "Sold for decades as Primobolan, but no longer commercially available."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1). One of the steroids most often found in doping tests."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Clinical trials",
+     "text": "We found no modern controlled trial in people."
+    },
+    {
+     "level": "observational",
+     "strength": 1,
+     "label": "Non-medical users",
+     "text": "Long-term steroid users show heart and hormone harms, but its own share isn't separated from other drugs."
+    },
+    {
+     "level": "case",
+     "strength": 0,
+     "label": "Case reports",
+     "text": "We found no well-documented case report isolating methenolone."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Its 'mild' reputation comes from gyms, not safety studies."
+    }
+   ],
+   "uses": [
+    "None today. The medicine is no longer made"
+   ],
+   "sideCommon": [
+    "Acne and oily skin",
+    "Lower HDL (good) cholesterol",
+    "Smaller testes and lower sperm count"
+   ],
+   "sideSerious": [
+    "Masculine changes in women, which can be permanent",
+    "Heart muscle weakness and coronary plaque in long-term steroid users",
+    "Long-lasting low testosterone after stopping",
+    "With no legal medicine made, products sold under this name are unregulated"
+   ],
+   "labs": [
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "HDL often falls"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Androgens raise red cell levels"
+    },
+    {
+     "test": "Liver function tests",
+     "why": "Standard check, especially with tablets"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows suppression of natural hormone production"
+    }
+   ],
+   "specialist": "Endocrinologist, if you have used it",
+   "ne": "मेथेनोलोन (प्रिमोबोलान) जर्मनीमा बिक्री हुने पुरानो स्टेरोइड हो, जुन अब औषधिको रूपमा बन्दैन। अमेरिकामा कहिल्यै स्वीकृत भएन। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "German Sport University Cologne, doping glossary: metenolone",
+     "url": "https://www.dshs-koeln.de/en/universitaet/organisation/institute-einrichtungen/department-of-biochemistry/doping-substances/doping-glossary/m/methenolone"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "Baggish et al., cardiovascular toxicity of illicit anabolic steroid use (Circulation 2017)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614517"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "stanozolol",
+   "name": "Stanozolol",
+   "aka": "Tablets and water-based injections. Former US brand Winstrol",
+   "kind": "Oral and injectable anabolic-androgenic steroid",
+   "status": "limited",
+   "statusLabel": "No longer sold in the US",
+   "summary": "A DHT-derived steroid once approved in the US to prevent swelling attacks in hereditary angioedema. Its maker stopped selling it, and US approval ended in 2010.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "US approval ended 2010"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Long-term use in angioedema"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Stanozolol is built from DHT. It binds the androgen receptor and is not turned into estrogen.",
+    "It is 17-alpha-methylated, so it survives the liver when swallowed. This also strains the liver, even when injected.",
+    "In hereditary angioedema it raises a protein (C1 inhibitor) that the disease lacks, which prevents swelling attacks.",
+    "It lowers HDL (good) cholesterol strongly and suppresses the brain's LH and FSH signals."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Winstrol was approved for hereditary angioedema. Approval was withdrawn on August 20, 2010, because the product was no longer marketed. Newer angioedema drugs replaced it."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Licensing varies by country. Check your country's medicine register."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "observational",
+     "strength": 2,
+     "label": "Medical use",
+     "text": "A US clinic followed 21 hereditary angioedema patients for 20 to 40 years. Half had side effects such as hair growth, acne, weight gain, menstrual changes and mood changes, and 5 had lower HDL. None had to stop."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Healthy people",
+     "text": "We found no trial of stanozolol for muscle or performance in healthy people."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Non-medical users",
+     "text": "Studies of steroid users show liver strain and heart harms, but users take several drugs at once."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Claims about joints, 'dryness' and speed come from forums."
+    }
+   ],
+   "uses": [
+    "Formerly: preventing swelling attacks in hereditary angioedema",
+    "Replaced by newer, targeted angioedema medicines"
+   ],
+   "sideCommon": [
+    "Lower HDL (good) cholesterol, often sharply",
+    "Acne and extra hair growth",
+    "Menstrual changes in women",
+    "Raised liver enzymes"
+   ],
+   "sideSerious": [
+    "Liver damage and liver tumours, as with other 17-alpha-methylated steroids",
+    "Masculine changes in women, which can be permanent",
+    "Long-lasting low testosterone after stopping"
+   ],
+   "labs": [
+    {
+     "test": "Liver function tests",
+     "why": "Used in long-term angioedema care"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "HDL fell in a quarter of long-term patients"
+    },
+    {
+     "test": "Liver ultrasound",
+     "why": "Screens for liver changes in long-term use"
+    },
+    {
+     "test": "PSA (men)",
+     "why": "Checked in long-term angioedema care"
+    }
+   ],
+   "specialist": "Allergist or immunologist for angioedema, or an endocrinologist",
+   "ne": "स्टानोजोलोल (विन्स्ट्रोल) पहिले वंशाणुगत एन्जियोइडिमाका लागि अमेरिकामा स्वीकृत थियो, तर २०१० मा स्वीकृति अन्त्य भयो। यसले कलेजोमा असर गर्न र राम्रो कोलेस्ट्रोल धेरै घटाउन सक्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "FDA: withdrawal of approval of Winstrol tablets (Federal Register, July 21, 2010)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2010-07-21/html/2010-17785.htm"
+    },
+    {
+     "title": "Sloane, Lee and Sheffer, long-term stanozolol in hereditary angioedema (J Allergy Clin Immunol 2007)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17765757/"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "metandienone",
+   "name": "Metandienone",
+   "aka": "Methandrostenolone. Tablets and injections, often called Dianabol or Dbol",
+   "kind": "Oral anabolic-androgenic steroid",
+   "status": "not-approved",
+   "statusLabel": "Not approved in the US",
+   "summary": "One of the first oral steroids, introduced in the 1950s. It is not an approved medicine in the US today.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Not approved in the US"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Human studies",
+     "v": "Old, small studies"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Metandienone binds the androgen receptor and switches on muscle-building genes.",
+    "It is 17-alpha-methylated, so it survives the liver when swallowed, and strains the liver.",
+    "Part of it is turned into a strong estrogen, which drives water retention and breast tissue growth in men.",
+    "It quickly suppresses the brain's LH and FSH signals, so natural testosterone falls."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Not an approved medicine. A Schedule III controlled substance."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Licensing varies by country. Check your country's medicine register."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Clinical studies",
+     "text": "Only small, older studies exist. None meets modern standards for safety in healthy people."
+    },
+    {
+     "level": "observational",
+     "strength": 1,
+     "label": "Non-medical users",
+     "text": "Long-term steroid users show heart and hormone harms. It's commonly combined with other steroids, so its own share is unclear."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Case reports",
+     "text": "In the heart failure case report on our trenbolone page, the patient was also taking metandienone."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Gym claims about fast gains aren't backed by modern studies."
+    }
+   ],
+   "uses": [
+    "None approved in the US"
+   ],
+   "sideCommon": [
+    "Water retention and higher blood pressure",
+    "Breast tissue growth in men (gynecomastia)",
+    "Acne",
+    "Raised liver enzymes"
+   ],
+   "sideSerious": [
+    "Liver damage and liver tumours, as with other 17-alpha-methylated steroids",
+    "Lower HDL (good) cholesterol",
+    "Heart muscle weakness and coronary plaque in long-term steroid users",
+    "Long-lasting low testosterone after stopping"
+   ],
+   "labs": [
+    {
+     "test": "Liver function tests",
+     "why": "Oral 17-alpha-methyl steroids strain the liver"
+    },
+    {
+     "test": "Blood pressure",
+     "why": "Water retention raises it"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "HDL often falls"
+    },
+    {
+     "test": "Estradiol, LH, FSH and testosterone",
+     "why": "Shows estrogen load and suppression of natural hormones"
+    }
+   ],
+   "specialist": "Endocrinologist, if you have used it",
+   "ne": "मेटान्डिएनोन (डायनाबोल) पुरानो खाने स्टेरोइड हो। अमेरिकामा स्वीकृत औषधि होइन। यसले कलेजो, रक्तचाप र पुरुषमा स्तन बढ्ने समस्या गर्न सक्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III, approved US steroids)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "Han, Farouque and Hare, steroid-induced cardiomyopathy (Med J Aust 2015)",
+     "url": "https://www.mja.com.au/journal/2015/203/5/steroid-induced-cardiomyopathy"
+    },
+    {
+     "title": "Baggish et al., cardiovascular toxicity of illicit anabolic steroid use (Circulation 2017)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614517"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "oxymetholone",
+   "name": "Oxymetholone",
+   "aka": "Brand Anadrol-50. Often called Anadrol or Drol",
+   "kind": "Oral anabolic-androgenic steroid",
+   "status": "approved",
+   "statusLabel": "Approved for some anemias",
+   "summary": "An oral steroid approved in the US to treat certain anemias, where the bone marrow makes too few red blood cells. It is a Schedule III controlled substance.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Approved, prescription only"
+    },
+    {
+     "k": "In Nepal",
+     "v": "No registered product found"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Use in anemia"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Oxymetholone binds the androgen receptor and strongly increases red blood cell production, which is why it is used for anemia.",
+    "It is 17-alpha-methylated, so it survives the liver when swallowed, and strains the liver.",
+    "Long-term use can cause blood-filled cysts and tumours in the liver or spleen.",
+    "Like other androgens, it shuts down the brain's LH and FSH signals."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "We could not find a registered oxymetholone product. Unregistered medicines can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Approved as Anadrol-50 for certain anemias. A Schedule III controlled substance."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Licensing varies by country. Check your country's medicine register."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Medical use",
+     "text": "Its approval rests on use in anemias caused by poor red cell production, including some caused by chemotherapy."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Healthy people",
+     "text": "We found no trial of oxymetholone for muscle or performance in healthy people."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Case reports",
+     "text": "Liver tumours and blood-filled liver or spleen cysts are listed warnings from long-term use."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Gym claims of fast strength gains aren't backed by studies in healthy people."
+    }
+   ],
+   "uses": [
+    "Certain anemias where the bone marrow makes too few red blood cells (US approved)",
+    "Not approved for bodybuilding or performance"
+   ],
+   "sideCommon": [
+    "Acne and male-pattern hair loss",
+    "Breast swelling or tenderness",
+    "Restlessness and trouble sleeping",
+    "Nausea, vomiting or diarrhea"
+   ],
+   "sideSerious": [
+    "Liver tumours, and blood-filled cysts in the liver or spleen",
+    "Jaundice, dark urine or upper stomach pain, which need prompt care",
+    "Masculine changes in women, which can be permanent",
+    "Not for use in pregnancy, severe liver or kidney disease, or prostate or male breast cancer"
+   ],
+   "labs": [
+    {
+     "test": "Liver function tests",
+     "why": "Screens for liver injury"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Tracks the anemia response and checks for thick blood"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "Androgens lower HDL"
+    },
+    {
+     "test": "Liver imaging when symptoms appear",
+     "why": "Looks for cysts or tumours"
+    }
+   ],
+   "specialist": "Hematologist (blood specialist)",
+   "ne": "अक्सिमेथोलोन (एनाड्रोल-५०) रातो रक्तकोषिका कम बन्ने केही रक्तअल्पताका लागि अमेरिकामा स्वीकृत खाने स्टेरोइड हो। लामो प्रयोगले कलेजोमा ट्युमर र रगत भरिएका सिस्ट बनाउन सक्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Oxymetholone (Anadrol-50): uses, warnings and side effects (Drugs.com)",
+     "url": "https://www.drugs.com/mtm/oxymetholone.html"
+    },
+    {
+     "title": "Anadrol-50 prescribing information (FDA MedWatch archive)",
+     "url": "https://webarchive.library.unt.edu/eot2008/20081028093855/http:/www.fda.gov/MEDWATCH/SAFETY/2003/03NOV_PI/Anadrol_50_PI.pdf"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "fluoxymesterone",
+   "name": "Fluoxymesterone",
+   "aka": "Former brands Halotestin, Android-F, Androxy",
+   "kind": "Oral anabolic-androgenic steroid",
+   "status": "limited",
+   "statusLabel": "Mostly off the market",
+   "summary": "A strong oral androgen once used for low testosterone, delayed puberty and some advanced breast cancers. Several of its US brands are no longer on the market.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Brands discontinued"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Old medical use"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Fluoxymesterone binds the androgen receptor and has strong masculinizing effects.",
+    "It is 17-alpha-methylated, so it survives the liver when swallowed, and strains the liver.",
+    "It is not turned into estrogen.",
+    "It shuts down the brain's LH and FSH signals."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Approved in the past. Halotestin, Android-F and Ora-Testryl are no longer on the market. A Schedule III controlled substance."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Licensing varies by country. Check your country's medicine register."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Medical use",
+     "text": "It was used for low testosterone, delayed puberty, and some breast cancers that couldn't be operated on. Modern treatments replaced it."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Healthy people",
+     "text": "We found no trial in healthy people for strength or performance."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Warnings",
+     "text": "Heart attack, heart failure, stroke and liver disease are reported with misuse of male hormone products."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Claims about strength and aggression for contests come from forums."
+    }
+   ],
+   "uses": [
+    "Formerly: low testosterone, delayed puberty, and some advanced breast cancers",
+    "Largely replaced by modern treatments"
+   ],
+   "sideCommon": [
+    "Acne, oily skin and hair loss",
+    "Raised liver enzymes",
+    "Lower HDL (good) cholesterol"
+   ],
+   "sideSerious": [
+    "Liver disease, with yellowing of the skin or eyes",
+    "Heart attack, heart failure and stroke reported with misuse",
+    "Masculine changes in women, which can be permanent"
+   ],
+   "labs": [
+    {
+     "test": "Liver function tests",
+     "why": "Oral 17-alpha-methyl steroids strain the liver"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "HDL often falls"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Androgens raise red cell levels"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows suppression of natural hormone production"
+    }
+   ],
+   "specialist": "Endocrinologist",
+   "ne": "फ्लुअक्सिमेस्टेरोन बलियो खाने पुरुष हर्मोन हो, जुन पहिले कम टेस्टोस्टेरोन र केही स्तन क्यान्सरमा प्रयोग हुन्थ्यो। धेरै ब्रान्ड बजारबाट हटिसकेका छन्। कलेजोमा असर गर्न सक्छ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "MedlinePlus: fluoxymesterone (US National Library of Medicine)",
+     "url": "https://medlineplus.gov/druginfo/meds/a682690.html"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "mesterolone",
+   "name": "Mesterolone",
+   "aka": "Brand Proviron",
+   "kind": "Oral androgen (DHT-derived)",
+   "status": "limited",
+   "statusLabel": "Approved in some countries",
+   "summary": "An oral androgen made from DHT. It is licensed in some countries, including the UK, for androgen deficiency and some male infertility. It isn't approved in the US.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Licensed in UK and Europe"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Check the DDA register"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Official product label"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Mesterolone is a modified form of DHT. It binds the androgen receptor and isn't turned into estrogen.",
+    "It is weakly anabolic, so it builds little muscle.",
+    "Unlike most oral steroids it isn't 17-alpha-methylated, but its label still warns about liver tumours.",
+    "Its label says it doesn't damage sperm production at the recommended dose, though animal studies showed some suppression."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "We couldn't confirm whether it's registered. If it is, it needs a prescription from a licensed pharmacy."
+    },
+    {
+     "place": "United States",
+     "text": "Not approved. A Schedule III controlled substance."
+    },
+    {
+     "place": "UK and Europe",
+     "text": "Licensed as Proviron for androgen deficiency and some male infertility."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Medical use",
+     "text": "Licensed in Europe for androgen deficiency and for infertility linked to low sperm count. The label is the main public evidence summary."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Healthy people",
+     "text": "We found no trial in healthy people for muscle or performance."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Warnings",
+     "text": "Benign and, rarely, cancerous liver tumours have been seen with hormones like this, sometimes with life-threatening internal bleeding."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Claims that it 'hardens' the look or controls estrogen come from forums."
+    }
+   ],
+   "uses": [
+    "Androgen deficiency (UK and Europe)",
+    "Male infertility linked to low sperm count or poor testosterone-cell function (UK and Europe)"
+   ],
+   "sideCommon": [
+    "Acne and hair loss",
+    "Headache",
+    "Stomach pain",
+    "More frequent erections"
+   ],
+   "sideSerious": [
+    "Long, painful erections (priapism), which need urgent care",
+    "Liver tumours, rarely, with internal bleeding",
+    "Not for use with prostate cancer or past liver tumours"
+   ],
+   "labs": [
+    {
+     "test": "Prostate examination",
+     "why": "The label recommends regular checks"
+    },
+    {
+     "test": "Liver checks if abdominal pain appears",
+     "why": "Looks for the rare liver tumours in the label"
+    },
+    {
+     "test": "Semen analysis",
+     "why": "Tracks response when used for infertility"
+    },
+    {
+     "test": "Testosterone, LH and FSH",
+     "why": "Shows the underlying hormone problem"
+    }
+   ],
+   "specialist": "Endocrinologist, urologist or fertility specialist",
+   "ne": "मेस्टेरोलोन (प्रोभिरोन) DHT बाट बनेको खाने पुरुष हर्मोन हो। बेलायत र युरोपमा पुरुष हर्मोन कमी र केही बाँझोपनका लागि स्वीकृत छ, तर अमेरिकामा छैन। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Proviron (mesterolone) Summary of Product Characteristics, Nov 2023 (Bayer)",
+     "url": "https://www.bayer.com/sites/default/files/proviron-smpc-nov-2023.pdf"
+    },
+    {
+     "title": "EMA: nationally authorised mesterolone products",
+     "url": "https://www.ema.europa.eu/en/documents/psusa/mesterolone-list-nationally-authorised-medicinal-products-psusa-00010551-202501_en.pdf"
+    },
+    {
+     "title": "DEA drug fact sheet: anabolic steroids (Schedule III)",
+     "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/anabolic.pdf"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "methyldrostanolone",
+   "name": "Methyldrostanolone",
+   "aka": "Methasterone. Sold in the 2000s as Superdrol",
+   "kind": "Oral anabolic-androgenic steroid",
+   "status": "not-approved",
+   "statusLabel": "Never approved",
+   "summary": "An oral steroid that was never developed as a medicine. It was sold online as a 'dietary supplement' in the 2000s until US regulators acted over liver and kidney injury.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Never approved"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Human studies",
+     "v": "Case reports of harm only"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Methyldrostanolone is a methylated form of drostanolone. It binds the androgen receptor strongly.",
+    "It is 17-alpha-methylated, so it survives the liver when swallowed and is hard on the liver.",
+    "It isn't turned into estrogen.",
+    "Like other androgens, it shuts down the brain's LH and FSH signals."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a medicine anywhere, so it can't legally be sold for people."
+    },
+    {
+     "place": "United States",
+     "text": "A Schedule III controlled substance since August 29, 2012. The FDA sent a warning letter about Superdrol in 2006."
+    },
+    {
+     "place": "Supplements",
+     "text": "The DEA found 62 online 'dietary supplements' claiming to contain it before it was controlled."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Human trials",
+     "text": "We found no human clinical trial."
+    },
+    {
+     "level": "observational",
+     "strength": 0,
+     "label": "Studies",
+     "text": "No studies of users."
+    },
+    {
+     "level": "case",
+     "strength": 2,
+     "label": "Case reports",
+     "text": "Published reports describe serious liver injury with kidney failure in people taking it."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Claims of fast strength gains come from forums."
+    }
+   ],
+   "uses": [
+    "None. It has no medical use"
+   ],
+   "sideCommon": [
+    "No safety data from trials",
+    "Expected from oral methylated steroids: raised liver enzymes, lower HDL, acne"
+   ],
+   "sideSerious": [
+    "Severe liver injury",
+    "Kidney failure, reported together with liver injury",
+    "Long-lasting low testosterone after stopping"
+   ],
+   "labs": [
+    {
+     "test": "Liver function tests",
+     "why": "Liver injury is the main reported harm"
+    },
+    {
+     "test": "Kidney function (creatinine)",
+     "why": "Kidney failure has been reported with liver injury"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "Oral steroids lower HDL"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows suppression and recovery"
+    }
+   ],
+   "labsNote": "No monitoring plan exists for a drug that was never developed as a medicine. These are the checks doctors use when someone has taken it and has symptoms.",
+   "specialist": "Hepatologist (liver specialist) or emergency care for jaundice",
+   "ne": "मेथिलड्रोस्टानोलोन (सुपरड्रोल) कहिल्यै औषधिको रूपमा स्वीकृत भएन। यसलाई अनलाइन 'सप्लिमेन्ट' भनेर बेचिन्थ्यो, र यसले कलेजो र मिर्गौलामा गम्भीर क्षति गरेका घटना प्रकाशित छन्। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "DEA: classification of methasterone and prostanozol as Schedule III (Federal Register, July 30, 2012)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2012-07-30/html/2012-18495.htm"
+    },
+    {
+     "title": "Implementation of the Designer Anabolic Steroid Control Act of 2014 (Federal Register, 2023)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2023-08-01/html/2023-15747.htm"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "turinabol",
+   "name": "Chlorodehydromethyltestosterone",
+   "aka": "Oral Turinabol (Tbol)",
+   "kind": "Oral anabolic-androgenic steroid",
+   "status": "not-approved",
+   "statusLabel": "Not approved today",
+   "summary": "An oral steroid made in East Germany from 1965. It was the main drug of the East German state doping program, which gave it to thousands of athletes, including children.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "No current approval"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "East German doping records"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "It is a chlorinated version of metandienone. The chlorine stops it being turned into estrogen.",
+    "It is 17-alpha-methylated, so it survives the liver when swallowed and strains the liver.",
+    "It binds the androgen receptor and switches on muscle-building genes.",
+    "It shuts down the brain's LH and FSH signals."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Not approved. Listed as a Schedule III anabolic steroid (as dehydrochloromethyltestosterone)."
+    },
+    {
+     "place": "History",
+     "text": "Made by the East German state drug company from 1965. It is no longer a current medicine."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Clinical trials",
+     "text": "We found no modern controlled trial."
+    },
+    {
+     "level": "observational",
+     "strength": 2,
+     "label": "Doping records",
+     "text": "Secret East German records, analysed in 1997, document use in over 400 named athletes, with several thousand treated each year, including minors."
+    },
+    {
+     "level": "case",
+     "strength": 2,
+     "label": "Documented harms",
+     "text": "The records list masculine changes in girls and women, severe liver damage needing hospital care, breast tissue surgery in 12 weightlifters, and stunted growth in teenagers."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Its 'mild' reputation in gyms isn't supported by the documented harms."
+    }
+   ],
+   "uses": [
+    "None today"
+   ],
+   "sideCommon": [
+    "Acne and extra hair growth",
+    "Raised liver enzymes",
+    "Lower HDL (good) cholesterol",
+    "Menstrual changes in women"
+   ],
+   "sideSerious": [
+    "Severe liver damage",
+    "Permanent voice deepening and other masculine changes in women",
+    "Stunted growth in teenagers",
+    "Long-lasting low testosterone after stopping"
+   ],
+   "labs": [
+    {
+     "test": "Liver function tests",
+     "why": "Severe liver damage is documented"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "Oral steroids lower HDL"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows suppression of natural hormone production"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Standard check with androgens"
+    }
+   ],
+   "specialist": "Endocrinologist or hepatologist",
+   "ne": "ओरल टुरिनाबोल पूर्वी जर्मनीमा बनेको खाने स्टेरोइड हो। त्यहाँको सरकारी डोपिङ कार्यक्रमले हजारौं खेलाडी, बालबालिकासमेतलाई दिएको थियो, र कलेजो क्षति तथा महिलामा पुरुषजस्ता परिवर्तन दस्तावेज गरिएका छन्। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Franke and Berendonk, hormonal doping and androgenization of athletes in the GDR (Clin Chem 1997)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/9216474/"
+    },
+    {
+     "title": "Implementation of the Designer Anabolic Steroid Control Act of 2014 (Federal Register, 2023)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2023-08-01/html/2023-15747.htm"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "trestolone",
+   "name": "Trestolone",
+   "aka": "MENT, 7-alpha-methyl-19-nortestosterone. Trestolone acetate",
+   "kind": "Experimental androgen",
+   "status": "trials",
+   "statusLabel": "Experimental only",
+   "summary": "A synthetic androgen studied as a possible implant-based male contraceptive and testosterone replacement. It has never been approved anywhere.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Never approved"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S1)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Small contraceptive trials"
+    }
+   ],
+   "diagram": "aas",
+   "how": [
+    "Trestolone is a strong androgen related to nandrolone. It binds the androgen receptor.",
+    "Researchers studied it because a 5-alpha-reductase enzyme can't turn it into a stronger form in the prostate.",
+    "It powerfully shuts down LH and FSH, which stops sperm production. That's why it was tested as a male contraceptive.",
+    "Part of it can be turned into estrogen."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a medicine, so it can't legally be sold for people."
+    },
+    {
+     "place": "United States",
+     "text": "Not approved. It remains experimental."
+    },
+    {
+     "place": "Research",
+     "text": "Developed by the Population Council as a long-acting implant for men."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S1, anabolic agents)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Clinical trials",
+     "text": "A trial in 35 healthy men with implants for 6 to 12 months found sperm counts, testosterone, LH and FSH fell more with more implants."
+    },
+    {
+     "level": "observational",
+     "strength": 0,
+     "label": "Long-term safety",
+     "text": "No long-term safety data exist."
+    },
+    {
+     "level": "case",
+     "strength": 0,
+     "label": "Case reports",
+     "text": "We found no well-documented case report in non-medical users."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Gym claims about strength and size come from forums."
+    }
+   ],
+   "uses": [
+    "None approved",
+    "Studied as a male contraceptive implant"
+   ],
+   "sideCommon": [
+    "Lower sperm count, by design in the trials",
+    "Lower natural testosterone, LH and FSH",
+    "Expected from androgens: acne, lower HDL"
+   ],
+   "sideSerious": [
+    "No long-term safety data",
+    "Possible infertility if natural sperm production doesn't recover",
+    "Products sold outside trials are unregulated"
+   ],
+   "labs": [
+    {
+     "test": "Semen analysis",
+     "why": "Used in trials to track sperm suppression and recovery"
+    },
+    {
+     "test": "LH, FSH and testosterone",
+     "why": "Shows hormone suppression"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Standard check with androgens"
+    },
+    {
+     "test": "Cholesterol (lipids) and blood pressure",
+     "why": "Standard checks with androgens"
+    }
+   ],
+   "specialist": "Endocrinologist or andrologist",
+   "ne": "ट्रेस्टोलोन (MENT) पुरुष गर्भनिरोधकका रूपमा अनुसन्धान गरिएको प्रयोगात्मक हर्मोन हो। यो कहीं पनि स्वीकृत छैन। यसले शुक्रकीट र प्राकृतिक टेस्टोस्टेरोन घटाउँछ। खेलकुदमा सधैं प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "von Eckardstein et al., trial of MENT implants as a male contraceptive (J Clin Endocrinol Metab 2003)",
+     "url": "https://knowledgecommons.popcouncil.org/hubs_cbr/257"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "liothyronine",
+   "name": "Liothyronine (T3)",
+   "aka": "Synthetic T3 thyroid hormone. Brand Cytomel",
+   "kind": "Thyroid hormone",
+   "status": "approved",
+   "statusLabel": "Approved for hypothyroidism",
+   "summary": "A lab-made copy of T3, the active thyroid hormone. It treats an underactive thyroid. Its US label carries a boxed warning against using it for weight loss.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Approved, prescription only"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Prescription medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Not on the WADA list"
+    },
+    {
+     "k": "Boxed warning",
+     "v": "Not for weight loss"
+    }
+   ],
+   "flow": [
+    {
+     "t": "T3",
+     "s": "active thyroid|hormone"
+    },
+    {
+     "t": "Cells",
+     "s": "burn more energy|heart beats faster"
+    },
+    {
+     "t": "Brain senses",
+     "s": "high thyroid|hormone"
+    },
+    {
+     "t": "Thyroid",
+     "s": "makes less of|its own",
+     "hot": true
+    }
+   ],
+   "flowLabel": "T3 speeds up metabolism, and the brain then tells the thyroid to make less",
+   "flowNote": "Too much T3 overheats the system: fast heart, muscle and bone loss.",
+   "how": [
+    "Your thyroid makes mostly T4, which the body converts to T3, the active form. T3 sets how fast your cells use energy.",
+    "Liothyronine is T3 itself, so it acts faster than levothyroxine (T4) and wears off sooner.",
+    "Extra T3 raises heart rate, body heat and the breakdown of fat and muscle.",
+    "The brain senses the extra hormone and lowers TSH, so your own thyroid makes less."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "A prescription medicine. Only registered products, from licensed pharmacies, are legal."
+    },
+    {
+     "place": "United States",
+     "text": "Approved for hypothyroidism, thyroid cancer care and thyroid testing. Its boxed warning says it should not be used for obesity or weight loss."
+    },
+    {
+     "place": "Weight loss",
+     "text": "Not approved for it anywhere. Doses that cause weight loss in people with normal thyroids can be dangerous."
+    },
+    {
+     "place": "Sport",
+     "text": "Not on the WADA Prohibited List."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 3,
+     "label": "Medical use",
+     "text": "Well established as thyroid hormone replacement and in thyroid cancer care."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Weight loss",
+     "text": "The FDA label states that in people with normal thyroid function, safe doses don't cause weight loss, and larger doses can cause serious or life-threatening toxicity."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Overdose",
+     "text": "The label lists irregular heartbeat, chest pain, heart attack and heart failure from too much thyroid hormone."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Use for 'cutting' in bodybuilding is anecdote. It also burns muscle, not only fat."
+    }
+   ],
+   "uses": [
+    "Underactive thyroid (hypothyroidism)",
+    "With surgery and radioiodine in some thyroid cancers",
+    "Thyroid suppression testing"
+   ],
+   "sideCommon": [
+    "Fast heartbeat and palpitations",
+    "Tremor, nervousness and trouble sleeping",
+    "Sweating and heat intolerance",
+    "Diarrhea and weight loss"
+   ],
+   "sideSerious": [
+    "Chest pain, irregular heartbeat, heart attack and heart failure",
+    "Bone loss with long-term overtreatment",
+    "Adrenal crisis in people with untreated adrenal insufficiency",
+    "Life-threatening toxicity at weight-loss doses, especially with stimulants"
+   ],
+   "labs": [
+    {
+     "test": "TSH",
+     "why": "Main test to adjust treatment in primary hypothyroidism"
+    },
+    {
+     "test": "T3 (total or free)",
+     "why": "Used when TSH is unreliable, as in pituitary disease"
+    },
+    {
+     "test": "Heart rate and ECG",
+     "why": "Checks for fast or irregular rhythm"
+    },
+    {
+     "test": "Bone density (long term)",
+     "why": "Overtreatment thins bone, especially after menopause"
+    }
+   ],
+   "specialist": "Endocrinologist",
+   "ne": "लायोथाइरोनिन (T3) थाइरोइड हर्मोन हो, जुन थाइरोइड कम काम गर्दा प्रयोग गरिन्छ। अमेरिकी लेबलमा यो तौल घटाउन प्रयोग गर्न नहुने कडा चेतावनी छ। धेरै लिँदा मुटुको धड्कन बिग्रने र हड्डी कमजोर हुने हुन्छ।",
+   "sources": [
+    {
+     "title": "Cytomel (liothyronine) US prescribing information (DailyMed)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51452b31-ff68-4e0c-b982-c15502ebf1d3"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "anastrozole",
+   "name": "Anastrozole",
+   "aka": "Brand Arimidex",
+   "kind": "Aromatase inhibitor",
+   "status": "approved",
+   "statusLabel": "Approved for breast cancer",
+   "summary": "A breast cancer medicine that blocks the body's production of estrogen. It is approved for postmenopausal women with hormone-sensitive breast cancer. Use in men is off-label.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Approved, prescription only"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Prescription medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned for all athletes (WADA S4)"
+    },
+    {
+     "k": "Men",
+     "v": "Off-label, lowered bone density"
+    }
+   ],
+   "flow": [
+    {
+     "t": "Testosterone",
+     "s": "in fat and other|tissues"
+    },
+    {
+     "t": "Aromatase",
+     "s": "enzyme turns it|into estradiol"
+    },
+    {
+     "t": "Anastrozole",
+     "s": "blocks the|enzyme",
+     "hot": true
+    },
+    {
+     "t": "Less estrogen",
+     "s": "slows hormone-|sensitive cancer"
+    }
+   ],
+   "flowLabel": "Anastrozole blocks aromatase, the enzyme that makes estrogen",
+   "flowNote": "Men need some estrogen too, for bones, libido and cholesterol.",
+   "how": [
+    "The aromatase enzyme turns testosterone into estradiol, the main estrogen. After menopause this is the body's main source of estrogen.",
+    "Anastrozole blocks aromatase, so estrogen levels fall. Hormone-sensitive breast cancers grow more slowly with less estrogen.",
+    "In men, less estrogen means less feedback to the brain, so LH and testosterone rise.",
+    "Estrogen protects bone in both sexes, so lowering it too far thins the bones."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "A prescription medicine. Only registered products, from licensed pharmacies, are legal."
+    },
+    {
+     "place": "United States",
+     "text": "Approved for hormone receptor-positive breast cancer in postmenopausal women. Use in men is off-label."
+    },
+    {
+     "place": "Men",
+     "text": "Not approved to treat low testosterone or to control estrogen during steroid use."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S4, hormone and metabolic modulators)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 3,
+     "label": "Breast cancer",
+     "text": "Large randomized trials support its use after surgery for hormone-sensitive breast cancer in postmenopausal women."
+    },
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Older men",
+     "text": "A 12-month placebo-controlled trial in 69 men over 60 with low testosterone raised testosterone and lowered estradiol, but spine bone density fell while it rose on placebo."
+    },
+    {
+     "level": "case",
+     "strength": 0,
+     "label": "Steroid users",
+     "text": "We found no controlled trial of its use alongside anabolic steroids."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Gym use to 'control estrogen' is anecdote. Driving estrogen too low causes its own problems."
+    }
+   ],
+   "uses": [
+    "Hormone receptor-positive breast cancer in postmenopausal women",
+    "Off-label in some men, under specialist care"
+   ],
+   "sideCommon": [
+    "Hot flashes",
+    "Joint pain and stiffness",
+    "Tiredness and mood changes",
+    "Higher cholesterol"
+   ],
+   "sideSerious": [
+    "Bone thinning and fractures",
+    "Heart problems in women with existing heart disease",
+    "In men, very low estrogen can cause low libido, joint pain and bone loss"
+   ],
+   "labs": [
+    {
+     "test": "Bone density scan (DXA)",
+     "why": "Tracks bone loss"
+    },
+    {
+     "test": "Cholesterol (lipids)",
+     "why": "Cholesterol can rise"
+    },
+    {
+     "test": "Estradiol and testosterone (men)",
+     "why": "Shows whether estrogen has been pushed too low"
+    }
+   ],
+   "specialist": "Oncologist, or an endocrinologist for men",
+   "ne": "एनास्ट्रोजोल महिलाको हर्मोन-संवेदनशील स्तन क्यान्सरका लागि स्वीकृत औषधि हो, जसले शरीरमा इस्ट्रोजेन बन्न रोक्छ। पुरुषमा प्रयोग स्वीकृत छैन, र एक परीक्षणमा हड्डी कमजोर भएको पाइयो। खेलकुदमा प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Anastrozole (Arimidex) US prescribing information (DailyMed)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=anastrozole"
+    },
+    {
+     "title": "Burnett-Bowie et al., aromatase inhibition and bone density in older men with low testosterone (J Clin Endocrinol Metab 2009)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2795655"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "enclomiphene",
+   "name": "Enclomiphene",
+   "aka": "Enclomiphene citrate. One of the two halves of clomiphene (Clomid)",
+   "kind": "Selective estrogen receptor modulator (SERM)",
+   "status": "not-approved",
+   "statusLabel": "Not approved",
+   "summary": "A drug that raises a man's own testosterone by blocking estrogen's brake signal in the brain. The FDA declined to approve it in 2015 and asked for more trials.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Not approved (US)"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S4)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Phase 2 and 3 trials"
+    }
+   ],
+   "flow": [
+    {
+     "t": "Estrogen",
+     "s": "normally brakes|the brain"
+    },
+    {
+     "t": "Enclomiphene",
+     "s": "blocks that|signal",
+     "hot": true
+    },
+    {
+     "t": "Pituitary",
+     "s": "sends more|LH and FSH"
+    },
+    {
+     "t": "Testes",
+     "s": "make more|testosterone, sperm"
+    }
+   ],
+   "flowLabel": "Enclomiphene blocks estrogen's brake so the testes make more testosterone",
+   "flowNote": "Unlike testosterone injections, this keeps the testes working.",
+   "how": [
+    "Estrogen in the brain acts as a brake on LH and FSH. Enclomiphene blocks estrogen receptors there.",
+    "With the brake off, the pituitary releases more LH and FSH, and the testes make more testosterone and sperm.",
+    "Clomiphene (Clomid) is a mix of two forms. Enclomiphene is the form that does most of this work.",
+    "It only works if the testes and pituitary are healthy, so it doesn't help when the testes themselves have failed."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold."
+    },
+    {
+     "place": "United States",
+     "text": "Not approved. In December 2015 the FDA said its Phase 3 design couldn't show clinical benefit and asked for another trial."
+    },
+    {
+     "place": "Related drug",
+     "text": "Clomiphene citrate is approved for ovulation problems in women. Its use in men is off-label."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S4, anti-estrogenic substances)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Clinical trials",
+     "text": "In a 6-week trial in 48 men with low testosterone from the brain, it raised testosterone into the normal range and raised LH, while testosterone gel suppressed LH."
+    },
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Approval",
+     "text": "The FDA found the Phase 3 trials inadequate to show clinical benefit, such as better symptoms, not just better lab numbers."
+    },
+    {
+     "level": "case",
+     "strength": 0,
+     "label": "Long-term safety",
+     "text": "No long-term safety data from approved use exist."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Use to restart hormones after steroid use is anecdote."
+    }
+   ],
+   "uses": [
+    "None approved",
+    "Studied for secondary hypogonadism in men who want to keep their fertility"
+   ],
+   "sideCommon": [
+    "Its trials were short, and public sources describe its side effects only briefly",
+    "With clomiphene, the related drug: hot flashes, headache and mood changes"
+   ],
+   "sideSerious": [
+    "Vision changes have been reported with clomiphene; stop and see a doctor if they occur",
+    "No long-term safety data",
+    "Unregulated products may not contain what the label says"
+   ],
+   "labs": [
+    {
+     "test": "Morning testosterone, LH and FSH",
+     "why": "Confirms the cause is in the brain, not the testes"
+    },
+    {
+     "test": "Estradiol",
+     "why": "Can rise as testosterone rises"
+    },
+    {
+     "test": "Semen analysis",
+     "why": "Tracks fertility"
+    },
+    {
+     "test": "Hemoglobin and hematocrit",
+     "why": "Rising testosterone can raise red cells"
+    }
+   ],
+   "specialist": "Endocrinologist or urologist",
+   "ne": "एन्क्लोमिफेनले मस्तिष्कमा इस्ट्रोजेनको संकेत रोकेर पुरुषको आफ्नै टेस्टोस्टेरोन बढाउँछ। अमेरिकाले सन् २०१५ मा यसलाई स्वीकृत गरेन र थप परीक्षण माग्यो। खेलकुदमा प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Wiehle et al., testosterone restoration with enclomiphene vs testosterone gel (BJU Int 2013)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4155868"
+    },
+    {
+     "title": "FDA complete response letter to Repros for enclomiphene, Dec 2015 (Medthority)",
+     "url": "https://www.medthority.com/news/2015/12/fda-issues-complete-response-letter-to--repros-therapeutics-in-respect-to---enclomiphene-for-the-treatment-of-secondary-hypogonadism-in-overweight-men-/"
+    },
+    {
+     "title": "Earl and Kim, enclomiphene review (Expert Rev Endocrinol Metab 2019)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31063005/"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "ghrp-2-and-ghrp-6",
+   "name": "GHRP-2 and GHRP-6",
+   "aka": "Growth hormone-releasing peptides. GHRP-2 is also called pralmorelin",
+   "kind": "Synthetic peptides, 6 amino acids",
+   "status": "limited",
+   "statusLabel": "GHRP-2 is a test in Japan only",
+   "summary": "Small lab-made peptides that copy ghrelin, the hunger hormone, and make the pituitary release a pulse of growth hormone. GHRP-2 has been used in Japan as a test for growth hormone deficiency.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "No treatment approval"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S2)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Diagnostic and short studies"
+    }
+   ],
+   "flow": [
+    {
+     "t": "GHRP",
+     "s": "copies ghrelin"
+    },
+    {
+     "t": "Ghrelin receptor",
+     "s": "in brain and|pituitary"
+    },
+    {
+     "t": "Pituitary",
+     "s": "releases a pulse|of growth hormone"
+    },
+    {
+     "t": "Side signals",
+     "s": "hunger, cortisol,|prolactin",
+     "hot": true
+    }
+   ],
+   "flowLabel": "GHRPs act on the ghrelin receptor to release growth hormone",
+   "flowNote": "The same receptor also drives hunger, which is why GHRP-6 is known for raising appetite.",
+   "how": [
+    "Ghrelin is a stomach hormone that signals hunger and also tells the pituitary to release growth hormone.",
+    "GHRP-2 and GHRP-6 bind the same ghrelin receptor, so they trigger a short burst of growth hormone.",
+    "They can also raise cortisol and prolactin.",
+    "GHRP-6 strongly increases hunger through the same receptor."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not registered medicines, so they can't legally be sold for human use."
+    },
+    {
+     "place": "Japan",
+     "text": "GHRP-2 (pralmorelin) was developed as a one-time diagnostic test of pituitary function."
+    },
+    {
+     "place": "United States",
+     "text": "Neither is FDA-approved."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S2, GH-releasing peptides), which names GHRP-2 and GHRP-6."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Diagnostic studies",
+     "text": "GHRP-2 reliably raises growth hormone in healthy people, with a much smaller rise in people with growth hormone deficiency. That difference makes it useful as a test."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Muscle or fat loss",
+     "text": "We found no trial showing that GHRPs build muscle or reduce fat in healthy adults."
+    },
+    {
+     "level": "case",
+     "strength": 0,
+     "label": "Long-term safety",
+     "text": "No long-term safety data from repeated use."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Claims about sleep, recovery and growth come from forums."
+    }
+   ],
+   "uses": [
+    "GHRP-2: a diagnostic test of growth hormone release (Japan)",
+    "No approved treatment use for either"
+   ],
+   "sideCommon": [
+    "Strong hunger, especially with GHRP-6",
+    "No long-term human safety data"
+   ],
+   "sideSerious": [
+    "Raised cortisol and prolactin",
+    "Higher blood sugar is possible, as with growth hormone itself",
+    "Unregulated products may not contain what the label says"
+   ],
+   "labs": [
+    {
+     "test": "IGF-1",
+     "why": "Shows overall growth hormone activity"
+    },
+    {
+     "test": "Fasting glucose and HbA1c",
+     "why": "Growth hormone raises blood sugar"
+    },
+    {
+     "test": "Prolactin and cortisol",
+     "why": "These can rise with GHRPs"
+    }
+   ],
+   "specialist": "Endocrinologist",
+   "ne": "GHRP-2 र GHRP-6 ले भोकको हर्मोन (घ्रेलिन) को नक्कल गरेर वृद्धि हर्मोन निकाल्छन्। GHRP-2 जापानमा जाँचका लागि मात्र विकास गरिएको हो। उपचारका लागि कुनै पनि स्वीकृत छैन, र खेलकुदमा प्रतिबन्धित छन्।",
+   "sources": [
+    {
+     "title": "Pralmorelin (GHRP-2) development profile (Drugs in R&D 2004, PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15230633/"
+    },
+    {
+     "title": "Japan PMDA review document for pralmorelin diagnostic (2004)",
+     "url": "https://www.pmda.go.jp/drugs/2004/P200400019/20002200_21600AMZ00572_Q100_1.pdf"
+    },
+    {
+     "title": "WADA S2: peptide hormones, growth factors and related substances (Drugs.com summary)",
+     "url": "https://www.drugs.com/wada/s2-peptide-hormones-growth-factors-and-related-substances.html"
+    }
+   ]
+  },
+  {
+   "id": "mgf",
+   "name": "MGF and PEG-MGF",
+   "aka": "Mechano growth factor. PEG-MGF is a version with a PEG chain added",
+   "kind": "Peptide from the IGF-1 gene",
+   "status": "not-approved",
+   "statusLabel": "Not approved anywhere",
+   "summary": "A short peptide based on a form of IGF-1 that muscles make after damage or exercise. It is sold for muscle growth, but has never been tested in people.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Not approved anywhere"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S2)"
+    },
+    {
+     "k": "Human studies",
+     "v": "None published"
+    }
+   ],
+   "flow": [
+    {
+     "t": "Muscle strain",
+     "s": "exercise or|injury"
+    },
+    {
+     "t": "IGF-1 gene",
+     "s": "makes a special|form (IGF-1Ec)"
+    },
+    {
+     "t": "MGF piece",
+     "s": "the tail end of|that form"
+    },
+    {
+     "t": "Lab studies",
+     "s": "muscle stem cells|activated",
+     "hot": true
+    }
+   ],
+   "flowLabel": "MGF is a piece of a form of IGF-1 that muscles make after strain",
+   "flowNote": "Everything after the third box comes from cell and animal studies, not people.",
+   "how": [
+    "When muscle is strained, the IGF-1 gene can make a special form called IGF-1Ec. The 'MGF' peptide copies its tail end.",
+    "In cell and animal studies, this piece seemed to activate muscle stem cells.",
+    "PEG-MGF has a polyethylene glycol chain attached, meant to slow its breakdown.",
+    "Whether the injected peptide does anything useful in people is unknown."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a medicine anywhere, so it can't legally be sold for human use."
+    },
+    {
+     "place": "United States",
+     "text": "Not FDA-approved for any use."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Not approved in any country."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S2), which names mechano growth factors."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Human trials",
+     "text": "We found no published human trial of MGF or PEG-MGF."
+    },
+    {
+     "level": "observational",
+     "strength": 0,
+     "label": "Human studies",
+     "text": "None."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Lab and animal studies",
+     "text": "Cell and animal studies suggest effects on muscle stem cells."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Muscle-growth claims come from forums."
+    }
+   ],
+   "uses": [
+    "None"
+   ],
+   "sideCommon": [
+    "No human safety data"
+   ],
+   "sideSerious": [
+    "Unknown. It relates to IGF-1, which raises concerns about blood sugar and cell growth",
+    "Unregulated products may not contain what the label says"
+   ],
+   "labs": [
+    {
+     "test": "No monitoring plan exists",
+     "why": "It has never been tested as a medicine"
+    },
+    {
+     "test": "Blood glucose",
+     "why": "A sensible check for anything in the IGF-1 family"
+    }
+   ],
+   "labsNote": "No monitoring plan exists for a peptide that has never been studied in people.",
+   "specialist": "Endocrinologist, if you have used it",
+   "ne": "MGF मांसपेशीमा चोट वा व्यायामपछि बन्ने IGF-1 को एक रूपको टुक्रा हो। यो मानिसमा कहिल्यै परीक्षण गरिएको छैन र कतै पनि स्वीकृत छैन। खेलकुदमा प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "WADA S2: mechano growth factors (Drugs.com summary)",
+     "url": "https://www.drugs.com/wada/s2-peptide-hormones-growth-factors-and-related-substances.html"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "follistatin-344",
+   "name": "Follistatin 344",
+   "aka": "FS344. A form of the natural protein follistatin",
+   "kind": "Protein that blocks myostatin",
+   "status": "trials",
+   "statusLabel": "Gene therapy trials only",
+   "summary": "A natural protein that blocks myostatin, the body's brake on muscle growth. It has been tested in people only as a gene therapy for muscular dystrophy, not as an injected peptide.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Not approved"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S4)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "6-patient gene therapy trial"
+    }
+   ],
+   "flow": [
+    {
+     "t": "Myostatin",
+     "s": "brakes muscle|growth"
+    },
+    {
+     "t": "Follistatin",
+     "s": "binds and blocks|myostatin",
+     "hot": true
+    },
+    {
+     "t": "Brake off",
+     "s": "muscle can|grow more"
+    },
+    {
+     "t": "Also blocks",
+     "s": "activin, which|affects FSH"
+    }
+   ],
+   "flowLabel": "Follistatin blocks myostatin, the brake on muscle growth",
+   "flowNote": "Follistatin also blocks activin, a hormone that helps control FSH and reproduction.",
+   "how": [
+    "Myostatin is a protein that limits how big muscles can grow. Animals born without it are very muscular.",
+    "Follistatin binds myostatin and stops it working, releasing the brake.",
+    "It also binds activin, which helps control FSH and reproduction.",
+    "In the human trial, the follistatin gene was delivered into muscle with a virus, so the muscle made the protein itself."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a medicine, so it can't legally be sold for human use."
+    },
+    {
+     "place": "United States",
+     "text": "Not FDA-approved. Gene therapy versions are experimental."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Not approved in any country."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S4, myostatin inhibitors)."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Gene therapy trial",
+     "text": "In 6 men with Becker muscular dystrophy, follistatin gene therapy injected into the thigh muscles improved 6-minute walking distance in 5 of 6. Strength didn't consistently improve. No serious side effects were reported."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Injected peptide",
+     "text": "We found no human trial of injected follistatin 344 peptide."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Animal studies",
+     "text": "Animals with more follistatin or no myostatin grow much more muscle."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Muscle-growth claims for injected products come from forums."
+    }
+   ],
+   "uses": [
+    "None approved",
+    "Studied as gene therapy for muscular dystrophy"
+   ],
+   "sideCommon": [
+    "No human safety data for injected follistatin"
+   ],
+   "sideSerious": [
+    "Possible effects on FSH and fertility, because it also blocks activin",
+    "Large proteins sold online may be fake, degraded or contaminated",
+    "Injected foreign proteins can trigger immune reactions"
+   ],
+   "labs": [
+    {
+     "test": "No monitoring plan exists",
+     "why": "Injected follistatin has never been studied in people"
+    },
+    {
+     "test": "FSH and reproductive hormones",
+     "why": "Follistatin blocks activin, which affects FSH"
+    }
+   ],
+   "specialist": "Neurologist for muscular dystrophy trials",
+   "ne": "फोलिस्टाटिनले मांसपेशी बढ्न रोक्ने मायोस्टाटिनलाई रोक्छ। मानिसमा यसलाई मांसपेशी रोगका लागि जिन थेरापीको रूपमा मात्र परीक्षण गरिएको छ, सुईबाट दिने पेप्टाइडको रूपमा होइन। खेलकुदमा प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Mendell et al., phase 1/2a follistatin gene therapy trial for Becker muscular dystrophy (Mol Ther 2015)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4426808"
+    },
+    {
+     "title": "WADA Prohibited List (S4, myostatin inhibitors)",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "hgh-fragment-176-191",
+   "name": "HGH fragment 176-191",
+   "aka": "hGH 176-191. Closely related to AOD-9604",
+   "kind": "Fragment of growth hormone",
+   "status": "not-approved",
+   "statusLabel": "Not approved anywhere",
+   "summary": "The last 16 amino acids of growth hormone, studied as a fat-loss drug. A modified version, AOD-9604, failed its main obesity trial, and development stopped in 2007.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Not approved anywhere"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S2)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Failed obesity trial (AOD-9604)"
+    }
+   ],
+   "flow": [
+    {
+     "t": "Growth hormone",
+     "s": "191 amino acids"
+    },
+    {
+     "t": "Fragment",
+     "s": "last 16 amino|acids only"
+    },
+    {
+     "t": "Idea",
+     "s": "keep fat-burning,|lose other effects"
+    },
+    {
+     "t": "Trial",
+     "s": "development|stopped 2007",
+     "hot": true
+    }
+   ],
+   "flowLabel": "The fragment is the tail end of growth hormone, studied for fat loss",
+   "flowNote": "No version of this fragment has been approved for people.",
+   "how": [
+    "Growth hormone is a 191-amino-acid protein. This fragment is its last 16 amino acids.",
+    "Researchers hoped the tail end kept growth hormone's fat-burning effect without its effects on blood sugar or growth.",
+    "AOD-9604 is a closely modified version of the same fragment, developed by the same research line.",
+    "Its obesity development was stopped in 2007 after a Phase 2b trial."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a medicine, so it can't legally be sold for human use."
+    },
+    {
+     "place": "United States",
+     "text": "Not FDA-approved."
+    },
+    {
+     "place": "History",
+     "text": "AOD-9604's obesity development was stopped in February 2007 after a Phase 2b trial."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under the WADA Prohibited List (S2), which names AOD-9604 and hGH 176-191."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Clinical trials",
+     "text": "AOD-9604 reached a Phase 2b obesity trial, and development was stopped after the results in 2007."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "The fragment itself",
+     "text": "We found no published human trial of hGH 176-191."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Animal studies",
+     "text": "Early fat-loss effects came from studies in obese mice."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Fat-loss claims come from forums."
+    }
+   ],
+   "uses": [
+    "None"
+   ],
+   "sideCommon": [
+    "No human safety data for the fragment itself"
+   ],
+   "sideSerious": [
+    "Unknown",
+    "Unregulated products may not contain what the label says"
+   ],
+   "labs": [
+    {
+     "test": "No monitoring plan exists",
+     "why": "It has never been approved or properly studied"
+    }
+   ],
+   "specialist": "Endocrinologist, or see our AOD-9604 page",
+   "ne": "HGH फ्र्यागमेन्ट १७६-१९१ वृद्धि हर्मोनको अन्तिम टुक्रा हो। यसको परिमार्जित रूप AOD-9604 मोटोपनाको परीक्षणमा असफल भयो र सन् २००७ मा विकास रोकियो। खेलकुदमा प्रतिबन्धित छ।",
+   "sources": [
+    {
+     "title": "Development of AOD-9604 in obesity terminated following phase IIb results (BioWorld, Feb 2007)",
+     "url": "https://www.bioworld.com/articles/594407-development-of-aod-9604-in-obesity-terminated-following-phase-iib-results"
+    },
+    {
+     "title": "WADA S2: growth hormone fragments AOD-9604 and hGH 176-191 (Drugs.com summary)",
+     "url": "https://www.drugs.com/wada/s2-peptide-hormones-growth-factors-and-related-substances.html"
+    }
+   ]
+  },
+  {
+   "id": "glutathione",
+   "name": "Glutathione",
+   "aka": "Reduced glutathione (GSH). Sold as tablets, creams and injections",
+   "kind": "Tripeptide antioxidant",
+   "status": "limited",
+   "statusLabel": "Supplement, not an approved injection",
+   "summary": "A small peptide your own cells make to neutralise damaging chemicals. Injections are popular for skin lightening, but the evidence is weak and the Philippine FDA has warned against them.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "No approved injection for skin"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Check DDA registration"
+    },
+    {
+     "k": "Sport",
+     "v": "Not on the WADA list"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Small skin trials"
+    }
+   ],
+   "flow": [
+    {
+     "t": "Your cells",
+     "s": "make glutathione|from 3 amino acids"
+    },
+    {
+     "t": "Antioxidant",
+     "s": "neutralises|reactive chemicals"
+    },
+    {
+     "t": "Melanin",
+     "s": "may shift to|lighter pigment"
+    },
+    {
+     "t": "Injected",
+     "s": "effect short-lived,|safety unclear",
+     "hot": true
+    }
+   ],
+   "flowLabel": "Glutathione is a natural antioxidant that may shift skin pigment",
+   "flowNote": "Skin effects from injections faded within 6 months in the one trial.",
+   "how": [
+    "Glutathione is made of three amino acids. Almost every cell makes it to protect against damage and to help clear toxins.",
+    "It may shift melanin production from dark to lighter pigment, which is the basis for skin-lightening claims.",
+    "How much swallowed glutathione reaches the blood is debated.",
+    "Skin-lightening effects from injections faded within months in the one trial."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "We couldn't confirm DDA registration for injectable glutathione. Unregistered products can't legally be sold."
+    },
+    {
+     "place": "Philippines",
+     "text": "The national FDA has warned the public against injectable glutathione for skin lightening."
+    },
+    {
+     "place": "United States",
+     "text": "No FDA-approved glutathione injection for skin lightening."
+    },
+    {
+     "place": "Sport",
+     "text": "Not on the WADA Prohibited List, but large IV infusions are banned as a method."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Topical",
+     "text": "A 2% glutathione lotion reduced pigment in small trials, with only mild skin reactions."
+    },
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Oral",
+     "text": "Oral trials are mixed: one found lighter sun-exposed skin, another found no change."
+    },
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Injection",
+     "text": "One IV trial found lightening in 37.5% versus 18.7% on placebo, and the effect faded within 6 months."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Safety reports",
+     "text": "A review found liver problems and anaphylaxis reported with IV glutathione."
+    }
+   ],
+   "uses": [
+    "No approved injectable use for skin",
+    "Sold as an oral and topical supplement"
+   ],
+   "sideCommon": [
+    "Oral: stomach upset",
+    "Topical: mild skin irritation"
+   ],
+   "sideSerious": [
+    "IV: liver dysfunction and severe allergic reactions, including anaphylaxis",
+    "Unsterile injections can cause infection",
+    "No agreed safe IV regimen"
+   ],
+   "labs": [
+    {
+     "test": "Liver function tests",
+     "why": "Liver problems are reported with IV use"
+    },
+    {
+     "test": "Watch for allergy signs",
+     "why": "Anaphylaxis is reported with IV use"
+    }
+   ],
+   "specialist": "Dermatologist (skin specialist)",
+   "ne": "ग्लुटाथायोन शरीरका कोषले आफैं बनाउने एन्टिअक्सिडेन्ट हो। छाला गोरो बनाउन सुई लगाउने चलन छ, तर प्रमाण कमजोर छ र फिलिपिन्सको FDA ले यसविरुद्ध चेतावनी दिएको छ। कलेजो र एलर्जीको जोखिम छ।",
+   "sources": [
+    {
+     "title": "Glutathione supplementation for skin lightening: narrative review (2025)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11862975/"
+    },
+    {
+     "title": "Philippine FDA warns against injectable glutathione for skin lightening (Inquirer, 2019)",
+     "url": "https://newsinfo.inquirer.net/1139305"
+    },
+    {
+     "title": "Intravenous glutathione for skin lightening: inadequate safety data (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27499402/"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "nad-plus",
+   "name": "NAD+",
+   "aka": "Nicotinamide adenine dinucleotide. Sold as injections and IV drips",
+   "kind": "Coenzyme found in every cell",
+   "status": "not-approved",
+   "statusLabel": "Not an approved medicine",
+   "summary": "A molecule every cell uses to turn food into energy. NAD+ drips and injections are marketed for anti-ageing, but human evidence is limited to small studies.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Not an approved medicine"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a registered medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Not on the WADA list"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Small pilot studies"
+    }
+   ],
+   "flow": [
+    {
+     "t": "Food",
+     "s": "broken down|in cells"
+    },
+    {
+     "t": "NAD+",
+     "s": "carries energy|electrons"
+    },
+    {
+     "t": "Mitochondria",
+     "s": "make ATP,|cell energy"
+    },
+    {
+     "t": "With age",
+     "s": "NAD+ levels|fall in tissues"
+    }
+   ],
+   "flowLabel": "NAD+ helps cells turn food into energy",
+   "flowNote": "Falling NAD+ with age is real; whether topping it up helps people isn't proven.",
+   "how": [
+    "NAD+ carries electrons in the reactions that turn food into ATP, the cell's energy.",
+    "It also fuels enzymes involved in DNA repair and in sirtuins, which are linked to ageing in animal studies.",
+    "Tissue NAD+ levels fall with age, which led to interest in topping them up.",
+    "Injected NAD+ is quickly broken down into smaller pieces, such as nicotinamide."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a registered medicine, so it can't legally be sold as one."
+    },
+    {
+     "place": "United States",
+     "text": "Not an FDA-approved drug. Clinics offer it as an unapproved treatment."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Not approved as a medicine in any country we checked."
+    },
+    {
+     "place": "Sport",
+     "text": "Not on the WADA Prohibited List, but large IV infusions are banned as a method."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Pilot study",
+     "text": "In 11 healthy men, a 6-hour IV infusion raised blood NAD+ only near the end, and it was quickly broken down. No side effects were seen, but it measured levels, not health benefits."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Health outcomes",
+     "text": "We found no trial showing that NAD+ injections improve ageing, energy or disease outcomes in people."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Animal studies",
+     "text": "Raising NAD+ improves some ageing markers in mice."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Energy and anti-ageing claims come from clinics and users."
+    }
+   ],
+   "uses": [
+    "None approved"
+   ],
+   "sideCommon": [
+    "Side effects of injections haven't been studied well. A small pilot found none during a slow 6-hour drip."
+   ],
+   "sideSerious": [
+    "Long-term safety is unknown",
+    "Unsterile injections can cause infection"
+   ],
+   "labs": [
+    {
+     "test": "No monitoring plan exists",
+     "why": "It isn't an approved medicine"
+    }
+   ],
+   "specialist": "General physician",
+   "ne": "NAD+ हरेक कोषले खानालाई ऊर्जामा बदल्न प्रयोग गर्ने अणु हो। यसको सुई र ड्रिप उमेर रोक्न भनेर बेचिन्छ, तर मानिसमा प्रमाण साना अध्ययनमा मात्र सीमित छ। यो स्वीकृत औषधि होइन।",
+   "sources": [
+    {
+     "title": "Grant et al., pilot study of a 6-hour IV NAD+ infusion (Front Aging Neurosci 2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6751327"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "cibinetide",
+   "name": "Cibinetide",
+   "aka": "ARA 290. An 11-amino-acid peptide derived from erythropoietin",
+   "kind": "Experimental peptide",
+   "status": "trials",
+   "statusLabel": "In clinical trials",
+   "summary": "A small peptide based on part of erythropoietin (EPO). It is designed to calm inflammation and help nerves repair without raising red blood cells. It is experimental.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Experimental"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Not a medicine"
+    },
+    {
+     "k": "Sport",
+     "v": "Banned at all times (WADA S0)"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Small placebo-controlled trials"
+    }
+   ],
+   "flow": [
+    {
+     "t": "EPO",
+     "s": "raises red cells|and protects tissue"
+    },
+    {
+     "t": "Cibinetide",
+     "s": "a small piece|of EPO"
+    },
+    {
+     "t": "Repair receptor",
+     "s": "calms inflammation|helps nerve repair"
+    },
+    {
+     "t": "No red cell rise",
+     "s": "unlike EPO|itself",
+     "hot": true
+    }
+   ],
+   "flowLabel": "Cibinetide is a piece of EPO that targets a tissue repair receptor",
+   "flowNote": "It was designed to keep EPO's protective effects without making blood thicker.",
+   "how": [
+    "Erythropoietin (EPO) raises red blood cells, and also protects tissues through a separate 'repair' receptor.",
+    "Cibinetide copies a small part of EPO that acts on the repair receptor only.",
+    "In animal studies it reduced inflammation, and in one human trial small nerve fibres appeared to regrow.",
+    "It doesn't raise red blood cells, so it avoids EPO's main risks."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "Not a medicine, so it can't legally be sold for human use."
+    },
+    {
+     "place": "United States",
+     "text": "Not FDA-approved. Studied for nerve damage in sarcoidosis."
+    },
+    {
+     "place": "Elsewhere",
+     "text": "Not approved in any country."
+    },
+    {
+     "place": "Sport",
+     "text": "Banned at all times under WADA S0, which covers any drug not approved for human use."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 2,
+     "label": "Clinical trials",
+     "text": "A 28-day placebo-controlled trial in 38 people with sarcoidosis nerve damage improved symptoms and corneal nerve fibre area, and the treated group walked further. No serious side effects were reported."
+    },
+    {
+     "level": "trials",
+     "strength": 0,
+     "label": "Healthy people",
+     "text": "We found no trial in healthy people for recovery or performance."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Animal studies",
+     "text": "Animal studies show reduced inflammation and nerve protection."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Healing and recovery claims in gyms are anecdote."
+    }
+   ],
+   "uses": [
+    "None approved",
+    "Studied for small nerve fibre damage in sarcoidosis"
+   ],
+   "sideCommon": [
+    "Trials reported few side effects, with no serious ones"
+   ],
+   "sideSerious": [
+    "Long-term safety unknown",
+    "Unregulated products may not contain what the label says"
+   ],
+   "labs": [
+    {
+     "test": "No monitoring plan exists",
+     "why": "It is experimental"
+    }
+   ],
+   "specialist": "Neurologist or pulmonologist, for sarcoidosis trials",
+   "ne": "सिबिनेटाइड (ARA 290) EPO हर्मोनको सानो टुक्राबाट बनेको प्रयोगात्मक पेप्टाइड हो। सार्कोइडोसिसको नसा क्षतिमा सानो परीक्षणमा फाइदा देखियो, तर यो कतै पनि स्वीकृत छैन।",
+   "sources": [
+    {
+     "title": "Dahan et al., ARA 290 in sarcoidosis small nerve fibre loss (Mol Med 2013)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3883966"
+    },
+    {
+     "title": "WADA Prohibited List",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  },
+  {
+   "id": "l-carnitine",
+   "name": "L-carnitine",
+   "aka": "Levocarnitine. Brand Carnitor. Tablets, liquid and injections",
+   "kind": "Nutrient that carries fat into mitochondria",
+   "status": "approved",
+   "statusLabel": "Approved for carnitine deficiency",
+   "summary": "A nutrient that carries fats into mitochondria to be burned for energy. The injection is approved for carnitine deficiency, including in dialysis patients. Fat-loss claims aren't well supported.",
+   "glance": [
+    {
+     "k": "Medicine status",
+     "v": "Approved, prescription only"
+    },
+    {
+     "k": "In Nepal",
+     "v": "Check DDA registration"
+    },
+    {
+     "k": "Sport",
+     "v": "Allowed; large IV drips banned"
+    },
+    {
+     "k": "Best evidence",
+     "v": "Deficiency treatment"
+    }
+   ],
+   "flow": [
+    {
+     "t": "Fat",
+     "s": "in the cell"
+    },
+    {
+     "t": "Carnitine",
+     "s": "carries fatty acids|across the membrane"
+    },
+    {
+     "t": "Mitochondria",
+     "s": "burn them|for energy"
+    },
+    {
+     "t": "Extra carnitine",
+     "s": "no extra burning|if not deficient",
+     "hot": true
+    }
+   ],
+   "flowLabel": "Carnitine carries fats into mitochondria to be burned",
+   "flowNote": "Healthy people make enough. Extra doesn't force cells to burn more fat.",
+   "how": [
+    "Your liver and kidneys make carnitine, and you get it from meat and dairy.",
+    "It carries long fatty acids into the mitochondria, where they are burned for energy.",
+    "People on dialysis and with some inherited disorders lose or can't use carnitine, and need replacement.",
+    "In healthy people with enough carnitine, adding more doesn't force fat-burning to increase."
+   ],
+   "legal": [
+    {
+     "place": "Nepal",
+     "text": "We couldn't confirm DDA registration for the injection. Oral forms are sold as supplements."
+    },
+    {
+     "place": "United States",
+     "text": "The injection is approved for carnitine deficiency from inborn errors of metabolism and in dialysis patients."
+    },
+    {
+     "place": "Supplements",
+     "text": "Oral L-carnitine is widely sold as a supplement."
+    },
+    {
+     "place": "Sport",
+     "text": "Allowed, but IV infusions above 100 mL in 12 hours are banned under WADA method M2, unless given in hospital or for a medical exam."
+    }
+   ],
+   "evidence": [
+    {
+     "level": "trials",
+     "strength": 3,
+     "label": "Medical use",
+     "text": "Established for carnitine deficiency, including dialysis patients."
+    },
+    {
+     "level": "trials",
+     "strength": 1,
+     "label": "Fat loss",
+     "text": "We found no strong evidence that it causes fat loss in healthy people."
+    },
+    {
+     "level": "case",
+     "strength": 1,
+     "label": "Safety reports",
+     "text": "Severe allergic reactions and seizures are reported after injection."
+    },
+    {
+     "level": "anecdote",
+     "strength": 0,
+     "label": "Anecdote",
+     "text": "Injections for fat loss in gyms are anecdote."
+    }
+   ],
+   "uses": [
+    "Carnitine deficiency from inherited metabolic disorders",
+    "Preventing and treating carnitine deficiency in people on dialysis"
+   ],
+   "sideCommon": [
+    "Nausea and vomiting",
+    "Fishy body odour with oral use"
+   ],
+   "sideSerious": [
+    "Severe allergic reactions, including anaphylaxis, sometimes within minutes of IV use",
+    "Seizures, including in people without a history of them"
+   ],
+   "labs": [
+    {
+     "test": "Plasma carnitine",
+     "why": "Checked before injection therapy starts and during it"
+    },
+    {
+     "test": "Blood chemistry",
+     "why": "Part of routine monitoring in the label"
+    },
+    {
+     "test": "Vital signs",
+     "why": "Watched during IV use for reactions"
+    }
+   ],
+   "specialist": "Nephrologist (kidney specialist) or metabolic specialist",
+   "ne": "एल-कार्निटिनले बोसोलाई ऊर्जामा बदल्न माइटोकोन्ड्रियासम्म पुर्‍याउँछ। यसको सुई कार्निटिनको कमी र डायलाइसिसका बिरामीका लागि स्वीकृत छ। तौल घटाउने दाबीको प्रमाण कमजोर छ।",
+   "sources": [
+    {
+     "title": "Levocarnitine injection, US prescribing information (DailyMed)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cc4da2c3-f939-444d-9b5b-a57b6051c190"
+    },
+    {
+     "title": "WADA Prohibited List (M2, IV infusions)",
+     "url": "https://www.wada-ama.org/en/prohibited-list"
+    }
+   ]
+  }
+ ]
+}

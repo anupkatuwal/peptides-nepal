@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { profile } from './profile.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -23,12 +24,20 @@ const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/posts.json'), 'ut
 const guide = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/guide.json'), 'utf8'));
 
 // Learn-site additions: more peptides, Nepal access info, Nepali summaries (edu/peptides.json).
+// Compound profiles (edu/compounds.json): newer, fuller pages. Peptides join the guide; steroids and other drugs get /drugs/.
+const PEPTIDE_IDS = new Set(['gonadorelin', 'igf-1-lr3', 'ghrp-2-and-ghrp-6', 'mgf', 'follistatin-344', 'hgh-fragment-176-191', 'glutathione', 'cibinetide']);
+const COMP = JSON.parse(fs.readFileSync(path.join(HERE, 'compounds.json'), 'utf8')).compounds.map(c => ({ ...c, section: PEPTIDE_IDS.has(c.id) ? 'guide' : 'drugs' }));
+const sportText = c => (c.legal.find(l => l.place === 'Sport') || {}).text;
+const asEntry = c => ({ id: c.id, name: c.name, aka: c.aka, status: c.status, statusLabel: c.statusLabel, specialist: c.specialist, ne: c.ne, sources: c.sources, keywords: c.keywords || '',
+  facts: [{ label: 'What it is', text: c.summary }, ...(sportText(c) ? [{ label: 'Sport', text: sportText(c) }] : [])], profile: c });
+const COMP_PEPTIDES = COMP.filter(c => c.section === 'guide').map(asEntry);
 const more = JSON.parse(fs.readFileSync(path.join(HERE, 'peptides.json'), 'utf8'));
 const PEPTIDES = [...guide.peptides.map(p => {
   const e = more.enrich[p.id] || {};
   const facts = p.facts.map(f => e.factOverrides?.[f.label] ? { ...f, text: e.factOverrides[f.label] } : f);
   return { ...p, ...e, facts, sources: [...(p.sources || []), ...(e.extraSources || [])] };
-}), ...more.extra].sort((a, b) => more.statusOrder.indexOf(a.status) - more.statusOrder.indexOf(b.status));
+}), ...more.extra, ...COMP_PEPTIDES].sort((a, b) => more.statusOrder.indexOf(a.status) - more.statusOrder.indexOf(b.status));
+const DRUGS = COMP.filter(c => c.section === 'drugs').map(asEntry).sort((a, b) => more.statusOrder.indexOf(a.status) - more.statusOrder.indexOf(b.status));
 const LEGEND = [...guide.legend.slice(0, 1), more.legendExtra, ...guide.legend.slice(1)];
 const HOSPITALS = more.hospitals;
 const REVIEWED = more.lastReviewed;
@@ -120,7 +129,7 @@ function chainSvg({ seq, name }) {
 // ---------- page shell ----------
 const CSS = fs.readFileSync(path.join(HERE, 'site.css'), 'utf8');
 const LOGO = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');
-const NAV = [['/guide/', 'Peptides'], ['/get-it-legally/', 'Get it legally'], ['/posts/', 'Posts'], ['/quiz/', 'Quiz'], ['/ask/', 'Ask us']];
+const NAV = [['/guide/', 'Peptides'], ['/drugs/', 'Steroids & drugs'], ['/get-it-legally/', 'Get it legally'], ['/posts/', 'Posts'], ['/quiz/', 'Quiz'], ['/ask/', 'Ask us']];
 const WA_ICON = '<svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.4Z"/></svg>';
 
 const ORG = {
@@ -198,7 +207,7 @@ const searchBox = (id, label) => `<div class="finder" role="search">
   <input id="${id}" class="finder-input" type="search" placeholder="Try BPC-157, Ozempic, HGH, Mounjaro…" autocomplete="off">
   <ul class="finder-results" hidden></ul>
 </div>`;
-const SEARCH_INDEX = PEPTIDES.map(p => ({ n: p.name, a: p.aka || '', k: p.keywords || '', u: `/guide/${p.id}/`, s: p.statusLabel }));
+const SEARCH_INDEX = [...PEPTIDES.map(p => ({ n: p.name, a: p.aka || '', k: p.keywords || '', u: `/guide/${p.id}/`, s: p.statusLabel })), ...DRUGS.map(p => ({ n: p.name, a: p.aka || '', k: p.keywords || '', u: `/drugs/${p.id}/`, s: p.statusLabel }))];
 
 function askBox(name) {
   const q = name ? `Hi Peptides Nepal, I have a question about ${name}.` : undefined;
@@ -384,8 +393,36 @@ ${PEPTIDES.map(p => `<li class="card" data-status="${p.status}"><a href="/guide/
 <script src="/site.js" defer></script>`,
 }));
 
+// ---------- compound profile pages (newer layout) ----------
+function profileFaq(p) {
+  const c = p.profile, nepal = (c.legal.find(l => l.place === 'Nepal') || {}).text, sport = sportText(c);
+  return [[`What is ${p.name}?`, c.summary], [`Is ${p.name} approved?`, `${p.statusLabel}. ${c.glance[0].v}.`],
+    ...(nepal ? [[`Can I get ${p.name} legally in Nepal?`, nepal]] : []), ...(sport ? [[`Is ${p.name} banned in sport?`, sport]] : [])];
+}
+function writeProfile(p, list, i, base, label) {
+  const faq = profileFaq(p), short = p.name.replace(/\s*\(.*\)$/, ''), pathname = `/${base}/${p.id}/`;
+  const title = p.status === 'approved' ? `${short} in Nepal: uses, side effects, lab tests and legal status` : `${short} in Nepal: what the research shows, risks and legal status`;
+  const desc = `${short}: ${p.statusLabel.toLowerCase()}. ${p.profile.summary.split('. ')[0]}.`.slice(0, 158);
+  const prev = list[i - 1], next = list[i + 1];
+  const extra = `${legalPath(p)}
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Common questions</h2>
+${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+</section>
+${askBox(short)}`;
+  write(`${base}/${p.id}/index.html`, page({
+    title, pathname, desc, current: `/${base}/`, type: 'article',
+    extraHead: ld({ '@type': 'MedicalWebPage', name: title, url: `${SITE}${pathname}`, inLanguage: 'en', lastReviewed: BUILT, audience: { '@type': 'Audience', geographicArea: { '@type': 'Country', name: 'Nepal' } }, publisher: ORG,
+      about: { '@type': p.status === 'approved' ? 'Drug' : 'ChemicalSubstance', name: p.name, ...(p.aka ? { alternateName: p.aka } : {}) } })
+      + ld({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
+      + crumbs([['Home', '/'], [label, `/${base}/`], [short, pathname]]),
+    body: profile(p.profile, extra) + `<nav class="pager" aria-label="More">${prev ? `<a href="/${base}/${prev.id}/"><span>Previous</span>${esc(prev.name)}</a>` : '<span></span>'}${next ? `<a class="older" href="/${base}/${next.id}/"><span>Next</span>${esc(next.name)}</a>` : ''}</nav>`,
+  }));
+}
+DRUGS.forEach((p, i) => writeProfile(p, DRUGS, i, 'drugs', 'Steroids and other drugs'));
+
 // ---------- one page per peptide ----------
 PEPTIDES.forEach((p, i) => {
+  if (p.profile) return writeProfile(p, PEPTIDES, i, 'guide', 'Peptide guide');
   const faq = faqFor(p);
   const short = p.name.replace(/\s*\(.*\)$/, '');
   const pathname = `/guide/${p.id}/`;
@@ -415,6 +452,33 @@ PEPTIDES.forEach((p, i) => {
 </article>`,
   }));
 });
+
+// ---------- steroids and other drugs (all) ----------
+const dcounts = s => DRUGS.filter(p => p.status === s).length;
+write('drugs/index.html', page({
+  title: `Steroids and other performance drugs: ${DRUGS.length} guides`, pathname: '/drugs/', current: '/drugs/',
+  desc: `Anabolic steroids, clenbuterol, T3, anastrozole and more: how they work, what human studies show, side effects, lab tests and legal status. Education only, for readers in Nepal.`,
+  extraHead: crumbs([['Home', '/'], ['Steroids and other drugs', '/drugs/']]) + ld({ '@type': 'ItemList', name: 'Steroids and other drugs', itemListElement: DRUGS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${SITE}/drugs/${p.id}/` })) }),
+  body: `<section class="block"><h1 class="page-title">Steroids and other drugs</h1>
+<p class="lede">How ${DRUGS.length} drugs used in gyms really work, what the human evidence shows, their side effects, and the lab tests doctors use. No doses, no sellers.</p>
+${searchBox('drugs-find', 'Search all guides')}
+<div class="filters" role="group" aria-label="Filter by status">
+  <button type="button" class="chip" data-filter="all" aria-pressed="true">All (${DRUGS.length})</button>
+  ${more.statusOrder.map(s => dcounts(s) ? `<button type="button" class="chip" data-filter="${s}" aria-pressed="false"><span class="dot ${s}" aria-hidden="true"></span>${{ approved: 'Approved', limited: 'Limited', trials: 'In trials', 'not-approved': 'Not approved' }[s]} (${dcounts(s)})</button>` : '').join('')}
+</div>
+<ul class="cards">
+${DRUGS.map(p => `<li class="card" data-status="${p.status}"><a href="/drugs/${p.id}/">
+  <span class="card-top"><span class="card-name">${esc(p.name)}</span>${pill(p)}</span>
+  ${p.aka ? `<span class="aka">${esc(p.aka)}</span>` : ''}
+  <span class="card-what">${esc(p.profile.summary.slice(0, 150))}${p.profile.summary.length > 150 ? '…' : ''}</span>
+  <span class="more">Read the guide →</span>
+</a></li>`).join('')}
+</ul>
+</section>
+<section class="block">${askBox()}</section>
+<script id="find-data" type="application/json">${JSON.stringify(SEARCH_INDEX).replace(/</g, '\\u003c')}</script>
+<script src="/site.js" defer></script>`,
+}));
 
 // ---------- get it legally in Nepal ----------
 const approved = PEPTIDES.filter(p => p.status === 'approved');
@@ -577,9 +641,9 @@ write('site.js', `(() => {
 
 // ---------- seo files ----------
 const urls = [['/', 'weekly', '1.0'], ['/guide/', 'weekly', '0.9'], ['/get-it-legally/', 'monthly', '0.9'], ['/ask/', 'monthly', '0.6'], ['/posts/', 'daily', '0.7'], ['/quiz/', 'monthly', '0.5'], ['/about/', 'yearly', '0.4'],
-  ...PEPTIDES.map(p => [`/guide/${p.id}/`, 'monthly', '0.8']), ...items.map(it => [`/posts/${it.slug}/`, 'yearly', '0.6', it.date.slice(0, 10)])];
+  ['/drugs/', 'weekly', '0.8'], ...PEPTIDES.map(p => [`/guide/${p.id}/`, 'monthly', '0.8']), ...DRUGS.map(p => [`/drugs/${p.id}/`, 'monthly', '0.7']), ...items.map(it => [`/posts/${it.slug}/`, 'yearly', '0.6', it.date.slice(0, 10)])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, f, pr, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d || BUILT}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-write('llms.txt', `# Peptides Nepal\n\n> Education-only site from the Kathmandu valley explaining peptides in plain English (with Nepali summaries): research, risks, approval and anti-doping status, and how to get approved peptide medicines legally in Nepal. No sales, no doses.\n\n## Peptide guide\n${PEPTIDES.map(p => `- [${p.name}](${SITE}/guide/${p.id}/): ${p.statusLabel}`).join('\n')}\n\n## Key pages\n- [How to get a prescription peptide medicine legally in Nepal](${SITE}/get-it-legally/)\n- [Ask a question](${SITE}/ask/)\n- [All posts](${SITE}/posts/)\n`);
+write('llms.txt', `# Peptides Nepal\n\n> Education-only site from the Kathmandu valley explaining peptides in plain English (with Nepali summaries): research, risks, approval and anti-doping status, and how to get approved peptide medicines legally in Nepal. No sales, no doses.\n\n## Peptide guide\n${PEPTIDES.map(p => `- [${p.name}](${SITE}/guide/${p.id}/): ${p.statusLabel}`).join('\n')}\n\n## Steroids and other drugs\n${DRUGS.map(p => `- [${p.name}](${SITE}/drugs/${p.id}/): ${p.statusLabel}`).join('\n')}\n\n## Key pages\n- [How to get a prescription peptide medicine legally in Nepal](${SITE}/get-it-legally/)\n- [Ask a question](${SITE}/ask/)\n- [All posts](${SITE}/posts/)\n`);
 
 console.log(`edu site: ${items.length} posts, ${PEPTIDES.length} peptides, ${guide.quiz.length} quiz items -> ${path.relative(ROOT, OUT)}`);
