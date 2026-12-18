@@ -1,0 +1,40 @@
+{
+ "topic": "Spot the hype / how evidence works: in vitro vs in vivo, and why most lab-dish breakthroughs never become medicines. In vitro = Latin 'in glass', isolated from the living organism and artificially maintained, as in a test tube (US NRC glossary; Alberts, Molecular Biology of the Cell glossary, NCBI Bookshelf). Contopoulos-Ioannidis, Ntzani & Ioannidis, Am J Med 2003;114:477-84: 101 highly promising basic science claims published 1979-1983 in major basic science journals; by 2002, 27 had a published randomized trial, 5 were in licensed clinical use and only 1 in wide clinical use (Ioannidis, PMC1851723). Wong, Siah & Lo, Biostatistics 2019 (online 2018): nearly 14% of drugs in clinical trials eventually win FDA approval (MIT Sloan press release). Angle: ask 'in a dish, in animals or in people, and how many?' about every miracle-cure headline.",
+ "style": "Retro textbook: mustard #E8B23A pages with a cream #F4E9CF inner panel and olive #5E6B2E halftone dot corners, burnt orange #C8541E accents, Alfa Slab One slab-serif headlines in dark brown ink #2B2116, Work Sans 400/700/800 body, Courier Prime 700 uppercase 'LESSON 0n' tabs and 'Fig.' captions, 'SCIENCE READER · 0n/07' running header with double rule, olive numbered circles, burnt-orange big numerals, full-olive hook card and full-burnt-orange end card with cream type",
+ "transition": "slideleft",
+ "music": {
+  "mood": "hiphop",
+  "seed": 2944257
+ },
+ "css": "@font-face{font-family:'Slab';src:url(node_modules/@fontsource/alfa-slab-one/files/alfa-slab-one-latin-400-normal.woff2);} @font-face{font-family:'Work';src:url(node_modules/@fontsource/work-sans/files/work-sans-latin-400-normal.woff2);font-weight:400;} @font-face{font-family:'Work';src:url(node_modules/@fontsource/work-sans/files/work-sans-latin-700-normal.woff2);font-weight:700;} @font-face{font-family:'Work';src:url(node_modules/@fontsource/work-sans/files/work-sans-latin-800-normal.woff2);font-weight:800;} @font-face{font-family:'Courier P';src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2);font-weight:700;} .card{background:#E8B23A;color:#2B2116;font-family:'Work';} .card::before{content:'';position:absolute;z-index:1;inset:150px 50px 380px 40px;background:#F4E9CF;border:6px solid #2B2116;box-shadow:16px 16px 0 #2B2116;} .card::after{content:'';position:absolute;z-index:0;right:0;top:0;width:620px;height:620px;background-image:radial-gradient(#5E6B2E 34%,transparent 36%);background-size:28px 28px;opacity:.55;} .hdr{position:absolute;top:176px;left:80px;right:140px;font:700 34px 'Courier P';letter-spacing:3px;border-bottom:4px double #2B2116;padding-bottom:12px;z-index:2;} .safe{z-index:2;inset:260px 140px 440px 90px;} h1{font-family:'Slab';font-weight:400;font-size:118px;line-height:1.02;margin:0;letter-spacing:-1px;} .tab{align-self:flex-start;font:700 36px 'Courier P';letter-spacing:2px;background:#5E6B2E;color:#F4E9CF;padding:10px 20px;margin-bottom:44px;text-transform:uppercase;} p{margin:0;} .lbl{font:400 50px/1.3 'Work';margin-top:30px;max-width:800px;} .lbl b{font-weight:800;color:#C8541E;} .big{font-family:'Slab';font-size:250px;line-height:.95;color:#C8541E;margin:0;} .row{display:flex;gap:30px;align-items:center;border-top:4px solid #2B2116;padding:28px 0;} .row:last-child{border-bottom:4px solid #2B2116;} .num{flex:0 0 96px;height:96px;border-radius:50%;background:#5E6B2E;color:#F4E9CF;font:400 56px/96px 'Slab';text-align:center;} .row span{font:700 52px/1.2 'Work';} .term{font-family:'Slab';font-size:92px;color:#C8541E;line-height:1;} .def{font:400 48px/1.3 'Work';margin-top:12px;} .blk{border-left:14px solid #C8541E;padding:6px 0 6px 34px;margin:20px 0;} .hl{background:#E8B23A;padding:0 10px;} .fig{font:700 32px 'Courier P';margin-top:36px;color:#5E6B2E;} .card-1{background:#5E6B2E;} .card-1::before{background:#F4E9CF;} .card-1 h1{font-size:136px;} .card-1 h1 em{font-style:normal;color:#C8541E;} .card-7{background:#C8541E;} .card-7::before{background:#2B2116;border-color:#2B2116;box-shadow:16px 16px 0 #F4E9CF;} .card-7 .hdr{color:#F4E9CF;border-color:#F4E9CF;} .card-7 h1{color:#F4E9CF;font-size:116px;} .card-7 h1 em{font-style:normal;color:#E8B23A;} .card-7 .lbl{color:#F4E9CF;} .handle{font:800 60px 'Work';color:#E8B23A;margin-top:50px;} .hdr::before{content:attr(data-h);} .card-1 h1{font-size:112px;} h1{font-size:124px;} .lbl{font-size:56px;} .row span{font-size:60px;} .num{display:flex;align-items:center;justify-content:center;line-height:1;padding-top:6px;flex:0 0 104px;height:104px;font-size:60px;} .def{font-size:56px;} .term{font-size:104px;}",
+ "cards": [
+  {
+   "html": "<div class='hdr' data-h='SCIENCE READER · 01/07'></div><div class='safe'><p class='tab'>Spot the hype</p><h1>Most lab <em>breakthroughs</em> never become medicines.</h1></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='hdr' data-h='SCIENCE READER · 02/07'></div><div class='safe'><p class='tab'>Two words</p><div class='blk step'><p class='term'>In vitro</p><p class='def'>“In glass”: cells in a dish.</p></div><div class='blk step'><p class='term'>In vivo</p><p class='def'>Inside a living body.</p></div></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='hdr' data-h='SCIENCE READER · 03/07'></div><div class='safe'><p class='tab'>Why a dish is easy</p><h1 class='step'>A dish has no liver.</h1><p class='lbl step'>No gut. No kidneys. <b>No immune system.</b></p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='hdr' data-h='SCIENCE READER · 04/07'></div><div class='safe'><p class='tab'>Real numbers</p><p class='big step'>101</p><p class='lbl step'>“very promising” lab finds in top journals, 1979–83.</p><div class='row step' style='margin-top:44px'><span class='num'>5</span><span>licensed medicines by 2003.</span></div><div class='row step'><span class='num'>1</span><span>in wide use.</span></div></div>",
+   "hold": 0.4
+  },
+  {
+   "html": "<div class='hdr' data-h='SCIENCE READER · 05/07'></div><div class='safe'><p class='tab'>Even in human trials</p><p class='big step'>~14%</p><p class='lbl step'>of drugs tested in people <b>win FDA approval.</b></p></div>",
+   "hold": 0.4
+  },
+  {
+   "html": "<div class='hdr' data-h='SCIENCE READER · 06/07'></div><div class='safe'><p class='tab'>Next headline, ask:</p><div class='row step'><span class='num'>1</span><span>In a dish?</span></div><div class='row step'><span class='num'>2</span><span>In animals?</span></div><div class='row step'><span class='num'>3</span><span>In how many people?</span></div></div>",
+   "hold": 0.6
+  },
+  {
+   "html": "<div class='hdr' data-h='SCIENCE READER · 07/07'></div><div class='safe'><h1>Save this for the next <em>“miracle cure”</em> headline.</h1><p class='lbl'>Sources in the caption.</p><p class='handle'>Follow @peptidesnepal</p></div>",
+   "hold": 0.8
+  }
+ ]
+}
