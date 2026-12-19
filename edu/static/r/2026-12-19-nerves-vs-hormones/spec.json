@@ -1,0 +1,36 @@
+{
+ "topic": "Quick comparison / peptides your body makes: nerves vs hormones, the body's two messaging systems. Nervous: chemical/electrical, neurotransmitters diffuse across the synaptic cleft, target responds within milliseconds, ceases quickly; endocrine: hormones into extracellular fluid, carried mainly in blood, bind receptors on target cells, adrenal fight-or-flight hormones act within seconds, some reproductive hormones take up to 48 h; fast nervous action stimulates adrenal glands; Table 17.1 nervous always short distance and always fast, endocrine long or short and fast or slow (OpenStax A&P 2e 17.1). Twist: oxytocin (paraventricular) and ADH (supraoptic) made by hypothalamic neurons, transported down axons of the hypothalamic-hypophyseal tract, stored in posterior pituitary axon terminals and released into blood; posterior pituitary is neural tissue (OpenStax A&P 17.3). Angle: send to a nursing/medical/pharmacy classmate.",
+ "style": "Sticky-note board: kraft/cork #B8895A with two-tone dot texture, slightly rotated sticky notes (yellow #FFE867, pink #FFB8CB, mint #B5EFCF, sky #BFE2FF, cream #FFF8E8) with hard brown offset shadow and red #E23B2E push-pins with ink border, Permanent Marker headlines, Nunito 400/800/900 body, black tape-label header 'PEPTIDES NEPAL 0n/07', red marker big numbers, dashed ink row rules on the cheat-sheet note",
+ "music": {
+  "mood": "rock",
+  "seed": 827725882
+ },
+ "transition": "slideleft",
+ "css": "\n@font-face{font-family:'PM';src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2);}\n@font-face{font-family:'Nun';font-weight:400;src:url(node_modules/@fontsource/nunito/files/nunito-latin-400-normal.woff2);}\n@font-face{font-family:'Nun';font-weight:800;src:url(node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2);}\n@font-face{font-family:'Nun';font-weight:900;src:url(node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2);}\n.card{background-color:#B8895A;background-image:radial-gradient(#9E7246 2.5px,transparent 3px),radial-gradient(#CDA47A 2px,transparent 2.5px);background-size:46px 46px,31px 31px;background-position:0 0,15px 20px;color:#1E1A16;font-family:'Nun';}\n.safe{justify-content:center;}\n.hdr{font:900 38px 'Nun';letter-spacing:3px;color:#FFF6E3;background:#1E1A16;padding:10px 20px;align-self:flex-start;margin-bottom:46px;transform:rotate(-1.5deg);}\n.note{position:relative;padding:70px 56px 64px;box-shadow:10px 14px 0 rgba(30,26,22,.35);margin:0 0 40px;}\n.note:before{content:'';position:absolute;top:-20px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:#E23B2E;border:5px solid #1E1A16;}\n.y{background:#FFE867;} .p{background:#FFB8CB;} .m{background:#B5EFCF;} .s{background:#BFE2FF;} .w{background:#FFF8E8;}\n.r1{transform:rotate(-2deg);} .r2{transform:rotate(1.8deg);} .r3{transform:rotate(-1deg);}\nh1{font-family:'PM';font-weight:400;font-size:124px;line-height:1.02;margin:0;}\nh2{font-family:'PM';font-weight:400;font-size:120px;line-height:1;margin:0 0 30px;white-space:nowrap;}\np{font:800 60px/1.22 'Nun';margin:0;}\np.sm{font:400 54px/1.3 'Nun';margin-top:22px;}\n.big{white-space:nowrap;font:900 120px/1 'Nun';letter-spacing:-3px;margin:30px 0 22px;color:#C2261B;}\nmark{background:#1E1A16;color:#FFE867;padding:0 10px;}\n.hl{background:#FFE867;padding:0 8px;}\n.row{display:flex;flex-direction:column;gap:8px;border-top:5px dashed #1E1A16;padding:24px 0;}\n.row:first-of-type{border-top:none;}\n.row b{font-family:'PM';font-weight:400;font-size:84px;}\n.row span{font:800 58px/1.2 'Nun';}\n.duo{display:flex;gap:30px;}\n.duo .note{flex:1;padding:58px 34px 40px;}\n.duo h2{font-size:84px;}\n.duo p{font-size:46px;}\n",
+ "cards": [
+  {
+   "html": "<div class='safe'><div class='hdr'>PEPTIDES NEPAL \u00b7 01/06</div><div class='note y r1'><h1>Your body runs two message systems.</h1></div><div class='note p r2'><p style='font-size:64px'>One takes <span class='hl'>milliseconds</span>. One can take <span class='hl'>days</span>.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>PEPTIDES NEPAL \u00b7 02/06</div><div class='note s r2'><h2>1. Nerves</h2><p class='step'>A chemical jumps a tiny gap between cells.</p><div class='big step'>0.001 s</div><p class='step'>Response in milliseconds.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>PEPTIDES NEPAL \u00b7 03/06</div><div class='note m r1'><h2>2. Hormones</h2><p class='step'>A gland releases a hormone into your blood.</p><div class='big step'>secs \u2192 2 days</div><p class='step'>Seconds to 48 hours, by hormone.</p></div></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>PEPTIDES NEPAL \u00b7 04/06</div><div class='note p r2'><h2>The twist</h2><p class='step'>Some nerve cells make hormones.</p><p class='sm step'>Brain cells make <b>ADH</b> and <b>oxytocin</b>, two peptides, and release them into blood.</p></div></div>",
+   "hold": 0.4
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>PEPTIDES NEPAL \u00b7 05/06</div><div class='note w r1'><h2>Cheat sheet</h2><div class='row step'><b>Nerves</b><span>Short distance. Always fast.</span></div><div class='row step'><b>Hormones</b><span>Long or short. Fast or slow.</span></div></div></div>",
+   "hold": 0.4
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>PEPTIDES NEPAL \u00b7 06/06</div><div class='note y r2'><h1 style='font-size:112px'>Save this for your physiology exam.</h1></div><div class='note m r1'><p style='font-size:60px'><mark>Follow @peptidesnepal</mark></p></div></div>",
+   "hold": 1.0
+  }
+ ]
+}
