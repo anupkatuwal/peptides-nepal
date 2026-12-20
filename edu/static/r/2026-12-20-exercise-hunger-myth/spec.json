@@ -1,0 +1,36 @@
+{
+ "topic": "Myth vs fact / peptides your body makes: 'exercise always makes you hungrier' checked against gut-hormone research. Ghrelin is the hunger hormone made mainly by the stomach (Cleveland Clinic). Broom et al., Am J Physiol Regul Integr Comp Physiol 2007: 9 healthy young men ran 60 min at 72% VO2max; acylated ghrelin lower over 3 h and 9 h, hunger lower over the first 3 h vs rest. Schubert et al., Sports Med 2014 meta-analysis (20 studies, 28 trials, 241 people): acute exercise lowered acylated ghrelin (median -16.5%) and raised PYY (median +8.9%) and PP; GLP-1 rise not significant; acute studies only. PYY3-36 is released from the gut after a meal in proportion to calories (Batterham et al., Nature 2002). Schubert et al., Appetite 2013 meta-analysis (29 studies, 51 trials): trivial effect of acute exercise on absolute energy intake, large relative energy deficit; short term only. Angle: send to a gym partner who says cardio just makes you eat more.",
+ "style": "Terminal: near-black #0A0C0A screen, lime #B8FF3C JetBrains Mono 800 headlines, IBM Plex Mono 400/700 body in off-white #E8F0E0, '$ peptides-nepal --card 0n/06' prompt header, blinking-style lime block cursor after headlines, amber #FFB000 '>> MYTH' and lime '>> FACT' log tags, lime bordered output boxes with mono key/value rows, lime highlight spans with black text, full-lime hook and end cards with black type",
+ "music": {
+  "mood": "hiphop",
+  "seed": 2305613567
+ },
+ "transition": "slideleft",
+ "css": "@font-face{font-family:'JB';font-weight:800;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2);}\n@font-face{font-family:'JB';font-weight:700;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2);}\n@font-face{font-family:'PX';font-weight:400;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2);}\n@font-face{font-family:'PX';font-weight:700;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-700-normal.woff2);}\n.card{background:#0A0C0A;color:#E8F0E0;font-family:'PX';}\n.card-1,.card-6{background:#B8FF3C;color:#0A0C0A;}\n.safe{justify-content:center;}\n.hdr{font:700 36px 'PX';color:#B8FF3C;margin-bottom:54px;letter-spacing:1px;}\n.card-1 .hdr,.card-6 .hdr{color:#0A0C0A;}\nh1{font:800 118px/1.04 'JB';letter-spacing:-4px;margin:0;color:#B8FF3C;}\n.card-1 h1,.card-6 h1{color:#0A0C0A;}\nh2{font:800 112px/1.05 'JB';letter-spacing:-3px;margin:0 0 34px;color:#B8FF3C;}\n.cur{display:inline-block;width:0.5em;height:0.82em;background:#B8FF3C;vertical-align:-0.06em;margin-left:14px;}\n.card-1 .cur,.card-6 .cur{background:#0A0C0A;}\np{font:700 62px/1.26 'PX';margin:0 0 30px;}\np.sm{font:400 54px/1.32 'PX';color:#C9D4C0;}\n.card-1 p,.card-6 p{color:#0A0C0A;}\n.tag{display:inline-block;font:700 44px 'JB';padding:8px 20px;margin:0 0 22px;align-self:flex-start;}\n.myth{background:#FFB000;color:#0A0C0A;}\n.fact{background:#B8FF3C;color:#0A0C0A;}\n.box{border:5px solid #B8FF3C;padding:40px 40px 14px;margin:0 0 34px;}\n.kv{display:flex;flex-direction:column;border-top:3px dashed #4A5A3A;padding:22px 0;}\n.kv:first-child{border-top:none;padding-top:0;}\n.kv b{font:800 120px/1 'JB';color:#B8FF3C;letter-spacing:-3px;}\n.kv b.amb{color:#FFB000;}\n.kv span{font:700 56px/1.25 'PX';margin-top:10px;}\nmark{background:#B8FF3C;color:#0A0C0A;padding:0 10px;}\n.card-1 mark,.card-6 mark{background:#0A0C0A;color:#B8FF3C;}\n.handle{font:800 64px 'JB';margin-top:30px;}",
+ "cards": [
+  {
+   "html": "<div class='safe'><div class='hdr'>$ peptides-nepal --card 01/06</div><h1 style='font-size:128px'>A hard workout turns your hunger DOWN.<span class='cur'></span></h1><p style='margin-top:56px;font-size:60px'>Myth vs fact.</p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>$ peptides-nepal --card 02/06</div><span class='tag myth step'>&gt;&gt; MYTH</span><p class='step'>\"Cardio just makes you starving.\"</p><span class='tag fact step' style='margin-top:40px'>&gt;&gt; FACT</span><p class='step'>After hard exercise, hunger often <mark>drops</mark>.</p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>$ peptides-nepal --card 03/06</div><h2>Ghrelin<span class='cur'></span></h2><p class='step'>Your stomach's hunger hormone.</p><p class='step'>After a 60-min run, it stayed lower. Hunger fell for <mark>3 hours</mark>.</p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>$ peptides-nepal --card 04/06</div><h2 style='white-space:nowrap'>20 studies<span class='cur'></span></h2><div class='box'><div class='kv step'><b class='amb'>-16%</b><span>ghrelin, the \"eat now\" signal</span></div><div class='kv step'><b>+9%</b><span>PYY, a gut \"I'm full\" peptide</span></div></div><p class='sm step'>Typical change after one workout.</p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>$ peptides-nepal --card 05/06</div><h2>Eat it all back?<span class='cur'></span></h2><p class='step'>29 studies: people did not eat more after exercise.</p><p class='sm step'>Short term only.</p></div>",
+   "hold": 0.2
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>$ peptides-nepal --card 06/06</div><h1 style='font-size:112px'>Save this for your next gym debate.<span class='cur'></span></h1><p class='handle'>Follow @peptidesnepal</p></div>",
+   "hold": 0.8
+  }
+ ]
+}
