@@ -1,0 +1,35 @@
+{
+ "topic": "Discovery story / peptides your body makes: the incretin effect. 1964, McIntyre and colleagues: glucose given into the gut gave a much greater insulin response than IV glucose; later studies matched blood glucose (isoglycaemia) (Holst, Gasbjerg & Rosenkilde, Endocrinology 2021, PMC8168943). GIP (K cells, upper gut) and GLP-1 (L cells, lower gut) cause the incretin effect, a two- to three-fold higher insulin response to oral vs IV glucose; in type 2 diabetes the incretin effect is diminished or no longer present (Nauck & Meier, Diabetes Obes Metab 2018, PMID 29364588). No drug names. Angle: send to a medical/nursing/pharmacy classmate.",
+ "style": "Lab notebook: off-white #FBFAF3 grid paper (60 px light-blue #CFE0EE grid) with a red #E0544B margin rule, Kalam 700 handwritten headlines in ink #1C2433, Atkinson Hyperlegible 400/700 body, IBM Plex Mono red 'PEPTIDES NEPAL · LAB NOTES 0n/07' header, yellow #FFF15A and green #B6F07A highlighter spans, rotated yellow masking-tape label, white boxes with 5 px ink border and hard offset shadow, big red handwritten numerals, dashed ink row rules",
+ "transition": "slideleft",
+ "music": {
+  "mood": "rock",
+  "seed": 98671709
+ },
+ "css": "\n@font-face{font-family:'Hand';src:url(node_modules/@fontsource/kalam/files/kalam-latin-700-normal.woff2);font-weight:700}\n@font-face{font-family:'Body';src:url(node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2);font-weight:400}\n@font-face{font-family:'Body';src:url(node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:700}\n@font-face{font-family:'Mono';src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-700-normal.woff2);font-weight:700}\n.card{background-color:#FBFAF3;background-image:linear-gradient(#CFE0EE 2px,transparent 2px),linear-gradient(90deg,#CFE0EE 2px,transparent 2px);background-size:60px 60px;color:#1C2433;font-family:'Body'}\n.card:before{content:'';position:absolute;left:58px;top:0;bottom:0;width:5px;background:#E0544B}\n.hdr{font:700 42px 'Mono';color:#E0544B;letter-spacing:1px;margin-bottom:34px}\nh1{font:700 150px/1.12 'Hand';margin:0 0 20px;letter-spacing:-1px}\nh2{font:700 124px/1.05 'Hand';margin:0 0 34px}\np{font:400 66px/1.3 'Body';margin:0 0 34px}\np b{font-weight:700}\n.hl{background:#FFF15A;padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}\n.hg{background:#B6F07A;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}\n.tape{display:inline-block;align-self:flex-start;background:#FFE38A;border:4px solid #1C2433;font:700 48px 'Mono';padding:10px 22px;transform:rotate(-2deg);margin-bottom:40px}\n.box{border:6px solid #1C2433;background:#FFFFFF;padding:34px 40px;margin:14px 0 36px;box-shadow:10px 10px 0 #1C2433}\n.box .k{font:700 44px 'Mono';color:#E0544B;margin-bottom:8px}\n.box .v{font:700 100px/1.1 'Hand'}\n.big{font:700 330px/0.95 'Hand';color:#E0544B;margin:0 0 10px}\n.row{display:flex;flex-direction:column;gap:6px;border-top:5px dashed #1C2433;padding:30px 0}\n.row .n{font:700 120px/1 'Hand';color:#E0544B;min-width:300px}\n.row .t{font:400 64px/1.25 'Body';padding-top:16px}\n.row .t b{font-weight:700}\n.handle{font:700 90px 'Hand';margin-top:40px}\n",
+ "cards": [
+  {
+   "html": "<div class='safe'><div class='hdr'>NOTES · 01/07</div><span class='tape'>DISCOVERY · 1964</span><h1>Swallowed sugar makes <span class='hl'>more insulin</span> than injected sugar.</h1></div>",
+   "hold": 0.6
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>NOTES · 02/07</div><h2>1964 test</h2><p>Glucose given two ways:</p><div class='box step'><div class='k'>WAY 1</div><div class='v'>By mouth</div></div><div class='box step'><div class='k'>WAY 2</div><div class='v'>Into a vein</div></div></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>NOTES · 03/07</div><h2>Result</h2><p>Same blood sugar. By mouth gave</p><div class='big step'>2–3×</div><p class='step'><span class='hl'>more insulin.</span></p></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>NOTES · 04/07</div><h2>Why?</h2><p class='step'>Your gut sends a <b>hormone signal</b> to the pancreas.</p><p class='step'>Name: <span class='hg'>incretins</span>.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>NOTES · 05/07</div><h2>Two gut peptides</h2><div class='row step'><div class='n'>GIP</div><div class='t'><b>K cells</b>, upper gut</div></div><div class='row step'><div class='n'>GLP-1</div><div class='t'><b>L cells</b>, lower gut</div></div><p class='step'>Both say: <span class='hl'>release insulin</span>.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>NOTES · 06/07</div><h2>In type 2 diabetes</h2><p class='step' style=\"font-size:96px;line-height:1.2\">this gut boost is <span class='hl'>weak or gone</span>.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hdr'>NOTES · 07/07</div><h1>Save this for your physiology exam.</h1><div class='handle'>Follow <span class='hl'>@peptidesnepal</span></div></div>",
+   "hold": 1.0
+  }
+ ]
+}
