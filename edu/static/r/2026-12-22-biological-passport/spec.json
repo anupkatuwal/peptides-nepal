@@ -1,0 +1,35 @@
+{
+ "topic": "Anti-doping basics: the Athlete Biological Passport (ABP), how athletes can be sanctioned without a positive test. WADA: ABP monitors selected biological variables over time that indirectly reveal the effects of doping; Operating Guidelines took effect 1 Dec 2009 (haematological module), steroidal module added 2014 (urine); can be used to pursue violations under Code Article 2.2; APMU reviews passports without knowing the athlete's identity (WADA ABP page and WADA news 'important tool for protecting clean sport'). USADA 'A Closer Look: ABP': a video of an athlete's biochemistry rather than a snapshot; markers include haemoglobin, haematocrit, RBC count, reticulocytes; also used for targeted testing. Drag\u010devi\u0107, Pand\u017ei\u0107 Jak\u0161i\u0107 & Jak\u0161i\u0107, Arh Hig Rada Toksikol 2024;75(1):24-31: three-member expert panel; adaptive Bayesian model individualises reference ranges and accounts for confounders incl. altitude; detects doping even when the exact substance cannot be identified. No drug names. Angle: send to a tested athlete / national-team training partner.",
+ "style": "Swiss minimal: pure white #FFFFFF with strict left-aligned grid, Inter Tight 900 huge tight-tracked headlines in #111, Inter Tight 400/700 body, 12 px black top rule header 'PEPTIDES NEPAL' left and yellow #FFD400 '0n/07' page tag right, 5 px black rules on two-column key/value rows, single yellow #FFD400 accent highlights, full-yellow hook card and black end card with yellow headline",
+ "music": {
+  "mood": "hiphop",
+  "seed": 28441
+ },
+ "transition": "slideleft",
+ "css": "\n@font-face{font-family:'IT';font-weight:400;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2)}\n@font-face{font-family:'IT';font-weight:700;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}\n@font-face{font-family:'IT';font-weight:900;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-900-normal.woff2)}\n.card{background:#FFFFFF;color:#111;font-family:'IT';}\n.safe{display:flex;flex-direction:column;}\n.hd{display:flex;justify-content:space-between;font:700 34px 'IT';letter-spacing:2px;text-transform:uppercase;border-top:12px solid #111;padding-top:22px;margin-bottom:70px;}\n.hd .n{background:#FFD400;padding:2px 14px;}\nh1{font:900 132px/0.95 'IT';letter-spacing:-5px;margin:0 0 50px;}\nh2{font:900 112px/0.98 'IT';letter-spacing:-4px;margin:0 0 46px;}\np{font:400 50px/1.28 'IT';margin:0 0 34px;max-width:840px;}\np b{font-weight:700;}\n.hl{background:#FFD400;padding:0 10px;}\n.row{display:grid;grid-template-columns:230px 1fr;border-top:5px solid #111;padding:28px 0;align-items:baseline;}\n.row .k{font:900 58px 'IT';letter-spacing:-1px;}\n.row .v{font:400 48px/1.25 'IT';}\n.card-1{background:#FFD400;} .card-1 .hd{border-color:#111;} .card-1 .hd .n{background:#111;color:#FFD400;}\n.card-1 h1{font-size:150px;margin-top:40px;}\n.card-1 .sub{font:700 52px/1.25 'IT';border-top:5px solid #111;padding-top:26px;}\n.card-7{background:#111;color:#fff;} .card-7 .hd{border-color:#FFD400;} .card-7 .hd .n{color:#111;}\n.card-7 h1{color:#FFD400;} .card-7 .handle{font:900 64px 'IT';margin-top:30px;}\n\n.safe{justify-content:center;}\n.hl{-webkit-box-decoration-break:clone;box-decoration-break:clone;}\np{font-size:58px;max-width:860px;} .row .v{font-size:54px;} .row .k{font-size:64px;} .row{grid-template-columns:250px 1fr;}\n.hd{margin-bottom:60px;}\n.card-1 h1{margin-top:0;} .card-1 .sub{font-size:58px;}\n.card-7 p{color:#fff;}\n",
+ "cards": [
+  {
+   "html": "<div class='safe'><div class='hd'><span>Peptides Nepal</span><span class='n'>01/07</span></div><h1>You can be banned without one positive test.</h1><p class='sub'>Anti-doping basics</p></div>",
+   "hold": 0.3
+  },
+  {
+   "html": "<div class='safe'><div class='hd'><span>Peptides Nepal</span><span class='n'>02/07</span></div><h2>The Athlete Biological Passport.</h2><div class='row step'><span class='k'>2009</span><span class='v'>Blood module begins</span></div><div class='row step'><span class='k'>2014</span><span class='v'>Urine steroid module added</span></div></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hd'><span>Peptides Nepal</span><span class='n'>03/07</span></div><div class='step'><h2>A normal test is a snapshot.</h2><p>It hunts for one banned substance.</p></div><div class='step'><h2><span class='hl'>The passport is a video.</span></h2><p>It tracks your markers over time.</p></div></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hd'><span>Peptides Nepal</span><span class='n'>04/07</span></div><h2>What it tracks</h2><div class='row step'><span class='k'>Blood</span><span class='v'>Haemoglobin and young red blood cells</span></div><div class='row step'><span class='k'>Urine</span><span class='v'>Steroid profile markers</span></div></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hd'><span>Peptides Nepal</span><span class='n'>05/07</span></div><h2>A strange change gets flagged.</h2><p class='step'>Experts review it anonymously.</p><p class='step'>Natural factors like <b>altitude</b> count too.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hd'><span>Peptides Nepal</span><span class='n'>06/07</span></div><h2>Doping can be proven without finding the drug.</h2><p class='step'>WADA Code <span class='hl'><b>Article 2.2</b></span>: the passport can support a violation case.</p></div>"
+  },
+  {
+   "html": "<div class='safe'><div class='hd'><span>Peptides Nepal</span><span class='n'>07/07</span></div><h1>Save this for your next tested event.</h1><p class='handle'>Follow @peptidesnepal</p></div>",
+   "hold": 1.0
+  }
+ ]
+}
