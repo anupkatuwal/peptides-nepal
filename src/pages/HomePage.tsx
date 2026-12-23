@@ -64,7 +64,7 @@ export const HomePage: React.FC = () => {
     <div className="pb-8">
       {/* Hero: a real peptide, spelled out */}
       <section className="border-b border-[#CBD5CF]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-14 sm:pb-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-14 sm:pb-20">
           <h1 className="text-[40px] leading-[1.02] sm:text-6xl lg:text-[78px] font-black text-[#0E2A23] max-w-[14ch]">
             A peptide is a sentence written in 20 letters.
           </h1>
@@ -239,7 +239,7 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0E2A23] leading-tight">Lab-tested supply</h2>
-                <p className="mt-2 text-[#3F574D] max-w-[56ch]">Every batch has a purity test you can look up. Prices in Indian rupees, delivered in 10–14 days.</p>
+                <p className="mt-2 text-[#3F574D] max-w-[56ch]">Every batch has a purity test you can look up. Prices in Nepali rupees, delivered across Nepal in 10–14 days.</p>
               </div>
               <button onClick={() => navigateTo('shop')} className="px-5 py-3 rounded-lg border-2 border-[#0E2A23] text-[#0E2A23] font-semibold hover:bg-white">
                 See all {products.length} products

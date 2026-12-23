@@ -51,7 +51,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           }}
         />
         {product.activeOffer && (
-          <span className="absolute top-3 left-3 px-2 py-1 rounded-md bg-[#C2362B] text-white text-xs font-semibold">
+          <span className="absolute top-3 left-3 px-2 py-1 rounded-md bg-white/95 text-[#0E2A23] border border-[#CBD5CF] text-xs font-semibold">
             {product.activeOffer}
           </span>
         )}

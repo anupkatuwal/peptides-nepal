@@ -18,7 +18,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   totalResults,
   onClear,
   className = '',
-  suggestions = ['BPC-157', 'HGH', 'Retatrutide', 'GHRP-6', 'GHRP-2', 'Ipamorelin', 'Semaglutide', 'CJC-1295']
+  suggestions = []
 }) => {
   const handleClear = () => {
     onChange('');
@@ -38,7 +38,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full pl-10 pr-24 py-2.5 bg-[#F2F5F3] text-sm text-[#0A1F19] placeholder:text-[#6F877C] rounded-xl border border-[#CBD5CF] focus:outline-none focus:ring-2 focus:ring-[#0E2A23]/20 focus:border-[#0E2A23] transition-all"
+          className="w-full pl-10 pr-24 py-2.5 bg-white text-sm text-[#0A1F19] placeholder:text-[#6F877C] rounded-lg border border-[#CBD5CF] focus:outline-none focus:ring-2 focus:ring-[#0E2A23]/20 focus:border-[#0E2A23] transition-all"
           aria-label="Search peptides by name"
         />
 

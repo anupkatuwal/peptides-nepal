@@ -77,7 +77,7 @@ export const ProductDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
       
       {/* Back button & Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-semibold text-[#4B635A]">
@@ -86,18 +86,10 @@ export const ProductDetailPage: React.FC = () => {
           className="hover:text-[#0E2A23] flex items-center gap-1 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Catalog</span>
+          <span>Shop</span>
         </button>
         <span>/</span>
         <span className="text-[#0E2A23]">{product.categoryLabel}</span>
-        {product.brand && (
-          <>
-            <span>/</span>
-            <span className="text-[#0E2A23] font-medium">{product.brand}</span>
-          </>
-        )}
-        <span>/</span>
-        <span className="text-[#0E2A23] font-bold">{product.name}</span>
       </div>
 
       {/* Main Product Info Section */}
@@ -107,7 +99,7 @@ export const ProductDetailPage: React.FC = () => {
         <div className="lg:col-span-6 space-y-4">
           
           {/* Main Visual Viewport */}
-          <div className="aspect-4/3 bg-white rounded-3xl border border-[#CBD5CF] overflow-hidden relative shadow-sm group">
+          <div className="aspect-4/3 bg-white rounded-xl border border-[#CBD5CF] overflow-hidden relative group">
             <img
               src={activePhoto.url}
               alt={`${product.name} - ${activePhoto.title}`}
@@ -120,21 +112,10 @@ export const ProductDetailPage: React.FC = () => {
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>{product.purityPercent}% HPLC Verified</span>
               </span>
-              {product.brand && (
-                <span className="inline-block px-3 py-1 rounded-full bg-[#0E2A23] text-white text-xs font-bold shadow-md">
-                  Brand: {product.brand}
-                </span>
-              )}
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-[#0E2A23] text-[11px] font-mono font-bold shadow-xs">
-                Lot: {product.batchNumber}
-              </span>
             </div>
 
             {/* Angle Indicator Top-Right */}
             <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#0E2A23] text-[11px] font-bold shadow-xs border border-[#CBD5CF]">
-                {activePhoto.badge}
-              </span>
               <button
                 type="button"
                 onClick={() => setIsLightboxOpen(true)}
@@ -343,20 +324,9 @@ export const ProductDetailPage: React.FC = () => {
                   </span>
                 )}
               </div>
-              <span className="text-xs text-gray-500 font-medium block mt-1">
-                Fixed in Indian rupees: <strong>₹ {priceInr.toLocaleString()} INR</strong> (Nepal official peg 1:1.60)
+              <span className="text-xs text-[#4B635A] block mt-1">
+                ₹{priceInr.toLocaleString()} INR · delivered in 10–14 days. Prices can change; we confirm before you pay.
               </span>
-              <span className="text-[10px] text-gray-500 block mt-1">
-                Prices shown are approximate. Please confirm the current price and any running offers before making payment.
-              </span>
-            </div>
-
-            <div className="text-right">
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                Delhi Partner Sourced
-              </span>
-              <p className="text-[11px] font-semibold text-[#C2362B] mt-1">Nepal Delivery: 10–14 Days</p>
             </div>
           </div>
 
@@ -434,9 +404,9 @@ export const ProductDetailPage: React.FC = () => {
 
             <button
               onClick={handleBuyNow}
-              className="w-full py-3.5 rounded-xl bg-[#E3A81B] hover:bg-[#E3A81B] text-[#0A1F19] font-black text-sm shadow-sm transition-colors text-center"
+              className="w-full py-3.5 rounded-xl border-2 border-[#0E2A23] text-[#0E2A23] hover:bg-white font-bold text-sm transition-colors text-center"
             >
-              Express Checkout (रू {(priceNpr * quantity).toLocaleString()}) →
+              Buy now
             </button>
           </div>
 

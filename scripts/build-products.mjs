@@ -17,7 +17,7 @@ import { createServer } from "vite";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, process.argv[2] || "dist");
-const SITE = "https://peptides.anup-katuwal.com.np";
+const SITE = "https://peptidesnepal.com";
 const NPR_PER_INR = 1.6;
 
 if (!existsSync(join(out, "index.html"))) {

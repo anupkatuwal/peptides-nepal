@@ -29,7 +29,7 @@ export const FestiveOfferBanner: React.FC = () => {
 
   return (
     <div className="bg-[#7A1F1F] text-[#FFF4E0] border-b border-[#5E1717]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-3 text-xs sm:text-sm">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-3 text-xs sm:text-sm">
         <span aria-hidden="true" className="shrink-0">🪔</span>
         <p className="flex-1 leading-snug">
           <strong>Dashain &amp; Tihar offer:</strong> {FESTIVE_OFFER.percent}% off {FESTIVE_OFFER.categoryLabel} products with code{' '}

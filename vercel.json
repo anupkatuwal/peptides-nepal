@@ -4,42 +4,138 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/guides", "destination": "/guides/index.html" },
-    { "source": "/guides/", "destination": "/guides/index.html" },
-    { "source": "/guides/:slug", "destination": "/guides/:slug/index.html" },
-    { "source": "/guides/:slug/", "destination": "/guides/:slug/index.html" },
-    { "source": "/posts", "destination": "/posts/index.html" },
-    { "source": "/posts/", "destination": "/posts/index.html" },
-    { "source": "/posts/:slug", "destination": "/posts/:slug/index.html" },
-    { "source": "/posts/:slug/", "destination": "/posts/:slug/index.html" },
-    { "source": "/myth-or-fact", "destination": "/myth-or-fact/index.html" },
-    { "source": "/myth-or-fact/", "destination": "/myth-or-fact/index.html" },
-    { "source": "/products/:slug", "destination": "/products/:slug/index.html" },
-    { "source": "/products/:slug/", "destination": "/products/:slug/index.html" },
-    { "source": "/steroids", "destination": "/steroids/index.html" },
-    { "source": "/steroids/", "destination": "/steroids/index.html" },
-    { "source": "/steroids/:slug", "destination": "/steroids/:slug/index.html" },
-    { "source": "/steroids/:slug/", "destination": "/steroids/:slug/index.html" },
-    { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/about/", "destination": "/about/index.html" },
-    { "source": "/privacy", "destination": "/privacy/index.html" },
-    { "source": "/privacy/", "destination": "/privacy/index.html" },
-    { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/terms/", "destination": "/terms/index.html" },
-    { "source": "/auth/tiktok/callback", "destination": "/auth/tiktok/callback/index.html" },
-    { "source": "/auth/tiktok/callback/", "destination": "/auth/tiktok/callback/index.html" },
+    {
+      "source": "/guides",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/guides/",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/guides/:slug/index.html"
+    },
+    {
+      "source": "/guides/:slug/",
+      "destination": "/guides/:slug/index.html"
+    },
+    {
+      "source": "/posts",
+      "destination": "/posts/index.html"
+    },
+    {
+      "source": "/posts/",
+      "destination": "/posts/index.html"
+    },
+    {
+      "source": "/posts/:slug",
+      "destination": "/posts/:slug/index.html"
+    },
+    {
+      "source": "/posts/:slug/",
+      "destination": "/posts/:slug/index.html"
+    },
+    {
+      "source": "/myth-or-fact",
+      "destination": "/myth-or-fact/index.html"
+    },
+    {
+      "source": "/myth-or-fact/",
+      "destination": "/myth-or-fact/index.html"
+    },
+    {
+      "source": "/products/:slug",
+      "destination": "/products/:slug/index.html"
+    },
+    {
+      "source": "/products/:slug/",
+      "destination": "/products/:slug/index.html"
+    },
+    {
+      "source": "/steroids",
+      "destination": "/steroids/index.html"
+    },
+    {
+      "source": "/steroids/",
+      "destination": "/steroids/index.html"
+    },
+    {
+      "source": "/steroids/:slug",
+      "destination": "/steroids/:slug/index.html"
+    },
+    {
+      "source": "/steroids/:slug/",
+      "destination": "/steroids/:slug/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/auth/tiktok/callback",
+      "destination": "/auth/tiktok/callback/index.html"
+    },
+    {
+      "source": "/auth/tiktok/callback/",
+      "destination": "/auth/tiktok/callback/index.html"
+    },
     {
       "source": "/((?!assets/|fonts/|qr/|data/|guides/|posts/|products/|myth-or-fact/|steroids/|about/|privacy/|terms/|auth/|favicon\\.svg|og-image\\.png|googlebe5c6877a9634ad2\\.html|ac2bc0a7d86395eca9eff18b691bd343\\.txt|tiktokwzNKFVmpXKYaVea8PxUsOmoVIXUcaa0G\\.txt|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
       "destination": "/index.html"
     }
   ],
   "redirects": [
-    { "source": "/products/denik-somatropin-hgh-100iu-kit", "destination": "/products/denik-pharma-ototropin-100iu/", "permanent": true },
-    { "source": "/products/denik-somatropin-hgh-100iu-kit/", "destination": "/products/denik-pharma-ototropin-100iu/", "permanent": true },
-    { "source": "/products/denik-bpc-157-lyophilized-vial", "destination": "/products/denik-bpc/", "permanent": true },
-    { "source": "/products/denik-bpc-157-lyophilized-vial/", "destination": "/products/denik-bpc/", "permanent": true },
-    { "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais", "destination": "/", "permanent": true },
-    { "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais/", "destination": "/", "permanent": true },
+    {
+      "source": "/products/denik-somatropin-hgh-100iu-kit",
+      "destination": "/products/denik-pharma-ototropin-100iu/",
+      "permanent": true
+    },
+    {
+      "source": "/products/denik-somatropin-hgh-100iu-kit/",
+      "destination": "/products/denik-pharma-ototropin-100iu/",
+      "permanent": true
+    },
+    {
+      "source": "/products/denik-bpc-157-lyophilized-vial",
+      "destination": "/products/denik-bpc/",
+      "permanent": true
+    },
+    {
+      "source": "/products/denik-bpc-157-lyophilized-vial/",
+      "destination": "/products/denik-bpc/",
+      "permanent": true
+    },
+    {
+      "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais/",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/:path*",
       "has": [
@@ -48,7 +144,40 @@
           "value": "peptides-nepal.vercel.app"
         }
       ],
-      "destination": "https://peptides.anup-katuwal.com.np/:path*",
+      "destination": "https://peptidesnepal.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "peptidesnepal.vercel.app"
+        }
+      ],
+      "destination": "https://peptidesnepal.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "peptides.anup-katuwal.com.np"
+        }
+      ],
+      "destination": "https://peptidesnepal.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.peptidesnepal.com"
+        }
+      ],
+      "destination": "https://peptidesnepal.com/:path*",
       "permanent": true
     }
   ],
@@ -85,9 +214,18 @@
     {
       "source": "/auth/(.*)",
       "headers": [
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     },
     {
@@ -102,8 +240,14 @@
     {
       "source": "/data/(.*)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
       ]
     },
     {

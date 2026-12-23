@@ -20,7 +20,7 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, process.argv[2] || "dist");
-const SITE = "https://peptides.anup-katuwal.com.np";
+const SITE = "https://peptidesnepal.com";
 const IG = "https://www.instagram.com/peptidesnepal/";
 const ORG_ID = `${SITE}/#org`;
 
