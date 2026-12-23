@@ -5,6 +5,10 @@
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "learnpeptide.vercel.app" }], "destination": "https://suppepnep.store/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "peptidesnepal-learn.vercel.app" }], "destination": "https://suppepnep.store/:path*", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

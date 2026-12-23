@@ -10,7 +10,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const OUT = path.join(HERE, 'dist');
 // The site's public address. Canonical links, the sitemap and share previews all use it.
-const SITE = (process.env.EDU_SITE_URL || 'https://learnpeptide.vercel.app').replace(/\/$/, '');
+const SITE = (process.env.EDU_SITE_URL || 'https://suppepnep.store').replace(/\/$/, '');
 const IG = 'https://www.instagram.com/peptidesnepal/';
 const EMAIL = 'contact@anup-katuwal.com.np';
 const WHATSAPP = '9779745947888'; // +977 974-5947888, digits only for wa.me links
@@ -260,7 +260,9 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 write('site.css', CSS);
 write('logo.svg', LOGO);
-fs.copyFileSync(path.join(ROOT, 'og-image.png'), path.join(OUT, 'og-image.png'));
+const ogImageSrc = path.join(ROOT, 'og-image.png');
+if (fs.existsSync(ogImageSrc)) fs.copyFileSync(ogImageSrc, path.join(OUT, 'og-image.png'));
+else console.warn('build.mjs: og-image.png not found at repo root — share-preview image skipped');
 copyDir(path.join(HERE, 'fonts'), path.join(OUT, 'fonts'));
 copyDir(path.join(HERE, 'static'), OUT);
 // media for posts hosted on the old site
