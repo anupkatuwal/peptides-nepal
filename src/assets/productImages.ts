@@ -1,12 +1,12 @@
-import denikVial from './images/denik_peptide_vial_1790721065417.jpg';
-import enhancedBox from './images/enhanced_pharma_box_1790721080943.jpg';
-import goldBondVial from './images/gold_bond_pep_1790721109874.jpg';
-import ghrpKit from './images/ghrp_complete_kit_1790721096495.jpg';
-import vialMacro from './images/real/vial_macro.jpg';
-import oralCaps from './images/real/oral_caps.jpg';
-import pharmaVials from './images/real/pharma_vials.jpg';
-import labBottles from './images/real/lab_bottles.jpg';
-import suppliesWater from './images/real/supplies_water.jpg';
+import denikVial from './images/denik_peptide_vial_1790721065417.webp';
+import enhancedBox from './images/enhanced_pharma_box_1790721080943.webp';
+import goldBondVial from './images/gold_bond_pep_1790721109874.webp';
+import ghrpKit from './images/ghrp_complete_kit_1790721096495.webp';
+import vialMacro from './images/real/vial_macro.webp';
+import oralCaps from './images/real/oral_caps.webp';
+import pharmaVials from './images/real/pharma_vials.webp';
+import labBottles from './images/real/lab_bottles.webp';
+import suppliesWater from './images/real/supplies_water.webp';
 
 // Text placed inside the SVGs below must be XML-escaped: a bare "&" or "<" in a
 // product or brand name makes the whole image fail to render.

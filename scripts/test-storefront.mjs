@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createServer } from 'vite';
+
+const ROOT = process.cwd();
+const DIST_DIR = path.join(ROOT, 'dist');
+const ASSETS_DIR = path.join(DIST_DIR, 'assets');
+
+async function run() {
+  console.log('Running storefront & bundle-budget smoke tests...');
+
+  // 1. Verify WebP image conversion in src/assets/images
+  const srcImagesDir = path.join(ROOT, 'src', 'assets', 'images');
+  const walkFiles = (dir) => {
+    const out = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walkFiles(full));
+      else out.push(full);
+    }
+    return out;
+  };
+  const imageFiles = walkFiles(srcImagesDir);
+  const leftoverJpgs = imageFiles.filter((f) => /\.(jpe?g|png)$/i.test(f));
+  assert.equal(leftoverJpgs.length, 0, `Unexpected non-WebP images in src/assets/images: ${leftoverJpgs.join(', ')}`);
+  const webpFiles = imageFiles.filter((f) => f.endsWith('.webp'));
+  assert.ok(webpFiles.length >= 9, `Expected at least 9 WebP images, found ${webpFiles.length}`);
+
+  // 2. Verify Vite SSR module invariants (catalogue, SEO, no banned claims/personal email)
+  const vite = await createServer({
+    root: ROOT,
+    server: { middlewareMode: true, hmr: false },
+    appType: 'custom',
+    logLevel: 'silent',
+  });
+
+  try {
+    const [{ INITIAL_PRODUCTS }, { DEFAULT_SITE_URL, VIEW_META }] = await Promise.all([
+      vite.ssrLoadModule('/src/data/initialData.ts'),
+      vite.ssrLoadModule('/src/lib/seo.ts'),
+    ]);
+
+    assert.ok(Array.isArray(INITIAL_PRODUCTS) && INITIAL_PRODUCTS.length > 0, 'INITIAL_PRODUCTS must be non-empty');
+    for (const product of INITIAL_PRODUCTS) {
+      assert.ok(product.id && product.name && product.slug, `Product missing required identity fields: ${JSON.stringify(product.id)}`);
+      const hasValidPrice =
+        (typeof product.priceNpr === 'number' && product.priceNpr > 0) ||
+        (typeof product.priceInr === 'number' && product.priceInr > 0);
+      assert.ok(hasValidPrice, `Invalid priceInr/priceNpr for ${product.id}`);
+      const serialized = JSON.stringify(product);
+      assert.ok(!serialized.includes('Batch / COA Verified'), `Banned claim found in ${product.id}`);
+      assert.ok(!serialized.includes('99% HPLC'), `Banned HPLC claim found in ${product.id}`);
+      assert.ok(!serialized.includes('katuwalanup@gmail.com'), `Personal email leaked in ${product.id}`);
+    }
+
+    assert.equal(DEFAULT_SITE_URL, 'https://anabolicsnepal.store', 'DEFAULT_SITE_URL must match production domain');
+    assert.ok(VIEW_META.home && VIEW_META.shop && VIEW_META.contact, 'VIEW_META must define core routes');
+  } finally {
+    await vite.close();
+  }
+
+  // 3. Verify production bundle budget & code splitting in dist/assets
+  assert.ok(fs.existsSync(ASSETS_DIR), 'dist/assets directory missing — run npm run build first');
+  const assetFiles = fs.readdirSync(ASSETS_DIR);
+  const jsFiles = assetFiles.filter((f) => f.endsWith('.js'));
+
+  const entryJs = jsFiles.find((f) => f.startsWith('index-'));
+  assert.ok(entryJs, 'Main index-*.js entry chunk missing');
+  const entrySize = fs.statSync(path.join(ASSETS_DIR, entryJs)).size;
+  assert.ok(
+    entrySize < 500 * 1024,
+    `Main entry chunk ${entryJs} is ${(entrySize / 1024).toFixed(1)} KB, expected < 500 KB`
+  );
+  for (const jsFile of jsFiles) {
+    const size = fs.statSync(path.join(ASSETS_DIR, jsFile)).size;
+    assert.ok(size < 500 * 1024, `Chunk ${jsFile} is ${(size / 1024).toFixed(1)} KB, expected < 500 KB`);
+  }
+
+  const lazyExpected = ['ShopPage-', 'ProductDetailPage-', 'AdminDashboardPage-', 'vendor-firestore-', 'vendor-firebase-', 'vendor-react-'];
+  for (const prefix of lazyExpected) {
+    assert.ok(
+      jsFiles.some((f) => f.startsWith(prefix)),
+      `Expected split chunk starting with ${prefix} in dist/assets`
+    );
+  }
+
+  console.log(`PASS: ${webpFiles.length} WebP assets verified, catalogue & SEO invariants passed, main entry ${entryJs} is ${(entrySize / 1024).toFixed(1)} KB (< 500 KB), ${jsFiles.length} JS chunks generated.`);
+}
+
+run().catch((err) => {
+  console.error('FAIL:', err);
+  process.exit(1);
+});
