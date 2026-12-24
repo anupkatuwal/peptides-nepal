@@ -1,7 +1,18 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
+import { CatalogTable } from '../components/CatalogTable';
+import { ProductDrawer } from '../components/ProductDrawer';
+import {
+  CATALOG_GROUPS,
+  CatalogGroupId,
+  groupCounts,
+  inGroup,
+  matchesQuery,
+  searchTokensFor,
+} from '../lib/catalogGroups';
 import { 
   BRAND_IMAGES, 
   createBpc157PackshotSvg, 
@@ -21,11 +32,18 @@ import {
   Eye,
   Layers,
   ChevronRight,
-  Maximize2
+  Maximize2,
+  LayoutGrid,
+  Rows3,
+  ChevronDown
 } from 'lucide-react';
 
 export const ShopPage: React.FC = () => {
   const { products, navigateTo } = useStore();
+  const [selectedGroup, setSelectedGroup] = useState<CatalogGroupId>('all');
+  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [drawerProduct, setDrawerProduct] = useState<Product | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedBrand, setSelectedBrand] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -85,34 +103,30 @@ export const ShopPage: React.FC = () => {
   // Extract unique brands
   const brands = ['all', ...Array.from(new Set(products.map(p => p.brand).filter(Boolean))) as string[]];
 
-  // Filter products
-  const filteredProducts = products.filter(product => {
-    // Category
-    if (selectedCategory !== 'all' && product.category !== selectedCategory) {
-      return false;
-    }
-    // Brand
-    if (selectedBrand !== 'all' && product.brand !== selectedBrand) {
-      return false;
-    }
-    // In-stock
-    if (inStockOnly && !product.inStock) {
-      return false;
-    }
-    // Search query
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      const matchName = product.name.toLowerCase().includes(q);
-      const matchBrand = product.brand?.toLowerCase().includes(q);
-      const matchSci = product.scientificName?.toLowerCase().includes(q);
-      const matchBatch = product.batchNumber.toLowerCase().includes(q);
-      const matchDesc = product.description.toLowerCase().includes(q);
-      if (!matchName && !matchBrand && !matchSci && !matchBatch && !matchDesc) {
-        return false;
-      }
-    }
-    return true;
-  });
+  // Search index covering names, aliases, codes, CAS numbers and batch IDs.
+  // Built once per catalogue so typing stays cheap.
+  const searchIndex = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const p of products) map.set(p.id, searchTokensFor(p));
+    return map;
+  }, [products]);
+
+  // Counts for the group pills, measured after search and the other filters so
+  // each pill shows how many results it would actually give.
+  const preGroupProducts = useMemo(
+    () =>
+      products.filter(product => {
+        if (selectedCategory !== 'all' && product.category !== selectedCategory) return false;
+        if (selectedBrand !== 'all' && product.brand !== selectedBrand) return false;
+        if (inStockOnly && !product.inStock) return false;
+        return matchesQuery(product, searchQuery, searchIndex.get(product.id));
+      }),
+    [products, selectedCategory, selectedBrand, inStockOnly, searchQuery, searchIndex]
+  );
+
+  const counts = useMemo(() => groupCounts(preGroupProducts), [preGroupProducts]);
+
+  const filteredProducts = preGroupProducts.filter(product => inGroup(product, selectedGroup));
 
   // Sort products by INR price
   const sortedProducts = [...filteredProducts].sort((a, b) => {
@@ -164,35 +178,97 @@ export const ShopPage: React.FC = () => {
         </div>
       )}
 
-      {/* Control Bar: Categories, Brands, Search & Sort */}
+      {/* Control Bar: Groups, Brands, Search, Sort & View */}
       <div className="space-y-4">
-        {/* Category Pills with live item counts */}
-        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-          {[
-            { id: 'all', label: `All Items (${products.length})` },
-            { id: 'secretagogues', label: `GHRP & CJC/Ipam (${products.filter(p => p.category === 'secretagogues').length})` },
-            { id: 'recovery', label: `BPC-157 & Recovery (${products.filter(p => p.category === 'recovery').length})` },
-            { id: 'hgh', label: `HGH Somatropin (${products.filter(p => p.category === 'hgh').length})` },
-            { id: 'metabolic', label: `Metabolic & Retatrutide (${products.filter(p => p.category === 'metabolic').length})` },
-            { id: 'longevity', label: `Longevity & Skin (${products.filter(p => p.category === 'longevity').length})` },
-            { id: 'supplies', label: `Supplies (${products.filter(p => p.category === 'supplies').length})` }
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
-                selectedCategory === cat.id
-                  ? 'bg-[#0E2A23] text-white shadow-xs'
-                  : 'bg-white text-[#0E2A23] hover:bg-[#E4EBE7] border border-[#CBD5CF]'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+        {/* Group pills with live result counts, plus the grid/table toggle */}
+        <div className="flex items-center gap-3">
+          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none flex-1 min-w-0">
+            {CATALOG_GROUPS.map((group) => {
+              const count = counts[group.id];
+              const isActive = selectedGroup === group.id;
+              return (
+                <button
+                  key={group.id}
+                  onClick={() => setSelectedGroup(group.id)}
+                  aria-pressed={isActive}
+                  title={count === 0 ? group.emptyNote : `${count} in ${group.label}`}
+                  className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
+                    isActive
+                      ? 'bg-[#0E2A23] text-white border-[#0E2A23] shadow-xs'
+                      : count === 0
+                        ? 'bg-[#F7F9F8] text-[#8CA096] border-[#E4EBE7] hover:bg-[#F2F5F3]'
+                        : 'bg-white text-[#0E2A23] border-[#CBD5CF] hover:bg-[#E4EBE7]'
+                  }`}
+                >
+                  {group.label}
+                  <span className={`ml-1.5 font-mono ${isActive ? 'text-white/70' : 'text-[#6F877C]'}`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Grid / Table toggle */}
+          <div
+            className="hidden sm:flex items-center gap-0.5 p-0.5 rounded-xl bg-[#F2F5F3] border border-[#CBD5CF] shrink-0"
+            role="group"
+            aria-label="Choose how the catalogue is shown"
+          >
+            {([
+              { id: 'grid', label: 'Grid', Icon: LayoutGrid },
+              { id: 'table', label: 'Table', Icon: Rows3 },
+            ] as const).map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                onClick={() => setViewMode(id)}
+                aria-pressed={viewMode === id}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-all ${
+                  viewMode === id ? 'bg-[#0E2A23] text-white' : 'text-[#0E2A23] hover:bg-white'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" /> {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Compact filter toggle: small screens only */}
+        <div className="sm:hidden flex items-center gap-2">
+          <button
+            onClick={() => setFiltersOpen(o => !o)}
+            aria-expanded={filtersOpen}
+            className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-[#CBD5CF] text-xs font-bold text-[#0E2A23] flex items-center justify-between"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              Search &amp; filters
+              {(searchQuery.trim() || selectedBrand !== 'all' || inStockOnly) && (
+                <span className="px-1.5 py-0.5 rounded-md bg-[#0E2A23] text-white text-[10px]">on</span>
+              )}
+            </span>
+            <ChevronDown className={`w-4 h-4 transition-transform ${filtersOpen ? 'rotate-180' : ''}`} />
+          </button>
+          <div className="flex items-center gap-0.5 p-0.5 rounded-xl bg-[#F2F5F3] border border-[#CBD5CF] shrink-0">
+            {([
+              { id: 'grid', Icon: LayoutGrid, label: 'Grid view' },
+              { id: 'table', Icon: Rows3, label: 'Table view' },
+            ] as const).map(({ id, Icon, label }) => (
+              <button
+                key={id}
+                onClick={() => setViewMode(id)}
+                aria-label={label}
+                aria-pressed={viewMode === id}
+                className={`p-2 rounded-lg ${viewMode === id ? 'bg-[#0E2A23] text-white' : 'text-[#0E2A23]'}`}
+              >
+                <Icon className="w-4 h-4" />
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Brand Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
+        <div className={`${filtersOpen ? 'flex' : 'hidden'} sm:flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs`}>
           <span className="font-bold text-[#4B635A] whitespace-nowrap flex items-center gap-1 pl-1">
             <Tag className="w-3.5 h-3.5" /> Brands:
           </span>
@@ -212,14 +288,14 @@ export const ShopPage: React.FC = () => {
         </div>
 
         {/* Search, Sort & Toggle Row */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#CBD5CF] shadow-xs space-y-3.5">
+        <div className={`${filtersOpen ? 'block' : 'hidden'} sm:block bg-white p-4 sm:p-5 rounded-2xl border border-[#CBD5CF] shadow-xs space-y-3.5`}>
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
             {/* Search Bar Component */}
             <div className="flex-1 w-full">
               <SearchBar
                 value={searchQuery}
                 onChange={setSearchQuery}
-                placeholder="Search peptides by name (e.g. BPC-157, Retatrutide, HGH, GHRP-6, Ipamorelin, Semaglutide)..."
+                placeholder="Search by name, alias, code, CAS or batch (e.g. BPC157, TB-500, reta, 137525-51-0, DEL-GB-HK9800)..."
                 totalResults={sortedProducts.length}
                 onClear={() => setSearchQuery('')}
               />
@@ -261,7 +337,7 @@ export const ShopPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <Search className="w-3.5 h-3.5 text-emerald-800" />
               <span>
-                Filtering by peptide name: <strong className="text-[#0A1F19]">"{searchQuery}"</strong> ({sortedProducts.length} {sortedProducts.length === 1 ? 'result' : 'results'} found)
+                Matching name, alias, code, CAS or batch: <strong className="text-[#0A1F19]">"{searchQuery}"</strong> ({sortedProducts.length} {sortedProducts.length === 1 ? 'result' : 'results'} found)
               </span>
             </div>
             <button
@@ -337,21 +413,29 @@ export const ShopPage: React.FC = () => {
       </div>
 
       {/* Results Count Strip */}
-      <div className="flex items-center justify-between text-xs text-[#4B635A]">
-        <span>Showing <strong>{sortedProducts.length}</strong> verified products</span>
-        <span className="flex items-center gap-1.5 font-semibold text-[#0E2A23]">
+      <div className="flex items-center justify-between gap-3 text-xs text-[#4B635A]">
+        <span>
+          Showing <strong>{sortedProducts.length}</strong> verified{' '}
+          {selectedGroup === 'all'
+            ? 'products'
+            : `in ${CATALOG_GROUPS.find(g => g.id === selectedGroup)?.label}`}
+        </span>
+        <span className="hidden sm:flex items-center gap-1.5 font-semibold text-[#0E2A23]">
           <Truck className="w-3.5 h-3.5 text-[#C2362B]" />
           Delhi Transit to Nepal: 10–14 Days Guaranteed
         </span>
       </div>
 
-      {/* Products Grid */}
+      {/* Catalogue: grid or table */}
       {sortedProducts.length === 0 ? (
         <div className="bg-white rounded-3xl p-12 text-center border border-[#CBD5CF] space-y-3">
           <p className="text-base font-bold text-[#0E2A23]">No products found matching your criteria</p>
-          <p className="text-xs text-[#4B635A]">Try clearing your search terms or changing brand/category filters.</p>
+          <p className="text-xs text-[#4B635A] max-w-[46ch] mx-auto">
+            {CATALOG_GROUPS.find(g => g.id === selectedGroup)?.emptyNote}
+          </p>
           <button
             onClick={() => {
+              setSelectedGroup('all');
               setSelectedCategory('all');
               setSelectedBrand('all');
               setSearchQuery('');
@@ -362,13 +446,18 @@ export const ShopPage: React.FC = () => {
             Reset Filters
           </button>
         </div>
+      ) : viewMode === 'table' ? (
+        <CatalogTable products={sortedProducts} onOpenDetails={setDrawerProduct} />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {sortedProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} onOpenDetails={setDrawerProduct} />
           ))}
         </div>
       )}
+
+      {/* Quick-look detail drawer */}
+      <ProductDrawer product={drawerProduct} onClose={() => setDrawerProduct(null)} />
 
       {/* Nepal Delivery & Delhi Partner Sourcing Notice */}
       <div className="bg-[#E4EBE7] rounded-2xl p-6 border border-[#CBD5CF] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#0E2A23]">
