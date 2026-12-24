@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://peptides.anup-katuwal.com.np/sitemap.xml

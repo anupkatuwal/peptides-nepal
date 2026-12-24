@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { useStore } from '../context/StoreContext';
+import { useContent } from '../context/ContentContext';
 import { HelpCircle, CheckCircle2, XCircle, RotateCcw, Award, ArrowRight } from 'lucide-react';
 
 export const QuizPage: React.FC = () => {
-  const { quizQuestions, navigateTo } = useStore();
+  const { quizQuestions, navigateTo } = useContent();
   const [userAnswers, setUserAnswers] = useState<Record<string, 'myth' | 'fact'>>({});
 
   const handleSelectAnswer = (questionId: string, answer: 'myth' | 'fact') => {
@@ -169,13 +169,13 @@ export const QuizPage: React.FC = () => {
               <RotateCcw className="w-4 h-4" />
               <span>Retake Quiz</span>
             </button>
-            <button
-              onClick={() => navigateTo('shop')}
+            <a
+              href="/guides/"
               className="px-6 py-2.5 rounded-full bg-[#E3A81B] hover:bg-[#E3A81B] text-[#0A1F19] font-black text-xs transition-colors flex items-center gap-1.5"
             >
-              <span>Explore Verified Peptides</span>
+              <span>Read the evidence guides</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       )}

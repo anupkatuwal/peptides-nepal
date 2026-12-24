@@ -33,7 +33,10 @@ const httpsOn = (url, hosts) => {
   } catch { return false; }
 };
 const POST_HOSTS = ["instagram.com"];
-const SITE = "https://peptides.anup-katuwal.com.np";
+// Self-hosted post media is stored root-relative in posts.json, so the origin
+// is applied once at build time from site.config.mjs rather than frozen into
+// the data. Moving the site to another domain needs no data migration.
+const MEDIA_BASE = "";
 const IMAGE_HOSTS = ["static.metricool.com"];
 
 // ── 1. Optional merge of a Metricool response ──────────────────────────────
@@ -146,7 +149,7 @@ function mergeInstagram(items, known, byUrl, skipped) {
     const code = (url.match(/\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/) || [])[1];
     if (!code) { skipped.push(`${it.id}: no shortcode in ${url}`); continue; }
     const dir = join(root, "public/media", code);
-    const site = `${SITE}/media/${code}`;
+    const site = `${MEDIA_BASE}/media/${code}`;
     const images = [];
     const alts = [];
     let poster;

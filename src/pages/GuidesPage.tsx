@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { useStore } from '../context/StoreContext';
+import { useContent } from '../context/ContentContext';
 import { Search, ExternalLink } from 'lucide-react';
 import { StatusChip } from '../components/design';
 
 export const GuidesPage: React.FC = () => {
-  const { guides, selectedGuideId } = useStore();
+  const { guides, selectedGuideId } = useContent();
   const [statusFilter, setStatusFilter] = useState<'all' | 'Approved' | 'In trials' | 'Not approved'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 

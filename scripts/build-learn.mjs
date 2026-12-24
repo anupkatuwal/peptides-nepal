@@ -17,11 +17,13 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { SITE_URL, INSTAGRAM } from "../site.config.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, process.argv[2] || "dist");
-const SITE = "https://peptides.anup-katuwal.com.np";
-const IG = "https://www.instagram.com/peptidesnepal/";
+// Every canonical, og:url, JSON-LD @id and sitemap <loc> below comes from here.
+const SITE = SITE_URL;
+const IG = INSTAGRAM;
 const ORG_ID = `${SITE}/#org`;
 
 const { guides, quiz } = JSON.parse(readFileSync(join(root, "src/data/education.json"), "utf8"));
@@ -58,6 +60,9 @@ const summary = (s, n) => {
 };
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kathmandu" });
 const isVideo = (u) => /\.(mp4|mov|webm)(\?|$)/i.test(u);
+// Absolute URL for metadata and structured data. Root-relative media paths are
+// resolved against SITE; a link that already names a host is returned as-is.
+const absUrl = (u) => (!u ? u : /^https?:\/\//i.test(u) ? u : `${SITE}${u.startsWith("/") ? u : `/${u}`}`);
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 const write = (path, html) => {
   const dir = join(out, path);
@@ -124,6 +129,7 @@ dl.facts{border-top:1px solid var(--line);margin:1.2em 0}
 dl.facts div{border-bottom:1px solid var(--line);padding:12px 0}
 dl.facts dt{font-weight:700}dl.facts dd{margin:2px 0 0}
 .card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0;color:var(--ink);text-decoration:none}
+.card h2{font-size:19px;margin:.1em 0 .3em;line-height:1.3}
 .card:hover{border-color:var(--ink)}
 .card p{margin:.3em 0 0;color:var(--soft)}
 .row{display:flex;gap:14px;align-items:flex-start}.row img{width:88px;height:110px;object-fit:cover;border-radius:6px;flex:none;background:var(--mist)}
@@ -138,19 +144,23 @@ time{color:var(--soft);font-size:14px}
 .byline{font-size:14px;color:var(--soft);margin:.2em 0 1em}.byline a{color:var(--soft)}
 .transcript{border-left:3px solid var(--line);padding-left:14px}
 details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summary{font-weight:700;cursor:pointer}details.faq p{margin:.5em 0 0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:rgba(0,0,0,.03)}
+@media(max-width:620px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:2px solid var(--line);padding:8px 0}td{border:0;padding:4px 0}td:first-child{font-weight:700}}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:2em;font-size:15px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--soft)}
 `;
 
 const nav = (active) => `<header class="top"><div class="wrap">
 <a class="brand" href="/guides/">Peptides Nepal</a>
-<nav aria-label="Main">${[["/guides/", "Guides"], ["/steroids/", "Steroid safety"], ["/posts/", "Posts"], ["/myth-or-fact/", "Myth or fact"], ["/about/", "About"]].map(([h, t]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<a href="${IG}" rel="me noopener">Instagram</a></nav>
+<nav aria-label="Main">${[["/guides/", "Guides"], ["/nepal/", "Nepal and the law"], ["/steroids/", "Steroid safety"], ["/posts/", "Posts"], ["/myth-or-fact/", "Myth or fact"], ["/about/", "About"]].map(([h, t]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<a href="${IG}" rel="me noopener">Instagram</a></nav>
 </div></header>`;
 
 const page = ({ path, title, description, image, type = "website", active, body, schema, extraHead = "", canonical }) => {
   const url = `${SITE}${path}`;
   const canon = canonical ? `${SITE}${canonical}` : url;
-  const img = image || `${SITE}/og-image.png`;
+  const img = absUrl(image) || `${SITE}/og-image.png`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -184,7 +194,8 @@ ${body}
 </div></main>
 <footer><div class="wrap">
 <p><strong>Education only. Not medical advice.</strong> Talk to a doctor before using any medicine.</p>
-<p>Peptides Nepal · <a href="${IG}" rel="me noopener">@peptidesnepal on Instagram</a> · <a href="/guides/">Guides</a> · <a href="/steroids/">Steroid safety</a> · <a href="/posts/">Posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+<p>Nothing is sold on this site: no catalogue, no prices, no suppliers.</p>
+<p>Peptides Nepal · <a href="${IG}" rel="me noopener">@peptidesnepal on Instagram</a> · <a href="/guides/">Guides</a> · <a href="/nepal/">Nepal and the law</a> · <a href="/steroids/">Steroid safety</a> · <a href="/posts/">Posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 </div></footer>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -219,6 +230,9 @@ const FOUNDER = {
 };
 // When the guides were last re-checked against their sources. Update after each review.
 const GUIDES_REVIEWED = "2026-11-28";
+// Hand-written pages (/nepal/, /about/, /myth-or-fact/, /privacy/, /terms/).
+// Bump when their text changes, so <lastmod> means something.
+const PAGE_UPDATED = "2026-12-24";
 const byline = (dateIso, label = "Published") => `<p class="byline">By <a href="/about/" rel="author">Anup Katuwal</a> · ${label} <time datetime="${esc(dateIso)}">${fmtDate(dateIso)}</time> · Fact-checked against the sources below</p>`;
 // Old posts that cover the same thing as a newer, fuller post point search engines at the newer one.
 const DUPLICATE_OF = {
@@ -229,8 +243,8 @@ const ORG = { "@type": "Organization", "@id": ORG_ID, name: "Peptides Nepal", ur
 const chip = (g) => `<span class="chip ${g.status === "Approved" ? "approved" : g.status === "In trials" ? "trials" : "not"}">${esc(g.badge || g.status)}</span>`;
 const STATUS_TEXT = { Approved: "a licensed medicine in at least one country, prescribed by a doctor", "In trials": "being tested in people and not approved as a medicine", "Not approved": "studied mostly in animals or the lab and not approved as a medicine" };
 
-const postCard = (p) => `<a class="card" href="/posts/${p.slug}/"><div class="row">${p.cover ? `<img src="${esc(p.cover)}" alt="" width="88" height="110" loading="lazy" decoding="async">` : ""}<div><time datetime="${esc(p.date)}">${fmtDate(p.date)}</time><h3>${esc(p.title)}</h3>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ""}</div></div></a>`;
-const guideCard = (g) => `<a class="card" href="/guides/${guideSlug(g)}/"><h3>${esc(g.name)} ${chip(g)}</h3><p>${esc(clip(g.facts[0]?.text || g.aka, 150))}</p></a>`;
+const postCard = (p) => `<a class="card" href="/posts/${p.slug}/"><div class="row">${p.cover ? `<img src="${esc(p.cover)}" alt="" width="88" height="110" loading="lazy" decoding="async">` : ""}<div><time datetime="${esc(p.date)}">${fmtDate(p.date)}</time><h2>${esc(p.title)}</h2>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ""}</div></div></a>`;
+const guideCard = (g) => `<a class="card" href="/guides/${guideSlug(g)}/"><h2>${esc(g.name)} ${chip(g)}</h2><p>${esc(clip(g.facts[0]?.text || g.aka, 150))}</p></a>`;
 
 const urls = []; // for the sitemap: [path, lastmod?]
 
@@ -315,8 +329,8 @@ ${guides.filter((x) => x !== g).map(guideCard).join("\n")}`;
 </dl>
 ${guides.map(guideCard).join("\n")}
 <h2>More to read</h2>
-<a class="card" href="/myth-or-fact/"><h3>Myth or fact</h3><p>${quiz.length} common claims about peptides, checked against the evidence.</p></a>
-<a class="card" href="/posts/"><h3>All Instagram posts</h3><p>${P.length} posts from @peptidesnepal, with full captions and sources.</p></a>`;
+<a class="card" href="/myth-or-fact/"><h2>Myth or fact</h2><p>${quiz.length} common claims about peptides, checked against the evidence.</p></a>
+<a class="card" href="/posts/"><h2>All Instagram posts</h2><p>${P.length} posts from @peptidesnepal, with full captions and sources.</p></a>`;
   write(path, page({
     path, title: "Peptide guides: BPC-157, semaglutide, tirzepatide and more | Peptides Nepal", description: clip(description, 158), active: path, body,
     schema: [{
@@ -331,7 +345,7 @@ ${guides.map(guideCard).join("\n")}
       mainEntity: { "@type": "ItemList", itemListElement: guides.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/guides/${guideSlug(g)}/`, name: g.name })) },
     }],
   }));
-  urls.unshift([path]);
+  urls.unshift([path, GUIDES_REVIEWED]);
 }
 
 // ── /posts/<title>/ ────────────────────────────────────────────────────────
@@ -387,8 +401,8 @@ ${related.length ? `<h2>Related posts</h2>\n${related.map(postCard).join("\n")}`
         mainEntityOfPage: `${SITE}${path}`,
         datePublished: p.date,
         inLanguage: "en",
-        ...(images.length ? { image: images } : p.poster ? { image: [p.poster] } : {}),
-        ...(video ? { video: { "@type": "VideoObject", name: p.title, description, contentUrl: video, uploadDate: p.date, thumbnailUrl: p.poster || `${SITE}/og-image.png` } } : {}),
+        ...(images.length ? { image: images.map(absUrl) } : p.poster ? { image: [absUrl(p.poster)] } : {}),
+        ...(video ? { video: { "@type": "VideoObject", name: p.title, description, contentUrl: absUrl(video), uploadDate: p.date, thumbnailUrl: absUrl(p.poster) || `${SITE}/og-image.png` } } : {}),
         keywords: p.tags.join(", "),
         isBasedOn: p.url,
         dateModified: p.date,
@@ -437,7 +451,7 @@ ${guides.map(guideCard).join("\n")}`;
     path, title: "Peptide myths and facts, checked against the evidence | Peptides Nepal", description, active: path, body,
     schema: [{ "@context": "https://schema.org", "@type": "WebPage", "@id": `${SITE}${path}`, name: "Myth or fact?", description, url: `${SITE}${path}`, inLanguage: "en", publisher: ORG }],
   }));
-  urls.push([path]);
+  urls.push([path, PAGE_UPDATED]);
 }
 
 // ── /about/ ────────────────────────────────────────────────────────────────
@@ -467,10 +481,11 @@ ${guides.map(guideCard).join("\n")}`;
 <ul>
 <li>No medical advice, no dosing and no "how to use" instructions in the guides or posts.</li>
 <li>No health promises. If a claim isn't supported by good evidence, we say so.</li>
+<li>No suppliers, sellers, pharmacies or prices — nothing on this site is for sale, and no source will be recommended.</li>
 </ul>
-<p class="note">Please be aware: this website also has a shop. The guides and posts do not recommend any product, and nothing on these pages is a reason to buy or use one. Talk to a doctor before using any medicine.</p>
+<p class="note">If you are considering a prescription medicine such as semaglutide or tirzepatide, see a doctor registered with the Nepal Medical Council and fill the prescription at a pharmacy licensed by the Department of Drug Administration.</p>
 
-<h2>Found a mistake?</h2>
+<h2 id="corrections">Found a mistake?</h2>
 <p>Email <a href="mailto:contact@anup-katuwal.com.np">contact@anup-katuwal.com.np</a> or send a DM to <a href="${IG}" rel="noopener">@peptidesnepal</a> with the page and the source. We'll check it and correct the page if we got it wrong.</p>`;
   write(path, page({
     path, title: "About Peptides Nepal: who we are and how we check facts", description, active: path, body,
@@ -485,7 +500,123 @@ ${guides.map(guideCard).join("\n")}`;
       mainEntity: ORG,
     }, { "@context": "https://schema.org", ...FOUNDER, worksFor: { "@id": ORG_ID } }],
   }));
-  urls.push([path]);
+  urls.push([path, PAGE_UPDATED]);
+}
+
+// ── /nepal/ (how the rules work in Nepal) ─────────────────────────────────
+// The local-search page. It answers what people in Nepal actually search for —
+// whether these things are legal and approved here, and who may prescribe or
+// dispense them — and it names no seller, pharmacy, price or source.
+{
+  const path = "/nepal/";
+  const title = "Peptides and the law in Nepal: what the DDA has approved | Peptides Nepal";
+  const description =
+    "How Nepal regulates medicines like semaglutide and tirzepatide, why BPC-157 and TB-500 are not approved medicines here, and who can legally prescribe and dispense them.";
+
+  const faq = [
+    [
+      "Are peptides legal in Nepal?",
+      "It depends entirely on which peptide. A medicine can be sold in Nepal only if the Department of Drug Administration (DDA) has registered that product, and the Drug Act 2035 (1978) makes selling an unregistered medicine an offence. Semaglutide and tirzepatide are licensed medicines in a number of countries and are prescription-only wherever they are licensed. BPC-157, TB-500 and retatrutide are not approved as medicines anywhere, so there is no lawful route to them as a treatment in Nepal or elsewhere.",
+    ],
+    [
+      "Can I buy semaglutide or tirzepatide over the counter in Kathmandu?",
+      "No. Where these medicines are licensed they are prescription-only, and under Nepal's risk-based registration rules medicines other than approved over-the-counter products may be dispensed only against a prescription. A pharmacy also needs a DDA licence to dispense at all. Anyone offering them without a prescription — in a shop, on Facebook, on Instagram or through a courier — is operating outside those rules, and you have no way to know what is in the vial.",
+    ],
+    [
+      "Is BPC-157 approved for injuries?",
+      "No regulator anywhere has approved BPC-157 for any use. Almost all of the published evidence comes from rats, not people. It is also prohibited in sport at all times by the World Anti-Doping Agency, so a tested athlete in Nepal risks a ban.",
+    ],
+    [
+      "What does \"research use only\" on a label mean?",
+      "It is a labelling convention for laboratory chemicals, not a legal category that permits human use. It means the seller has not shown anyone that the contents are safe, sterile, correctly dosed or even the substance named. A research label does not make an unregistered medicine lawful to sell or safe to inject.",
+    ],
+    [
+      "Who can legally prescribe these in Nepal?",
+      "A doctor registered with the Nepal Medical Council. A prescription is then filled at a pharmacy licensed by the DDA, where the medicine's own registration can be checked. That is the only route that gives you a known product, a known dose and someone accountable if something goes wrong.",
+    ],
+    [
+      "How do I report a suspect medicine?",
+      "The DDA runs drug recalls and takes complaints about substandard and unregistered medicines, and publishes its notices at dda.gov.np. If a product you were given looks wrong, keep the packaging and the batch number.",
+    ],
+  ];
+
+  const body = `<h1>Peptides and the law in Nepal</h1>
+<p class="lede">Nepali ma sodhine sabai bhanda thulo prashna: <em>yo Nepal ma legal cha?</em> The honest answer differs for each compound, and "approved by the FDA" is not the same as "registered in Nepal". This page explains how the rules work and where to check them yourself.</p>
+
+<h2>Who decides, and under which law</h2>
+<p>Medicines in Nepal are regulated by the <a href="https://dda.gov.np/" rel="noopener">Department of Drug Administration (DDA)</a>, based in Bijulibazar, Kathmandu, under the Drug Act 2035 (1978). Two things matter for anything discussed on this site:</p>
+<ul>
+<li><strong>Product registration.</strong> A medicine may be imported and sold only if that specific product is registered with the DDA. Selling an unregistered medicine is an offence under the Act, whatever it is labelled as.</li>
+<li><strong>Who may dispense.</strong> Pharmacies need a DDA licence, and under Nepal's risk-based registration rules anything that is not an approved over-the-counter product is dispensed against a prescription.</li>
+</ul>
+<p>The DDA publishes its notices, recalls and disclosures at <a href="https://dda.gov.np/" rel="noopener">dda.gov.np</a>. If you want to know whether a particular product is registered, that is where to ask — not a seller's own page.</p>
+
+<h2>Approval status is not a detail</h2>
+<p>It is the single thing that decides how much weight a claim deserves.</p>
+<table>
+<thead><tr><th>Compound</th><th>Status as a medicine</th><th>What that means for you</th></tr></thead>
+<tbody>
+<tr><td>Semaglutide</td><td>Licensed medicine in many countries; prescription-only</td><td>A real medicine with real trial data — and real side effects that need a clinician</td></tr>
+<tr><td>Tirzepatide</td><td>Licensed medicine in many countries; prescription-only</td><td>Same: prescribed, monitored, dose adjusted over months</td></tr>
+<tr><td>Retatrutide</td><td>Still in clinical trials</td><td>Not approved anywhere; outside a trial there is no legitimate supply</td></tr>
+<tr><td>BPC-157</td><td>Not approved anywhere</td><td>Evidence is almost entirely in rats; banned in sport by WADA</td></tr>
+<tr><td>TB-500</td><td>Not approved anywhere</td><td>Same, and also banned in sport</td></tr>
+<tr><td>GHK-Cu</td><td>Cosmetic ingredient, not a medicine</td><td>Used in skincare; not a treatment for anything</td></tr>
+</tbody>
+</table>
+<p>Read each one in full: ${guides.map((g) => `<a href="/guides/${guideSlug(g)}/">${esc(g.name)}</a>`).join(" · ")}.</p>
+
+<h2>Wherever you are in Nepal, the rule is the same</h2>
+<p>People search for this from Kathmandu, Lalitpur and Bhaktapur, from Madhyapur Thimi and the rest of the valley, and from Pokhara, Chitwan, Biratnagar, Butwal and Dharan. The city does not change the law: a DDA-licensed pharmacy with a prescription from a Nepal Medical Council doctor is the lawful route everywhere, and an unregistered vial sold from a gym bag or a Facebook page is unlawful everywhere.</p>
+<p>What does change between places is how far you are from a clinician who knows these medicines. GLP-1 medicines in particular need follow-up — weight, blood sugar, kidney function, thyroid history, pregnancy plans — so a clinic you can actually return to matters more than the fastest way to get a pen.</p>
+
+<h2>Gym mitra bhanchha… (what the gym says)</h2>
+<p>Three claims that circulate in Nepali gyms and groups, and what the evidence says:</p>
+<ul>
+<li><strong>"Peptide ho, steroid haina, so safe cha."</strong> Peptide and steroid are chemical classes, not safety ratings. An unapproved peptide of unknown purity, injected without supervision, is not made safe by its category. See the <a href="/steroids/">harm reduction pages</a> for how that reasoning goes wrong.</li>
+<li><strong>"Research grade ho, pharma grade bhanda sasto."</strong> "Research grade" means nobody has shown it is sterile, correctly dosed, or the substance on the label. Cheaper, yes — because the testing is what costs money.</li>
+<li><strong>"Doctor le dindaina, tyesaile online bata lineu."</strong> If a clinician declines, that is usually a reason, not an obstacle to route around. Ask what the reason is; a second NMC-registered opinion is a better answer than a courier.</li>
+</ul>
+
+<h2>Common questions</h2>
+${faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
+
+<h2>If you are thinking about a GLP-1 medicine</h2>
+<p>See a doctor registered with the Nepal Medical Council, bring your weight history and any diabetes, thyroid or pancreatitis history, and fill the prescription at a DDA-licensed pharmacy where the product's registration can be checked. That is the whole of the advice this page can responsibly give. It does not name a clinic, a pharmacy or a price, and it never will.</p>
+<p class="note">Education only. This page is not legal advice and not medical advice. Rules change: check <a href="https://dda.gov.np/" rel="noopener">dda.gov.np</a> for the current position, and ask a Nepali lawyer or pharmacist about your own situation.</p>`;
+
+  const bc = crumbs([["Peptides Nepal", "/guides/"], ["Nepal and the law", path]]);
+  write(path, page({
+    path, title, description, active: path,
+    body: bc.html + body,
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": `${SITE}${path}`,
+        name: title,
+        description,
+        url: `${SITE}${path}`,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE}/#website` },
+        about: { "@type": "Thing", name: "Drug regulation in Nepal" },
+        publisher: ORG,
+        author: { "@id": AUTHOR_ID },
+      },
+      bc.schema,
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${SITE}${path}#faq`,
+        mainEntity: faq.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    ],
+  }));
+  urls.push([path, PAGE_UPDATED]);
 }
 
 // ── /steroids/ and /steroids/<topic>/ (harm reduction, src/data/steroids.json) ──
@@ -494,7 +625,7 @@ ${guides.map(guideCard).join("\n")}`;
 {
   const R = AAS.reviewed;
   const hubPath = "/steroids/";
-  const aasCard = (x) => `<a class="card" href="${hubPath}${x.slug}/"><h3>${esc(x.title)}</h3><p>${esc(clip(x.summary, 160))}</p></a>`;
+  const aasCard = (x) => `<a class="card" href="${hubPath}${x.slug}/"><h2>${esc(x.title)}</h2><p>${esc(clip(x.summary, 160))}</p></a>`;
   const aasNote = `<p class="note"><strong>Harm reduction, not encouragement.</strong> This page doesn't recommend using steroids and gives no doses, cycles or sources. If you use them, a doctor you are honest with is your best protection.</p>`;
   for (const x of AAS.pages) {
     const path = `${hubPath}${x.slug}/`;
@@ -575,184 +706,191 @@ ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
 
 // ── /privacy/ and /terms/ (static, so platform reviewers and crawlers can read them without JavaScript) ──
 {
-  const UPDATED = "23 October 2026";
-  const CONTACT = `<a href="mailto:katuwalanup@gmail.com">katuwalanup@gmail.com</a> or WhatsApp <a href="https://wa.me/9779808318864" rel="noopener">+977 9808318864</a>`;
+  const UPDATED = "24 December 2026";
+  const CONTACT = `<a href="mailto:contact@anup-katuwal.com.np">contact@anup-katuwal.com.np</a>`;
 
   const privacyBody = `<h1>Privacy Policy</h1>
 <p class="lede">Peptides Nepal (operated by Anup Katuwal). Website: ${SITE}. Last updated: ${UPDATED}.</p>
+<p>This is an education website. It sells nothing, takes no orders and has no accounts, so there is very little about you for it to hold.</p>
 
-<h2>1. Who we are</h2>
-<p>Peptides Nepal publishes educational content about fitness, bodybuilding, weight management, peptide and compound research, and harm reduction. This website also has a shop. Shop orders are fulfilled by a third-party supplier. This policy explains what personal information we collect through the website and our social media channels, why, and your choices.</p>
-
-<h2>2. Information we collect</h2>
-<p><strong>Information you give us</strong></p>
+<h2>1. What we collect</h2>
 <ul>
-<li>Order details: name, delivery address, phone number, email, items ordered, and payment confirmation details (for example a transaction reference).</li>
-<li>Account details if you create an account: email and sign-in details. Accounts are handled by Google Firebase.</li>
-<li>Messages you send us by email or WhatsApp, including your name and contact details.</li>
+<li><strong>If you write to us.</strong> Your email address and whatever you put in the message, so we can reply and, where you report a mistake, correct the page.</li>
+<li><strong>Visit statistics.</strong> Aggregate counts of page views and where visitors came from, through Vercel Web Analytics and the Metricool tracker. These are counts, not profiles, and we cannot identify you from them.</li>
+<li><strong>Social platform analytics.</strong> When you interact with our posts, Instagram and other platforms give us aggregated figures (views, likes, comments). We do not receive your private account data.</li>
 </ul>
-<p><strong>Collected automatically</strong></p>
+<p>We do not ask for, and ask you not to send, health information, medical history or identification details. We have no shop, so there is no order, address, phone number or payment data.</p>
+
+<h2>2. What we do not do</h2>
 <ul>
-<li>Device and usage data such as browser type, pages viewed, referring page (for example Instagram), approximate location and time of visit.</li>
-<li>Local storage on your device that keeps your shopping cart, theme and sign-in session.</li>
-<li>Campaign data from links we share on social media (UTM parameters such as source and campaign).</li>
+<li>No advertising, no ad targeting and no selling or sharing of personal information with data brokers.</li>
+<li>No accounts, no sign-in and no stored profile.</li>
+<li>No payment processing of any kind.</li>
 </ul>
-<p><strong>From social platforms.</strong> When you interact with our posts on Instagram, TikTok or YouTube, those platforms give us aggregated analytics (views, watch time, likes, comments). We do not receive your private account data.</p>
-<p>We do not ask for health conditions or medical history. The products you order may suggest health-related interests. We use that only to fulfil your order and never for advertising. Please do not send us medical information.</p>
 
-<h2>3. Payments</h2>
-<p>Payment is taken in advance by eSewa, Khalti, Fonepay, direct bank transfer, Indian UPI/IMPS, another wallet transfer, or cash in advance. Cash on delivery is not available. Wallet and bank providers process payments under their own policies. We never see or store your MPIN, wallet password, bank credentials or card numbers.</p>
-
-<h2>4. How we use information</h2>
+<h2>3. Who processes data for us</h2>
 <ul>
-<li>To take, fulfil, ship and support orders, and to prevent fraud.</li>
-<li>To run and secure the website and answer your messages.</li>
-<li>To understand which content and pages are useful, and improve them.</li>
-<li>To meet legal obligations.</li>
-</ul>
-<p>We do not sell your personal information to advertisers or data brokers.</p>
-
-<h2>5. Who we share it with</h2>
-<ul>
-<li><strong>Fulfilment partners:</strong> orders are dispatched from our supplier Apex Supplements Muscle (Noida, India) and its partner company in Delhi. We share the name, delivery address, phone number, email and items ordered that are needed to deliver your order, and the supplier handles these under its own policies. Couriers and customs authorities also process these details during cross-border shipping.</li>
-<li><strong>Payment providers:</strong> eSewa, Khalti, Fonepay and your bank, for payments you make.</li>
-<li><strong>Hosting and domain:</strong> Vercel hosts the site. Mercantile provides the .com.np domain.</li>
-<li><strong>Accounts and order records:</strong> Google Firebase.</li>
+<li><strong>Hosting:</strong> Vercel serves the site and receives standard request logs.</li>
 <li><strong>Analytics:</strong> Vercel Web Analytics and the Metricool visitor tracker.</li>
-<li><strong>Social platforms:</strong> Instagram (Meta), TikTok and YouTube (Google), where you interact with us there.</li>
+<li><strong>Email:</strong> our mail provider, for messages you send us.</li>
+<li><strong>Social platforms:</strong> Instagram (Meta) and other platforms where you interact with us there.</li>
 </ul>
-<p>We may also disclose information if the law requires it or to protect our rights and safety.</p>
+<p>We may disclose information if the law requires it.</p>
 
-<h2>6. Cookies and local storage</h2>
-<p>We use local storage on your device to keep your cart, theme and sign-in session. To count visits and see which links bring people to the site, we use Vercel Web Analytics and the Metricool tracker. You can block or delete cookies and site data in your browser settings; some parts of the site may stop working if you do.</p>
+<h2>4. Cookies and local storage</h2>
+<p>The site uses local storage only to remember small preferences, such as whether you closed the Instagram banner. Analytics are counted as described above. You can block or delete cookies and site data in your browser settings.</p>
 
-<h2>7. YouTube API Services</h2>
-<p>Our tools use YouTube API Services to publish our own videos and read performance statistics for our own channel. By using features linked to YouTube you agree to the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>. Google's handling of data is described in the <a href="http://www.google.com/policies/privacy" rel="noopener">Google Privacy Policy</a>. You can revoke access to your Google data at any time on the <a href="https://security.google.com/settings/security/permissions" rel="noopener">Google security settings page</a>. We only access data from channels we own. We do not collect or store viewers' personal data through the API, and access tokens are stored securely and used only for our own accounts.</p>
+<h2>5. Retention</h2>
+<p>Messages are kept as long as needed to answer them and to keep a record of corrections. Server and analytics logs are kept for between 30 and 90 days.</p>
 
-<h2>8. Data retention</h2>
-<p>We keep order records as long as needed for fulfilment, refunds, accounting and legal requirements. Server and analytics logs are kept for between 30 and 90 days. After that we delete or anonymise personal information.</p>
+<h2>6. Your rights</h2>
+<p>Depending on where you live (including under Nepal's Privacy Act, 2075 (2018), the EU/UK GDPR, or similar laws), you may have the right to access, correct or delete personal information we hold, and to object to processing. Write to ${CONTACT} and we will respond within 30 days.</p>
 
-<h2>9. Security</h2>
-<p>We use reasonable technical and organisational measures (HTTPS, access controls). No system is perfectly secure, so we cannot guarantee absolute security.</p>
+<h2>7. Children</h2>
+<p>This site is written for adults. We do not knowingly collect information from anyone under 18.</p>
 
-<h2>10. Your rights</h2>
-<p>Depending on where you live (including under Nepal's Privacy Act, 2075 (2018), the EU/UK GDPR, or similar laws), you may have the right to access, correct, delete or restrict use of your personal information, to object to processing, and to withdraw consent. Contact us at ${CONTACT} and we will respond within 30 days.</p>
+<h2>8. International transfers</h2>
+<p>Information is processed in Nepal and by providers in other countries (such as Vercel). Where required, we rely on appropriate safeguards.</p>
 
-<h2>11. Children</h2>
-<p>Our content and shop are for adults. We do not knowingly collect information from anyone under 18. If you think a child has given us information, contact us and we will delete it.</p>
-
-<h2>12. International transfers</h2>
-<p>Your information is processed in Nepal, India and by providers in other countries (such as Vercel and Google). Where required, we rely on appropriate safeguards.</p>
-
-<h2>13. Changes</h2>
+<h2>9. Changes</h2>
 <p>We may update this policy. The "Last updated" date shows the latest version.</p>
 
-<h2>14. Contact</h2>
+<h2>10. Contact</h2>
 <p>Peptides Nepal (operated by Anup Katuwal)<br>${CONTACT}</p>
-<p>See also our <a href="/terms/">Terms of Use, Shipping and Returns</a>.</p>`;
+<p>See also our <a href="/terms/">Terms of Use</a>.</p>`;
 
-  const termsBody = `<h1>Terms of Use, Shipping and Returns</h1>
+  const termsBody = `<h1>Terms of Use</h1>
 <p class="lede">Peptides Nepal (operated by Anup Katuwal). Website: ${SITE}. Last updated: ${UPDATED}.</p>
-<p>By using this website or placing an order you agree to these terms. If you do not agree, do not use the site.</p>
+<p>By using this website you agree to these terms. If you do not agree, do not use the site.</p>
 
 <h2>1. Education, not medical advice</h2>
-<p>The guides, posts and videos are general information and education. They are not medical advice, diagnosis or treatment and do not replace a qualified healthcare professional. Research on many compounds discussed is early, limited or based on animal or lab studies. Do not start, stop or change any treatment without talking to a qualified clinician. We make no claim that any product treats, cures or prevents any condition.</p>
+<p>The guides, posts and videos are general information and education. They are not medical advice, diagnosis or treatment, and they do not replace a qualified healthcare professional. Research on many compounds discussed here is early, limited, or based on animal or laboratory studies. Do not start, stop or change any treatment without talking to a clinician registered with the Nepal Medical Council. We make no claim that anything discussed treats, cures or prevents any condition.</p>
 
-<h2>2. Research use and legality</h2>
-<p>Items listed under research categories are sold for in-vitro laboratory research, chemical characterization and analytical reference. They are not intended for unprescribed human consumption or self-administration. Some products are regulated, prescription-only or restricted in some countries. You are responsible for checking that buying, importing, possessing and using a product is lawful where you live, and for making your own informed decision, including reading the scientific literature, before you buy. We do not encourage anyone to use any substance. We may refuse or cancel any order we believe is unlawful or unsafe.</p>
+<h2>2. Nothing is sold here</h2>
+<p>This site is not a shop. It lists no products, prices, stock or suppliers, takes no orders and arranges no imports. It does not recommend any seller, pharmacy, courier or source, in Nepal or abroad, and we will not provide one on request. Nothing on this site should be read as an offer to supply any substance.</p>
 
-<h2>3. Who can order</h2>
-<p>You must be at least 18 years old and able to enter a binding contract, and the information you give must be accurate.</p>
+<h2>3. Legality is yours to check</h2>
+<p>Medicines may be sold in Nepal only if the product is registered with the Department of Drug Administration, and prescription medicines only against a prescription from a registered doctor, dispensed by a licensed pharmacy. Several compounds discussed on this site are not approved as medicines anywhere. Describing them is not encouragement to obtain or use them. You are responsible for knowing and following the law where you live. See <a href="/nepal/">Peptides and the law in Nepal</a>.</p>
 
-<h2>4. Orders and fulfilment</h2>
-<p>Orders are fulfilled and shipped by our supplier Apex Supplements Muscle (Noida, India) and its partner company in Delhi. An order is accepted only when we confirm it to you. We may decline or cancel an order, for example for stock, pricing errors, suspected fraud or legal concerns, and will refund any payment already made for it.</p>
+<h2>4. Anti-doping</h2>
+<p>Several compounds discussed here are prohibited in sport by the World Anti-Doping Agency. If you compete under WADA rules, the current Prohibited List governs, not this site.</p>
 
-<h2>5. Prices and payment</h2>
-<p>Prices are shown in Nepalese rupees, with other currencies for reference only. Payment is taken in full in advance by eSewa, Khalti, Fonepay, direct bank transfer, Indian UPI/IMPS, another wallet transfer, or cash in advance. Cash on delivery is not available. We do not dispatch until payment is verified. Prices may change without notice, but not for orders we have already confirmed.</p>
+<h2>5. Accuracy and corrections</h2>
+<p>We cite an official or peer-reviewed source for every factual claim and correct mistakes when they are pointed out, but we give no warranty that every page is complete or current. Regulatory status and research change. If you spot an error, write to ${CONTACT} with the page and the source.</p>
 
-<h2>6. Shipping</h2>
-<ul>
-<li><strong>Shipping fee:</strong> a flat fee of ₹4,500 INR per order (roughly NPR 7,200 to 7,500 depending on the exchange rate), covering cross-border customs handling and temperature-controlled logistics.</li>
-<li><strong>Delivery time:</strong> at least 10 days and typically within 14 days of payment verification. This is an estimate, not a guarantee.</li>
-<li><strong>Packaging:</strong> insulated packaging with cold packs where the product needs it.</li>
-<li><strong>Customs:</strong> parcels pass through couriers and customs. Delay, inspection or seizure can happen and is outside our control. Any duties, taxes or fees charged on delivery are your responsibility.</li>
-<li><strong>Address:</strong> give a complete, correct delivery address and phone number. We are not responsible for delay or loss caused by wrong details.</li>
-</ul>
+<h2>6. Responsibility and liability</h2>
+<p>You are responsible for what you do with information you read here. To the extent the law allows, we are not liable for indirect or consequential loss, or for harm resulting from reliance on site content. Nothing in these terms limits liability that cannot be limited by law.</p>
 
-<h2>7. Returns and refunds</h2>
-<p>Products ship sealed from a third party and may be temperature- or health-sensitive, so we do not accept returns of opened or used items. We handle claims in two cases only.</p>
-<p><strong>Damaged or accident-affected items.</strong> Contact us within 10 days of receiving the parcel. You must send an unedited, continuous video of the outer parcel being opened that shows the product already damaged, or showing the accident that occurred, together with your order details. Where the product has a manufacturer scratch-off security code, the video should also show the code being scratched and entered. Claims without that video will not be accepted. If the claim is approved, we will arrange a refund or replacement.</p>
-<p><strong>Authenticity claims.</strong> If you believe a product is not genuine, you must send us, within 3 weeks of receiving the parcel, a Certificate of Analysis (COA) from a reputable independent laboratory for the product you received, showing the batch number and the test results that support your claim. If the COA supports your claim, we will refund your order and send you a replacement product at no charge. Claims without a COA within that period will not be accepted.</p>
-<p>If a parcel is seized by customs or never arrives, contact us and we will work with the supplier to resolve it. Refunds are made to the original payment method or another method we agree with you.</p>
+<h2>7. Intellectual property</h2>
+<p>The site's text, graphics and design belong to Peptides Nepal or its licensors. Do not copy or reuse them without written permission. Quoting a passage with a link back is fine.</p>
 
-<h2>8. Product information</h2>
-<p>Product descriptions, purity and batch information come from the supplier and may change. They are not guarantees of results. Store products as the supplier directs and keep them away from children.</p>
+<h2>8. Third-party links</h2>
+<p>The site links to regulators, journals and other websites we do not control. We are not responsible for their content.</p>
 
-<h2>9. Responsibility and liability</h2>
-<p>You are responsible for how you purchase, handle, store and use any product. To the extent the law allows, we are not liable for indirect or consequential loss, or for harm from using products or relying on site content. Nothing in these terms limits liability that cannot be limited by law.</p>
+<h2>9. Privacy</h2>
+<p>How we handle personal information is described in our <a href="/privacy/">Privacy Policy</a>.</p>
 
-<h2>10. Intellectual property</h2>
-<p>The site's text, graphics and design belong to Peptides Nepal or its licensors. Do not copy or reuse them without our written permission.</p>
-
-<h2>11. Third-party links</h2>
-<p>The site may link to other websites we do not control. We are not responsible for their content or practices.</p>
-
-<h2>12. Privacy</h2>
-<p>How we handle your personal information is described in our <a href="/privacy/">Privacy Policy</a>.</p>
-
-<h2>13. Governing law</h2>
+<h2>10. Governing law</h2>
 <p>These terms are governed by the laws of Nepal, and disputes are subject to the courts of Nepal, unless the law of your country gives you other rights.</p>
 
-<h2>14. Changes</h2>
-<p>We may update these terms. The "Last updated" date shows the latest version. Continued use after a change means you accept it.</p>
+<h2>11. Changes</h2>
+<p>We may update these terms. The "Last updated" date shows the latest version.</p>
 
-<h2>15. Contact</h2>
+<h2>12. Contact</h2>
 <p>Peptides Nepal (operated by Anup Katuwal)<br>${CONTACT}</p>`;
 
   for (const [path, title, description, body] of [
-    ["/privacy/", "Privacy Policy | Peptides Nepal", "How Peptides Nepal collects, uses and shares personal information, and your choices.", privacyBody],
-    ["/terms/", "Terms of Use, Shipping and Returns | Peptides Nepal", "Terms of use, payment, shipping, returns and refunds for Peptides Nepal.", termsBody],
+    ["/privacy/", "Privacy Policy | Peptides Nepal", "What this education site collects (very little), who processes it, and your rights. No shop, no accounts, no payments.", privacyBody],
+    ["/terms/", "Terms of Use | Peptides Nepal", "Terms for using Peptides Nepal: education only, nothing sold, no medical advice, and how corrections work.", termsBody],
   ]) {
     write(path, page({
       path, title, description, active: path, body,
       schema: [{ "@context": "https://schema.org", "@type": "WebPage", "@id": `${SITE}${path}`, name: title, url: `${SITE}${path}`, inLanguage: "en" }],
     }));
-    urls.push([path]);
+    urls.push([path, PAGE_UPDATED]);
   }
 }
 
 // ── Home page text for crawlers ─────────────────────────────────────────────
-// The home page is the shop app, which starts with an empty #root. This plain
-// HTML goes inside #root (build-products.mjs puts it there last), so search
-// engines and AI tools that don't run JavaScript still find the guides and
-// posts. In a browser, the app replaces it as soon as it starts.
-writeFileSync(join(out, ".home-root.html"), `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0E2A23">
+// The home page is a client-rendered React app that starts with an empty
+// #root. This plain HTML is written straight into dist/index.html, so search
+// engines and AI tools that don't run JavaScript read real text and find every
+// section. In a browser, React replaces it as soon as the app starts.
+{
+  const homeRoot = `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0E2A23">
 <h1>Peptides Nepal: peptide science in plain language, with sources</h1>
-<p>Plain-language guides to the peptides people in Nepal ask about most: what they are, how they work in the body, what the research really shows, and their anti-doping and approval status. Every claim links to its source. Education only, not medical advice.</p>
+<p>Plain-language guides to the peptides people in Nepal ask about most: what they are, how they work in the body, what the research really shows, and their approval and anti-doping status. Every claim links to its source. Education only — nothing is sold here, and no supplier, price or source is listed.</p>
 <h2>Peptide guides</h2>
 <ul>${guides.map((g) => `<li><a href="/guides/${guideSlug(g)}/">${esc(g.name)}: what the research says</a></li>`).join("")}</ul>
+<h2>Nepal and the law</h2>
+<ul><li><a href="/nepal/">Peptides and the law in Nepal: what the DDA has approved</a></li></ul>
 <h2>Steroid safety (harm reduction)</h2>
 <ul><li><a href="/steroids/">Anabolic steroids: a harm reduction guide</a></li>${AAS.pages.map((x) => `<li><a href="/steroids/${x.slug}/">${esc(x.title)}</a></li>`).join("")}</ul>
 <h2>Latest posts</h2>
 <ul>${P.filter((p) => !DUPLICATE_OF[p.slug]).slice(0, 8).map((p) => `<li><a href="/posts/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul>
 <p><a href="/posts/">All posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About and fact-checking</a></p>
-</main></div>`);
+</main></div>`;
+
+  const indexPath = join(out, "index.html");
+  const html = readFileSync(indexPath, "utf8");
+  if (!/<div id="root">\s*<\/div>/.test(html)) {
+    console.error('build-learn: dist/index.html has no empty <div id="root"></div> to fill.');
+    process.exit(1);
+  }
+  writeFileSync(indexPath, html.replace(/<div id="root">\s*<\/div>/, homeRoot));
+}
+
+// ── public/*.html placeholders ─────────────────────────────────────────────
+// Vite copies public/ verbatim, so %SITE_URL% in those pages is replaced here.
+// The app-store pages (/privacy.html, /support.html) are linked by the mobile
+// app and must keep their .html names.
+for (const name of ["privacy.html", "support.html", "404.html"]) {
+  const f = join(out, name);
+  if (!existsSync(f)) continue;
+  const before = readFileSync(f, "utf8");
+  const after = before.replaceAll("%SITE_URL%", SITE);
+  if (after !== before) writeFileSync(f, after);
+}
 
 // ── /sitemap.xml ───────────────────────────────────────────────────────────
-const all = [["/"], ...urls];
+// One entry per canonical path, newest content first, every <loc> on SITE.
+// Fragment URLs (/#shop and the like) are never listed: they are not separate
+// pages and listing them invites duplicate-content reports.
+const seen = new Set();
+const all = [["/", PAGE_UPDATED], ...urls].filter(([p]) => {
+  if (seen.has(p)) return false;
+  seen.add(p);
+  return true;
+});
+const bad = all.filter(([p]) => !p.startsWith("/") || p.includes("#") || p.includes("://"));
+if (bad.length) {
+  console.error(`build-learn: ${bad.length} sitemap path(s) are not site-root-relative:`, bad.map(([p]) => p));
+  process.exit(1);
+}
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${all.map(([p, lm]) => `  <url><loc>${SITE}${p}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 
+// robots.txt names the sitemap on this origin, so it is generated, not pasted.
+writeFileSync(join(out, "robots.txt"), `# ${SITE}
+User-agent: *
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+
 // ── /llms.txt (a plain map of the site for AI assistants) ──────────────────
 writeFileSync(join(out, "llms.txt"), `# Peptides Nepal
 
-> Peptide science in plain language, with the sources, for people in Nepal. From the @peptidesnepal Instagram account. Education only, not medical advice.
+> Peptide science in plain language, with the sources, for people in Nepal. From the @peptidesnepal Instagram account. Education only, not medical advice. Nothing is sold on this site and no supplier, price or source is listed.
 
 ## Guides
 ${guides.map((g) => `- [${g.name}](${SITE}/guides/${guideSlug(g)}/): ${clip(g.facts[0]?.text || g.aka, 140)}`).join("\n")}
+
+## Nepal and the law
+- [Peptides and the law in Nepal](${SITE}/nepal/): which of these are registered medicines with Nepal's DDA, who may prescribe and dispense them, and what "research use only" really means.
 
 ## Steroid safety (harm reduction)
 - [Anabolic steroids: a harm reduction guide](${SITE}/steroids/): ${AAS.hub.summary}
@@ -768,4 +906,4 @@ ${AAS.pages.map((x) => `- [${x.title}](${SITE}/steroids/${x.slug}/): ${clip(x.su
 ${P.map((p) => `- [${p.title}](${SITE}/posts/${p.slug}/)${p.excerpt ? `: ${p.excerpt}` : ""}`).join("\n")}
 `);
 
-console.log(`learn: ${guides.length} guides, ${P.length} posts, myth-or-fact, sitemap (${all.length} URLs), llms.txt → ${out}`);
+console.log(`learn: ${guides.length} guides, ${P.length} posts, /nepal/, myth-or-fact, steroids, sitemap (${all.length} URLs), robots.txt, llms.txt → ${out}`);

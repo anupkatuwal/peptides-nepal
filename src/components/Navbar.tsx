@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useStore } from '../context/StoreContext';
-import { ShoppingBag, Menu, X, User } from 'lucide-react';
+import { useContent, type View } from '../context/ContentContext';
+import { Menu, X } from 'lucide-react';
 
 // The Peptides Nepal logo (also the Instagram profile picture and trademark).
 // Colours and geometry are fixed: do not restyle this with the site palette.
@@ -23,25 +23,28 @@ export const BrandMark: React.FC<{ size?: 'md' | 'sm'; className?: string }> = (
   );
 };
 
-const LINKS: { view: string; label: string; match: string[] }[] = [
+const LINKS: { view: View; label: string; match: string[] }[] = [
   { view: 'guides', label: 'Guides', match: ['guides', 'guide-detail'] },
-  { view: 'lab-results', label: 'Lab results', match: ['lab-results'] },
   { view: 'quiz', label: 'Myth quiz', match: ['quiz'] },
-  { view: 'calculator', label: 'Calculator', match: ['calculator'] },
-  { view: 'shop', label: 'Shop', match: ['shop', 'product-detail'] },
-  { view: 'contact', label: 'Contact', match: ['contact', 'support'] },
+  { view: 'contact', label: 'Contact', match: ['contact'] },
+];
+
+// Pre-rendered pages (built by scripts/build-learn.mjs) that the app links to
+// as real URLs rather than hash routes, so crawlers and readers share the same
+// address.
+const PAGE_LINKS: { href: string; label: string }[] = [
+  { href: '/steroids/', label: 'Steroid safety' },
+  { href: '/posts/', label: 'Posts' },
 ];
 
 export const Navbar: React.FC = () => {
-  const { cartCount, setIsCartOpen, currentView, navigateTo, currentUser, switchUserRole } = useStore();
+  const { currentView, navigateTo } = useContent();
   const [open, setOpen] = useState(false);
 
-  const go = (view: string) => {
+  const go = (view: View) => {
     navigateTo(view);
     setOpen(false);
   };
-
-  const isAdmin = currentUser?.role === 'admin';
 
   return (
     <header className="sticky top-0 z-40 bg-[#F2F5F3]/92 backdrop-blur-md border-b border-[#CBD5CF]">
@@ -50,7 +53,7 @@ export const Navbar: React.FC = () => {
           <BrandMark />
           <span className="text-left">
             <span className="block font-bold text-lg text-[#0E2A23] tracking-tight leading-none">Peptides Nepal</span>
-            <span className="hidden sm:block text-[11px] font-medium text-[#4B635A] tracking-wider uppercase mt-1">Verified Purity &amp; Education</span>
+            <span className="hidden sm:block text-[11px] font-medium text-[#4B635A] tracking-wider uppercase mt-1">Peptide science, with sources</span>
           </span>
         </button>
 
@@ -70,33 +73,18 @@ export const Navbar: React.FC = () => {
               </button>
             );
           })}
+          {PAGE_LINKS.map(l => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="px-3 py-2 text-[15px] rounded-md text-[#3F574D] hover:text-[#0E2A23]"
+            >
+              {l.label}
+            </a>
+          ))}
         </nav>
 
         <div className="flex items-center gap-1">
-          {isAdmin && (
-            <button onClick={() => go('admin')} className="hidden sm:inline px-3 py-2 text-sm font-semibold text-[#0E2A23] hover:underline">
-              Admin
-            </button>
-          )}
-          <button
-            onClick={() => go('account')}
-            className="p-2.5 rounded-full text-[#0E2A23] hover:bg-[#E4EBE7]"
-            aria-label="Your account and orders"
-          >
-            <User className="w-5 h-5" />
-          </button>
-          <button
-            onClick={() => setIsCartOpen(true)}
-            className="relative p-2.5 rounded-full text-[#0E2A23] hover:bg-[#E4EBE7]"
-            aria-label={`Cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
-          >
-            <ShoppingBag className="w-5 h-5" />
-            {cartCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-[#C2362B] text-white text-[11px] font-bold flex items-center justify-center">
-                {cartCount}
-              </span>
-            )}
-          </button>
           <button
             onClick={() => setOpen(!open)}
             className="lg:hidden p-2.5 rounded-full text-[#0E2A23] hover:bg-[#E4EBE7]"
@@ -121,14 +109,15 @@ export const Navbar: React.FC = () => {
               {l.label}
             </button>
           ))}
-          {isAdmin && (
-            <div className="flex gap-4 pt-3">
-              <button onClick={() => go('admin')} className="text-sm font-semibold text-[#0E2A23] underline">Admin dashboard</button>
-              <button onClick={() => { switchUserRole('customer'); setOpen(false); }} className="text-sm text-[#3F574D] underline">
-                Sign out of admin
-              </button>
-            </div>
-          )}
+          {PAGE_LINKS.map(l => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="block w-full text-left px-2 py-3 text-lg border-b border-[#E4EBE7] last:border-0 text-[#3F574D]"
+            >
+              {l.label}
+            </a>
+          ))}
         </nav>
       )}
     </header>

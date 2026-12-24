@@ -1,13 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { useStore } from '../context/StoreContext';
-import { ProductCard } from '../components/ProductCard';
-import { COAModal } from '../components/COAModal';
-import { BatchCOA } from '../types';
+import { useContent } from '../context/ContentContext';
 import { SequenceSpeller, KindKey, StatusChip } from '../components/design';
+import { INSTAGRAM } from '../lib/site';
 
 type IgPost = { id: string; url: string; date: string; caption: string; images: string[] };
-
-const INSTAGRAM = 'https://www.instagram.com/peptidesnepal/';
 
 function firstLine(caption: string) {
   return caption.split('\n')[0].replace(/\s*[\p{Extended_Pictographic}‍️]+\s*$/u, '').trim();
@@ -22,7 +18,7 @@ function shortDate(iso: string) {
 }
 
 export const HomePage: React.FC = () => {
-  const { products, guides, quizQuestions, getCOAByBatch, navigateTo } = useStore();
+  const { guides, quizQuestions, navigateTo } = useContent();
 
   // Latest Instagram posts, from the same file the mobile app reads.
   const [posts, setPosts] = useState<IgPost[]>([]);
@@ -41,24 +37,6 @@ export const HomePage: React.FC = () => {
   // One quiz question, answered right here.
   const q = quizQuestions[0];
   const [guess, setGuess] = useState<'myth' | 'fact' | null>(null);
-
-  // Lab result lookup.
-  const [batch, setBatch] = useState('');
-  const [batchError, setBatchError] = useState('');
-  const [openCOA, setOpenCOA] = useState<BatchCOA | null>(null);
-  const lookUp = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!batch.trim()) return;
-    const found = getCOAByBatch(batch.trim());
-    if (found) {
-      setBatchError('');
-      setOpenCOA(found);
-    } else {
-      setBatchError(`No lab result for "${batch.trim()}". Check the code printed on the box, for example PN-2026-BPC157.`);
-    }
-  };
-
-  const featured = products.filter(p => p.inStock !== false).slice(0, 3);
 
   return (
     <div className="pb-8">
@@ -79,12 +57,12 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <button
-              onClick={() => navigateTo('guides')}
+            <a
+              href="/guides/"
               className="px-6 py-3.5 rounded-lg bg-[#0E2A23] text-white font-semibold text-[15px] hover:bg-[#12352C]"
             >
               Read the guides
-            </button>
+            </a>
             <button
               onClick={() => navigateTo('quiz')}
               className="px-6 py-3.5 rounded-lg border-2 border-[#0E2A23] text-[#0E2A23] font-semibold text-[15px] hover:bg-white"
@@ -109,13 +87,18 @@ export const HomePage: React.FC = () => {
               <div className="flex gap-3 items-start"><dt><StatusChip status="In trials" /></dt><dd className="text-[#3F574D] pt-1">Being tested in people. Not approved yet.</dd></div>
               <div className="flex gap-3 items-start"><dt><StatusChip status="Not approved" /></dt><dd className="text-[#3F574D] pt-1">Lab and animal studies only.</dd></div>
             </dl>
+            <p className="mt-6 text-[15px] text-[#3F574D]">
+              <a href="/nepal/" className="font-semibold text-[#0E2A23] underline underline-offset-4">
+                What Nepal's DDA has and hasn't approved →
+              </a>
+            </p>
           </div>
 
           <ul className="border-t-2 border-[#0E2A23] min-w-0">
             {guides.map(g => (
               <li key={g.id} className="border-b border-[#CBD5CF]">
-                <button
-                  onClick={() => navigateTo('guides', { id: g.id })}
+                <a
+                  href={`/guides/${g.slug || g.id}/`}
                   className="w-full text-left py-4 sm:py-5 flex items-center gap-4 group"
                 >
                   <span className="flex-1 min-w-0">
@@ -123,7 +106,7 @@ export const HomePage: React.FC = () => {
                     <span className="block text-sm text-[#4B635A] truncate">{g.aka}</span>
                   </span>
                   <StatusChip status={g.status} label={g.badge} />
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -157,7 +140,10 @@ export const HomePage: React.FC = () => {
                         <img
                           src={p.images[0]}
                           alt=""
+                          width="480"
+                          height="600"
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                           onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                         />
@@ -173,7 +159,7 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {/* Try it: a quiz question and a lab result lookup */}
+      {/* Try it: a quiz question, and the safety reading */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 grid lg:grid-cols-2 gap-6">
         {q && (
           <div className="rounded-xl bg-white border border-[#CBD5CF] p-6 sm:p-8 flex flex-col">
@@ -208,51 +194,27 @@ export const HomePage: React.FC = () => {
         )}
 
         <div className="rounded-xl bg-white border border-[#CBD5CF] p-6 sm:p-8 flex flex-col">
-          <h2 className="text-2xl font-extrabold text-[#0E2A23]">Check a lab result</h2>
+          <h2 className="text-2xl font-extrabold text-[#0E2A23]">Before you believe a claim</h2>
           <p className="mt-3 text-[15px] text-[#3F574D] max-w-[46ch]">
-            Every box carries a batch code. Enter it to see that batch’s purity test and certificate.
+            Most of what circulates in Kathmandu gyms and Nepali Facebook groups comes from marketing, not from a
+            trial. These pages explain how to tell the difference, and what the law here actually says.
           </p>
-          <form onSubmit={lookUp} className="mt-6 flex flex-col sm:flex-row gap-3">
-            <label className="sr-only" htmlFor="batch-code">Batch code</label>
-            <input
-              id="batch-code"
-              value={batch}
-              onChange={e => setBatch(e.target.value)}
-              placeholder="e.g. PN-2026-BPC157"
-              className="flex-1 px-4 py-3 rounded-lg border-2 border-[#CBD5CF] bg-[#F7F9F8] text-[#0E2A23] focus:outline-none focus:border-[#0E2A23]"
-            />
-            <button type="submit" className="px-6 py-3 rounded-lg bg-[#0E2A23] text-white font-semibold hover:bg-[#12352C]">
-              Show result
-            </button>
-          </form>
-          {batchError && <p className="mt-3 text-sm text-[#C2362B]" role="alert">{batchError}</p>}
-          <button onClick={() => navigateTo('lab-results')} className="mt-auto pt-6 self-start font-semibold text-[#0E2A23] underline underline-offset-4">
-            See all lab results
-          </button>
+          <ul className="mt-6 space-y-3 text-[15px]">
+            <li>
+              <a href="/nepal/" className="font-semibold text-[#0E2A23] underline underline-offset-4">Peptides and the law in Nepal</a>
+              <span className="block text-[#4B635A]">Which of these are registered medicines with the DDA, and which are not.</span>
+            </li>
+            <li>
+              <a href="/steroids/" className="font-semibold text-[#0E2A23] underline underline-offset-4">Anabolic steroids: harm reduction</a>
+              <span className="block text-[#4B635A]">Risks, blood tests worth doing, fake products and coming off.</span>
+            </li>
+            <li>
+              <a href="/about/#corrections" className="font-semibold text-[#0E2A23] underline underline-offset-4">Found a mistake?</a>
+              <span className="block text-[#4B635A]">Send the page and the source, and it gets corrected.</span>
+            </li>
+          </ul>
         </div>
       </section>
-
-      {/* Shop, after the learning */}
-      {featured.length > 0 && (
-        <section className="border-t border-[#CBD5CF]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0E2A23] leading-tight">Lab-tested supply</h2>
-                <p className="mt-2 text-[#3F574D] max-w-[56ch]">Every batch has a purity test you can look up. Prices in Indian rupees, delivered in 10–14 days.</p>
-              </div>
-              <button onClick={() => navigateTo('shop')} className="px-5 py-3 rounded-lg border-2 border-[#0E2A23] text-[#0E2A23] font-semibold hover:bg-white">
-                See all {products.length} products
-              </button>
-            </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map(p => <ProductCard key={p.id} product={p} />)}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {openCOA && <COAModal coa={openCOA} onClose={() => setOpenCOA(null)} />}
     </div>
   );
 };

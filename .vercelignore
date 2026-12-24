@@ -1,3 +1,5 @@
-backend/
 frontend/
-STORE.md
+edu/
+social/
+tools/
+scripts/build-posts.mjs
