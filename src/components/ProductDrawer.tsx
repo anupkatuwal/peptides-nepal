@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
 import { productCode, stockLabel, stockLevel, storageTemp } from '../lib/catalogGroups';
+import { DELIVERY_WINDOW, PAYMENT_SHORT, SHIPPING_LABEL } from '../lib/storePolicy';
 
 interface ProductDrawerProps {
   product: Product | null;
@@ -188,9 +189,11 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
               <Truck className="w-3.5 h-3.5" /> Shipping
             </h3>
             <div className="divide-y divide-[#E4EBE7]">
-              <Row label="Transit time" value={product.deliveryTimeline || '10–14 days'} strong />
-              <Row label="Shipping and handling" value="रू 7,200 (₹4,500 INR) flat per order" />
-              <Row label="Payment" value="100% upfront. No cash on delivery." />
+              <Row label="Transit time" value={DELIVERY_WINDOW} strong />
+              <Row label="Shipping and handling" value={`${SHIPPING_LABEL} flat per order`} />
+              <Row label="Payment" value={PAYMENT_SHORT} />
+              <Row label="If delivered late" value="Full money-back guarantee" />
+              <Row label="Authenticity" value="Manufacturer scratch code on the product" />
               <Row
                 label="Cold chain"
                 value={

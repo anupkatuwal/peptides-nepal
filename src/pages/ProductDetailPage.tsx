@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { DELIVERY_WINDOW } from '../lib/storePolicy';
 import { useStore } from '../context/StoreContext';
 import { COAModal } from '../components/COAModal';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
@@ -356,7 +357,7 @@ export const ProductDetailPage: React.FC = () => {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
                 Delhi Partner Sourced
               </span>
-              <p className="text-[11px] font-semibold text-[#C2362B] mt-1">Nepal Delivery: 10–14 Days</p>
+              <p className="text-[11px] font-semibold text-[#C2362B] mt-1">Nepal Delivery: {DELIVERY_WINDOW}</p>
             </div>
           </div>
 

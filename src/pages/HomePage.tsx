@@ -239,7 +239,7 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0E2A23] leading-tight">Lab-tested supply</h2>
-                <p className="mt-2 text-[#3F574D] max-w-[56ch]">Every batch has a purity test you can look up. Prices in Indian rupees, delivered in 10–14 days.</p>
+                <p className="mt-2 text-[#3F574D] max-w-[56ch]">Every batch has a purity test you can look up. Prices in Nepali rupees, converted from Indian rupees at a fixed 1:1.60. Delivered in 10–15 working days.</p>
               </div>
               <button onClick={() => navigateTo('shop')} className="px-5 py-3 rounded-lg border-2 border-[#0E2A23] text-[#0E2A23] font-semibold hover:bg-white">
                 See all {products.length} products

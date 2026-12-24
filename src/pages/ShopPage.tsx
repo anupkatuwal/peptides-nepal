@@ -5,6 +5,7 @@ import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
 import { CatalogTable } from '../components/CatalogTable';
 import { ProductDrawer } from '../components/ProductDrawer';
+import { DELIVERY_WINDOW, GUARANTEES, SHIPPING_LABEL } from '../lib/storePolicy';
 import {
   CATALOG_GROUPS,
   CatalogGroupId,
@@ -359,19 +360,19 @@ export const ShopPage: React.FC = () => {
             </div>
             <div>
               <span className="font-black text-[#0A1F19] block text-sm sm:text-base">
-                Delhi Partner Sourced · 100% Upfront Payment Required (Strictly NO COD)
+                Delhi Partner Sourced · Pre-booking in Advance Only (Strictly NO COD)
               </span>
               <span className="text-xs text-[#4B635A]">
-                Orders are placed only after complete payment. Shipping &amp; Handling is flat <strong>रू 7,200 (₹4,500 INR)</strong> extra per order for temperature-controlled cold-chain transit across Nepal (minimum 10 to 14 days).
+                Orders are pre-booked with the supplier only after complete payment. Shipping &amp; Handling is flat <strong>{SHIPPING_LABEL}</strong> extra per order for temperature-controlled cold-chain transit across Nepal ({DELIVERY_WINDOW}).
               </span>
             </div>
           </div>
           <div className="flex items-center gap-2 self-start md:self-center shrink-0">
             <span className="px-3 py-1.5 rounded-xl bg-[#0E2A23] text-white font-bold text-xs tracking-wide">
-              रू 7,200 Flat Shipping
+              {SHIPPING_LABEL} Shipping
             </span>
             <span className="px-3 py-1.5 rounded-xl bg-red-100 text-red-800 font-bold text-xs">
-              No COD
+              No COD · Pre-book only
             </span>
           </div>
         </div>
@@ -412,6 +413,16 @@ export const ShopPage: React.FC = () => {
 
       </div>
 
+      {/* What the store guarantees */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {GUARANTEES.map((g) => (
+          <div key={g.id} className="bg-white rounded-2xl border border-[#CBD5CF] p-4 space-y-1.5">
+            <h3 className="font-black text-[13px] text-[#0E2A23] leading-snug">{g.title}</h3>
+            <p className="text-[11px] text-[#4B635A] leading-relaxed">{g.text}</p>
+          </div>
+        ))}
+      </div>
+
       {/* Results Count Strip */}
       <div className="flex items-center justify-between gap-3 text-xs text-[#4B635A]">
         <span>
@@ -422,7 +433,7 @@ export const ShopPage: React.FC = () => {
         </span>
         <span className="hidden sm:flex items-center gap-1.5 font-semibold text-[#0E2A23]">
           <Truck className="w-3.5 h-3.5 text-[#C2362B]" />
-          Delhi Transit to Nepal: 10–14 Days Guaranteed
+          Delhi Transit to Nepal: {DELIVERY_WINDOW}
         </span>
       </div>
 

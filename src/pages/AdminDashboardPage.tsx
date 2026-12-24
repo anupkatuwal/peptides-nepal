@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { DELIVERY_WINDOW } from '../lib/storePolicy';
 import { useStore } from '../context/StoreContext';
 import { Product, Order, OrderStatus, PaymentStatus } from '../types';
 import { BRAND_IMAGES } from '../assets/productImages';
@@ -171,7 +172,7 @@ export const AdminDashboardPage: React.FC = () => {
       stockCount: Number(newStock),
       purityPercent: Number(newPurity),
       batchNumber: newBatch,
-      deliveryTimeline: '10–14 days',
+      deliveryTimeline: DELIVERY_WINDOW,
       sourcePartner: 'Delhi Peptides Partner Company',
       shortDesc: newDesc || `${newBrand} ${newName} analytical grade research peptide.`,
       description: newDesc || `${newBrand} authentic laboratory packaging with one-time verification security code. Sourced directly from Delhi partner network for Nepal delivery.`,

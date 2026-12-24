@@ -51,7 +51,7 @@ export interface Product {
   isPopular?: boolean;
   isFeatured?: boolean;
   image: string;
-  deliveryTimeline?: string; // Default: '10–14 days'
+  deliveryTimeline?: string; // Default: see DELIVERY_WINDOW in src/lib/storePolicy.ts
   activeOffer?: string;
   sourcePartner?: string;
 }

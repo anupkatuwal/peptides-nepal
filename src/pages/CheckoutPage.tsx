@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { DELIVERY_WINDOW, PAYMENT_NOTE, SHIPPING_LABEL } from '../lib/storePolicy';
 import { useStore } from '../context/StoreContext';
 import { NEPAL_DISTRICTS } from '../data/initialData';
 import { PaymentMethod } from '../types';
@@ -313,10 +314,10 @@ export const CheckoutPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5 font-bold text-red-900">
-                    <span>No Cash on Delivery (COD)</span>
+                    <span>Pre-booking in advance only · No Cash on Delivery (COD)</span>
                   </div>
                   <p className="text-[11px] text-red-700 mt-0.5 leading-relaxed">
-                    Due to cross-border cold-chain customs clearance from Delhi, all orders must be paid 100% upfront. Orders are placed strictly after complete payment.
+                    {PAYMENT_NOTE} If the order is not delivered within {DELIVERY_WINDOW}, the full amount is refunded.
                   </p>
                 </div>
               </div>
@@ -437,7 +438,7 @@ export const CheckoutPage: React.FC = () => {
                 <span>100% Complete Payment Required (No COD)</span>
               </div>
               <p className="text-[11px] text-amber-800 leading-relaxed">
-                Orders are shipped only after full payment is confirmed. Flat रू 7,200 (₹4,500 INR) shipping &amp; handling fee covers insured cross-border cold-chain courier directly from our Delhi partner company (min. 10–14 days delivery across Nepal).
+                Orders are shipped only after full payment is confirmed. Flat {SHIPPING_LABEL} shipping &amp; handling covers insured cross-border cold-chain courier from our Delhi partner company ({DELIVERY_WINDOW} across Nepal). Not delivered in that window? Money back.
               </p>
             </div>
           </div>
@@ -474,7 +475,7 @@ export const CheckoutPage: React.FC = () => {
             <div className="flex justify-between items-start">
               <div>
                 <span className="block font-medium">Shipping &amp; Handling</span>
-                <span className="text-[10px] text-gray-500">Direct Delhi to Nepal Cold-Chain (10–14 Days)</span>
+                <span className="text-[10px] text-gray-500">Direct Delhi to Nepal Cold-Chain ({DELIVERY_WINDOW})</span>
               </div>
               <div className="text-right">
                 <span className="font-bold text-[#0E2A23]">रू {Math.round(cartDeliveryFee * 1.6).toLocaleString()}</span>
@@ -539,7 +540,7 @@ export const CheckoutPage: React.FC = () => {
               <span>Insulated Cold Pack &amp; Discreet Courier</span>
             </p>
             <p className="font-medium text-[#0E2A23]">
-              Direct dispatch from our Delhi partner company. Delivery in Nepal takes a minimum of 10 days (typically 10–14 days).
+              Direct dispatch from our Delhi partner company. Delivery in Nepal takes {DELIVERY_WINDOW}. Not delivered in that window? Money back.
             </p>
           </div>
         </div>

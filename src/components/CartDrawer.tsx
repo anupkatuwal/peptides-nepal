@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { DELIVERY_WINDOW, PAYMENT_SHORT, SHIPPING_LABEL } from '../lib/storePolicy';
 import { useStore } from '../context/StoreContext';
 import { 
   Truck,
@@ -87,10 +88,10 @@ export const CartDrawer: React.FC = () => {
           <div className="bg-[#F7F9F8] px-5 py-3 border-b border-[#CBD5CF]">
             <div className="flex items-center gap-2 text-xs font-bold text-[#0E2A23] mb-1">
               <Truck className="w-4 h-4 text-[#C2362B] shrink-0" />
-              <span>Direct Delhi to Nepal Courier: Flat रू 7,200 Shipping</span>
+              <span>Direct Delhi to Nepal Courier: Flat {SHIPPING_LABEL} Shipping</span>
             </div>
             <p className="text-[11px] text-[#4B635A] leading-relaxed">
-              Dispatched with insured temperature control (10–14 days transit). <strong>Orders placed strictly after 100% upfront payment · No Cash on Delivery (COD).</strong>
+              Dispatched with insured temperature control ({DELIVERY_WINDOW} transit). <strong>{PAYMENT_SHORT}.</strong> Not delivered in time? Full refund.
             </p>
           </div>
 
@@ -268,7 +269,7 @@ export const CartDrawer: React.FC = () => {
 
               <div className="flex items-center justify-center gap-2 text-[11px] text-[#4B635A]">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>eSewa, Khalti, Fonepay &amp; Bank · 100% Upfront (No COD)</span>
+                <span>eSewa, Khalti, Fonepay &amp; Bank · {PAYMENT_SHORT}</span>
               </div>
             </div>
           )}

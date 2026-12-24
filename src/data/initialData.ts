@@ -34,7 +34,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Authentic Gold Bond batch certified (DEL-GB-HK9800)',
       'Dual active: Oral BPC-157 + TB-500 combined synergy',
       'No syringe needed: Enteric gastric-resistant capsules',
-      'Direct Delhi transit: Delivered across Nepal within 10–14 days'
+      'Direct Delhi transit: Delivered across Nepal within 10–15 working days'
     ],
     reconstitutionWaterMl: 0,
     storageInstructions: 'Store in a cool, dry place away from direct sunlight (15°C–25°C). Keep bottle tightly sealed.',
@@ -45,7 +45,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 42,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.denik
@@ -78,7 +78,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Official Gold Bond dual-compound formulation',
       '≥99.6% HPLC analytical purity on both peptide peaks',
       'Cold-chain transport from Delhi partner company',
-      'Guaranteed delivery in Nepal in 10–14 days'
+      'Guaranteed delivery in Nepal in 10–15 working days'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Keep dry powder in freezer (-20°C). Reconstitute with sterile Bacteriostatic Water and keep at 2°C to 8°C. Use within 28 days.',
@@ -89,7 +89,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 36,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.goldBond
@@ -136,7 +136,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 58,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.goldBond
@@ -169,7 +169,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Enhanced official seal & lot verification',
       '60 high-potency oral capsules per container',
       'Ideal for GI tract healing and systemic anti-inflammation',
-      'Shipped to Nepal in 10–14 business days'
+      'Shipped to Nepal in 10–15 working days'
     ],
     reconstitutionWaterMl: 0,
     storageInstructions: 'Store in dry conditions at room temperature (20°C–25°C). Avoid moisture.',
@@ -180,7 +180,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 29,
     isPopular: true,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.enhancedPharma
@@ -214,7 +214,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Denik certified pharmaceutical-grade batch',
       '≥99.4% Analytical HPLC purity',
       'Vacuum-sealed sterile lyophilized cake',
-      'Direct 10–14 day transit to all Nepal destinations'
+      'Direct 10–15 working day transit to all Nepal destinations'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Keep in refrigerator at 2°C–8°C or freeze at -20°C for long shelf life.',
@@ -225,7 +225,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 24,
     isPopular: false,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.denik
@@ -258,7 +258,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Gold Bond laboratory grade verified',
       '≥99.5% HPLC purity certificate included',
       'Optimal stability during cold-chain shipping',
-      'Delivered in 10–14 days throughout Nepal'
+      'Delivered in 10–15 working days throughout Nepal'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store refrigerated (2°C–8°C). Protect reconstituted vial from heat.',
@@ -269,7 +269,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 31,
     isPopular: true,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.goldBond
@@ -297,7 +297,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-AM-BPC12000',
     casNumber: '137525-51-0',
     shortDesc: 'Anabolic Monster brand BPC-157 lyophilized powder. Engineered for heavy lifters and athletes requiring rapid soft-tissue recovery.',
-    description: 'Anabolic Monster BPC-157 is formulated to meet the high demands of intense physical training protocols. Sourced directly from our confidential Delhi partner company with fixed INR pricing and dependable 10–14 day Nepal delivery.',
+    description: 'Anabolic Monster BPC-157 is formulated to meet the high demands of intense physical training protocols. Sourced directly from our confidential Delhi partner company with fixed INR pricing and dependable 10–15 working day Nepal delivery.',
     highlights: [
       'Original Anabolic Monster batch code',
       '≥99.3% HPLC analytical purity verified',
@@ -313,7 +313,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 21,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.ghrpKit
@@ -346,7 +346,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Accessible price point in Delhi partner network',
       '≥99.1% Analytical HPLC purity trace',
       'Ideal for laboratory research and testing protocols',
-      'Guaranteed 10–14 days delivery to Nepal'
+      'Guaranteed 10–15 working days delivery to Nepal'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Keep dry vial in cool storage. Reconstituted peptide must be refrigerated (2°C–8°C).',
@@ -357,7 +357,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 39,
     isPopular: true,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Best Value June Rate',
     image: BRAND_IMAGES.enhancedPharma
@@ -385,12 +385,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-NNX-BPCTB7500',
     casNumber: '137525-51-0 / 77591-33-4',
     shortDesc: 'Nanox dual recovery blend pairing BPC-157 with TB-500. Highly favored for rapid cellular repair, tendon elasticity, and joint comfort.',
-    description: 'Nanox BPC + TB 500 provides a balanced 1:1 formulation of both restorative peptides in a single reconstituted vial. Sourced directly from our Delhi partner company with verified June rate pricing and 10–14 day transit to Nepal.',
+    description: 'Nanox BPC + TB 500 provides a balanced 1:1 formulation of both restorative peptides in a single reconstituted vial. Sourced directly from our Delhi partner company with verified June rate pricing and 10–15 working day transit to Nepal.',
     highlights: [
       'Nanox original dual compound packaging',
       '≥99.3% Combined HPLC purity verification',
       'Dual angiogenesis and actin regulation action',
-      'Dispatched directly to Nepal (10–14 days transit)'
+      'Dispatched directly to Nepal (10–15 working days transit)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store refrigerated at 2°C–8°C or freeze at -20°C prior to mixing.',
@@ -401,7 +401,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 27,
     isPopular: true,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.enhancedPharma
@@ -445,7 +445,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 19,
     isPopular: false,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.potencia
@@ -479,7 +479,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Denik Pharma authentic security batch DEL-DNK-OTO100',
       '191-amino acid genuine sequence (identical to endogenous human GH)',
       'Includes 10x 10 IU lyophilized sterile vials',
-      'Direct cold-chain shipping from Delhi (10–14 days in Nepal)'
+      'Direct cold-chain shipping from Delhi (10–15 working days in Nepal)'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Store unmixed powder refrigerated at 2°C–8°C. Do not freeze once reconstituted.',
@@ -490,7 +490,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 38,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.denik
@@ -517,7 +517,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.5,
     batchNumber: 'DEL-ENH-HGH100',
     shortDesc: 'Enhanced Pharma high-potency 100 IU Somatropin kit. Tested for peak somatotrophic receptor affinity, lean tissue remodeling, and recovery.',
-    description: 'Enhanced Pharma 100 IU Somatropin features high biological activity with minimal dimer formation. Directly supplied through our Delhi partner network with fixed INR pricing and 10–14 days delivery across Nepal.',
+    description: 'Enhanced Pharma 100 IU Somatropin features high biological activity with minimal dimer formation. Directly supplied through our Delhi partner network with fixed INR pricing and 10–15 working days delivery across Nepal.',
     highlights: [
       'Original Enhanced Pharma tamper-evident seal',
       '≥99.5% HPLC analytical purity trace',
@@ -533,7 +533,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 32,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.enhancedPharma
@@ -565,7 +565,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Enhanced Pharma verified batch certification',
       'Compact 60 IU format for shorter research protocols',
       '≥99.4% HPLC verified pure Somatropin',
-      'Arrives in Nepal within 10–14 days'
+      'Arrives in Nepal within 10–15 working days'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Refrigerate (2°C–8°C). Protect reconstituted solution from light.',
@@ -576,7 +576,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 22,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.denik
@@ -608,7 +608,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Gold Bond Labs advanced stabilization technology',
       '≥99.7% HPLC peak purity',
       'Ultra-low endotoxin level (<0.01 EU/IU)',
-      'Nepal Delivery: 10–14 days from Delhi partner'
+      'Nepal Delivery: 10–15 working days from Delhi partner'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Refrigerate at 2°C–8°C.',
@@ -619,7 +619,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 41,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.goldBond
@@ -651,7 +651,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Headon pharmaceutical batch certification',
       'Convenient 40 IU format',
       '≥99.3% Purity confirmed via analytical chromatography',
-      'Direct Delhi courier: 10–14 days transit'
+      'Direct Delhi courier: 10–15 working days transit'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Store in refrigerator at 2°C–8°C.',
@@ -662,7 +662,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 17,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.sunPharma
@@ -694,7 +694,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Meditech genuine scratch-code & holographic security',
       '≥99.8% Peak purity (recombinant 191aa)',
       'High IGF-1 induction efficiency in scientific literature',
-      'Insured cold packaging for 10–14 days Nepal delivery'
+      'Insured cold packaging for 10–15 working days Nepal delivery'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Strictly keep refrigerated at 2°C–8°C.',
@@ -705,7 +705,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 46,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.sunPharma
@@ -748,7 +748,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 27,
     isPopular: true,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.potencia
@@ -780,7 +780,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Thaiger Pharma original anti-counterfeit packaging',
       '≥99.5% Somatropin HPLC purity',
       'Targeted lipolysis and connective tissue rejuvenation',
-      'Delivered in Nepal within 10–14 days'
+      'Delivered in Nepal within 10–15 working days'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Store cold (2°C–8°C). Keep protected from light.',
@@ -791,7 +791,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 25,
     isPopular: false,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.thaiger
@@ -823,7 +823,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Anabolic Monster authentic batch seal',
       '≥99.3% HPLC analytical purity trace',
       'Ideal for strength athletes and tissue repair assays',
-      'Arrives in Nepal in 10–14 business days'
+      'Arrives in Nepal in 10–15 working days'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Keep in refrigerator at 2°C–8°C.',
@@ -834,7 +834,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 20,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.ghrpKit
@@ -877,7 +877,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 18,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.nanox
@@ -904,12 +904,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.2,
     batchNumber: 'DEL-NDX-HGH15',
     shortDesc: 'Nordex Bio high-capacity 150 IU Somatropin kit. Outstanding value per IU for extended research and body composition cycles.',
-    description: 'Nordex Bio delivers maximum total IU capacity at one of the best price-to-volume ratios in the Delhi partner catalog. Guaranteed 10–14 day transit to Nepal.',
+    description: 'Nordex Bio delivers maximum total IU capacity at one of the best price-to-volume ratios in the Delhi partner catalog. Guaranteed 10–15 working day transit to Nepal.',
     highlights: [
       'Huge 150 IU total capacity per kit',
       'Best price-per-IU in June rate list',
       '≥99.2% Purity confirmed by HPLC',
-      'Insured cold shipping to Nepal (10–14 days)'
+      'Insured cold shipping to Nepal (10–15 working days)'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Store cold at 2°C–8°C.',
@@ -920,7 +920,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 35,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Best Value 150 IU Rate',
     image: BRAND_IMAGES.sunPharma
@@ -950,12 +950,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-GB-IPA20',
     casNumber: '170851-70-4',
     shortDesc: 'Gold Bond 10-vial Ipamorelin kit (2mg x 10). Selective growth hormone secretagogue inducing natural pulsatile GH spikes without elevating prolactin or cortisol.',
-    description: 'Gold Bond Ipamorelin is an advanced pentapeptide secretagogue that selectively binds to the ghrelin/GHS receptor. Sourced directly from our Delhi partner company with verified June rate list pricing and 10–14 days delivery across Nepal.',
+    description: 'Gold Bond Ipamorelin is an advanced pentapeptide secretagogue that selectively binds to the ghrelin/GHS receptor. Sourced directly from our Delhi partner company with verified June rate list pricing and 10–15 working days delivery across Nepal.',
     highlights: [
       'Official Gold Bond 10-vial presentation (2mg each)',
       '≥99.6% HPLC analytical purity certification',
       'Zero effect on ACTH, cortisol, or prolactin levels',
-      'Direct transit from Delhi partner company (10–14 days across Nepal)'
+      'Direct transit from Delhi partner company (10–15 working days across Nepal)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store lyophilized vials in freezer (-20°C) or refrigerator (2°C–8°C). Keep away from light.',
@@ -966,7 +966,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 33,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.goldBond
@@ -999,7 +999,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Anabolic Monster tamper-evident security seal',
       '≥99.4% HPLC purity verified',
       '5x 2mg lyophilized vials (10mg total)',
-      'Direct transit to Nepal within 10–14 days'
+      'Direct transit to Nepal within 10–15 working days'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Refrigerate at 2°C–8°C.',
@@ -1010,7 +1010,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 21,
     isPopular: false,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.ghrpKit
@@ -1038,12 +1038,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-DNK-IPA17',
     casNumber: '170851-70-4',
     shortDesc: 'Denik Pharma 5-vial research kit of Ipamorelin (2mg each). Pharmaceutical grade purity with batch security verification and verified June rate.',
-    description: 'Denik Pharma provides certified high-stability Ipamorelin. Direct transit from Delhi partner company to Nepal in 10–14 days with fixed Indian Rupee pricing.',
+    description: 'Denik Pharma provides certified high-stability Ipamorelin. Direct transit from Delhi partner company to Nepal in 10–15 working days with fixed Indian Rupee pricing.',
     highlights: [
       'Denik Pharma security batch DEL-DNK-IPA17',
       '≥99.5% HPLC verified purity',
       'Includes 5x 2mg lyophilized sterile vials',
-      'Nepal Delivery: 10–14 days guaranteed'
+      'Nepal Delivery: 10–15 working days guaranteed'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Store refrigerated at 2°C–8°C.',
@@ -1054,7 +1054,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 26,
     isPopular: true,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.denik
@@ -1087,7 +1087,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'High-capacity 5mg vials (15mg total peptide)',
       '≥99.4% Analytical purity verification',
       'Enhanced Pharma security authentication',
-      'Insured cold-chain transit to Nepal (10–14 days)'
+      'Insured cold-chain transit to Nepal (10–15 working days)'
     ],
     reconstitutionWaterMl: 2.5,
     storageInstructions: 'Keep in refrigerator at 2°C–8°C.',
@@ -1098,7 +1098,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 19,
     isPopular: false,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.enhancedPharma
@@ -1142,7 +1142,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 39,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.peptideSciences
@@ -1188,7 +1188,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 24,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.ghrpKit
@@ -1221,7 +1221,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Without DAC (Mod GRF 1-29) for natural pulsatile GH release',
       '≥99.5% Chromatographic purity',
       'Perfect companion for Ipamorelin research protocols',
-      'Arrives across Nepal in 10–14 days'
+      'Arrives across Nepal in 10–15 working days'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store refrigerated at 2°C–8°C.',
@@ -1232,7 +1232,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 29,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.ghrpKit
@@ -1264,7 +1264,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Denik TVANIO authentic pharmaceutical trademark',
       'With DAC formulation for prolonged multi-day activity',
       '≥99.6% HPLC analytical purity trace',
-      'Delivered in Nepal within 10–14 days'
+      'Delivered in Nepal within 10–15 working days'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store refrigerated at 2°C–8°C.',
@@ -1275,7 +1275,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 22,
     isPopular: false,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.denik
@@ -1302,12 +1302,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.5,
     batchNumber: 'DEL-DNK-TVANIO-ND14',
     shortDesc: 'Denik TVANIO CJC-1295 Without DAC (5x 2mg vials). Pristine tetrasubstituted peptide for natural pulsatile somatotroph research.',
-    description: 'Denik TVANIO Without DAC is crafted for rapid-action pulsatile GH release protocols. Sourced from our Delhi partner company with direct transit to Nepal in 10–14 days.',
+    description: 'Denik TVANIO Without DAC is crafted for rapid-action pulsatile GH release protocols. Sourced from our Delhi partner company with direct transit to Nepal in 10–15 working days.',
     highlights: [
       'Denik TVANIO genuine pharmaceutical batch',
       'Without DAC (Mod GRF 1-29) short-acting profile',
       '≥99.5% HPLC purity trace',
-      'Fixed INR pricing with 10–14 days delivery'
+      'Fixed INR pricing with 10–15 working days delivery'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store refrigerated at 2°C–8°C.',
@@ -1318,7 +1318,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 19,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.denik
@@ -1350,7 +1350,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Official Gold Bond 10-vial presentation (20mg total active peptide)',
       'Without DAC (Mod GRF 1-29) physiological pulsing profile',
       '≥99.7% HPLC analytical peak purity',
-      '10–14 days insured delivery throughout Nepal'
+      '10–15 working days insured delivery throughout Nepal'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Keep in refrigerator at 2°C–8°C.',
@@ -1361,7 +1361,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 37,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.goldBond
@@ -1388,7 +1388,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.6,
     batchNumber: 'DEL-GB-CJCWD18',
     shortDesc: 'Gold Bond verified CJC-1295 with DAC formulation. Extended release profile for stable biological growth hormone elevation.',
-    description: 'Gold Bond CJC-1295 With DAC features stable bioconjugate chemistry for continuous GH receptor signaling. Direct Nepal delivery in 10–14 days from Delhi partner company.',
+    description: 'Gold Bond CJC-1295 With DAC features stable bioconjugate chemistry for continuous GH receptor signaling. Direct Nepal delivery in 10–15 working days from Delhi partner company.',
     highlights: [
       'Gold Bond verified bioconjugate formulation',
       'With DAC for continuous somatotroph stimulation',
@@ -1404,7 +1404,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 28,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.goldBond
@@ -1436,7 +1436,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Peptide Sciences USA reference-grade synthesis',
       'With DAC (Drug Affinity Complex) for sustained elevation',
       '≥99.8% UHPLC peak purity verified',
-      'Insured cold chain shipping to Nepal (10–14 days)'
+      'Insured cold chain shipping to Nepal (10–15 working days)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Freeze dry vials at -20°C for multi-year stability.',
@@ -1447,7 +1447,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 42,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.peptideSciences
@@ -1481,7 +1481,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Anabolic Monster tamper-evident security seal',
       '≥99.4% HPLC verified pure peptide cake',
       'Robust pulsatile GH surge and metabolic rejuvenation',
-      'Direct Delhi courier (10–14 days transit across Nepal)'
+      'Direct Delhi courier (10–15 working days transit across Nepal)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store refrigerated at 2°C–8°C.',
@@ -1492,7 +1492,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 26,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.ghrpKit
@@ -1519,12 +1519,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.5,
     batchNumber: 'DEL-AM-GHRP2',
     shortDesc: 'Anabolic Monster GHRP-2 research kit. Clean, high-affinity GHRP secretagogue providing potent pulsatile growth hormone elevations with mild hunger induction.',
-    description: 'Anabolic Monster GHRP-2 brings high-affinity somatotroph stimulation with minimal appetite disturbance compared to GHRP-6. Direct dispatch from our Delhi partner company with insured 10–14 day Nepal delivery.',
+    description: 'Anabolic Monster GHRP-2 brings high-affinity somatotroph stimulation with minimal appetite disturbance compared to GHRP-6. Direct dispatch from our Delhi partner company with insured 10–15 working day Nepal delivery.',
     highlights: [
       'Anabolic Monster tamper-evident security seal',
       '≥99.5% HPLC purity trace',
       'Potent GH release with minimal hyperphagia',
-      'Nepal Delivery: 10–14 days guaranteed'
+      'Nepal Delivery: 10–15 working days guaranteed'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store refrigerated at 2°C–8°C.',
@@ -1535,7 +1535,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 22,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.ghrpKit
@@ -1578,7 +1578,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 31,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.ghrpKit
@@ -1610,7 +1610,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Denik Pharma authentic security batch DEL-DNK-GHRP2',
       '≥99.6% Reverse-phase HPLC purity',
       'Potent IGF-1 elevation pathway activation',
-      'Nepal Delivery: 10–14 days guaranteed'
+      'Nepal Delivery: 10–15 working days guaranteed'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store cold at 2°C–8°C.',
@@ -1621,7 +1621,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 19,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.ghrpKit
@@ -1653,7 +1653,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Original Enhanced Pharma tamper-evident seal',
       '≥99.5% HPLC analytical purity trace',
       'High bio-potency with minimal degradation',
-      'Delivered in Nepal within 10–14 days'
+      'Delivered in Nepal within 10–15 working days'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Refrigerate (2°C–8°C). Protect from light.',
@@ -1664,7 +1664,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 25,
     isPopular: false,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.ghrpKit
@@ -1707,7 +1707,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 39,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.goldBond
@@ -1734,12 +1734,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.7,
     batchNumber: 'DEL-GB-GHRP2',
     shortDesc: 'Gold Bond premium stabilized GHRP-2 kit. Highest biological potency with controlled appetite effects for body recomposition and lean mass research.',
-    description: 'Gold Bond GHRP-2 represents one of the cleanest growth hormone secretagogues available in the Delhi partner catalog. 10–14 days guaranteed arrival in Nepal.',
+    description: 'Gold Bond GHRP-2 represents one of the cleanest growth hormone secretagogues available in the Delhi partner catalog. 10–15 working days guaranteed arrival in Nepal.',
     highlights: [
       'Gold Bond Labs verified batch authenticity',
       '≥99.7% HPLC analytical purity trace',
       'Controlled appetite stimulation with maximum GH pulse',
-      'Nepal Delivery: 10–14 days guaranteed'
+      'Nepal Delivery: 10–15 working days guaranteed'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store cold at 2°C–8°C.',
@@ -1750,7 +1750,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 34,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.goldBond
@@ -1782,7 +1782,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Dual synergy: GHRP-6 (GHS) + CJC-1295 No DAC (GHRH)',
       'Exponential natural GH spike over single-peptide protocols',
       '≥99.7% HPLC verified purity on both compounds',
-      'Direct transit from Delhi partner (10–14 days in Nepal)'
+      'Direct transit from Delhi partner (10–15 working days in Nepal)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store at 2°C–8°C.',
@@ -1793,7 +1793,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 47,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.goldBond
@@ -1836,7 +1836,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 23,
     isPopular: false,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.thaiger
@@ -1863,12 +1863,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.3,
     batchNumber: 'DEL-POT-GHRP',
     shortDesc: 'Potencia Biotech GHRP-2 research kit. Superb value-to-potency ratio for prolonged tissue healing and growth hormone secretagogue investigations.',
-    description: 'Potencia Biotech GHRP offers an accessible entry point with solid biological activity. Fixed INR price from our Delhi partner network with guaranteed 10–14 days Nepal delivery.',
+    description: 'Potencia Biotech GHRP offers an accessible entry point with solid biological activity. Fixed INR price from our Delhi partner network with guaranteed 10–15 working days Nepal delivery.',
     highlights: [
       'Potencia Biotech authentic batch seal',
       'Outstanding value for complete kit',
       '≥99.3% HPLC analytical purity',
-      'Nepal Delivery: 10–14 days from Delhi'
+      'Nepal Delivery: 10–15 working days from Delhi'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store at 2°C–8°C.',
@@ -1879,7 +1879,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 21,
     isPopular: true,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.potencia
@@ -1911,7 +1911,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Peptide Sciences USA reference manufacturing',
       '≥99.8% UHPLC chromatographic single peak',
       'Highest potency somatotroph response',
-      'Insured cold chain shipping to Nepal (10–14 days)'
+      'Insured cold chain shipping to Nepal (10–15 working days)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Freeze dry powder at -20°C for long term storage.',
@@ -1922,7 +1922,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 36,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Latest Rate List (+ ₹4500 Update)',
     image: BRAND_IMAGES.peptideSciences
@@ -1951,12 +1951,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-SUN-NOVELTREAT',
     casNumber: '910463-68-2',
     shortDesc: 'Sun Pharma Noveltreat genuine generic semaglutide. Highly economical and widely recognized for metabolic glucose regulation and clinical weight management research.',
-    description: 'Sun Pharma Noveltreat represents an accessible, high-demand generic semaglutide formulation. Sourced directly via our confidential Delhi partner company with fixed INR rate and 10–14 days delivery across Nepal. (Ask for specific dosage strength and pack rate confirmation).',
+    description: 'Sun Pharma Noveltreat represents an accessible, high-demand generic semaglutide formulation. Sourced directly via our confidential Delhi partner company with fixed INR rate and 10–15 working days delivery across Nepal. (Ask for specific dosage strength and pack rate confirmation).',
     highlights: [
       'Authentic Sun Pharma Noveltreat pharmaceutical manufacturing',
       'Generic semaglutide formulation with accessible pricing',
       'Clinical benchmark for weight reduction and glycemic research',
-      'Direct Delhi courier: 10–14 days transit throughout Nepal'
+      'Direct Delhi courier: 10–15 working days transit throughout Nepal'
     ],
     reconstitutionWaterMl: 0,
     storageInstructions: 'Store refrigerated at 2°C–8°C away from heat and light.',
@@ -1967,7 +1967,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 31,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Generic Semaglutide Option',
     image: BRAND_IMAGES.sunPharma
@@ -1997,12 +1997,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     molecularFormula: 'C187H291N45O59',
     molecularWeight: '4113.58 g/mol',
     shortDesc: 'Potent GLP-1 agonist with fatty diacid chain modification for extended half-life (~7 days). Sourced from Delhi partner company.',
-    description: 'Semaglutide is a modified GLP-1 analogue engineered with a C18 fatty diacid chain. Note: Rate list pending user update; sourced from Delhi partner with 10–14 day delivery across Nepal.',
+    description: 'Semaglutide is a modified GLP-1 analogue engineered with a C18 fatty diacid chain. Note: Rate list pending user update; sourced from Delhi partner with 10–15 working day delivery across Nepal.',
     highlights: [
       '≥99.5% Ultra-high purity verified by HPLC',
       'Exact molecular weight confirmed by ESI-MS',
       'Clinical benchmark for metabolic regulation studies',
-      'Nepal Delivery: 10–14 days from Delhi partner'
+      'Nepal Delivery: 10–15 working days from Delhi partner'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Dry powder is stable during transport; refrigerate at 2°C–8°C long-term.',
@@ -2013,7 +2013,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 52,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Pending User Rate List',
     image: BRAND_IMAGES.denik
@@ -2044,12 +2044,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     molecularFormula: 'C225H348N48O68',
     molecularWeight: '4813.45 g/mol',
     shortDesc: 'Groundbreaking dual incretin mimicking both GIP and GLP-1 hormones. Sourced from Delhi partner company.',
-    description: 'Tirzepatide is a twincretin peptide that activates both GIP and GLP-1 receptors. Note: Rate list pending user update; sourced from Delhi partner with 10–14 day delivery across Nepal.',
+    description: 'Tirzepatide is a twincretin peptide that activates both GIP and GLP-1 receptors. Note: Rate list pending user update; sourced from Delhi partner with 10–15 working day delivery across Nepal.',
     highlights: [
       '≥99.6% Peak purity verified by analytical HPLC',
       'Dual GIP/GLP-1 receptor affinity',
       'Triple-filtered sterile synthesis',
-      'Nepal Delivery: 10–14 days from Delhi partner'
+      'Nepal Delivery: 10–15 working days from Delhi partner'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store at 2°C–8°C. Keep protected from UV light.',
@@ -2060,7 +2060,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 41,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Pending User Rate List',
     image: BRAND_IMAGES.denik
@@ -2090,12 +2090,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '2381089-83-2',
     molecularWeight: '4731.33 g/mol',
     shortDesc: 'Gold Bond 2-vial Retatrutide pack (10mg each, 20mg total). Breakthrough triple hormone receptor agonist activating GLP-1, GIP, and glucagon pathways.',
-    description: 'Gold Bond Retatrutide features next-generation triple incretin/glucagon receptor pharmacology for profound metabolic rate enhancement and adipose thermogenesis. Sourced directly from our Delhi partner company with 10–14 days delivery across Nepal.',
+    description: 'Gold Bond Retatrutide features next-generation triple incretin/glucagon receptor pharmacology for profound metabolic rate enhancement and adipose thermogenesis. Sourced directly from our Delhi partner company with 10–15 working days delivery across Nepal.',
     highlights: [
       'Official Gold Bond 2x 10mg lyophilized sterile vials (20mg total)',
       '≥99.6% HPLC peak analytical purity',
       'Triple agonist synergy (GLP-1 + GIP + Glucagon)',
-      'Direct transit from Delhi partner company (10–14 days in Nepal)'
+      'Direct transit from Delhi partner company (10–15 working days in Nepal)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store unmixed powder in freezer (-20°C) or refrigerator (2°C–8°C). Keep protected from light.',
@@ -2106,7 +2106,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 38,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.goldBond
@@ -2151,7 +2151,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 45,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.peptideSciences
@@ -2180,12 +2180,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '2381089-83-2',
     molecularWeight: '4731.33 g/mol',
     shortDesc: 'Denik Pharma 5-vial research kit of Retatrutide (5mg each, 25mg total). Pharmaceutical grade purity with batch security verification.',
-    description: 'Denik Pharma Retatrutide provides high-stability triple incretin research supplies. Direct cold-chain courier from Delhi partner company to Nepal in 10–14 days with fixed Indian Rupee rates.',
+    description: 'Denik Pharma Retatrutide provides high-stability triple incretin research supplies. Direct cold-chain courier from Delhi partner company to Nepal in 10–15 working days with fixed Indian Rupee rates.',
     highlights: [
       'Denik Pharma authentic security batch DEL-DNK-RETA22',
       '≥99.5% HPLC verified purity',
       'Includes 5x 5mg lyophilized sterile vials (25mg total)',
-      'Nepal Delivery: 10–14 days guaranteed'
+      'Nepal Delivery: 10–15 working days guaranteed'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store refrigerated at 2°C–8°C.',
@@ -2196,7 +2196,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 29,
     isPopular: true,
     isFeatured: false,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.denik
@@ -2230,7 +2230,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Single 5mg vial format for protocol piloting',
       '≥99.4% Analytical purity verification',
       'Enhanced Pharma security hologram seal',
-      'Insured cold-chain transit to Nepal (10–14 days)'
+      'Insured cold-chain transit to Nepal (10–15 working days)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Refrigerate at 2°C–8°C.',
@@ -2241,7 +2241,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 24,
     isPopular: false,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Official June Rate List',
     image: BRAND_IMAGES.enhancedPharma
@@ -2275,7 +2275,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     highlights: [
       '≥99.7% Ultra-pure deep royal blue lyophilized powder',
       'Rich in bioactive copper tripeptide complex',
-      'Fixed INR pricing with 10–14 days Nepal delivery'
+      'Fixed INR pricing with 10–15 working days Nepal delivery'
     ],
     reconstitutionWaterMl: 3.0,
     storageInstructions: 'Store in cool dark environment.',
@@ -2286,7 +2286,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 29,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'Pending User Rate List',
     image: BRAND_IMAGES.denik
@@ -2328,7 +2328,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 88,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.supplies
@@ -2371,7 +2371,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 47,
     isPopular: true,
     isFeatured: true,
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     sourcePartner: 'Delhi Peptides Partner Company',
     activeOffer: 'June Rate List Verified',
     image: BRAND_IMAGES.supplies
@@ -2772,7 +2772,7 @@ export const INITIAL_ORDERS: Order[] = [
     discountNpr: 1760,
     totalNpr: 15840,
     currency: 'INR',
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     paymentMethod: 'esewa',
     paymentStatus: 'verified',
     orderStatus: 'shipped',
@@ -2810,7 +2810,7 @@ export const INITIAL_ORDERS: Order[] = [
     discountNpr: 0,
     totalNpr: 22400,
     currency: 'INR',
-    deliveryTimeline: '10–14 days',
+    deliveryTimeline: '10–15 working days',
     paymentMethod: 'khalti',
     paymentStatus: 'verified',
     orderStatus: 'processing',

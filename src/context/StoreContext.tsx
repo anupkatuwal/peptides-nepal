@@ -44,6 +44,7 @@ import {
 import { getBrandImage, withProductPhoto } from '../assets/productImages';
 import { makeOrderNumber, isOrderNumber } from '../lib/orderNumber';
 import { applyCatalogueFixes, resolveProductSlug } from '../data/catalogueFixes';
+import { DELIVERY_WINDOW, SHIPPING_INR, toNpr } from '../lib/storePolicy';
 import { 
   INITIAL_PRODUCTS, 
   INITIAL_COAS, 
@@ -636,8 +637,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   
   // Pricing in INR (Primary & Fixed)
   const cartSubtotalInr = cart.reduce((sum, item) => sum + (item.unitPriceInr * item.quantity), 0);
-  // Cross-border shipping + handling fee directly from Delhi partner company: Flat ₹ 4,500 INR (~ रू 7,200 NPR)
-  const cartDeliveryFeeInr = cartSubtotalInr === 0 ? 0 : 4500;
+  // Cross-border shipping + handling, flat per order, from the Delhi partner company.
+  // The amount lives in src/lib/storePolicy.ts so the cart, checkout and shop all quote the same figure.
+  const cartDeliveryFeeInr = cartSubtotalInr === 0 ? 0 : SHIPPING_INR;
   
   // A category-limited code (DASHAIN10) only discounts matching items, and stops
   // counting once the offer window closes, even if it was applied earlier.
@@ -709,11 +711,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       discountInr: cartDiscountInr,
       totalInr: cartTotalInr,
       subtotalNpr: cartSubtotalNpr,
-      deliveryFeeNpr: Math.round(cartDeliveryFeeInr * 1.6),
+      deliveryFeeNpr: toNpr(cartDeliveryFeeInr),
       discountNpr: Math.round(cartDiscountInr * 1.6),
       totalNpr: cartTotalNpr,
       currency: 'INR',
-      deliveryTimeline: '10–14 days (Transit from Delhi partner company)',
+      deliveryTimeline: `${DELIVERY_WINDOW} (Transit from Delhi partner company)`,
       paymentMethod: orderData.paymentMethod,
       // Every order starts unpaid. The admin marks it verified after checking the payment arrived.
       paymentStatus: 'pending',
