@@ -6,6 +6,9 @@ import { CartDrawer } from './components/CartDrawer';
 import { InstagramBanner } from './components/InstagramBanner';
 import { FestiveOfferBanner } from './components/FestiveOfferBanner';
 import { OrganizationJsonLd } from './components/JsonLd';
+import { ProductQuickViewModal } from './components/ProductQuickViewModal';
+import { CompareTray } from './components/CompareTray';
+import { CompareModal } from './components/CompareModal';
 import { VIEW_META, useDocumentMeta } from './lib/seo';
 
 import { HomePage } from './pages/HomePage';
@@ -60,17 +63,26 @@ export const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F2F5F3] text-[#10241E] selection:bg-[#B9C7BF] selection:text-[#0A1F19]">
+    <div className="min-h-screen flex flex-col bg-[#090D0B] text-[#F2F7F4] selection:bg-[#34D399]/30 selection:text-[#F2F7F4]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#34D399] focus:text-[#04150F] focus:font-bold"
+      >
+        Skip to main content
+      </a>
       <OrganizationJsonLd />
       <Navbar />
       {!['checkout', 'order-confirmation', 'admin'].includes(currentView) && <FestiveOfferBanner />}
       {/* Not on checkout, account or admin screens, where it would distract. */}
       {!['checkout', 'order-confirmation', 'account', 'admin'].includes(currentView) && <InstagramBanner />}
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {renderView()}
       </main>
       <Footer />
       <CartDrawer />
+      <ProductQuickViewModal />
+      <CompareTray />
+      <CompareModal />
     </div>
   );
 };

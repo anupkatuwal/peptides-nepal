@@ -53,9 +53,9 @@ const CopyButton: React.FC<{ value: string; label: string }> = ({ value, label }
       type="button"
       onClick={copy}
       aria-label={`Copy ${label}`}
-      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#CBD5CF] bg-white text-[11px] font-bold text-[#0E2A23] hover:bg-[#F2F5F3] shrink-0"
+      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#273831] bg-[#111815] text-[11px] font-bold text-[#F2F7F4] hover:bg-[#090D0B] shrink-0"
     >
-      {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
+      {copied ? <Check className="w-3.5 h-3.5 text-[#34D399]" /> : <Copy className="w-3.5 h-3.5" />}
       <span>{copied ? 'Copied' : 'Copy'}</span>
     </button>
   );
@@ -80,7 +80,7 @@ export const WalletPaymentCard: React.FC<WalletPaymentCardProps> = ({
 
   return (
     <div
-      className="rounded-2xl border-2 p-4 sm:p-5 space-y-4 bg-white"
+      className="rounded-2xl border-2 p-4 sm:p-5 space-y-4 bg-[#111815]"
       style={{ borderColor: wallet.color }}
     >
       {/* 1. Wallet name */}
@@ -91,17 +91,17 @@ export const WalletPaymentCard: React.FC<WalletPaymentCardProps> = ({
         >
           {wallet.badge}
         </span>
-        <h4 className="text-sm font-black text-[#0E2A23] whitespace-nowrap">Pay with {wallet.label}</h4>
+        <h4 className="text-sm font-black text-[#F2F7F4] whitespace-nowrap">Pay with {wallet.label}</h4>
         {customerName && (
-          <span className="ml-auto text-[11px] text-[#4B635A] truncate">Order for {customerName}</span>
+          <span className="ml-auto text-[11px] text-[#B4C7BE] truncate">Order for {customerName}</span>
         )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-4 items-start">
         {/* 2. QR code */}
-        <div className="mx-auto sm:mx-0 w-48 h-48 rounded-xl border border-[#CBD5CF] bg-white p-2 flex items-center justify-center">
+        <div className="mx-auto sm:mx-0 w-48 h-48 rounded-xl border border-[#273831] bg-[#111815] p-2 flex items-center justify-center">
           {qrMissing ? (
-            <p className="text-[11px] text-[#4B635A] text-center leading-relaxed px-2">
+            <p className="text-[11px] text-[#B4C7BE] text-center leading-relaxed px-2">
               QR image not available. Send the payment to the {wallet.label} ID shown here.
             </p>
           ) : (
@@ -121,32 +121,32 @@ export const WalletPaymentCard: React.FC<WalletPaymentCardProps> = ({
         {/* 3–6. Name, ID, amount, order number */}
         <dl className="space-y-2.5 text-xs">
           <div>
-            <dt className="text-[10px] uppercase font-bold text-gray-500">Name</dt>
-            <dd className="font-bold text-[#0E2A23]">{wallet.accountName}</dd>
+            <dt className="text-[10px] uppercase font-bold text-[#849D92]">Name</dt>
+            <dd className="font-bold text-[#F2F7F4]">{wallet.accountName}</dd>
           </div>
 
           <div>
-            <dt className="text-[10px] uppercase font-bold text-gray-500">{wallet.label} ID</dt>
+            <dt className="text-[10px] uppercase font-bold text-[#849D92]">{wallet.label} ID</dt>
             <dd className="flex items-center gap-2">
-              <span className="font-mono text-lg font-black text-[#0E2A23] tracking-wide">{wallet.walletId}</span>
+              <span className="font-mono text-lg font-black text-[#F2F7F4] tracking-wide">{wallet.walletId}</span>
               <CopyButton value={wallet.walletId} label={`${wallet.label} ID`} />
             </dd>
           </div>
 
           <div>
-            <dt className="text-[10px] uppercase font-bold text-gray-500">Amount to pay</dt>
+            <dt className="text-[10px] uppercase font-bold text-[#849D92]">Amount to pay</dt>
             <dd className="flex items-center gap-2">
-              <span className="font-mono text-lg font-black text-[#0E2A23]">{amountText}</span>
+              <span className="font-mono text-lg font-black text-[#F2F7F4]">{amountText}</span>
               <CopyButton value={String(amountNpr)} label="amount" />
             </dd>
           </div>
 
-          <div className="bg-amber-50 border border-amber-300 rounded-xl p-2.5">
-            <dt className="text-[10px] uppercase font-bold text-amber-900">
+          <div className="bg-[#F59E0B]/10 border border-[#F59E0B]/45 rounded-xl p-2.5">
+            <dt className="text-[10px] uppercase font-bold text-[#FDE68A]">
               Order Number — write this in the remarks
             </dt>
             <dd className="flex items-center gap-2 mt-0.5">
-              <span className="font-mono text-lg font-black text-amber-950 tracking-wide">{orderNumber}</span>
+              <span className="font-mono text-lg font-black text-[#FDE68A] tracking-wide">{orderNumber}</span>
               <CopyButton value={orderNumber} label="order number" />
             </dd>
           </div>
@@ -154,9 +154,9 @@ export const WalletPaymentCard: React.FC<WalletPaymentCardProps> = ({
       </div>
 
       {/* 7. Steps */}
-      <div className="border-t border-[#E4EBE7] pt-3 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] text-[#10241E]">
+      <div className="border-t border-[#1C2823] pt-3 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] text-[#F2F7F4]">
         <div>
-          <h5 className="font-bold text-[#0E2A23] mb-1">How to pay</h5>
+          <h5 className="font-bold text-[#F2F7F4] mb-1">How to pay</h5>
           <ol className="list-decimal pl-4 space-y-0.5 leading-relaxed">
             <li>Open the {wallet.label} app.</li>
             <li>Scan the QR code above (or search for ID {wallet.walletId}).</li>
@@ -167,7 +167,7 @@ export const WalletPaymentCard: React.FC<WalletPaymentCardProps> = ({
           </ol>
         </div>
         <div lang="ne">
-          <h5 className="font-bold text-[#0E2A23] mb-1">कसरी भुक्तानी गर्ने</h5>
+          <h5 className="font-bold text-[#F2F7F4] mb-1">कसरी भुक्तानी गर्ने</h5>
           <ol className="list-decimal pl-4 space-y-0.5 leading-relaxed">
             <li>{wallet.label} एप खोल्नुहोस्।</li>
             <li>माथिको QR स्क्यान गर्नुहोस्।</li>
@@ -179,8 +179,8 @@ export const WalletPaymentCard: React.FC<WalletPaymentCardProps> = ({
       </div>
 
       {/* Notes */}
-      <div className="flex items-start gap-2 bg-[#F7F9F8] border border-[#CBD5CF] rounded-xl p-3 text-[11px] text-[#3F574D] leading-relaxed">
-        <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+      <div className="flex items-start gap-2 bg-[#0D1310] border border-[#273831] rounded-xl p-3 text-[11px] text-[#B4C7BE] leading-relaxed">
+        <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p>
             Prices shown are approximate. Please confirm the current price and any running offers before making payment.

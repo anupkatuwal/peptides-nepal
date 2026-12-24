@@ -159,7 +159,23 @@ interface StoreContextType {
   selectedGuideId: string | null;
   selectedBatch: string | null;
   lastOrder: Order | null;
-  navigateTo: (view: string, params?: { slug?: string; id?: string; batch?: string; order?: Order }) => void;
+  navigateTo: (view: string, params?: { slug?: string; id?: string; batch?: string; order?: Order; category?: string; query?: string }) => void;
+
+  // UI/UX state: side-by-side comparison (up to 3 items), Quick View modal, delivery zone, and catalog handoff
+  compareSlugs: string[];
+  toggleCompare: (slug: string) => { added: boolean; limitReached?: boolean };
+  removeFromCompare: (slug: string) => void;
+  clearCompare: () => void;
+  isCompareOpen: boolean;
+  setIsCompareOpen: (open: boolean) => void;
+  quickViewSlug: string | null;
+  setQuickViewSlug: (slug: string | null) => void;
+  deliveryZone: 'kathmandu-valley' | 'outside-valley';
+  setDeliveryZone: (zone: 'kathmandu-valley' | 'outside-valley') => void;
+  initialShopCategory: string;
+  setInitialShopCategory: (category: string) => void;
+  initialShopQuery: string;
+  setInitialShopQuery: (query: string) => void;
 }
 
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
@@ -231,6 +247,66 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Shop admin: signed in with Google as ADMIN_EMAIL. Firestore rules enforce the same check.
   const [isAdmin, setIsAdmin] = useState(false);
+
+  // Side-by-side comparison state (up to 3 products), Quick View modal, and Delivery Zone preference.
+  const [compareSlugs, setCompareSlugs] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('pn_compare_v1') || '[]');
+      return Array.isArray(saved) ? saved.slice(0, 3) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [isCompareOpen, setIsCompareOpen] = useState(false);
+  const [quickViewSlug, setQuickViewSlug] = useState<string | null>(null);
+  const [deliveryZone, setDeliveryZoneState] = useState<'kathmandu-valley' | 'outside-valley'>(() => {
+    try {
+      const saved = localStorage.getItem('pn_delivery_zone_v1');
+      return saved === 'outside-valley' ? 'outside-valley' : 'kathmandu-valley';
+    } catch {
+      return 'kathmandu-valley';
+    }
+  });
+  const [initialShopCategory, setInitialShopCategory] = useState<string>('all');
+  const [initialShopQuery, setInitialShopQuery] = useState<string>('');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pn_compare_v1', JSON.stringify(compareSlugs));
+    } catch {
+      // ignore
+    }
+  }, [compareSlugs]);
+
+  const setDeliveryZone = (zone: 'kathmandu-valley' | 'outside-valley') => {
+    setDeliveryZoneState(zone);
+    try {
+      localStorage.setItem('pn_delivery_zone_v1', zone);
+    } catch {
+      // ignore
+    }
+  };
+
+  const toggleCompare = (slug: string): { added: boolean; limitReached?: boolean } => {
+    if (compareSlugs.includes(slug)) {
+      setCompareSlugs(prev => prev.filter(s => s !== slug));
+      return { added: false };
+    }
+    if (compareSlugs.length >= 3) {
+      return { added: false, limitReached: true };
+    }
+    setCompareSlugs(prev => [...prev, slug]);
+    return { added: true };
+  };
+
+  const removeFromCompare = (slug: string) => {
+    setCompareSlugs(prev => prev.filter(s => s !== slug));
+  };
+
+  const clearCompare = () => {
+    setCompareSlugs([]);
+    setIsCompareOpen(false);
+  };
 
   // Saved delivery details: Firestore first (works on every device), this browser as fallback.
   const loadProfile = async (uid: string): Promise<Partial<CustomerProfile>> => {
@@ -487,13 +563,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
   }, []);
 
-  const navigateTo = (view: string, params?: { slug?: string; id?: string; batch?: string; order?: Order }) => {
+  const navigateTo = (view: string, params?: { slug?: string; id?: string; batch?: string; order?: Order; category?: string; query?: string }) => {
     if (params?.slug) params = { ...params, slug: resolveProductSlug(params.slug) };
     setCurrentView(view);
     if (params?.slug) setSelectedProductSlug(params.slug);
     if (params?.id) setSelectedGuideId(params.id);
     if (params?.batch) setSelectedBatch(params.batch);
     if (params?.order) setLastOrder(params.order);
+    if (typeof params?.category === 'string') setInitialShopCategory(params.category);
+    if (typeof params?.query === 'string') setInitialShopQuery(params.query);
 
     try {
       const onRoot = window.location.pathname === '/';
@@ -502,10 +580,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const path = `/products/${params.slug}/`;
         if (window.location.pathname !== path || window.location.hash) history.pushState(null, '', path);
       } else if (view === 'shop') {
-        // Shop catalog gets a real crawlable /shop/ URL (preserving ?q= search query if present).
-        const search = window.location.search || '';
-        const target = `/shop/${search}`;
-        if (window.location.pathname !== '/shop/' || window.location.hash) history.pushState(null, '', target);
+        // Shop catalog gets a real crawlable /shop/ URL (syncing ?q= search query when provided).
+        const queryParam = typeof params?.query === 'string' && params.query.trim()
+          ? `?q=${encodeURIComponent(params.query.trim())}`
+          : (params?.query === '' ? '' : window.location.search || '');
+        const target = `/shop/${queryParam}`;
+        if (window.location.pathname + window.location.search !== target || window.location.hash) {
+          history.pushState(null, '', target);
+        }
       } else if (!onRoot) {
         // Leaving a product/shop page: go back to the root URL with the view as a hash.
         history.pushState(null, '', view !== 'home' ? `/#${view}` : '/');
@@ -944,7 +1026,21 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         selectedGuideId,
         selectedBatch,
         lastOrder,
-        navigateTo
+        navigateTo,
+        compareSlugs,
+        toggleCompare,
+        removeFromCompare,
+        clearCompare,
+        isCompareOpen,
+        setIsCompareOpen,
+        quickViewSlug,
+        setQuickViewSlug,
+        deliveryZone,
+        setDeliveryZone,
+        initialShopCategory,
+        setInitialShopCategory,
+        initialShopQuery,
+        setInitialShopQuery
       }}
     >
       {children}
