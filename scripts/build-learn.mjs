@@ -575,7 +575,7 @@ ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
 
 // ── /privacy/ and /terms/ (static, so platform reviewers and crawlers can read them without JavaScript) ──
 {
-  const UPDATED = "23 October 2026";
+  const UPDATED = "24 December 2026";
   const CONTACT = `<a href="mailto:peptidesnepal2026@gmail.com">peptidesnepal2026@gmail.com</a> or WhatsApp <a href="https://wa.me/9779808318864" rel="noopener">+977 9808318864</a>`;
 
   const privacyBody = `<h1>Privacy Policy</h1>

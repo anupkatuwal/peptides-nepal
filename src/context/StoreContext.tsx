@@ -82,6 +82,8 @@ export const authErrorMessage = (e: unknown): string => {
 interface StoreContextType {
   products: Product[];
   updateProduct: (product: Product) => void;
+  /** Admin: overwrite the Firestore catalogue with the one shipped in the code. */
+  publishCatalogue: () => Promise<{ written: number; failed: number }>;
   addProduct: (product: Product) => void;
   deleteProduct: (id: string) => void;
   
@@ -512,6 +514,28 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Firestore's products collection is what every visitor actually sees: the
+  // snapshot listener above replaces the code catalogue with it whenever it has
+  // any documents. INITIAL_PRODUCTS only seeds an empty collection, so edits to
+  // the code catalogue (new prices, new listings, new photos) stay invisible
+  // until they are pushed up. This does that push, admin only.
+  const publishCatalogue = async (): Promise<{ written: number; failed: number }> => {
+    if (!isAdmin) return { written: 0, failed: 0 };
+    const source = applyCatalogueFixes(INITIAL_PRODUCTS).map(withProductPhoto);
+    let written = 0;
+    let failed = 0;
+    for (const product of source) {
+      try {
+        await setDoc(doc(db, 'products', product.id), clean(product));
+        written += 1;
+      } catch (e) {
+        failed += 1;
+        console.warn('Catalogue publish failed for', product.id, e);
+      }
+    }
+    return { written, failed };
+  };
+
   // Product management
   const updateProduct = (updated: Product) => {
     setProducts(prev => prev.map(p => p.id === updated.id ? updated : p));
@@ -542,6 +566,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Cart operations
   const addToCart = (product: Product, vialMg: number, quantity: number = 1) => {
+    // Stock with no settled rate is quoted over WhatsApp, so it never enters a
+    // cart: there is no figure to charge against.
+    if (product.priceOnRequest) return;
     const selectedOption = product.vialOptions.find(o => o.mg === vialMg) || product.vialOptions[0];
     const unitPriceInr = selectedOption ? selectedOption.priceInr : product.priceInr;
     const unitPriceNpr = selectedOption?.priceNpr || (product.priceNpr || Math.round(unitPriceInr * 1.6));
@@ -880,6 +907,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       value={{
         products,
         updateProduct,
+        publishCatalogue,
         addProduct,
         deleteProduct,
         cart,

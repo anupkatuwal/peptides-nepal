@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 import { getBrandImage } from '../assets/productImages';
-import { ShoppingBag, Check, Thermometer, FileCheck2 } from 'lucide-react';
+import { ShoppingBag, Check, Thermometer, FileCheck2, MessageCircle } from 'lucide-react';
 import { isPrescriptionOnly, RX_SHORT } from '../lib/prescription';
 import { productCode, stockLabel, stockLevel, storageNote } from '../lib/catalogGroups';
+import { ASK_PRICE_LABEL, PRICE_NOTE_SHORT, askPriceUrl } from '../lib/storePolicy';
 
 interface ProductCardProps {
   product: Product;
@@ -163,13 +164,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
 
         <div className="mt-auto pt-5 flex items-end justify-between gap-3">
           <div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-xl font-extrabold text-[#0E2A23]">रू {priceNpr.toLocaleString()}</span>
-              {originalPriceInr && (
-                <span className="text-sm text-[#6F877C] line-through">रू {Math.round(originalPriceInr * 1.6).toLocaleString()}</span>
-              )}
-            </div>
+            {product.priceOnRequest ? (
+              <span className="text-lg font-extrabold text-[#0E2A23]">{ASK_PRICE_LABEL}</span>
+            ) : (
+              <div className="flex items-baseline gap-2">
+                <span className="text-xl font-extrabold text-[#0E2A23]">रू {priceNpr.toLocaleString()}</span>
+                {originalPriceInr && (
+                  <span className="text-sm text-[#6F877C] line-through">रू {Math.round(originalPriceInr * 1.6).toLocaleString()}</span>
+                )}
+              </div>
+            )}
+            <span className="block text-[11px] text-[#6F877C] mt-0.5">{PRICE_NOTE_SHORT}</span>
           </div>
+          {product.priceOnRequest ? (
+            <a
+              href={askPriceUrl(product.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-1.5 bg-[#0E2A23] text-white hover:bg-[#12352C] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" /> {ASK_PRICE_LABEL}
+            </a>
+          ) : (
           <button
             onClick={handleAddToCart}
             disabled={level === 'out'}
@@ -183,6 +199,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           >
             {level === 'out' ? <>Out of stock</> : isAdded ? <><Check className="w-4 h-4" /> Added</> : <><ShoppingBag className="w-4 h-4" /> Add to cart</>}
           </button>
+          )}
         </div>
       </div>
     </article>

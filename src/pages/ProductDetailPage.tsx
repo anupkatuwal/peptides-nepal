@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { DELIVERY_WINDOW } from '../lib/storePolicy';
+import { ASK_PRICE_LABEL, DELIVERY_WINDOW, PRICE_NOTE, askPriceUrl } from '../lib/storePolicy';
 import { useStore } from '../context/StoreContext';
 import { COAModal } from '../components/COAModal';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
@@ -333,20 +333,34 @@ export const ProductDetailPage: React.FC = () => {
           {/* Pricing in NPR, with the INR price it is fixed from */}
           <div className="bg-white p-4 rounded-2xl border border-[#CBD5CF] flex items-baseline justify-between">
             <div>
-              <span className="text-xs text-[#4B635A] block font-bold">Price in Nepali rupees (NPR)</span>
+              <span className="text-xs text-[#4B635A] block font-bold">
+                {product.priceOnRequest ? 'Price on request' : 'Price in Nepali rupees (NPR)'}
+              </span>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="text-3xl font-black text-[#0E2A23]">
-                  रू {priceNpr.toLocaleString()}
-                </span>
-                {originalPriceInr && (
-                  <span className="text-sm text-gray-400 line-through">
-                    रू {Math.round(originalPriceInr * 1.6).toLocaleString()}
-                  </span>
+                {product.priceOnRequest ? (
+                  <span className="text-3xl font-black text-[#0E2A23]">{ASK_PRICE_LABEL}</span>
+                ) : (
+                  <>
+                    <span className="text-3xl font-black text-[#0E2A23]">
+                      रू {priceNpr.toLocaleString()}
+                    </span>
+                    {originalPriceInr && (
+                      <span className="text-sm text-gray-400 line-through">
+                        रू {Math.round(originalPriceInr * 1.6).toLocaleString()}
+                      </span>
+                    )}
+                  </>
                 )}
               </div>
-              <span className="text-[10px] text-gray-500 block mt-1">
-                Prices shown are approximate. Please confirm the current price and any running offers before making payment.
-              </span>
+              <span className="text-[11px] text-gray-500 block mt-1">{PRICE_NOTE}</span>
+              <a
+                href={askPriceUrl(product.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold transition-colors"
+              >
+                {ASK_PRICE_LABEL} on WhatsApp
+              </a>
             </div>
 
             <div className="text-right">
@@ -408,6 +422,16 @@ export const ProductDetailPage: React.FC = () => {
                 </button>
               </div>
 
+              {product.priceOnRequest ? (
+                <a
+                  href={askPriceUrl(product.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-[#0E2A23] text-white hover:bg-[#10241E]"
+                >
+                  <span>{ASK_PRICE_LABEL} on WhatsApp</span>
+                </a>
+              ) : (
               <button
                 onClick={handleAddToCart}
                 className={`flex-1 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 ${
@@ -428,14 +452,17 @@ export const ProductDetailPage: React.FC = () => {
                   </>
                 )}
               </button>
+              )}
             </div>
 
-            <button
-              onClick={handleBuyNow}
-              className="w-full py-3.5 rounded-xl bg-[#E3A81B] hover:bg-[#E3A81B] text-[#0A1F19] font-black text-sm shadow-sm transition-colors text-center"
-            >
-              Express Checkout (रू {(priceNpr * quantity).toLocaleString()}) →
-            </button>
+            {!product.priceOnRequest && (
+              <button
+                onClick={handleBuyNow}
+                className="w-full py-3.5 rounded-xl bg-[#E3A81B] hover:bg-[#E3A81B] text-[#0A1F19] font-black text-sm shadow-sm transition-colors text-center"
+              >
+                Express Checkout (रू {(priceNpr * quantity).toLocaleString()}) →
+              </button>
+            )}
           </div>
 
           {/* Batch COA Quick Action */}

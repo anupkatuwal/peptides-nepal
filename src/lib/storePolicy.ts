@@ -76,3 +76,26 @@ export const GUARANTEES: StoreGuarantee[] = [
     text: PAYMENT_NOTE,
   },
 ];
+
+// ── Asking for a price ────────────────────────────────────────────────────
+// Supplier rates move between shipments and offers come and go, so the site
+// never presents a figure as final: every listing points at WhatsApp for the
+// rate of the day. Stock we hold with no settled rate carries priceOnRequest
+// and shows ASK_PRICE_LABEL in place of a figure.
+
+export const WHATSAPP_NUMBER = '9779808318864';
+
+export const ASK_PRICE_LABEL = 'Ask for price';
+
+export const PRICE_NOTE =
+  'Prices change with each shipment and offers run from time to time. Message us on WhatsApp for the current rate before you pay.';
+
+export const PRICE_NOTE_SHORT = 'Rates change · ask for today\u2019s price and offers';
+
+/** WhatsApp link asking after one product, or the catalogue when none is named. */
+export const askPriceUrl = (productName?: string): string => {
+  const text = productName
+    ? `Namaste! What is the current price for ${productName}? Any offer running on it right now?`
+    : 'Namaste! Could you send me your current price list and any offers running right now?';
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+};

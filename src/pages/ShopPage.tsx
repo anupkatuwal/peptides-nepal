@@ -5,7 +5,7 @@ import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
 import { CatalogTable } from '../components/CatalogTable';
 import { ProductDrawer } from '../components/ProductDrawer';
-import { DELIVERY_WINDOW, GUARANTEES, SHIPPING_LABEL } from '../lib/storePolicy';
+import { ASK_PRICE_LABEL, DELIVERY_WINDOW, GUARANTEES, SHIPPING_LABEL, askPriceUrl } from '../lib/storePolicy';
 import {
   CATALOG_GROUPS,
   CatalogGroupId,
@@ -386,20 +386,20 @@ export const ShopPage: React.FC = () => {
                   Live Sourcing Notice
                 </span>
                 <span className="font-black text-sm text-[#0A1F19]">
-                  Prices Fluctuate Constantly · Ask for Anything Specific (Peptides &amp; AAs)
+                  Always Ask for Today&rsquo;s Price &middot; Offers Change (Peptides &amp; AAs)
                 </span>
               </div>
               <p className="text-[11px] text-[#1B4A3C] leading-relaxed">
-                Because laboratory synthesis batches and currency exchange shift regularly, product prices change constantly and <strong>not all peptides, blends, or Amino Acids (AAs) are listed on this website</strong>. If you need a specific peptide or compound, ask us directly for live availability and quote.
+                <strong>Every price on this page is a guide, not a quote.</strong> Synthesis batches, exchange rates and running offers all shift, so message us for the rate of the day before you pay &mdash; it may well be lower than the figure shown. Items marked <strong>&ldquo;{ASK_PRICE_LABEL}&rdquo;</strong> are in stock with no settled rate yet. Not all peptides, blends or Amino Acids (AAs) are listed here either, so ask for anything you do not see.
               </p>
             </div>
             <a
-              href="https://wa.me/9779808318864?text=Namaste!%20I%20have%20a%20specific%20sales%20enquiry%20%2F%20unlisted%20peptide%20sourcing%20request."
+              href={askPriceUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs whitespace-nowrap self-start lg:self-center transition-all shadow-xs shrink-0 flex items-center gap-1.5"
             >
-              <span>Ask for Unlisted Peptides (+977 9808318864)</span>
+              <span>Ask for Price &amp; Offers (+977 9808318864)</span>
             </a>
           </div>
 

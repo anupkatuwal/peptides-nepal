@@ -75,8 +75,12 @@ for (const p of products) {
   const url = `${SITE}${path}`;
   const image = imageFor(p);
   const price = npr(p);
-  const title = `${p.name} in Nepal: रू ${price.toLocaleString("en-IN")} | Peptides Nepal`;
-  const description = clip(`${p.name}${p.brand ? ` by ${p.brand}` : ""}. ${p.shortDesc} ${p.purityPercent}% HPLC purity, batch ${p.batchNumber}. Delivery across Nepal in 10–14 days.`, 160);
+  // Stock with no settled rate: never print a figure, and leave the price out
+  // of the structured data rather than publishing a zero.
+  const askOnly = Boolean(p.priceOnRequest);
+  const priceText = askOnly ? "Ask for price" : `रू ${price.toLocaleString("en-IN")}`;
+  const title = `${p.name} in Nepal: ${priceText} | Peptides Nepal`;
+  const description = clip(`${p.name}${p.brand ? ` by ${p.brand}` : ""}. ${p.shortDesc} ${p.purityPercent}% HPLC purity, batch ${p.batchNumber}. Delivery across Nepal in 10–15 working days.`, 160);
 
   const jsonLd = ld({
     "@context": "https://schema.org",
@@ -93,7 +97,7 @@ for (const p of products) {
         offers: {
           "@type": "Offer",
           url,
-          price: String(price),
+          ...(askOnly ? {} : { price: String(price) }),
           priceCurrency: "NPR",
           availability: p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
           seller: { "@id": `${SITE}/#org` },
@@ -116,13 +120,14 @@ for (const p of products) {
       <h1>${esc(p.name)}</h1>
       ${isPrescriptionOnly(p) ? `<p role="note" style="border:1px solid #C2362B;background:#FDF0EE;color:#7A1F17;padding:10px 12px;border-radius:8px"><strong>℞ </strong>${esc(rxNotice(p))}</p>` : ""}
       ${image.endsWith("/og-image.png") ? "" : `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="480" style="max-width:100%;height:auto" />`}
-      <p><strong>रू ${price.toLocaleString("en-IN")}</strong> (₹${p.priceInr.toLocaleString("en-IN")} INR) · ${p.inStock ? "In stock" : "Out of stock"}</p>
+      <p><strong>${priceText}</strong> · ${p.inStock ? "In stock" : "Out of stock"}</p>
+      <p>Prices change with each shipment and offers run from time to time. Message us on WhatsApp for the current rate before you pay.</p>
       ${p.brand ? `<p>Brand: ${esc(p.brand)}</p>` : ""}
       <p>HPLC purity: ${esc(p.purityPercent)}% · Batch: ${esc(p.batchNumber)}</p>
       <p>${esc(p.shortDesc)}</p>
       ${p.description ? `<p>${esc(p.description)}</p>` : ""}
       ${p.highlights?.length ? `<ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
-      <p>Delivery across Nepal in 10–14 days. Payment by eSewa, Khalti or bank transfer before dispatch.</p>
+      <p>Delivery across Nepal in 10–15 working days. Pre-booking in advance only, no cash on delivery. Payment by eSewa, Khalti or bank transfer before dispatch.</p>
       <p><a href="/#product/${esc(p.slug)}">View and order</a></p>
     </main>
   </div>`;

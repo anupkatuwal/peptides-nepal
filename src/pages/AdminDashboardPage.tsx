@@ -30,6 +30,7 @@ export const AdminDashboardPage: React.FC = () => {
     orders, 
     messages, 
     updateProduct, 
+    publishCatalogue,
     addProduct, 
     deleteProduct, 
     updateOrderStatus, 
@@ -45,6 +46,22 @@ export const AdminDashboardPage: React.FC = () => {
   const [orderFilter, setOrderFilter] = useState<string>('all');
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [newProductModalOpen, setNewProductModalOpen] = useState(false);
+  const [publishState, setPublishState] = useState<'idle' | 'working' | string>('idle');
+
+  // Visitors see the Firestore catalogue, not the one in the code, so new
+  // prices and new listings only go live once they are pushed up.
+  const handlePublishCatalogue = async () => {
+    if (publishState === 'working') return;
+    if (!window.confirm(
+      `Overwrite the live catalogue with the ${products.length} products in this build?\n\n` +
+      'Prices, photos and details of every listing are replaced by the versions in the code. ' +
+      'Stock counts you have edited here will be replaced too.'
+    )) return;
+    setPublishState('working');
+    const { written, failed } = await publishCatalogue();
+    setPublishState(failed ? `${written} published, ${failed} failed` : `${written} products published`);
+    setTimeout(() => setPublishState('idle'), 6000);
+  };
 
   // Form state for creating product
   const [newName, setNewName] = useState('');
@@ -516,14 +533,34 @@ export const AdminDashboardPage: React.FC = () => {
               <h2 className="text-base font-bold text-[#0E2A23]">Catalog Inventory</h2>
               <p className="text-xs text-[#4B635A]">Edit prices in NPR, update live stock count, and manage HPLC batch numbers.</p>
             </div>
-            <button
-              onClick={() => setNewProductModalOpen(true)}
-              className="px-4 py-2 rounded-xl bg-[#0E2A23] text-white text-xs font-bold hover:bg-[#10241E] flex items-center gap-1.5 shadow-xs"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add New Peptide</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handlePublishCatalogue}
+                disabled={publishState === 'working'}
+                title="Replace the live Firestore catalogue with the products in this build"
+                className="px-4 py-2 rounded-xl border border-[#CBD5CF] text-[#0E2A23] text-xs font-bold hover:bg-[#F2F5F3] disabled:opacity-60 shadow-xs"
+              >
+                {publishState === 'working'
+                  ? 'Publishing\u2026'
+                  : publishState === 'idle'
+                    ? 'Publish catalogue from build'
+                    : publishState}
+              </button>
+              <button
+                onClick={() => setNewProductModalOpen(true)}
+                className="px-4 py-2 rounded-xl bg-[#0E2A23] text-white text-xs font-bold hover:bg-[#10241E] flex items-center gap-1.5 shadow-xs"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add New Peptide</span>
+              </button>
+            </div>
           </div>
+
+          <p className="text-[11px] text-[#4B635A] bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl p-3 leading-relaxed">
+            <strong>What customers see is the live catalogue below, not the code.</strong> When a new
+            price, listing or photo is released in a build, press <em>Publish catalogue from build</em>
+            once to push it up. Until then the shop keeps showing the old figures.
+          </p>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">

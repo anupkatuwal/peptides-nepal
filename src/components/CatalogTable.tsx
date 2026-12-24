@@ -1,7 +1,8 @@
 import React from 'react';
 import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
-import { ShoppingBag, Thermometer, FileCheck2 } from 'lucide-react';
+import { ShoppingBag, Thermometer, FileCheck2, MessageCircle } from 'lucide-react';
+import { ASK_PRICE_LABEL, askPriceUrl } from '../lib/storePolicy';
 import { isPrescriptionOnly } from '../lib/prescription';
 import { productCode, stockLabel, stockLevel, storageNote } from '../lib/catalogGroups';
 
@@ -95,7 +96,7 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({ products, onOpenDeta
               <div className="flex items-center justify-between lg:justify-end gap-3 pt-1 lg:pt-0">
                 <div className="text-right">
                   <div className="font-extrabold text-sm text-[#0E2A23] whitespace-nowrap">
-                    रू {priceNpr.toLocaleString()}
+                    {product.priceOnRequest ? ASK_PRICE_LABEL : `रू ${priceNpr.toLocaleString()}`}
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -105,6 +106,17 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({ products, onOpenDeta
                   >
                     Details
                   </button>
+                  {product.priceOnRequest ? (
+                    <a
+                      href={askPriceUrl(product.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ask for the price of ${product.name}`}
+                      className="p-2 rounded-lg bg-[#0E2A23] text-white hover:bg-[#12352C]"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
                   <button
                     onClick={() => addToCart(product, product.defaultVialMg, 1)}
                     disabled={level === 'out'}
@@ -117,6 +129,7 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({ products, onOpenDeta
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
                   </button>
+                  )}
                 </div>
               </div>
             </li>

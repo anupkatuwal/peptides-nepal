@@ -12,10 +12,11 @@ import {
   Hash,
   FlaskConical,
   ExternalLink,
+  MessageCircle,
 } from 'lucide-react';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
 import { productCode, stockLabel, stockLevel, storageTemp } from '../lib/catalogGroups';
-import { DELIVERY_WINDOW, PAYMENT_SHORT, SHIPPING_LABEL } from '../lib/storePolicy';
+import { ASK_PRICE_LABEL, DELIVERY_WINDOW, PAYMENT_SHORT, PRICE_NOTE_SHORT, SHIPPING_LABEL, askPriceUrl } from '../lib/storePolicy';
 
 interface ProductDrawerProps {
   product: Product | null;
@@ -246,8 +247,9 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
           <div className="flex items-center justify-between gap-3">
             <div>
               <div className="text-xl font-extrabold text-[#0E2A23]">
-                रू {priceNpr.toLocaleString()}
+                {product.priceOnRequest ? ASK_PRICE_LABEL : `रू ${priceNpr.toLocaleString()}`}
               </div>
+              <div className="text-[11px] text-[#6F877C] mt-0.5">{PRICE_NOTE_SHORT}</div>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -259,6 +261,16 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
               >
                 Full page <ExternalLink className="w-3 h-3" />
               </button>
+              {product.priceOnRequest ? (
+                <a
+                  href={askPriceUrl(product.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-1.5 bg-[#0E2A23] text-white hover:bg-[#12352C] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" /> {ASK_PRICE_LABEL}
+                </a>
+              ) : (
               <button
                 onClick={handleAdd}
                 disabled={level === 'out'}
@@ -280,6 +292,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
                   </>
                 )}
               </button>
+              )}
             </div>
           </div>
         </div>

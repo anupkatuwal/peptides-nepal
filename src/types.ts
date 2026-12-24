@@ -22,7 +22,7 @@ export interface Product {
   brand?: string;
   format?: string; // e.g. 'Lyophilized Vial', 'Oral Capsules', 'Blend'
   scientificName: string;
-  category: 'recovery' | 'hgh' | 'secretagogues' | 'metabolic' | 'longevity' | 'supplies';
+  category: 'recovery' | 'hgh' | 'secretagogues' | 'metabolic' | 'longevity' | 'supplies' | 'anabolic';
   categoryLabel: string;
   priceInr: number;
   originalPriceInr?: number;
@@ -54,6 +54,9 @@ export interface Product {
   deliveryTimeline?: string; // Default: see DELIVERY_WINDOW in src/lib/storePolicy.ts
   activeOffer?: string;
   sourcePartner?: string;
+  // Stock we carry but have no settled rate for: the listing shows "Ask for
+  // price" and a contact button in place of a price and Add to cart.
+  priceOnRequest?: boolean;
 }
 
 export interface CartItem {
