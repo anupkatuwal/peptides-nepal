@@ -208,9 +208,9 @@ export const AdminDashboardPage: React.FC = () => {
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B635A]">
               Store Manager Access
             </span>
-            <h2 className="text-2xl font-black text-[#0E2A23] tracking-tight">
+            <h1 className="text-2xl font-black text-[#0E2A23] tracking-tight">
               Admin Authentication
-            </h2>
+            </h1>
             <p className="text-xs text-[#4B635A]">
               Sign in with the store owner's Google account to view customer orders and manage store inventory.
             </p>
@@ -827,7 +827,7 @@ export const AdminDashboardPage: React.FC = () => {
                       newImage === BRAND_IMAGES.denik ? 'border-[#0E2A23] bg-[#E4EBE7] font-bold' : 'border-gray-200 bg-white'
                     }`}
                   >
-                    <img src={BRAND_IMAGES.denik} alt="Denik" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
+                    <img src={BRAND_IMAGES.denik} alt="Denik vial packaging" width={48} height={48} loading="lazy" decoding="async" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
                     <span className="block text-[10px]">Denik Vial</span>
                   </button>
 
@@ -838,7 +838,7 @@ export const AdminDashboardPage: React.FC = () => {
                       newImage === BRAND_IMAGES.enhancedPharma ? 'border-[#0E2A23] bg-[#E4EBE7] font-bold' : 'border-gray-200 bg-white'
                     }`}
                   >
-                    <img src={BRAND_IMAGES.enhancedPharma} alt="Enhanced" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
+                    <img src={BRAND_IMAGES.enhancedPharma} alt="Enhanced Pharma box packaging" width={48} height={48} loading="lazy" decoding="async" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
                     <span className="block text-[10px]">Enhanced Box</span>
                   </button>
 
@@ -849,7 +849,7 @@ export const AdminDashboardPage: React.FC = () => {
                       newImage === BRAND_IMAGES.goldBond ? 'border-[#0E2A23] bg-[#E4EBE7] font-bold' : 'border-gray-200 bg-white'
                     }`}
                   >
-                    <img src={BRAND_IMAGES.goldBond} alt="Gold Bond" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
+                    <img src={BRAND_IMAGES.goldBond} alt="Gold Bond Rado packaging" width={48} height={48} loading="lazy" decoding="async" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
                     <span className="block text-[10px]">Gold Bond Rado</span>
                   </button>
 
@@ -860,7 +860,7 @@ export const AdminDashboardPage: React.FC = () => {
                       newImage === BRAND_IMAGES.ghrpKit ? 'border-[#0E2A23] bg-[#E4EBE7] font-bold' : 'border-gray-200 bg-white'
                     }`}
                   >
-                    <img src={BRAND_IMAGES.ghrpKit} alt="GHRP Kit" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
+                    <img src={BRAND_IMAGES.ghrpKit} alt="GHRP complete kit packaging" width={48} height={48} loading="lazy" decoding="async" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
                     <span className="block text-[10px]">Complete Kit</span>
                   </button>
 
@@ -871,7 +871,7 @@ export const AdminDashboardPage: React.FC = () => {
                       newImage === BRAND_IMAGES.peptideSciences ? 'border-[#0E2A23] bg-[#E4EBE7] font-bold' : 'border-gray-200 bg-white'
                     }`}
                   >
-                    <img src={BRAND_IMAGES.peptideSciences} alt="Peptide Sciences" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
+                    <img src={BRAND_IMAGES.peptideSciences} alt="Peptide Sciences packaging" width={48} height={48} loading="lazy" decoding="async" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
                     <span className="block text-[10px]">Peptide Sciences</span>
                   </button>
 
@@ -882,7 +882,7 @@ export const AdminDashboardPage: React.FC = () => {
                       newImage === BRAND_IMAGES.supplies ? 'border-[#0E2A23] bg-[#E4EBE7] font-bold' : 'border-gray-200 bg-white'
                     }`}
                   >
-                    <img src={BRAND_IMAGES.supplies} alt="Supplies" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
+                    <img src={BRAND_IMAGES.supplies} alt="Sterile supplies packaging" width={48} height={48} loading="lazy" decoding="async" className="w-12 h-12 object-cover mx-auto rounded-lg mb-1" />
                     <span className="block text-[10px]">Sterile Supplies</span>
                   </button>
                 </div>

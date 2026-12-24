@@ -439,7 +439,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  // Deep links: /products/<slug>/ (the crawlable product pages built by
+  // Deep links: /shop/, /products/<slug>/ (the crawlable pages built by
   // scripts/build-products.mjs) and #view hashes for everything else.
   useEffect(() => {
     const handleRoute = (e?: Event) => {
@@ -448,7 +448,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         navigateTo('product-detail', { slug: decodeURIComponent(product[1]) });
         return;
       }
-      const hash = window.location.hash.replace('#', '');
+      if (/^\/shop\/?$/.test(window.location.pathname)) {
+        navigateTo('shop');
+        return;
+      }
+      const rawHash = window.location.hash.replace('#', '');
+      const hash = rawHash.split('?')[0];
       // Privacy and terms are static pages (readable without JavaScript); keep old #links working.
       if (hash === 'privacy' || hash === 'support') {
         window.location.replace(hash === 'privacy' ? '/privacy/' : '/terms/');
@@ -496,8 +501,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         // Products get a real URL that search engines can index and people can share.
         const path = `/products/${params.slug}/`;
         if (window.location.pathname !== path || window.location.hash) history.pushState(null, '', path);
+      } else if (view === 'shop') {
+        // Shop catalog gets a real crawlable /shop/ URL (preserving ?q= search query if present).
+        const search = window.location.search || '';
+        const target = `/shop/${search}`;
+        if (window.location.pathname !== '/shop/' || window.location.hash) history.pushState(null, '', target);
       } else if (!onRoot) {
-        // Leaving a product page: go back to the root URL with the view as a hash.
+        // Leaving a product/shop page: go back to the root URL with the view as a hash.
         history.pushState(null, '', view !== 'home' ? `/#${view}` : '/');
       } else if (view !== 'home') {
         window.location.hash = view;

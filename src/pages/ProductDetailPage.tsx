@@ -1,6 +1,8 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useStore } from '../context/StoreContext';
 import { COAModal } from '../components/COAModal';
+import { BreadcrumbJsonLd, ProductJsonLd } from '../components/JsonLd';
+import { useDocumentMeta } from '../lib/seo';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
 import { BatchCOA } from '../types';
 import { getBrandImage, getProductGallery, ProductGalleryItem } from '../assets/productImages';
@@ -35,12 +37,6 @@ export const ProductDetailPage: React.FC = () => {
 
   const product = products.find(p => p.slug === selectedProductSlug) || products[0];
 
-  // Match the tab title to the product (the static /products/ pages set the same).
-  useEffect(() => {
-    const previous = document.title;
-    document.title = `${product.name} | Peptides Nepal`;
-    return () => { document.title = previous; };
-  }, [product.name]);
   const [selectedVialMg, setSelectedVialMg] = useState<number>(product.defaultVialMg);
   const [quantity, setQuantity] = useState<number>(1);
   const [isAdded, setIsAdded] = useState(false);
@@ -64,6 +60,15 @@ export const ProductDetailPage: React.FC = () => {
   const originalPriceNpr = selectedOption?.originalPriceNpr || (product.originalPriceNpr || (originalPriceInr ? Math.round(originalPriceInr * 1.6) : undefined));
   const coa = getCOAByBatch(product.batchNumber);
 
+  // Sync tab title, canonical, OG/Twitter tags to the active product and rendered NPR price.
+  useDocumentMeta({
+    title: `${product.name} in Nepal: रू ${priceNpr.toLocaleString('en-IN')} | Peptides Nepal`,
+    description: `${product.brand && !product.name.toLowerCase().startsWith(product.brand.toLowerCase()) ? `${product.brand} ` : ''}${product.name} — रू ${priceNpr.toLocaleString('en-IN')} NPR. ${product.purityPercent}% HPLC purity, batch ${product.batchNumber}. Cold-chain delivery across Kathmandu Valley, Pokhara & Nepal (10–14 days).`.slice(0, 160),
+    canonicalPath: `/products/${product.slug}/`,
+    image: product.image && product.image.startsWith('/assets/products/') ? product.image : undefined,
+    ogType: 'product',
+  });
+
   const handleAddToCart = () => {
     addToCart(product, selectedVialMg, quantity);
     setIsAdded(true);
@@ -78,16 +83,33 @@ export const ProductDetailPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+      <ProductJsonLd
+        product={product}
+        renderedPriceNpr={priceNpr}
+        selectedOptionLabel={selectedOption?.label}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Peptides Nepal', path: '/' },
+          { name: 'Shop', path: '/shop/' },
+          { name: product.name, path: `/products/${product.slug}/` },
+        ]}
+      />
       
       {/* Back button & Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs font-semibold text-[#4B635A]">
-        <button
-          onClick={() => navigateTo('shop')}
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#4B635A]">
+        <a
+          href="/shop/"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            navigateTo('shop');
+          }}
           className="hover:text-[#0E2A23] flex items-center gap-1 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Catalog</span>
-        </button>
+          <span>Shop</span>
+        </a>
         <span>/</span>
         <span className="text-[#0E2A23]">{product.categoryLabel}</span>
         {product.brand && (
@@ -98,7 +120,7 @@ export const ProductDetailPage: React.FC = () => {
         )}
         <span>/</span>
         <span className="text-[#0E2A23] font-bold">{product.name}</span>
-      </div>
+      </nav>
 
       {/* Main Product Info Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -111,6 +133,10 @@ export const ProductDetailPage: React.FC = () => {
             <img
               src={activePhoto.url}
               alt={`${product.name} - ${activePhoto.title}`}
+              width={800}
+              height={600}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover transition-all duration-300"
             />
 
@@ -188,7 +214,11 @@ export const ProductDetailPage: React.FC = () => {
                     <div className="aspect-4/3 rounded-xl overflow-hidden bg-[#F2F5F3]">
                       <img 
                         src={item.url} 
-                        alt={item.title} 
+                        alt={`${product.name} - ${item.title}`} 
+                        width={160}
+                        height={120}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover" 
                       />
                     </div>
@@ -219,7 +249,7 @@ export const ProductDetailPage: React.FC = () => {
                 {/* Modal Header */}
                 <div className="p-4 px-6 border-b border-[#CBD5CF] flex items-center justify-between bg-[#F7F9F8]">
                   <div>
-                    <h3 className="font-black text-[#0E2A23] text-base">{product.name}</h3>
+                    <h2 className="font-black text-[#0E2A23] text-base">{product.name}</h2>
                     <p className="text-xs text-[#4B635A]">{activePhoto.title} · {activePhoto.badge}</p>
                   </div>
                   <button
@@ -234,7 +264,10 @@ export const ProductDetailPage: React.FC = () => {
                 <div className="p-4 sm:p-8 bg-neutral-900 flex items-center justify-center relative min-h-[400px]">
                   <img
                     src={activePhoto.url}
-                    alt={activePhoto.title}
+                    alt={`${product.name} - ${activePhoto.title}`}
+                    width={960}
+                    height={720}
+                    decoding="async"
                     className="max-h-[70vh] w-auto max-w-full object-contain rounded-xl shadow-lg"
                   />
                   <button
@@ -261,7 +294,7 @@ export const ProductDetailPage: React.FC = () => {
                         activeAngleIndex === idx ? 'border-[#0E2A23] scale-105 shadow-sm' : 'border-gray-300 opacity-60 hover:opacity-100'
                       }`}
                     >
-                      <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
+                      <img src={item.url} alt={`${product.name} - ${item.title}`} width={64} height={48} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>
@@ -271,10 +304,10 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Highlights Box */}
           <div className="bg-[#F7F9F8] rounded-2xl p-5 border border-[#CBD5CF] space-y-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E2A23] flex items-center gap-1.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#0E2A23] flex items-center gap-1.5">
               <Award className="w-4 h-4 text-emerald-700" />
               <span>Delhi Partner Quality Verification</span>
-            </h4>
+            </h2>
             <ul className="space-y-1.5 text-xs text-[#4B635A]">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
@@ -286,7 +319,7 @@ export const ProductDetailPage: React.FC = () => {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
-                <span>Delivery Timeline: Minimum 10 days, usually within 14 days anywhere in Nepal</span>
+                <span>Delivery Timeline: Minimum 10 days, usually within 14 days across Nepal (Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara)</span>
               </li>
               {product.highlights.map((h, i) => (
                 <li key={i} className="flex items-start gap-2">
@@ -520,17 +553,17 @@ export const ProductDetailPage: React.FC = () => {
           
           {activeTab === 'overview' && (
             <div className="space-y-4 max-w-3xl">
-              <h3 className="text-lg font-bold text-[#0E2A23]">
+              <h2 className="text-lg font-bold text-[#0E2A23]">
                 Preclinical Background &amp; Mechanisms
-              </h3>
+              </h2>
               <p className="text-[#4B635A] leading-relaxed">
                 {product.description}
               </p>
 
               <div className="bg-[#F2F5F3] p-4 rounded-xl border border-[#CBD5CF] space-y-2 mt-4">
-                <h4 className="font-bold text-xs text-[#0E2A23] uppercase tracking-wide">
+                <h3 className="font-bold text-xs text-[#0E2A23] uppercase tracking-wide">
                   Clinical Dosage Context in Academic Trials
-                </h4>
+                </h3>
                 <p className="text-xs text-[#4B635A]">
                   {product.dosageExample}
                 </p>
@@ -541,16 +574,16 @@ export const ProductDetailPage: React.FC = () => {
           {activeTab === 'reconstitution' && (
             <div className="space-y-6 max-w-3xl">
               <div className="space-y-2">
-                <h3 className="text-lg font-bold text-[#0E2A23]">
+                <h2 className="text-lg font-bold text-[#0E2A23]">
                   How to Reconstitute Lyophilized Peptides
-                </h3>
+                </h2>
                 <p className="text-xs text-[#4B635A]">
                   Recommended diluent: <strong className="text-[#0E2A23]">Bacteriostatic Water (0.9% Benzyl Alcohol)</strong>.
                 </p>
               </div>
 
               <div className="bg-[#F2F5F3] p-5 rounded-2xl border border-[#CBD5CF] space-y-3 text-xs text-[#4B635A]">
-                <h4 className="font-bold text-sm text-[#0E2A23]">Step-by-Step Sterile Mixing Guide:</h4>
+                <h3 className="font-bold text-sm text-[#0E2A23]">Step-by-Step Sterile Mixing Guide:</h3>
                 <ol className="list-decimal list-inside space-y-2">
                   <li>Disinfect rubber stoppers of both vials with 70% isopropyl alcohol prep pads.</li>
                   <li>Using a sterile syringe, draw {product.reconstitutionWaterMl || 2.0} ml of Bacteriostatic Water.</li>
@@ -562,10 +595,10 @@ export const ProductDetailPage: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <h4 className="font-bold text-sm text-[#0E2A23] flex items-center gap-2">
+                <h3 className="font-bold text-sm text-[#0E2A23] flex items-center gap-2">
                   <ThermometerSnowflake className="w-4 h-4 text-blue-600" />
                   <span>Storage &amp; Temperature Control</span>
-                </h4>
+                </h3>
                 <p className="text-xs text-[#4B635A] leading-relaxed">
                   {product.storageInstructions}
                 </p>
@@ -575,9 +608,9 @@ export const ProductDetailPage: React.FC = () => {
 
           {activeTab === 'chemical' && (
             <div className="space-y-4 max-w-3xl">
-              <h3 className="text-lg font-bold text-[#0E2A23]">
+              <h2 className="text-lg font-bold text-[#0E2A23]">
                 Biochemical &amp; Structural Data
-              </h3>
+              </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 {product.casNumber && (
@@ -621,9 +654,9 @@ export const ProductDetailPage: React.FC = () => {
             <div className="space-y-4 max-w-3xl">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-[#0E2A23]">
+                  <h2 className="text-lg font-bold text-[#0E2A23]">
                     Batch Certificate of Analysis: {coa.batchNumber}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-gray-500">
                     Tested by {coa.testingLab} on {coa.testDate}
                   </p>

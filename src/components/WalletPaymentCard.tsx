@@ -108,6 +108,10 @@ export const WalletPaymentCard: React.FC<WalletPaymentCardProps> = ({
             <img
               src={wallet.qrSrc}
               alt={`${wallet.label} QR – ${wallet.accountName} ${wallet.walletId}`}
+              width={220}
+              height={220}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-contain"
               onError={() => setQrMissing(true)}
             />

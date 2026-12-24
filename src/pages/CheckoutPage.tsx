@@ -362,9 +362,9 @@ export const CheckoutPage: React.FC = () => {
               <div className="flex items-start gap-2.5">
                 <QrCode className="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <h4 className="text-xs font-bold text-[#0A1F19]">
+                  <h3 className="text-xs font-bold text-[#0A1F19]">
                     How payment works
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-[#3F574D] leading-relaxed">
                     {isWallet(paymentMethod)
                       ? `Pay with the ${WALLETS[paymentMethod].label} details above and place your order, or place your order first and pay from the confirmation page. Either way, write Order Number ${orderNumber} in the remarks. Once your payment arrives, we confirm your order and send it. Questions? Message us:`

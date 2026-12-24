@@ -23,10 +23,15 @@ export const Footer: React.FC = () => {
               <span className="font-bold text-lg tracking-tight">Peptides Nepal</span>
             </div>
             <p className="prose-serif mt-4 text-[#B9C7BF] max-w-[38ch]">
-              Peptide science in plain language, with the sources, for people in Nepal.
+              Peptide science in plain language, with the sources, plus HPLC batch-verified supply across Nepal.
+            </p>
+            <p className="mt-2 text-xs text-[#8FA79B] max-w-[40ch]">
+              Nepal bhari delivery: Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi &amp; Pokhara (eSewa / Khalti / Bank Transfer).
             </p>
             <p className="mt-3 text-sm text-[#B9C7BF] flex flex-wrap gap-x-4 gap-y-1">
+              <a href="/shop/" className="hover:text-white hover:underline underline-offset-4">Shop</a>
               <a href="/guides/" className="hover:text-white hover:underline underline-offset-4">Peptide guides</a>
+              <a href="/steroids/" className="hover:text-white hover:underline underline-offset-4">Steroid safety</a>
               <a href="/posts/" className="hover:text-white hover:underline underline-offset-4">All posts</a>
               <a href="/myth-or-fact/" className="hover:text-white hover:underline underline-offset-4">Myth or fact</a>
               <a href="/about/" className="hover:text-white hover:underline underline-offset-4">About</a>
@@ -44,7 +49,8 @@ export const Footer: React.FC = () => {
           <nav aria-label="Learn">
             <h2 className="text-sm font-bold text-white">Learn</h2>
             <ul className="mt-3 space-y-2 text-[15px]">
-              <Link to="guides">Evidence guides</Link>
+              <li><a href="/guides/" className="text-[#B9C7BF] hover:text-white hover:underline underline-offset-4">Evidence guides</a></li>
+              <li><a href="/steroids/" className="text-[#B9C7BF] hover:text-white hover:underline underline-offset-4">Steroid safety</a></li>
               <Link to="quiz">Myth or fact quiz</Link>
               <Link to="lab-results">Lab results</Link>
               <Link to="calculator">Calculator</Link>
@@ -54,7 +60,19 @@ export const Footer: React.FC = () => {
           <nav aria-label="Shop">
             <h2 className="text-sm font-bold text-white">Shop</h2>
             <ul className="mt-3 space-y-2 text-[15px]">
-              <Link to="shop">All products</Link>
+              <li>
+                <a
+                  href="/shop/"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    navigateTo('shop');
+                  }}
+                  className="text-[#B9C7BF] hover:text-white hover:underline underline-offset-4"
+                >
+                  All products
+                </a>
+              </li>
               <Link to="account">Your orders</Link>
               <li><a href="/terms/" className="text-[#B9C7BF] hover:text-white hover:underline underline-offset-4">Delivery and terms</a></li>
             </ul>
@@ -66,6 +84,7 @@ export const Footer: React.FC = () => {
               <li><a href="https://wa.me/9779808318864" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">WhatsApp +977 980-8318864</a></li>
               <li><a href="mailto:katuwalanup@gmail.com" className="hover:text-white hover:underline underline-offset-4">katuwalanup@gmail.com</a></li>
               <li><button onClick={() => navigateTo('contact')} className="hover:text-white hover:underline underline-offset-4">Send a message</button></li>
+              <li className="text-xs text-[#8FA79B]">Lazimpat / Baluwatar, Kathmandu 44600</li>
             </ul>
           </div>
         </div>
@@ -77,7 +96,7 @@ export const Footer: React.FC = () => {
         </p>
 
         <div className="mt-6 flex flex-col sm:flex-row justify-between gap-3 text-[13px] text-[#6F877C]">
-          <p>© {new Date().getFullYear()} Peptides Nepal</p>
+          <p>© {new Date().getFullYear()} Peptides Nepal · anabolicsnepal.store</p>
           <div className="flex gap-5">
             <a href="/privacy/" className="hover:text-white hover:underline">Privacy</a>
             <a href="/terms/" className="hover:text-white hover:underline">Terms</a>

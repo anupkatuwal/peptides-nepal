@@ -79,15 +79,31 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <button
-              onClick={() => navigateTo('guides')}
+            <a
+              href="/guides/"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigateTo('guides');
+              }}
               className="px-6 py-3.5 rounded-lg bg-[#0E2A23] text-white font-semibold text-[15px] hover:bg-[#12352C]"
             >
               Read the guides
-            </button>
+            </a>
+            <a
+              href="/shop/"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigateTo('shop');
+              }}
+              className="px-6 py-3.5 rounded-lg border-2 border-[#0E2A23] text-[#0E2A23] font-semibold text-[15px] hover:bg-white"
+            >
+              Browse verified shop
+            </a>
             <button
               onClick={() => navigateTo('quiz')}
-              className="px-6 py-3.5 rounded-lg border-2 border-[#0E2A23] text-[#0E2A23] font-semibold text-[15px] hover:bg-white"
+              className="px-6 py-3.5 rounded-lg border border-[#CBD5CF] bg-white text-[#0E2A23] font-semibold text-[15px] hover:border-[#0E2A23]"
             >
               Take the myth quiz
             </button>
@@ -114,8 +130,13 @@ export const HomePage: React.FC = () => {
           <ul className="border-t-2 border-[#0E2A23] min-w-0">
             {guides.map(g => (
               <li key={g.id} className="border-b border-[#CBD5CF]">
-                <button
-                  onClick={() => navigateTo('guides', { id: g.id })}
+                <a
+                  href={`/guides/${g.slug || g.id}/`}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    navigateTo('guides', { id: g.id });
+                  }}
                   className="w-full text-left py-4 sm:py-5 flex items-center gap-4 group"
                 >
                   <span className="flex-1 min-w-0">
@@ -123,7 +144,7 @@ export const HomePage: React.FC = () => {
                     <span className="block text-sm text-[#4B635A] truncate">{g.aka}</span>
                   </span>
                   <StatusChip status={g.status} label={g.badge} />
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -156,8 +177,11 @@ export const HomePage: React.FC = () => {
                       {p.images?.[0] && (
                         <img
                           src={p.images[0]}
-                          alt=""
+                          alt={firstLine(p.caption) || 'Peptides Nepal research post'}
+                          width={400}
+                          height={500}
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                           onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                         />
@@ -201,9 +225,17 @@ export const HomePage: React.FC = () => {
                 <p className="mt-1 text-[#3F574D]">{q.explanation}</p>
               </div>
             )}
-            <button onClick={() => navigateTo('quiz')} className="mt-auto pt-6 self-start font-semibold text-[#0E2A23] underline underline-offset-4">
+            <a
+              href="/myth-or-fact/"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigateTo('quiz');
+              }}
+              className="mt-auto pt-6 self-start font-semibold text-[#0E2A23] underline underline-offset-4"
+            >
               Try all {quizQuestions.length} questions
-            </button>
+            </a>
           </div>
         )}
 
@@ -238,12 +270,22 @@ export const HomePage: React.FC = () => {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0E2A23] leading-tight">Lab-tested supply</h2>
-                <p className="mt-2 text-[#3F574D] max-w-[56ch]">Every batch has a purity test you can look up. Prices in Indian rupees, delivered in 10–14 days.</p>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0E2A23] leading-tight">Lab-tested supply across Nepal</h2>
+                <p className="mt-2 text-[#3F574D] max-w-[62ch]">
+                  Every batch has an HPLC purity test you can look up. Prices in Nepali rupees (NPR, pegged 1:1.60 INR) with cold-chain dispatch in 10–14 days — Nepal bhari delivery serving Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara via eSewa, Khalti, or bank transfer.
+                </p>
               </div>
-              <button onClick={() => navigateTo('shop')} className="px-5 py-3 rounded-lg border-2 border-[#0E2A23] text-[#0E2A23] font-semibold hover:bg-white">
+              <a
+                href="/shop/"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigateTo('shop');
+                }}
+                className="px-5 py-3 rounded-lg border-2 border-[#0E2A23] text-[#0E2A23] font-semibold hover:bg-white"
+              >
                 See all {products.length} products
-              </button>
+              </a>
             </div>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map(p => <ProductCard key={p.id} product={p} />)}

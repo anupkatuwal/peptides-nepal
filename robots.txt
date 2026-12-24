@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /auth/
+Disallow: /admin
+Disallow: /account
+Disallow: /checkout
+Disallow: /cart
+Disallow: /order-confirmation
 
-Sitemap: https://peptidesnepal.com/sitemap.xml
+Sitemap: https://anabolicsnepal.store/sitemap.xml

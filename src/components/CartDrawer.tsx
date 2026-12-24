@@ -124,6 +124,10 @@ export const CartDrawer: React.FC = () => {
                   <img 
                     src={item.product.image} 
                     alt={item.product.name}
+                    width={72}
+                    height={72}
+                    loading="lazy"
+                    decoding="async"
                     className="w-18 h-18 object-cover rounded-lg flex-none border border-[#E4EBE7]"
                   />
                   <div className="flex-1 min-w-0">

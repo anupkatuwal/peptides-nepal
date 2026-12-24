@@ -9,7 +9,7 @@ export const OrderConfirmationPage: React.FC = () => {
   if (!lastOrder) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
-        <h2 className="text-xl font-bold text-[#0E2A23]">No recent order found</h2>
+        <h1 className="text-xl font-bold text-[#0E2A23]">No recent order found</h1>
         <button
           onClick={() => navigateTo('shop')}
           className="px-6 py-2.5 rounded-full bg-[#0E2A23] text-white text-xs font-bold"
@@ -153,9 +153,9 @@ export const OrderConfirmationPage: React.FC = () => {
 
         {/* Items Table */}
         <div className="space-y-3">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#4B635A]">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[#4B635A]">
             Items Ordered
-          </h3>
+          </h2>
           <div className="divide-y divide-gray-100 border border-gray-100 rounded-2xl overflow-hidden">
             {lastOrder.items.map((item, idx) => (
               <div key={idx} className="p-3.5 bg-gray-50 flex items-center justify-between text-xs">

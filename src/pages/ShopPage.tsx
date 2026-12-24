@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from '../components/JsonLd';
 import { 
   BRAND_IMAGES, 
   createBpc157PackshotSvg, 
@@ -24,11 +25,23 @@ import {
   Maximize2
 } from 'lucide-react';
 
+function readInitialSearchQuery(): string {
+  try {
+    const fromSearch = new URLSearchParams(window.location.search).get('q');
+    if (fromSearch) return fromSearch;
+    const hashQuery = window.location.hash.split('?')[1];
+    if (hashQuery) return new URLSearchParams(hashQuery).get('q') || '';
+  } catch {
+    // ignore
+  }
+  return '';
+}
+
 export const ShopPage: React.FC = () => {
   const { products, navigateTo } = useStore();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedBrand, setSelectedBrand] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState<string>(readInitialSearchQuery);
   const [sortBy, setSortBy] = useState<'popular' | 'price-asc' | 'price-desc' | 'purity'>('popular');
   const [inStockOnly, setInStockOnly] = useState(false);
   const [showVisualGallery, setShowVisualGallery] = useState(true);
@@ -123,14 +136,36 @@ export const ShopPage: React.FC = () => {
     return (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0);
   });
 
+  const collectionItems = useMemo(
+    () => sortedProducts.map((p) => ({
+      name: p.name,
+      path: `/products/${p.slug}/`,
+      description: p.shortDesc,
+    })),
+    [sortedProducts]
+  );
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-16 space-y-8">
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Peptides Nepal', path: '/' },
+          { name: 'Shop', path: '/shop/' },
+        ]}
+      />
+      <CollectionPageJsonLd
+        id="shop-collection"
+        name="Peptides Nepal Shop Catalog"
+        description="HPLC-verified peptides, HGH kits, and sterile supplies with transparent NPR pricing and cold-chain delivery across Nepal — Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara."
+        path="/shop/"
+        items={collectionItems}
+      />
       
       {/* Page Header */}
       <header className="pb-6 border-b border-[#CBD5CF]">
-        <h1 className="text-4xl sm:text-5xl font-black text-[#0E2A23] leading-[1.05]">Shop</h1>
-        <p className="mt-3 text-[17px] text-[#3F574D] max-w-[62ch]">
-          Every batch has a purity test you can look up. Prices are in Nepali rupees (fixed from Indian rupee prices at 1:1.60), and delivery across Nepal takes 10 to 14 days.
+        <h1 className="text-4xl sm:text-5xl font-black text-[#0E2A23] leading-[1.05]">Shop Peptides in Nepal</h1>
+        <p className="mt-3 text-[17px] text-[#3F574D] max-w-[66ch]">
+          Every batch has an HPLC purity test you can look up. Prices are in Nepali rupees (fixed from Indian rupee prices at 1:1.60), with cold-chain delivery across Nepal — Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara — in 10 to 14 days.
         </p>
       </header>
 
@@ -140,7 +175,7 @@ export const ShopPage: React.FC = () => {
           <div className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#CBD5CF]">
             <div className="p-4 px-6 border-b border-[#CBD5CF] flex items-center justify-between bg-[#F7F9F8]">
               <div>
-                <h3 className="font-black text-[#0E2A23] text-base">{galleryModalImage.title}</h3>
+                <h2 className="font-black text-[#0E2A23] text-base">{galleryModalImage.title}</h2>
                 <p className="text-xs text-[#4B635A]">{galleryModalImage.badge}</p>
               </div>
               <button
@@ -154,6 +189,9 @@ export const ShopPage: React.FC = () => {
               <img
                 src={galleryModalImage.url}
                 alt={galleryModalImage.title}
+                width={800}
+                height={600}
+                decoding="async"
                 className="max-h-[60vh] w-auto max-w-full object-contain rounded-xl shadow-lg"
               />
             </div>
@@ -338,7 +376,9 @@ export const ShopPage: React.FC = () => {
 
       {/* Results Count Strip */}
       <div className="flex items-center justify-between text-xs text-[#4B635A]">
-        <span>Showing <strong>{sortedProducts.length}</strong> verified products</span>
+        <h2 className="text-xs font-semibold text-[#4B635A]">
+          Showing <strong className="text-[#0E2A23]">{sortedProducts.length}</strong> verified products
+        </h2>
         <span className="flex items-center gap-1.5 font-semibold text-[#0E2A23]">
           <Truck className="w-3.5 h-3.5 text-[#C2362B]" />
           Delhi Transit to Nepal: 10–14 Days Guaranteed
@@ -371,26 +411,31 @@ export const ShopPage: React.FC = () => {
       )}
 
       {/* Nepal Delivery & Delhi Partner Sourcing Notice */}
-      <div className="bg-[#E4EBE7] rounded-2xl p-6 border border-[#CBD5CF] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#0E2A23]">
-        <div className="space-y-1">
-          <strong className="block font-bold">Delhi Partner Sourcing:</strong>
-          <p className="text-[#4B635A]">
-            All peptide products are directly sourced through our exclusive Nepal partnership with premier Delhi peptides suppliers.
-          </p>
+      <section aria-labelledby="nepal-delivery-heading" className="bg-[#E4EBE7] rounded-2xl p-6 border border-[#CBD5CF] space-y-4 text-xs text-[#0E2A23]">
+        <h2 id="nepal-delivery-heading" className="text-sm font-black text-[#0E2A23]">
+          Nepal Bhari Cold-Chain Delivery — Kathmandu Valley &amp; Pokhara
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="space-y-1">
+            <h3 className="font-bold text-[#0E2A23]">Delhi Partner Sourcing</h3>
+            <p className="text-[#4B635A]">
+              All peptide products are directly sourced through our exclusive Nepal partnership with premier Delhi peptides suppliers, with verifiable HPLC batch testing.
+            </p>
+          </div>
+          <div className="space-y-1">
+            <h3 className="font-bold text-[#0E2A23]">10–14 Days Across Nepal</h3>
+            <p className="text-[#4B635A]">
+              Insulated cold-chain dispatch to Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara, and major cities across Nepal (10–14 din vitra safe delivery).
+            </p>
+          </div>
+          <div className="space-y-1">
+            <h3 className="font-bold text-[#0E2A23]">NPR Pricing &amp; eSewa / Khalti</h3>
+            <p className="text-[#4B635A]">
+              Prices are shown in Nepali rupees (रू NPR, 1:1.60 INR peg). eSewa, Khalti, Fonepay, ra bank transfer bata surakshit upfront payment.
+            </p>
+          </div>
         </div>
-        <div className="space-y-1">
-          <strong className="block font-bold">10 to 14 Days Nepal Transit:</strong>
-          <p className="text-[#4B635A]">
-            Orders take a minimum of 10 days and typically arrive within 14 days with verified cold-chain and insured delivery.
-          </p>
-        </div>
-        <div className="space-y-1">
-          <strong className="block font-bold">Fixed Indian Rupee Pricing:</strong>
-          <p className="text-[#4B635A]">
-            Prices are shown in Nepali rupees (रू), converted from fixed Indian rupee (₹) prices at the official 1:1.60 rate. Active offers and discount codes are posted online here to ensure complete transparency.
-          </p>
-        </div>
-      </div>
+      </section>
 
     </div>
   );

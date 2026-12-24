@@ -7,7 +7,7 @@ export const site = {
   deliveryArea: "Kathmandu",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   instagram: "https://www.instagram.com/peptidesnepal/",
-  educationSite: "https://peptides.anup-katuwal.com.np/",
+  educationSite: "https://anabolicsnepal.store/",
 };
 
 /** "9779745947888" -> "+977 974-594-7888" (other formats: "+" and the digits). */
