@@ -1,0 +1,24 @@
+# Anabolics_friend — local LoRA fine-tuning toolchain
+#
+# Install into a fresh virtual environment with a CUDA-capable PyTorch already
+# present (Unsloth builds on top of your installed torch). On a clean machine:
+#
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install --upgrade pip
+#   pip install -r requirements.txt
+#
+# Notes:
+#   - unsloth pulls in a compatible peft/xformers stack for its 4-bit path.
+#   - bitsandbytes provides the 4-bit (QLoRA) quantization + adamw_8bit optimizer
+#     and needs a Linux/CUDA GPU (or WSL2). CPU-only machines cannot train here.
+#   - planner.py has NO third-party dependencies (standard library only), so it
+#     runs even without this environment.
+#   - GGUF export additionally needs a C/C++ toolchain (cmake, make, gcc/clang)
+#     so Unsloth can build llama.cpp's quantizer.
+
+unsloth
+trl
+transformers
+datasets
+accelerate
+bitsandbytes

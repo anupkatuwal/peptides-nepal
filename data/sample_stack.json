@@ -1,0 +1,30 @@
+{
+  "name": "Sample 12-week stack",
+  "total_weeks": 12,
+  "notes": "Example configuration for planner.py. Doses are illustrative only and are not a recommendation. Edit freely.",
+  "compounds": [
+    {
+      "name": "Testosterone Enanthate",
+      "weekly_dose_mg": 250,
+      "injections_per_week": 2,
+      "start_week": 1,
+      "end_week": 12,
+      "concentration_mg_per_ml": 250
+    },
+    {
+      "name": "Nandrolone Decanoate",
+      "weekly_dose_mg": 200,
+      "injections_per_week": 1,
+      "start_week": 1,
+      "end_week": 10,
+      "concentration_mg_per_ml": 200
+    },
+    {
+      "name": "Anastrozole",
+      "weekly_dose_mg": 3.5,
+      "injections_per_week": 7,
+      "start_week": 1,
+      "end_week": 12
+    }
+  ]
+}

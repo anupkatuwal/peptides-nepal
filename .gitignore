@@ -3,3 +3,11 @@ dist/
 .DS_Store
 *.local
 .env
+
+# Anabolics_friend fine-tuning artifacts
+.venv/
+anabolics_friend_lora/
+anabolics_friend_gguf/
+outputs/
+data/raw.jsonl
+__pycache__/
