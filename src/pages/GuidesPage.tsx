@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { Search, ExternalLink } from 'lucide-react';
 import { StatusChip } from '../components/design';
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from '../components/JsonLd';
 
 export const GuidesPage: React.FC = () => {
   const { guides, selectedGuideId } = useStore();
@@ -27,6 +28,15 @@ export const GuidesPage: React.FC = () => {
     return true;
   });
 
+  const guideCollectionItems = useMemo(
+    () => filteredGuides.map((g) => ({
+      name: g.name,
+      path: `/guides/${g.slug || g.id}/`,
+      description: g.facts[0]?.text || g.aka,
+    })),
+    [filteredGuides]
+  );
+
   const FILTERS = [
     { id: 'all', label: 'All' },
     { id: 'Approved', label: 'Approved' },
@@ -36,6 +46,19 @@ export const GuidesPage: React.FC = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20">
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Peptides Nepal', path: '/' },
+          { name: 'Guides', path: '/guides/' },
+        ]}
+      />
+      <CollectionPageJsonLd
+        id="guides-collection"
+        name="Peptide Evidence Guides for Nepal"
+        description="Plain-language summaries of peptides with PubMed citations, Nepal DDA context, and WADA anti-doping status."
+        path="/guides/"
+        items={guideCollectionItems}
+      />
       <header className="max-w-3xl">
         <h1 className="text-4xl sm:text-6xl font-black text-[#0E2A23] leading-[1.02]">The peptide evidence guide</h1>
         <p className="prose-serif mt-5 text-lg text-[#3F574D]">
@@ -87,7 +110,11 @@ export const GuidesPage: React.FC = () => {
           <article key={guide.id} id={guide.id} className="scroll-mt-24 py-10 border-b border-[#CBD5CF]">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0E2A23]">{guide.name}</h2>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0E2A23]">
+                  <a href={`/guides/${guide.slug || guide.id}/`} className="hover:underline underline-offset-4">
+                    {guide.name}
+                  </a>
+                </h2>
                 <p className="mt-1 text-[15px] text-[#4B635A]">Also known as {guide.aka}</p>
               </div>
               <StatusChip status={guide.status} label={guide.badge} />

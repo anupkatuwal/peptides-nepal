@@ -103,7 +103,7 @@ export const AccountPage: React.FC = () => {
                 {currentUser?.name.charAt(0)}
               </div>
               <div>
-                <h3 className="font-bold text-base text-[#0E2A23]">{currentUser?.name}</h3>
+                <h2 className="font-bold text-base text-[#0E2A23]">{currentUser?.name}</h2>
                 <span className="inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                   {currentUser?.role === 'admin' ? 'Administrator' : 'Customer'}
                 </span>
@@ -130,7 +130,7 @@ export const AccountPage: React.FC = () => {
           <div className="bg-[#E4EBE7] rounded-3xl p-6 border border-[#CBD5CF] space-y-4">
             <div className="flex items-center gap-2">
               <Package className="w-5 h-5 text-[#0E2A23]" />
-              <h3 className="font-bold text-sm text-[#0E2A23]">Track an Order</h3>
+              <h2 className="font-bold text-sm text-[#0E2A23]">Track an Order</h2>
             </div>
             <p className="text-xs text-[#4B635A]">
               Enter your PN order number or courier tracking code:

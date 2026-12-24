@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
+import { BreadcrumbJsonLd } from '../components/JsonLd';
 import { Mail, Phone, MapPin, Send, MessageSquare, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
@@ -23,6 +24,12 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Peptides Nepal', path: '/' },
+          { name: 'Contact', path: '/' },
+        ]}
+      />
       
       {/* Header */}
       <div className="border-b border-[#CBD5CF] pb-6 space-y-4">
@@ -34,16 +41,16 @@ export const ContactPage: React.FC = () => {
           Sales &amp; Peptide Sourcing Desk
         </h1>
         <p className="text-base text-[#4B635A] max-w-3xl leading-relaxed">
-          <strong>Dynamic Pricing &amp; Unlisted Compounds:</strong> Peptide and amino acid prices fluctuate frequently based on international batch synthesis and currency exchange. Not every peptide, blend, or Amino Acid (AA) is listed on this website. If you require a specific compound or custom formulation, ask us directly.
+          <strong>Dynamic Pricing &amp; Unlisted Compounds:</strong> Peptide and amino acid prices fluctuate frequently based on international batch synthesis and currency exchange. Not every peptide, blend, or Amino Acid (AA) is listed on this website. If you require a specific compound or custom formulation anywhere in Nepal (Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, or Pokhara), ask us directly.
         </p>
 
         {/* Strict Chat Policy Warning Strip */}
         <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 text-xs text-amber-950">
           <ShieldCheck className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
           <div className="space-y-1.5">
-            <h4 className="font-bold text-sm text-amber-900">
+            <h2 className="font-bold text-sm text-amber-900">
               ⚠️ Strict Policy: Direct Chats Are for Sales Enquiries Only
-            </h4>
+            </h2>
             <p className="leading-relaxed text-amber-900">
               <strong>No spam or information-only queries in the chat.</strong> Please do your own research before reaching out. We have published extensive educational breakdowns, clinical trials, and dosage calculators directly on this website, as well as on our Instagram (<a href="https://instagram.com/peptidesnepal" target="_blank" rel="noopener noreferrer" className="font-bold underline text-amber-950 hover:text-black">@peptidesnepal</a>) covering various peptides, secretagogues, and Amino Acids (AAs).
             </p>
@@ -161,10 +168,10 @@ export const ContactPage: React.FC = () => {
           {/* Quick WhatsApp & Direct Help */}
           <div className="bg-[#0E2A23] rounded-3xl p-6 text-white space-y-4 shadow-sm">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-base flex items-center gap-2">
+              <h2 className="font-bold text-base flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-[#E3A81B]" />
                 <span>Sales Orders &amp; Sourcing Desk</span>
-              </h3>
+              </h2>
               <span className="px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 text-[10px] font-bold">
                 Sales Only
               </span>
@@ -187,16 +194,19 @@ export const ContactPage: React.FC = () => {
 
           {/* Operational Hours & Dispatch Location */}
           <div className="bg-white rounded-3xl p-6 border border-[#CBD5CF] shadow-xs space-y-4 text-xs">
-            <h3 className="font-bold text-sm text-[#0E2A23] uppercase tracking-wide">
-              Kathmandu Operations &amp; Dispatch
-            </h3>
+            <h2 className="font-bold text-sm text-[#0E2A23] uppercase tracking-wide">
+              Kathmandu Operations &amp; Nepal Dispatch
+            </h2>
 
             <div className="space-y-3 text-[#4B635A]">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#4B635A] flex-none mt-0.5" />
                 <div>
-                  <strong className="text-[#0E2A23] block">Central Storage Facility:</strong>
+                  <strong className="text-[#0E2A23] block">Central Storage Facility &amp; Service Areas:</strong>
                   <span>Lazimpat / Baluwatar Corridor, Kathmandu 44600, Nepal</span>
+                  <span className="block text-[11px] text-[#4B635A] mt-0.5">
+                    Delivering across Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara &amp; Nepal bhari.
+                  </span>
                 </div>
               </div>
 
@@ -234,9 +244,9 @@ export const ContactPage: React.FC = () => {
 
           {/* FAQ Accordion Summary */}
           <div className="bg-[#E4EBE7] rounded-3xl p-6 border border-[#CBD5CF] space-y-3 text-xs">
-            <h3 className="font-bold text-sm text-[#0E2A23]">
+            <h2 className="font-bold text-sm text-[#0E2A23]">
               Frequently Asked Questions
-            </h3>
+            </h2>
             <div className="space-y-2">
               <details className="bg-white p-3 rounded-xl border border-[#CBD5CF]">
                 <summary className="font-bold text-[#0E2A23] cursor-pointer">

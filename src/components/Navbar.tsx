@@ -23,13 +23,13 @@ export const BrandMark: React.FC<{ size?: 'md' | 'sm'; className?: string }> = (
   );
 };
 
-const LINKS: { view: string; label: string; match: string[] }[] = [
-  { view: 'guides', label: 'Guides', match: ['guides', 'guide-detail'] },
-  { view: 'lab-results', label: 'Lab results', match: ['lab-results'] },
-  { view: 'quiz', label: 'Myth quiz', match: ['quiz'] },
-  { view: 'calculator', label: 'Calculator', match: ['calculator'] },
-  { view: 'shop', label: 'Shop', match: ['shop', 'product-detail'] },
-  { view: 'contact', label: 'Contact', match: ['contact', 'support'] },
+const LINKS: { view: string; label: string; href: string; match: string[] }[] = [
+  { view: 'guides', label: 'Guides', href: '/guides/', match: ['guides', 'guide-detail'] },
+  { view: 'lab-results', label: 'Lab results', href: '/#lab-results', match: ['lab-results'] },
+  { view: 'quiz', label: 'Myth quiz', href: '/myth-or-fact/', match: ['quiz'] },
+  { view: 'calculator', label: 'Calculator', href: '/#calculator', match: ['calculator'] },
+  { view: 'shop', label: 'Shop', href: '/shop/', match: ['shop', 'product-detail'] },
+  { view: 'contact', label: 'Contact', href: '/#contact', match: ['contact', 'support'] },
 ];
 
 export const Navbar: React.FC = () => {
@@ -41,33 +41,40 @@ export const Navbar: React.FC = () => {
     setOpen(false);
   };
 
+  const handleLinkClick = (view: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    go(view);
+  };
+
   const isAdmin = currentUser?.role === 'admin';
 
   return (
     <header className="sticky top-0 z-40 bg-[#F2F5F3]/92 backdrop-blur-md border-b border-[#CBD5CF]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
-        <button onClick={() => go('home')} className="flex items-center gap-3 shrink-0" aria-label="Peptides Nepal home">
+        <a href="/" onClick={handleLinkClick('home')} className="flex items-center gap-3 shrink-0" aria-label="Peptides Nepal home">
           <BrandMark />
           <span className="text-left">
             <span className="block font-bold text-lg text-[#0E2A23] tracking-tight leading-none">Peptides Nepal</span>
             <span className="hidden sm:block text-[11px] font-medium text-[#4B635A] tracking-wider uppercase mt-1">Verified Purity &amp; Education</span>
           </span>
-        </button>
+        </a>
 
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
           {LINKS.map(l => {
             const active = l.match.includes(currentView);
             return (
-              <button
+              <a
                 key={l.view}
-                onClick={() => go(l.view)}
+                href={l.href}
+                onClick={handleLinkClick(l.view)}
                 aria-current={active ? 'page' : undefined}
                 className={`px-3 py-2 text-[15px] rounded-md transition-colors ${
                   active ? 'text-[#0E2A23] font-semibold underline decoration-2 underline-offset-[10px] decoration-[#2152B8]' : 'text-[#3F574D] hover:text-[#0E2A23]'
                 }`}
               >
                 {l.label}
-              </button>
+              </a>
             );
           })}
         </nav>

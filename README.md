@@ -11,7 +11,7 @@ Static site for [@peptidesnepal](https://instagram.com/peptidesnepal). No build 
 - `scripts/build-posts.mjs` — writes the newest 9 posts (every slide of each) into `index.html` between the `POSTS:START` / `POSTS:END` markers, plus the total post count (`data-total`). The hero strip and the post counter read from that block, so a sync only ever changes the block and `data/posts.json`.
 - `public/404.html` — 404 page. Plain pages like this use `public/styles.css`.
 - `robots.txt`, `sitemap.xml`, `og-image.png` (1200×630 share image) — for search engines and link previews.
-- `ac2bc0a7d86395eca9eff18b691bd343.txt` — IndexNow key. It proves to Bing (and other IndexNow engines) that pings for this site come from us. After a change, ping: `https://api.indexnow.org/indexnow?url=https://peptides.anup-katuwal.com.np/&key=ac2bc0a7d86395eca9eff18b691bd343`. Don't delete or rename it.
+- `ac2bc0a7d86395eca9eff18b691bd343.txt` — IndexNow key. It proves to Bing (and other IndexNow engines) that pings for this site come from us. After a change, ping: `https://api.indexnow.org/indexnow?url=https://anabolicsnepal.store/&key=ac2bc0a7d86395eca9eff18b691bd343`. Don't delete or rename it.
 - `googlebe5c6877a9634ad2.html` — Google Search Console ownership proof. Google needs `/googlebe5c6877a9634ad2.html` to answer 200 with no redirect, which is why `cleanUrls` is off in `vercel.json` (it redirected every `.html` URL). Don't delete it, or Search Console access is lost.
 - `vercel.json` — security headers (CSP, HSTS, X-Frame-Options, COOP, …), font caching, and image optimization settings.
 
@@ -47,9 +47,9 @@ Each page has its own title, description, canonical link, Open Graph tags and JS
 
 ## Domain
 
-The site lives at **https://peptides.anup-katuwal.com.np** (a subdomain of anup-katuwal.com.np, whose DNS is on Vercel). `vercel.json` permanently redirects the old `peptides-nepal.vercel.app` address there; preview deployments are unaffected.
+The site lives at **https://anabolicsnepal.store** (configured via `VITE_SITE_URL` / `SITE_URL`, defaulting to `https://anabolicsnepal.store`). `vercel.json` permanently redirects legacy addresses (`peptidesnepal.vercel.app`, `peptides-nepal.vercel.app`, `peptides.anup-katuwal.com.np`, `www.anabolicsnepal.store`, `peptidesnepal.com`, `www.peptidesnepal.com`) there; preview deployments are unaffected.
 
-To move to another domain later, replace `https://peptides.anup-katuwal.com.np` in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD), `privacy.html`, `support.html`, `robots.txt`, `sitemap.xml`, the redirect in `vercel.json`, and `SITE_URL` in the app's `src/lib/config.ts`.
+To override the origin for another environment, set `VITE_SITE_URL` and `SITE_URL` before running `npm run build`, and verify with `npm run verify:seo`.
 
 ## Prescription notices
 

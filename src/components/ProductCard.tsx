@@ -43,9 +43,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="relative aspect-[4/3] bg-[#F7F9F8] border-b border-[#E4EBE7] overflow-hidden">
         <img
           src={brandImage}
-          alt={`${product.brand ? product.brand + ' ' : ''}${product.name}`}
+          alt={product.brand && !product.name.toLowerCase().startsWith(product.brand.toLowerCase()) ? `${product.brand} ${product.name}` : product.name}
+          width={480}
+          height={360}
           className="w-full h-full object-cover"
           loading="lazy"
+          decoding="async"
           onError={(e) => {
             (e.target as HTMLImageElement).src = getBrandImage(product.brand, product.name, product.category);
           }}

@@ -85,9 +85,9 @@ export const QuizPage: React.FC = () => {
               </div>
 
               {/* Statement */}
-              <h3 className="text-lg sm:text-xl font-bold text-[#0E2A23] leading-snug mb-5">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0E2A23] leading-snug mb-5">
                 "{q.statement}"
-              </h3>
+              </h2>
 
               {/* Action Buttons */}
               <div className="grid grid-cols-2 gap-3 max-w-sm">

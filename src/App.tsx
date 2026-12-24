@@ -5,6 +5,8 @@ import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { InstagramBanner } from './components/InstagramBanner';
 import { FestiveOfferBanner } from './components/FestiveOfferBanner';
+import { OrganizationJsonLd } from './components/JsonLd';
+import { VIEW_META, useDocumentMeta } from './lib/seo';
 
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
@@ -21,6 +23,9 @@ import { ContactPage } from './pages/ContactPage';
 
 export const AppContent: React.FC = () => {
   const { currentView } = useStore();
+  // ProductDetailPage sets its own product-specific title, meta, canonical, and JSON-LD.
+  const activeMeta = VIEW_META[currentView] || VIEW_META.home;
+  useDocumentMeta(activeMeta, currentView !== 'product-detail');
 
   const renderView = () => {
     switch (currentView) {
@@ -56,6 +61,7 @@ export const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F2F5F3] text-[#10241E] selection:bg-[#B9C7BF] selection:text-[#0A1F19]">
+      <OrganizationJsonLd />
       <Navbar />
       {!['checkout', 'order-confirmation', 'admin'].includes(currentView) && <FestiveOfferBanner />}
       {/* Not on checkout, account or admin screens, where it would distract. */}
