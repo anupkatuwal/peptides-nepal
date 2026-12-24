@@ -185,25 +185,11 @@ const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Products - V9 with verified authentic Brand Packshots (Gold Bond Rado, Denik, Enhanced, GHRP Kits, etc.)
-  const [products, setProducts] = useState<Product[]>(() => {
-    try {
-      const saved = localStorage.getItem('pn_products_v9_brand_images');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length >= INITIAL_PRODUCTS.length) {
-          return applyCatalogueFixes(parsed as Product[]).map((p: Product) => withProductPhoto({
-            ...p,
-            image: (!p.image || p.image.includes('unsplash')) 
-              ? getBrandImage(p.brand, p.name, p.category) 
-              : p.image
-          }));
-        }
-      }
-    } catch {
-      // fallback
-    }
-    return applyCatalogueFixes(INITIAL_PRODUCTS).map(withProductPhoto);
-  });
+  // Seeded from the build, never from this browser's last visit: a cached copy
+  // outlived each deploy and showed the previous prices on the first paint.
+  const [products, setProducts] = useState<Product[]>(
+    () => applyCatalogueFixes(INITIAL_PRODUCTS).map(withProductPhoto),
+  );
 
   // Cart
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -416,10 +402,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Sync to local storage
   useEffect(() => {
-    localStorage.setItem('pn_products_v9_brand_images', JSON.stringify(products));
-  }, [products]);
-
-  useEffect(() => {
     localStorage.setItem('pn_cart_v3', JSON.stringify(cart));
   }, [cart]);
 
@@ -441,14 +423,32 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const data = docSnap.data() as Product;
           if (data && data.id) remoteProducts.push(data);
         });
-        if (remoteProducts.length > 0) {
-          setProducts(applyCatalogueFixes(remoteProducts).map(p => withProductPhoto({
-            ...p,
-            image: (!p.image || p.image.includes('unsplash'))
-              ? getBrandImage(p.brand, p.name, p.category)
-              : p.image
-          })));
-        }
+        // The build is the catalogue of record: it ships the agreed prices,
+        // photos and listings, so a product that exists in both places takes
+        // its details from the code and only its live stock state from the
+        // cloud. Before this, the cloud copy replaced the catalogue outright,
+        // which meant a new price or a new listing never reached the shop.
+        const remoteById = new Map(remoteProducts.map(p => [p.id, p]));
+        const dress = (p: Product) => withProductPhoto({
+          ...p,
+          image: (!p.image || p.image.includes('unsplash'))
+            ? getBrandImage(p.brand, p.name, p.category)
+            : p.image
+        });
+
+        const fromBuild = applyCatalogueFixes(INITIAL_PRODUCTS).map(p => {
+          const remote = remoteById.get(p.id);
+          remoteById.delete(p.id);
+          return dress(remote
+            ? { ...p, inStock: remote.inStock, stockCount: remote.stockCount }
+            : p);
+        });
+
+        // Anything added from the dashboard that this build does not know about
+        // still belongs in the shop.
+        const dashboardOnly = applyCatalogueFixes([...remoteById.values()]).map(dress);
+
+        setProducts([...fromBuild, ...dashboardOnly]);
       }, (err) => {
         console.warn('Products Firestore sync note:', err.message);
       });
