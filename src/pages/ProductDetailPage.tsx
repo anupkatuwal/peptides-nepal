@@ -274,12 +274,12 @@ export const ProductDetailPage: React.FC = () => {
           <div className="bg-[#F7F9F8] rounded-2xl p-5 border border-[#CBD5CF] space-y-2.5">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E2A23] flex items-center gap-1.5">
               <Award className="w-4 h-4 text-emerald-700" />
-              <span>Delhi Partner Quality Verification</span>
+              <span>Delhi & Mumbai Partner Quality Verification</span>
             </h4>
             <ul className="space-y-1.5 text-xs text-[#4B635A]">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
-                <span>Sourced from Delhi Peptides Partner Company (Nepal Exclusive Partner)</span>
+                <span>Sourced from Delhi & Mumbai Peptides Partner Companies (Nepal Exclusive Partner)</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
@@ -344,9 +344,6 @@ export const ProductDetailPage: React.FC = () => {
                   </span>
                 )}
               </div>
-              <span className="text-xs text-gray-500 font-medium block mt-1">
-                Fixed in Indian rupees: <strong>₹ {priceInr.toLocaleString()} INR</strong> (Nepal official peg 1:1.60)
-              </span>
               <span className="text-[10px] text-gray-500 block mt-1">
                 Prices shown are approximate. Please confirm the current price and any running offers before making payment.
               </span>
@@ -355,7 +352,7 @@ export const ProductDetailPage: React.FC = () => {
             <div className="text-right">
               <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                Delhi Partner Sourced
+                Delhi & Mumbai Partner Sourced
               </span>
               <p className="text-[11px] font-semibold text-[#C2362B] mt-1">Nepal Delivery: {DELIVERY_WINDOW}</p>
             </div>

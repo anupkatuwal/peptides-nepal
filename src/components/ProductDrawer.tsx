@@ -198,8 +198,8 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
                 label="Cold chain"
                 value={
                   storageTemp(product) === 'Room temperature'
-                    ? 'Standard insulated packaging from the Delhi partner.'
-                    : 'Temperature-controlled insulated carrier from the Delhi partner.'
+                    ? 'Standard insulated packaging from the Delhi and Mumbai partners.'
+                    : 'Temperature-controlled insulated carrier from the Delhi and Mumbai partners.'
                 }
               />
               {product.sourcePartner && <Row label="Sourced via" value={product.sourcePartner} />}
@@ -248,7 +248,6 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
               <div className="text-xl font-extrabold text-[#0E2A23]">
                 रू {priceNpr.toLocaleString()}
               </div>
-              <div className="text-[12px] text-[#4B635A]">₹{priceInr.toLocaleString()} INR</div>
             </div>
             <div className="flex items-center gap-2">
               <button

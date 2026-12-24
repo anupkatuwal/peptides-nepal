@@ -378,10 +378,8 @@ export const CheckoutPage: React.FC = () => {
                 <a
                   href={`https://wa.me/9779808318864?text=${encodeURIComponent(
                     isWallet(paymentMethod)
-                      ? `Namaste! I am checking out on Peptides Nepal. Order Number: ${orderNumber}. Total: रू ${cartTotalNpr} NPR (₹${cartTotal} INR), paying by ${WALLETS[paymentMethod].label}. Please confirm the current price before I pay.`
-                      : `Namaste! I am checking out on Peptides Nepal. Total: ₹${cartTotal} INR (~ रू ${Math.round(
-                          cartTotal * 1.6
-                        )} NPR). Please provide your active Payment QR code or Bank Account number.`
+                      ? `Namaste! I am checking out on Peptides Nepal. Order Number: ${orderNumber}. Total: रू ${cartTotalNpr.toLocaleString()} NPR, paying by ${WALLETS[paymentMethod].label}. Please confirm the current price before I pay.`
+                      : `Namaste! I am checking out on Peptides Nepal. Total: रू ${cartTotalNpr.toLocaleString()} NPR. Please provide your active Payment QR code or Bank Account number.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -390,10 +388,10 @@ export const CheckoutPage: React.FC = () => {
                   <span>Message us on WhatsApp (+977 9808318864)</span>
                 </a>
                 <a
-                  href="mailto:katuwalanup@gmail.com?subject=Peptides%20Nepal%20Payment%20QR%20Request"
+                  href="mailto:peptidesnepal2026@gmail.com?subject=Peptides%20Nepal%20Payment%20QR%20Request"
                   className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-[#CBD5CF] text-[#0E2A23] hover:bg-[#F2F5F3] text-xs font-bold transition-all text-center"
                 >
-                  <span>Email: katuwalanup@gmail.com</span>
+                  <span>Email: peptidesnepal2026@gmail.com</span>
                 </a>
               </div>
 
@@ -438,7 +436,7 @@ export const CheckoutPage: React.FC = () => {
                 <span>100% Complete Payment Required (No COD)</span>
               </div>
               <p className="text-[11px] text-amber-800 leading-relaxed">
-                Orders are shipped only after full payment is confirmed. Flat {SHIPPING_LABEL} shipping &amp; handling covers insured cross-border cold-chain courier from our Delhi partner company ({DELIVERY_WINDOW} across Nepal). Not delivered in that window? Money back.
+                Orders are shipped only after full payment is confirmed. Flat {SHIPPING_LABEL} shipping &amp; handling covers insured cross-border cold-chain courier from our Delhi and Mumbai partner companies ({DELIVERY_WINDOW} across Nepal). Not delivered in that window? Money back.
               </p>
             </div>
           </div>
@@ -458,9 +456,6 @@ export const CheckoutPage: React.FC = () => {
                   <span className="font-bold text-[#0E2A23] whitespace-nowrap block">
                     रू {Math.round(item.unitPriceInr * item.quantity * 1.6).toLocaleString()}
                   </span>
-                  <span className="text-[10px] text-gray-500">
-                    ₹ {(item.unitPriceInr * item.quantity).toLocaleString()} INR
-                  </span>
                 </div>
               </div>
             ))}
@@ -475,7 +470,7 @@ export const CheckoutPage: React.FC = () => {
             <div className="flex justify-between items-start">
               <div>
                 <span className="block font-medium">Shipping &amp; Handling</span>
-                <span className="text-[10px] text-gray-500">Direct Delhi to Nepal Cold-Chain ({DELIVERY_WINDOW})</span>
+                <span className="text-[10px] text-gray-500">Direct Delhi & Mumbai to Nepal Cold-Chain ({DELIVERY_WINDOW})</span>
               </div>
               <div className="text-right">
                 <span className="font-bold text-[#0E2A23]">रू {Math.round(cartDeliveryFee * 1.6).toLocaleString()}</span>
@@ -489,12 +484,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
             )}
             <div className="border-t border-[#E4EBE7] pt-3 flex justify-between items-baseline text-base font-bold text-[#0E2A23]">
-              <div>
-                <span>Payable Total:</span>
-                <span className="text-xs text-gray-500 font-normal block">
-                  ₹ {cartTotal.toLocaleString()} INR (at 1:1.60 peg)
-                </span>
-              </div>
+              <span>Payable Total:</span>
               <span className="text-2xl font-black">रू {cartTotalNpr.toLocaleString()}</span>
             </div>
             <p className="text-[10px] text-gray-500 leading-relaxed">
@@ -540,7 +530,7 @@ export const CheckoutPage: React.FC = () => {
               <span>Insulated Cold Pack &amp; Discreet Courier</span>
             </p>
             <p className="font-medium text-[#0E2A23]">
-              Direct dispatch from our Delhi partner company. Delivery in Nepal takes {DELIVERY_WINDOW}. Not delivered in that window? Money back.
+              Direct dispatch from our Delhi and Mumbai partner companies. Delivery in Nepal takes {DELIVERY_WINDOW}. Not delivered in that window? Money back.
             </p>
           </div>
         </div>

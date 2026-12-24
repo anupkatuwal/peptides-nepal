@@ -97,9 +97,6 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({ products, onOpenDeta
                   <div className="font-extrabold text-sm text-[#0E2A23] whitespace-nowrap">
                     रू {priceNpr.toLocaleString()}
                   </div>
-                  <div className="text-[10px] text-[#4B635A] whitespace-nowrap">
-                    ₹{product.priceInr.toLocaleString()}
-                  </div>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button

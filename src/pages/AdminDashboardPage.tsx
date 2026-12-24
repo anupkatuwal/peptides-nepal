@@ -173,9 +173,9 @@ export const AdminDashboardPage: React.FC = () => {
       purityPercent: Number(newPurity),
       batchNumber: newBatch,
       deliveryTimeline: DELIVERY_WINDOW,
-      sourcePartner: 'Delhi Peptides Partner Company',
+      sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
       shortDesc: newDesc || `${newBrand} ${newName} analytical grade research peptide.`,
-      description: newDesc || `${newBrand} authentic laboratory packaging with one-time verification security code. Sourced directly from Delhi partner network for Nepal delivery.`,
+      description: newDesc || `${newBrand} authentic laboratory packaging with one-time verification security code. Sourced directly from Delhi and Mumbai partners network for Nepal delivery.`,
       highlights: [
         `${newBrand} authentic packaging & batch trace`,
         '≥99.5% HPLC certified analytical purity',
@@ -489,7 +489,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <td className="p-3 text-right whitespace-nowrap">
                       <a
                         href={`https://wa.me/977${o.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-                          `Namaste ${o.customerName}! 🔬 Peptides Nepal here regarding your Order #${o.orderNumber}.\nStatus: ${o.orderStatus.toUpperCase()}.\nItems: ${o.items.map(i => `${i.productName} (x${i.quantity})`).join(', ')}.\nTotal: रू ${o.totalNpr.toLocaleString()} (₹${o.totalInr} INR).\nTracking Code: ${o.trackingNumber || 'Pending dispatch'}.\nDelivery address: ${o.address}, ${o.city}.`
+                          `Namaste ${o.customerName}! 🔬 Peptides Nepal here regarding your Order #${o.orderNumber}.\nStatus: ${o.orderStatus.toUpperCase()}.\nItems: ${o.items.map(i => `${i.productName} (x${i.quantity})`).join(', ')}.\nTotal: रू ${o.totalNpr.toLocaleString()}.\nTracking Code: ${o.trackingNumber || 'Pending dispatch'}.\nDelivery address: ${o.address}, ${o.city}.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

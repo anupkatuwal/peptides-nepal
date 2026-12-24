@@ -225,7 +225,7 @@ const DUPLICATE_OF = {
   "how-to-read-a-study-in-60-seconds": "how-to-read-a-peptide-study-in-60-seconds",
   "what-are-peptides": "what-is-a-peptide-really",
 };
-const ORG = { "@type": "Organization", "@id": ORG_ID, name: "Peptides Nepal", url: `${SITE}/`, logo: `${SITE}/favicon.svg`, sameAs: [IG], founder: { "@id": AUTHOR_ID }, email: "contact@anup-katuwal.com.np" };
+const ORG = { "@type": "Organization", "@id": ORG_ID, name: "Peptides Nepal", url: `${SITE}/`, logo: `${SITE}/favicon.svg`, sameAs: [IG], founder: { "@id": AUTHOR_ID }, email: "peptidesnepal2026@gmail.com" };
 const chip = (g) => `<span class="chip ${g.status === "Approved" ? "approved" : g.status === "In trials" ? "trials" : "not"}">${esc(g.badge || g.status)}</span>`;
 const STATUS_TEXT = { Approved: "a licensed medicine in at least one country, prescribed by a doctor", "In trials": "being tested in people and not approved as a medicine", "Not approved": "studied mostly in animals or the lab and not approved as a medicine" };
 
@@ -471,7 +471,7 @@ ${guides.map(guideCard).join("\n")}`;
 <p class="note">Please be aware: this website also has a shop. The guides and posts do not recommend any product, and nothing on these pages is a reason to buy or use one. Talk to a doctor before using any medicine.</p>
 
 <h2>Found a mistake?</h2>
-<p>Email <a href="mailto:contact@anup-katuwal.com.np">contact@anup-katuwal.com.np</a> or send a DM to <a href="${IG}" rel="noopener">@peptidesnepal</a> with the page and the source. We'll check it and correct the page if we got it wrong.</p>`;
+<p>Email <a href="mailto:peptidesnepal2026@gmail.com">peptidesnepal2026@gmail.com</a> or send a DM to <a href="${IG}" rel="noopener">@peptidesnepal</a> with the page and the source. We'll check it and correct the page if we got it wrong.</p>`;
   write(path, page({
     path, title: "About Peptides Nepal: who we are and how we check facts", description, active: path, body,
     schema: [{
@@ -576,7 +576,7 @@ ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
 // ── /privacy/ and /terms/ (static, so platform reviewers and crawlers can read them without JavaScript) ──
 {
   const UPDATED = "23 October 2026";
-  const CONTACT = `<a href="mailto:katuwalanup@gmail.com">katuwalanup@gmail.com</a> or WhatsApp <a href="https://wa.me/9779808318864" rel="noopener">+977 9808318864</a>`;
+  const CONTACT = `<a href="mailto:peptidesnepal2026@gmail.com">peptidesnepal2026@gmail.com</a> or WhatsApp <a href="https://wa.me/9779808318864" rel="noopener">+977 9808318864</a>`;
 
   const privacyBody = `<h1>Privacy Policy</h1>
 <p class="lede">Peptides Nepal (operated by Anup Katuwal). Website: ${SITE}. Last updated: ${UPDATED}.</p>

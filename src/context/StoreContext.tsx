@@ -621,7 +621,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setDiscountPercent(0);
       setFlatDiscountInr(500);
       setDiscountCategory(null);
-      return { success: true, message: '₹ 500 INR flat partner discount applied!' };
+      return { success: true, message: 'रू 800 flat partner discount applied!' };
     }
     return { success: false, message: 'Invalid promo code. Try NEPAL10 or DELHI500.' };
   };
@@ -637,7 +637,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   
   // Pricing in INR (Primary & Fixed)
   const cartSubtotalInr = cart.reduce((sum, item) => sum + (item.unitPriceInr * item.quantity), 0);
-  // Cross-border shipping + handling, flat per order, from the Delhi partner company.
+  // Cross-border shipping + handling, flat per order, from the Delhi and Mumbai partner companies.
   // The amount lives in src/lib/storePolicy.ts so the cart, checkout and shop all quote the same figure.
   const cartDeliveryFeeInr = cartSubtotalInr === 0 ? 0 : SHIPPING_INR;
   
@@ -715,7 +715,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       discountNpr: Math.round(cartDiscountInr * 1.6),
       totalNpr: cartTotalNpr,
       currency: 'INR',
-      deliveryTimeline: `${DELIVERY_WINDOW} (Transit from Delhi partner company)`,
+      deliveryTimeline: `${DELIVERY_WINDOW} (Transit from Delhi and Mumbai partner companies)`,
       paymentMethod: orderData.paymentMethod,
       // Every order starts unpaid. The admin marks it verified after checking the payment arrived.
       paymentStatus: 'pending',

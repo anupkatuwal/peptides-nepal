@@ -169,7 +169,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
                 <span className="text-sm text-[#6F877C] line-through">रू {Math.round(originalPriceInr * 1.6).toLocaleString()}</span>
               )}
             </div>
-            <span className="text-[13px] text-[#4B635A]">₹{priceInr.toLocaleString()} INR</span>
           </div>
           <button
             onClick={handleAddToCart}

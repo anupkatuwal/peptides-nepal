@@ -54,7 +54,7 @@ export const OrderConfirmationPage: React.FC = () => {
               <div className="w-7 h-7 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold animate-pulse">
                 2
               </div>
-              <span className="font-bold text-[#0E2A23] block">Delhi Partner</span>
+              <span className="font-bold text-[#0E2A23] block">Delhi & Mumbai Partners</span>
             </div>
             <div className="space-y-1.5">
               <div className="w-7 h-7 mx-auto rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold">
@@ -129,7 +129,7 @@ export const OrderConfirmationPage: React.FC = () => {
               </p>
             )}
             <p className="text-gray-600 mt-2">
-              Sourced via: <span className="font-medium text-gray-800">Delhi Peptides Partner Company</span>
+              Sourced via: <span className="font-medium text-gray-800">Delhi & Mumbai Peptides Partner Companies</span>
             </p>
             <p className="text-emerald-700 font-semibold text-[11px] mt-0.5">
               Estimated delivery: 10 to 14 days
@@ -168,7 +168,6 @@ export const OrderConfirmationPage: React.FC = () => {
                     रू {(item.totalNpr || Math.round((item.totalInr || 0) * 1.6)).toLocaleString()}
                   </span>
                   <span className="text-[10px] text-gray-500">
-                    ₹ {item.totalInr ? item.totalInr.toLocaleString() : Math.round((item.totalNpr || 0) / 1.6).toLocaleString()} INR
                   </span>
                 </div>
               </div>
@@ -182,7 +181,7 @@ export const OrderConfirmationPage: React.FC = () => {
               <span>रू {(lastOrder.subtotalNpr || Math.round((lastOrder.subtotalInr || 0) * 1.6)).toLocaleString()}</span>
             </div>
             <div className="flex justify-between">
-              <span>Shipping &amp; Handling (Delhi Cold-Chain):</span>
+              <span>Shipping &amp; Handling (Delhi & Mumbai Cold-Chain):</span>
               <span>रू {(lastOrder.deliveryFeeNpr ?? Math.round((lastOrder.deliveryFeeInr ?? 4500) * 1.6)).toLocaleString()}</span>
             </div>
             {(lastOrder.discountInr ?? 0) > 0 && (
@@ -192,12 +191,7 @@ export const OrderConfirmationPage: React.FC = () => {
               </div>
             )}
             <div className="border-t border-[#CBD5CF] pt-2 flex justify-between font-bold text-sm text-[#0E2A23]">
-              <div>
-                <span>Total Amount:</span>
-                <span className="text-xs text-gray-500 font-normal block">
-                  ₹ {(lastOrder.totalInr || Math.round(lastOrder.totalNpr / 1.6)).toLocaleString()} INR
-                </span>
-              </div>
+              <span>Total Amount:</span>
               <span className="text-lg font-black">
                 रू {lastOrder.totalNpr.toLocaleString()}
               </span>
@@ -214,7 +208,7 @@ export const OrderConfirmationPage: React.FC = () => {
             </span>
             <a
               href={`https://wa.me/9779808318864?text=${encodeURIComponent(
-                `Namaste Peptides Nepal! 🔬\n\nI have just placed Order #${lastOrder.orderNumber} on the website.\n\n*Customer Details:*\n• Name: ${lastOrder.customerName}\n• Phone: ${lastOrder.phone}\n• Address: ${lastOrder.address}, ${lastOrder.city}, ${lastOrder.district}\n\n*Ordered Items:*\n${lastOrder.items.map(i => `• ${i.productName} (Qty: ${i.quantity})`).join('\n')}\n\n*Total Amount:* रू ${lastOrder.totalNpr.toLocaleString()} NPR (₹ ${lastOrder.totalInr} INR)\n*Payment Method:* ${lastOrder.paymentMethod.toUpperCase()}${lastOrder.transactionRef ? ` (Ref: ${lastOrder.transactionRef})` : ''}\n*Tracking Code:* ${lastOrder.trackingNumber}\n\n${isWallet(lastOrder.paymentMethod) ? `I am paying to ${WALLETS[lastOrder.paymentMethod].label} ID ${WALLETS[lastOrder.paymentMethod].walletId} with Order #${lastOrder.orderNumber} in the remarks. I will send the payment screenshot here.` : 'Please confirm order receipt and send payment QR / transit dispatch verification.'}`
+                `Namaste Peptides Nepal! 🔬\n\nI have just placed Order #${lastOrder.orderNumber} on the website.\n\n*Customer Details:*\n• Name: ${lastOrder.customerName}\n• Phone: ${lastOrder.phone}\n• Address: ${lastOrder.address}, ${lastOrder.city}, ${lastOrder.district}\n\n*Ordered Items:*\n${lastOrder.items.map(i => `• ${i.productName} (Qty: ${i.quantity})`).join('\n')}\n\n*Total Amount:* रू ${lastOrder.totalNpr.toLocaleString()} NPR\n*Payment Method:* ${lastOrder.paymentMethod.toUpperCase()}${lastOrder.transactionRef ? ` (Ref: ${lastOrder.transactionRef})` : ''}\n*Tracking Code:* ${lastOrder.trackingNumber}\n\n${isWallet(lastOrder.paymentMethod) ? `I am paying to ${WALLETS[lastOrder.paymentMethod].label} ID ${WALLETS[lastOrder.paymentMethod].walletId} with Order #${lastOrder.orderNumber} in the remarks. I will send the payment screenshot here.` : 'Please confirm order receipt and send payment QR / transit dispatch verification.'}`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

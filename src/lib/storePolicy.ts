@@ -37,7 +37,7 @@ export const SHIPPING_LABEL = bothPrices(SHIPPING_INR);
 export const DELIVERY_WINDOW = '10–15 working days';
 
 export const DELIVERY_NOTE =
-  'Delivery takes 10 to 15 working days from the Delhi partner to anywhere in Nepal.';
+  'Delivery takes 10 to 15 working days from the Delhi and Mumbai partners to anywhere in Nepal.';
 
 // --- Payment --------------------------------------------------------------
 

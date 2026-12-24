@@ -88,7 +88,7 @@ export const CartDrawer: React.FC = () => {
           <div className="bg-[#F7F9F8] px-5 py-3 border-b border-[#CBD5CF]">
             <div className="flex items-center gap-2 text-xs font-bold text-[#0E2A23] mb-1">
               <Truck className="w-4 h-4 text-[#C2362B] shrink-0" />
-              <span>Direct Delhi to Nepal Courier: Flat {SHIPPING_LABEL} Shipping</span>
+              <span>Direct Delhi & Mumbai to Nepal Courier: Flat {SHIPPING_LABEL} Shipping</span>
             </div>
             <p className="text-[11px] text-[#4B635A] leading-relaxed">
               Dispatched with insured temperature control ({DELIVERY_WINDOW} transit). <strong>{PAYMENT_SHORT}.</strong> Not delivered in time? Full refund.
@@ -150,9 +150,6 @@ export const CartDrawer: React.FC = () => {
                       <div>
                         <span className="text-sm font-bold text-[#0E2A23] block">
                           रू {Math.round(item.unitPriceInr * item.quantity * 1.6).toLocaleString()}
-                        </span>
-                        <span className="text-[10px] text-gray-500">
-                          ₹ {(item.unitPriceInr * item.quantity).toLocaleString()} INR
                         </span>
                       </div>
 
@@ -234,7 +231,7 @@ export const CartDrawer: React.FC = () => {
                 <div className="flex justify-between items-start">
                   <div>
                     <span className="block">Shipping &amp; Handling</span>
-                    <span className="text-[10px] text-gray-500">Delhi to Nepal Cold Transit</span>
+                    <span className="text-[10px] text-gray-500">Delhi & Mumbai to Nepal Cold Transit</span>
                   </div>
                   <div className="text-right">
                     <span className="text-[#0E2A23] font-bold block">रू {Math.round(cartDeliveryFee * 1.6).toLocaleString()}</span>
@@ -248,12 +245,7 @@ export const CartDrawer: React.FC = () => {
                   </div>
                 )}
                 <div className="flex justify-between text-base font-bold text-[#0E2A23] pt-2 border-t border-[#E4EBE7]">
-                  <div>
-                    <span>Total</span>
-                    <span className="text-[10px] text-gray-500 font-normal block">
-                      ₹ {cartTotal.toLocaleString()} INR
-                    </span>
-                  </div>
+                  <span>Total</span>
                   <span className="text-xl font-black">रू {Math.round(cartTotal * 1.6).toLocaleString()}</span>
                 </div>
               </div>

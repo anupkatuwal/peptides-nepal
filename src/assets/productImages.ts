@@ -7,6 +7,23 @@ import oralCaps from './images/real/oral_caps.jpg';
 import pharmaVials from './images/real/pharma_vials.jpg';
 import labBottles from './images/real/lab_bottles.jpg';
 import suppliesWater from './images/real/supplies_water.jpg';
+// Product photographs supplied by the store, one per listing where the brand matches.
+import nordex150iu from './images/real/nordex_150iu.jpg';
+import nordexVialsScratch from './images/real/nordex_vials_scratch.jpg';
+import potenciaSomaGrow from './images/real/potencia_somagrow.jpg';
+import headonSomatropin from './images/real/headon_somatropin.jpg';
+import ghkCuFront from './images/real/ghkcu_front.jpg';
+import ghkCuBack from './images/real/ghkcu_back.jpg';
+import nanoxBpcTb500 from './images/real/nanox_bpc_tb500.jpg';
+import goldBondRetatrutide from './images/real/goldbond_retatrutide.jpg';
+import meditechTestoDepot from './images/real/meditech_testo_depot.jpg';
+import epHghFrag from './images/real/ep_hgh_frag.jpg';
+import epGlutathione from './images/real/ep_glutathione.jpg';
+import epTb500 from './images/real/ep_tb500.jpg';
+import fbiotechStack from './images/real/fbiotech_stack.jpg';
+import fbiotech16iu from './images/real/fbiotech_16iu.jpg';
+import westotropin140iu from './images/real/westotropin_140iu.jpg';
+import biomoleculeHgh100 from './images/real/biomolecule_hgh100.jpg';
 
 // Text placed inside the SVGs below must be XML-escaped: a bare "&" or "<" in a
 // product or brand name makes the whole image fail to render.
@@ -238,6 +255,25 @@ export const BRAND_IMAGES = {
   thaiger: ghrpKit,
   supplies: suppliesWater,
   vialMacro: vialMacro,
+
+  // Photographs of the actual stock. These replace the brand stand-ins above
+  // wherever a listing's own packaging has been photographed.
+  nordex150iu,
+  nordexVialsScratch,
+  potenciaSomaGrow,
+  headonSomatropin,
+  ghkCuFront,
+  ghkCuBack,
+  nanoxBpcTb500,
+  goldBondRetatrutide,
+  meditechTestoDepot,
+  epHghFrag,
+  epGlutathione,
+  epTb500,
+  fbiotechStack,
+  fbiotech16iu,
+  westotropin140iu,
+  biomoleculeHgh100,
 };
 
 // Specialized Clinical Packshot for BPC-157
@@ -643,7 +679,7 @@ export function createColdChainBoxSvg(): string {
       <circle cx="80" cy="55" r="28" fill="#DCFCE7"/>
       <text x="80" y="60" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="18" font-weight="900" fill="#15803D">10-14D</text>
       <text x="80" y="100" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="900" fill="#166534">NEPAL TRANSIT</text>
-      <text x="80" y="120" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#15803D">Delhi Partner Direct</text>
+      <text x="80" y="120" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#15803D">Delhi & Mumbai Partners Direct</text>
     </g>
   </g>
 </svg>
@@ -712,7 +748,7 @@ export function getProductGallery(product: {
       id: 'angle-coldchain',
       url: coldChainView,
       title: 'Insulated Cold-Chain Transit',
-      caption: 'Insulated temperature-monitored shipper with pharmaceutical ice packs maintaining 2°C–8°C from Delhi to Kathmandu.',
+      caption: 'Insulated temperature-monitored shipper with pharmaceutical ice packs maintaining 2°C–8°C from Delhi and Mumbai to Kathmandu.',
       badge: '2°C–8°C Insulated'
     }
   ];

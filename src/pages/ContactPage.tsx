@@ -223,8 +223,8 @@ export const ContactPage: React.FC = () => {
                 <Mail className="w-4 h-4 text-[#4B635A] flex-none mt-0.5" />
                 <div>
                   <strong className="text-[#0E2A23] block">Official Inquiries &amp; Orders Email:</strong>
-                  <a href="mailto:katuwalanup@gmail.com" className="text-[#0E2A23] font-medium hover:underline">
-                    katuwalanup@gmail.com
+                  <a href="mailto:peptidesnepal2026@gmail.com" className="text-[#0E2A23] font-medium hover:underline">
+                    peptidesnepal2026@gmail.com
                   </a>
                   <span className="block text-[10px] text-gray-500 mt-0.5">Direct response from founder &amp; inventory dispatch</span>
                 </div>
@@ -252,7 +252,7 @@ export const ContactPage: React.FC = () => {
                   Is Cash on Delivery (COD) available in Nepal?
                 </summary>
                 <p className="text-[#4B635A] mt-1.5 leading-relaxed">
-                  No. Due to cross-border temperature-controlled cold-chain customs clearance directly from our Delhi partner company, all orders must be paid 100% upfront. Orders are placed strictly after full payment confirmation. We accept eSewa, Khalti, Fonepay, Direct Bank Transfer (NIC Asia, Nabil), and Indian UPI / IMPS.
+                  No. Due to cross-border temperature-controlled cold-chain customs clearance directly from our Delhi and Mumbai partner companies, all orders must be paid 100% upfront. Orders are placed strictly after full payment confirmation. We accept eSewa, Khalti, Fonepay, Direct Bank Transfer (NIC Asia, Nabil), and Indian UPI / IMPS.
                 </p>
               </details>
             </div>

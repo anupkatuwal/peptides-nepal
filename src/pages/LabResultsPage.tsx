@@ -37,7 +37,7 @@ export const LabResultsPage: React.FC = () => {
           Purity Verification &amp; Brand Authentication
         </h1>
         <p className="text-base text-[#4B635A] max-w-3xl leading-relaxed">
-          Every product imported via our Delhi partner company is verified through two separate layers: independent laboratory HPLC / Mass Spectrometry assay reports, plus official one-time brand manufacturer authentication codes.
+          Every product imported via our Delhi and Mumbai partner companies is verified through two separate layers: independent laboratory HPLC / Mass Spectrometry assay reports, plus official one-time brand manufacturer authentication codes.
         </p>
       </div>
 

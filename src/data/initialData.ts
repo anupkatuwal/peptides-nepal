@@ -5,7 +5,7 @@ import education from "./education.json";
 export const INITIAL_PRODUCTS: Product[] = [
   // ── DENIK PHARMACEUTICALS (OFFICIAL BRAND PACKAGING & VERIFICATION) ──
 
-  // ── BPC-157 RATE LIST JUNE (DIRECT FROM DELHI PEPTIDES PARTNER COMPANY) ──
+  // ── BPC-157 RATE LIST JUNE (DIRECT FROM DELHI & MUMBAI PEPTIDES PARTNER COMPANIES) ──
   {
     id: 'prod-gb-healing-king-caps',
     slug: 'gold-bond-healing-king-caps-bpc157-tb500-oral',
@@ -29,7 +29,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-GB-HK9800',
     casNumber: '137525-51-0',
     shortDesc: 'Dual synergistic oral capsules pairing BPC-157 with TB-500 by Gold Bond. Engineered for gut mucosa, tendon repair, and deep tissue regeneration without injections.',
-    description: 'Gold Bond Healing King Caps feature an advanced oral delivery matrix combining the cellular migration properties of Thymosin Beta-4 (TB-500) and the angiogenic, anti-inflammatory repair of Body Protection Compound (BPC-157). Sourced directly from our Delhi partner company for exclusive distribution in Nepal.',
+    description: 'Gold Bond Healing King Caps feature an advanced oral delivery matrix combining the cellular migration properties of Thymosin Beta-4 (TB-500) and the angiogenic, anti-inflammatory repair of Body Protection Compound (BPC-157). Sourced directly from our Delhi and Mumbai partners company for exclusive distribution in Nepal.',
     highlights: [
       'Authentic Gold Bond batch certified (DEL-GB-HK9800)',
       'Dual active: Oral BPC-157 + TB-500 combined synergy',
@@ -46,8 +46,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.denik
   },
   {
@@ -77,7 +77,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     highlights: [
       'Official Gold Bond dual-compound formulation',
       '≥99.6% HPLC analytical purity on both peptide peaks',
-      'Cold-chain transport from Delhi partner company',
+      'Cold-chain transport from Delhi and Mumbai partners company',
       'Guaranteed delivery in Nepal in 10–15 working days'
     ],
     reconstitutionWaterMl: 2.0,
@@ -90,8 +90,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -120,7 +120,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     molecularWeight: '1419.53 g/mol',
     sequence: 'Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val',
     shortDesc: 'The global gold standard in analytical peptide research synthesized by Peptide Sciences USA. Industry-leading purity, batch certification, and stringent laboratory grade.',
-    description: 'Peptide Sciences is world-renowned for highest-echelon peptide synthesis. Each vial undergoes rigorous multi-step chromatography and high-resolution mass spectrometry. Sourced via our verified Delhi partner network for researchers demanding uncompromised analytical precision.',
+    description: 'Peptide Sciences is world-renowned for highest-echelon peptide synthesis. Each vial undergoes rigorous multi-step chromatography and high-resolution mass spectrometry. Sourced via our verified Delhi and Mumbai partners network for researchers demanding uncompromised analytical precision.',
     highlights: [
       'Original Peptide Sciences USA sealed vial',
       '≥99.8% Peak purity verified by analytical HPLC & ESI-MS',
@@ -137,8 +137,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -164,7 +164,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-ENH-CAP9200',
     casNumber: '137525-51-0',
     shortDesc: 'Enhanced brand specialized oral BPC-157 (60 capsules). Designed specifically for gut health, IBS/IBD barrier support, and systemic tendon healing without reconstituting.',
-    description: 'Enhanced BPC-157 60 capsules formulate the pentadecapeptide with specialized excipients that withstand stomach acid, facilitating direct absorption through the intestinal mucosal wall. Sourced straight from Delhi partner stocks for delivery across Nepal.',
+    description: 'Enhanced BPC-157 60 capsules formulate the pentadecapeptide with specialized excipients that withstand stomach acid, facilitating direct absorption through the intestinal mucosal wall. Sourced straight from Delhi and Mumbai partners stocks for delivery across Nepal.',
     highlights: [
       'Enhanced official seal & lot verification',
       '60 high-potency oral capsules per container',
@@ -181,8 +181,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.enhancedPharma
   },
   {
@@ -209,7 +209,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '137525-51-0',
     molecularWeight: '1419.53 g/mol',
     shortDesc: 'Denik premium lyophilized BPC-157. Known in competitive strength and athletic circles for rapid connective tissue, ligament, and tendon repair.',
-    description: 'Denik BPC is synthesized using advanced solid-phase peptide synthesis (SPPS) and certified through reverse-phase HPLC. Sourced from our Delhi partner company, Denik maintains strict temperature-controlled storage before dispatch to Nepal.',
+    description: 'Denik BPC is synthesized using advanced solid-phase peptide synthesis (SPPS) and certified through reverse-phase HPLC. Sourced from our Delhi and Mumbai partners company, Denik maintains strict temperature-controlled storage before dispatch to Nepal.',
     highlights: [
       'Denik certified pharmaceutical-grade batch',
       '≥99.4% Analytical HPLC purity',
@@ -226,8 +226,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.denik
   },
   {
@@ -253,7 +253,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-GB-BPC13000',
     casNumber: '137525-51-0',
     shortDesc: 'Single-compound pure lyophilized BPC-157 by Gold Bond. Highly trusted for tendonitis, muscle tears, and systemic anti-inflammatory recovery.',
-    description: 'Gold Bond BPC provides pure, unadulterated BPC-157 powder in medical-grade borosilicate vials. Each batch is verified for identity, optical rotation, and purity under Delhi partner standards.',
+    description: 'Gold Bond BPC provides pure, unadulterated BPC-157 powder in medical-grade borosilicate vials. Each batch is verified for identity, optical rotation, and purity under Delhi and Mumbai partners standards.',
     highlights: [
       'Gold Bond laboratory grade verified',
       '≥99.5% HPLC purity certificate included',
@@ -270,8 +270,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -297,7 +297,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-AM-BPC12000',
     casNumber: '137525-51-0',
     shortDesc: 'Anabolic Monster brand BPC-157 lyophilized powder. Engineered for heavy lifters and athletes requiring rapid soft-tissue recovery.',
-    description: 'Anabolic Monster BPC-157 is formulated to meet the high demands of intense physical training protocols. Sourced directly from our confidential Delhi partner company with fixed INR pricing and dependable 10–15 working day Nepal delivery.',
+    description: 'Anabolic Monster BPC-157 is formulated to meet the high demands of intense physical training protocols. Sourced directly from our confidential Delhi and Mumbai partners company with fixed INR pricing and dependable 10–15 working day Nepal delivery.',
     highlights: [
       'Original Anabolic Monster batch code',
       '≥99.3% HPLC analytical purity verified',
@@ -314,8 +314,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -327,12 +327,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     scientificName: 'Enhanced Synthetic BPC-157 Lyophilized Vial',
     category: 'recovery',
     categoryLabel: 'Recovery & Tissue Healing',
-    priceInr: 5500,
-    originalPriceInr: 6500,
-    priceNpr: 8800,
-    originalPriceNpr: 10400,
+    priceInr: 6100,
+    priceNpr: 9760,
     vialOptions: [
-      { mg: 5, label: '5mg Lyophilized Vial', priceInr: 5500, priceNpr: 8800 }
+      { mg: 5, label: '5mg Lyophilized Vial', priceInr: 6100, priceNpr: 9760 }
     ],
     defaultVialMg: 5,
     inStock: true,
@@ -341,9 +339,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-ENH-BPC5500',
     casNumber: '137525-51-0',
     shortDesc: 'High-value lyophilized BPC-157 peptide vial by Enhanced. Exceptional entry price for lab assays, research, and recovery evaluation.',
-    description: 'Enhanced BPC offers top-tier affordability while preserving rigorous analytical standards. Certified by our Delhi partner company, each vial comes packed under sterile vacuum with complete lot traceability.',
+    description: 'Enhanced BPC offers top-tier affordability while preserving rigorous analytical standards. Certified by our Delhi and Mumbai partners company, each vial comes packed under sterile vacuum with complete lot traceability.',
     highlights: [
-      'Accessible price point in Delhi partner network',
+      'Accessible price point in Delhi and Mumbai partners network',
       '≥99.1% Analytical HPLC purity trace',
       'Ideal for laboratory research and testing protocols',
       'Guaranteed 10–15 working days delivery to Nepal'
@@ -358,8 +356,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Best Value June Rate',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Best Value Rate',
     image: BRAND_IMAGES.enhancedPharma
   },
   {
@@ -385,7 +383,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-NNX-BPCTB7500',
     casNumber: '137525-51-0 / 77591-33-4',
     shortDesc: 'Nanox dual recovery blend pairing BPC-157 with TB-500. Highly favored for rapid cellular repair, tendon elasticity, and joint comfort.',
-    description: 'Nanox BPC + TB 500 provides a balanced 1:1 formulation of both restorative peptides in a single reconstituted vial. Sourced directly from our Delhi partner company with verified June rate pricing and 10–15 working day transit to Nepal.',
+    description: 'Nanox BPC + TB 500 provides a balanced 1:1 formulation of both restorative peptides in a single reconstituted vial. Sourced directly from our Delhi and Mumbai partners company with verified June rate pricing and 10–15 working day transit to Nepal.',
     highlights: [
       'Nanox original dual compound packaging',
       '≥99.3% Combined HPLC purity verification',
@@ -402,9 +400,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
-    image: BRAND_IMAGES.enhancedPharma
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
+    image: BRAND_IMAGES.nanoxBpcTb500
   },
   {
     id: 'prod-potencia-bpc-tb500',
@@ -429,7 +427,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-POT-BPCTB10000',
     casNumber: '137525-51-0 / 77591-33-4',
     shortDesc: 'Potencia advanced recovery formulation uniting BPC-157 and TB-500. Designed for serious athletes and musculoskeletal regeneration.',
-    description: 'Potencia BPC + TB500 delivers an optimized 10mg total peptide blend engineered to promote collagen deposition, fibroblast migration, and cellular remodeling. Sourced from our confidential Delhi partner company with fixed Indian Rupee rates.',
+    description: 'Potencia BPC + TB500 delivers an optimized 10mg total peptide blend engineered to promote collagen deposition, fibroblast migration, and cellular remodeling. Sourced from our confidential Delhi and Mumbai partners company with fixed Indian Rupee rates.',
     highlights: [
       'Potencia verified batch seal & purity trace',
       '≥99.4% Dual-peak HPLC analytical purity',
@@ -446,12 +444,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.potencia
   },
 
-  // ── HGH SOMATROPIN RATE LIST (DIRECT FROM DELHI PEPTIDES PARTNER COMPANY) ──
+  // ── HGH SOMATROPIN RATE LIST (DIRECT FROM DELHI & MUMBAI PEPTIDES PARTNER COMPANIES) ──
   {
     id: 'prod-denik-ototropin-100iu',
     slug: 'denik-pharma-ototropin-100iu',
@@ -474,7 +472,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.6,
     batchNumber: 'DEL-DNK-OTO100',
     shortDesc: 'Denik Pharma Ototropin 100 IU recombinant Somatropin kit. Pharmaceutical purity 191-amino acid sequence for cellular growth, IGF-1 elevation, and metabolic lipolysis.',
-    description: 'Denik Pharma Ototropin is an authentic 191-amino acid bio-identical human growth hormone produced via recombinant DNA technology. Sourced from our confidential Delhi partner company with direct cold-chain transport to Nepal.',
+    description: 'Denik Pharma Ototropin is an authentic 191-amino acid bio-identical human growth hormone produced via recombinant DNA technology. Sourced from our confidential Delhi and Mumbai partners company with direct cold-chain transport to Nepal.',
     highlights: [
       'Denik Pharma authentic security batch DEL-DNK-OTO100',
       '191-amino acid genuine sequence (identical to endogenous human GH)',
@@ -491,8 +489,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.denik
   },
   {
@@ -504,12 +502,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     scientificName: 'Somatropin rDNA Origin (191aa Recombinant GH)',
     category: 'hgh',
     categoryLabel: 'HGH & Somatropin',
-    priceInr: 22500,
-    originalPriceInr: 25500,
-    priceNpr: 36000,
-    originalPriceNpr: 40800,
+    priceInr: 18300,
+    priceNpr: 29280,
     vialOptions: [
-      { mg: 100, label: '100 IU Kit (10x 10 IU Vials)', priceInr: 22500, priceNpr: 36000 }
+      { mg: 100, label: '100 IU Kit (10x 10 IU Vials)', priceInr: 18300, priceNpr: 29280 }
     ],
     defaultVialMg: 100,
     inStock: true,
@@ -517,7 +513,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.5,
     batchNumber: 'DEL-ENH-HGH100',
     shortDesc: 'Enhanced Pharma high-potency 100 IU Somatropin kit. Tested for peak somatotrophic receptor affinity, lean tissue remodeling, and recovery.',
-    description: 'Enhanced Pharma 100 IU Somatropin features high biological activity with minimal dimer formation. Directly supplied through our Delhi partner network with fixed INR pricing and 10–15 working days delivery across Nepal.',
+    description: 'Enhanced Pharma 100 IU Somatropin features high biological activity with minimal dimer formation. Directly supplied through our Delhi and Mumbai partners network with fixed INR pricing and 10–15 working days delivery across Nepal.',
     highlights: [
       'Original Enhanced Pharma tamper-evident seal',
       '≥99.5% HPLC analytical purity trace',
@@ -534,8 +530,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.enhancedPharma
   },
   {
@@ -547,19 +543,17 @@ export const INITIAL_PRODUCTS: Product[] = [
     scientificName: 'Somatropin rDNA Origin (191aa Recombinant GH)',
     category: 'hgh',
     categoryLabel: 'HGH & Somatropin',
-    priceInr: 15500,
-    originalPriceInr: 18000,
-    priceNpr: 24800,
-    originalPriceNpr: 28800,
+    priceInr: 12800,
+    priceNpr: 20480,
     vialOptions: [
-      { mg: 60, label: '60 IU Kit (Lyophilized Vials)', priceInr: 15500, priceNpr: 24800 }
+      { mg: 60, label: '60 IU Kit (Lyophilized Vials)', priceInr: 12800, priceNpr: 20480 }
     ],
     defaultVialMg: 60,
     inStock: true,
     stockCount: 18,
     purityPercent: 99.4,
     batchNumber: 'DEL-ENH-HGH60',
-    shortDesc: 'Enhanced Pharma convenient 60 IU Somatropin kit. Sourced from Delhi partner company with fixed INR rate and insured Nepal transit.',
+    shortDesc: 'Enhanced Pharma convenient 60 IU Somatropin kit. Sourced from Delhi and Mumbai partners company with fixed INR rate and insured Nepal transit.',
     description: 'The 60 IU presentation from Enhanced Pharma provides an accessible entry point for anti-aging, joint rehabilitation, and lipolytic investigations.',
     highlights: [
       'Enhanced Pharma verified batch certification',
@@ -577,8 +571,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.denik
   },
   {
@@ -603,12 +597,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.7,
     batchNumber: 'DEL-GB-SOMA100',
     shortDesc: 'Gold Bond Labs flagship HGH-Soma-Adv 100 IU formulation. Maximum bio-potency, low immunogenicity, and minimal antibody formation.',
-    description: 'Gold Bond Labs HGH-Soma-Adv utilizes stabilized recombinant protein technology to prevent degradation during shipping. Sourced straight from our Delhi partner company.',
+    description: 'Gold Bond Labs HGH-Soma-Adv utilizes stabilized recombinant protein technology to prevent degradation during shipping. Sourced straight from our Delhi and Mumbai partners company.',
     highlights: [
       'Gold Bond Labs advanced stabilization technology',
       '≥99.7% HPLC peak purity',
       'Ultra-low endotoxin level (<0.01 EU/IU)',
-      'Nepal Delivery: 10–15 working days from Delhi partner'
+      'Nepal Delivery: 10–15 working days from Delhi and Mumbai partners'
     ],
     reconstitutionWaterMl: 1.0,
     storageInstructions: 'Refrigerate at 2°C–8°C.',
@@ -620,8 +614,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -663,9 +657,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
-    image: BRAND_IMAGES.sunPharma
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
+    image: BRAND_IMAGES.headonSomatropin
   },
   {
     id: 'prod-meditech-somapure',
@@ -706,8 +700,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.sunPharma
   },
   {
@@ -731,7 +725,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     stockCount: 25,
     purityPercent: 99.4,
     batchNumber: 'DEL-POT-HGH16',
-    shortDesc: 'Potencia Biotech 100 IU high-yield Somatropin kit. Superior balance of purity, biological activity, and value from our Delhi partner.',
+    shortDesc: 'Potencia Biotech 100 IU high-yield Somatropin kit. Superior balance of purity, biological activity, and value from our Delhi and Mumbai partners.',
     description: 'Potencia Biotech provides a dependable 100 IU Somatropin kit with solid biological potency for cell renewal, collagen stimulation, and nitrogen retention.',
     highlights: [
       'Potencia Biotech batch authenticity DEL-POT-HGH16',
@@ -749,9 +743,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
-    image: BRAND_IMAGES.potencia
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
+    image: BRAND_IMAGES.potenciaSomaGrow
   },
   {
     id: 'prod-thaiger-geriostim-100iu',
@@ -775,7 +769,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.5,
     batchNumber: 'DEL-THG-GER17',
     shortDesc: 'Thaiger Pharma Geriostim 100 IU recombinant Somatropin. Renowned in sports performance and anti-aging medicine for deep cellular regeneration.',
-    description: 'Thaiger Pharma Geriostim is recognized for high solubility and smooth subcutaneous tolerability. Direct Delhi partner sourcing with fixed INR rate.',
+    description: 'Thaiger Pharma Geriostim is recognized for high solubility and smooth subcutaneous tolerability. Direct Delhi and Mumbai partners sourcing with fixed INR rate.',
     highlights: [
       'Thaiger Pharma original anti-counterfeit packaging',
       '≥99.5% Somatropin HPLC purity',
@@ -792,8 +786,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.thaiger
   },
   {
@@ -818,7 +812,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.3,
     batchNumber: 'DEL-AM-HGH14',
     shortDesc: 'Anabolic Monster 50 IU Somatropin lyophilized kit. Formulated for accelerated muscle hypertrophy, fat loss, and tendon structural reinforcement.',
-    description: 'Anabolic Monster 50 IU Somatropin brings heavy-duty athletic grade growth hormone to our catalog. Sourced directly from our Delhi partner company.',
+    description: 'Anabolic Monster 50 IU Somatropin brings heavy-duty athletic grade growth hormone to our catalog. Sourced directly from our Delhi and Mumbai partners company.',
     highlights: [
       'Anabolic Monster authentic batch seal',
       '≥99.3% HPLC analytical purity trace',
@@ -835,8 +829,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -861,7 +855,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.4,
     batchNumber: 'DEL-NNX-HGH13',
     shortDesc: 'Nanox Somatropin 50 IU kit. Pure lyophilized recombinant human growth hormone for athletic recovery and anti-catabolic preservation.',
-    description: 'Nanox Somatropin 50 IU provides a verified lyophilized cake with high bio-potency and clean reconstitution. Fixed INR pricing from our Delhi partner.',
+    description: 'Nanox Somatropin 50 IU provides a verified lyophilized cake with high bio-potency and clean reconstitution. Fixed INR pricing from our Delhi and Mumbai partners.',
     highlights: [
       'Nanox verified pharmaceutical batch',
       '≥99.4% Reverse-phase HPLC purity',
@@ -878,8 +872,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.nanox
   },
   {
@@ -904,7 +898,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.2,
     batchNumber: 'DEL-NDX-HGH15',
     shortDesc: 'Nordex Bio high-capacity 150 IU Somatropin kit. Outstanding value per IU for extended research and body composition cycles.',
-    description: 'Nordex Bio delivers maximum total IU capacity at one of the best price-to-volume ratios in the Delhi partner catalog. Guaranteed 10–15 working day transit to Nepal.',
+    description: 'Nordex Bio delivers maximum total IU capacity at one of the best price-to-volume ratios in the Delhi and Mumbai partners catalog. Guaranteed 10–15 working day transit to Nepal.',
     highlights: [
       'Huge 150 IU total capacity per kit',
       'Best price-per-IU in June rate list',
@@ -921,12 +915,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
     activeOffer: 'Best Value 150 IU Rate',
-    image: BRAND_IMAGES.sunPharma
+    image: BRAND_IMAGES.nordex150iu
   },
 
-  // ── IPAMORELIN RATE LIST JUNE (DIRECT FROM DELHI PEPTIDES PARTNER COMPANY) ──
+  // ── IPAMORELIN RATE LIST JUNE (DIRECT FROM DELHI & MUMBAI PEPTIDES PARTNER COMPANIES) ──
   {
     id: 'prod-gb-ipamorelin-2mg-10vials',
     slug: 'gold-bond-ipamorelin-2mg-10vials',
@@ -950,12 +944,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-GB-IPA20',
     casNumber: '170851-70-4',
     shortDesc: 'Gold Bond 10-vial Ipamorelin kit (2mg x 10). Selective growth hormone secretagogue inducing natural pulsatile GH spikes without elevating prolactin or cortisol.',
-    description: 'Gold Bond Ipamorelin is an advanced pentapeptide secretagogue that selectively binds to the ghrelin/GHS receptor. Sourced directly from our Delhi partner company with verified June rate list pricing and 10–15 working days delivery across Nepal.',
+    description: 'Gold Bond Ipamorelin is an advanced pentapeptide secretagogue that selectively binds to the ghrelin/GHS receptor. Sourced directly from our Delhi and Mumbai partners company with verified June rate list pricing and 10–15 working days delivery across Nepal.',
     highlights: [
       'Official Gold Bond 10-vial presentation (2mg each)',
       '≥99.6% HPLC analytical purity certification',
       'Zero effect on ACTH, cortisol, or prolactin levels',
-      'Direct transit from Delhi partner company (10–15 working days across Nepal)'
+      'Direct transit from Delhi and Mumbai partners company (10–15 working days across Nepal)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store lyophilized vials in freezer (-20°C) or refrigerator (2°C–8°C). Keep away from light.',
@@ -967,8 +961,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -994,7 +988,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-AM-IPA15',
     casNumber: '170851-70-4',
     shortDesc: 'Anabolic Monster 5-vial Ipamorelin research kit (2mg each). Clean somatotroph stimulation for lean tissue remodeling, joint relief, and deep sleep recovery.',
-    description: 'Anabolic Monster Ipamorelin is designed for rigorous athletic and tissue recovery research. Direct cold packaging from our Delhi partner company with fixed INR rate.',
+    description: 'Anabolic Monster Ipamorelin is designed for rigorous athletic and tissue recovery research. Direct cold packaging from our Delhi and Mumbai partners company with fixed INR rate.',
     highlights: [
       'Anabolic Monster tamper-evident security seal',
       '≥99.4% HPLC purity verified',
@@ -1011,8 +1005,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -1038,7 +1032,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-DNK-IPA17',
     casNumber: '170851-70-4',
     shortDesc: 'Denik Pharma 5-vial research kit of Ipamorelin (2mg each). Pharmaceutical grade purity with batch security verification and verified June rate.',
-    description: 'Denik Pharma provides certified high-stability Ipamorelin. Direct transit from Delhi partner company to Nepal in 10–15 working days with fixed Indian Rupee pricing.',
+    description: 'Denik Pharma provides certified high-stability Ipamorelin. Direct transit from Delhi and Mumbai partners company to Nepal in 10–15 working days with fixed Indian Rupee pricing.',
     highlights: [
       'Denik Pharma security batch DEL-DNK-IPA17',
       '≥99.5% HPLC verified purity',
@@ -1055,8 +1049,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.denik
   },
   {
@@ -1068,12 +1062,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     scientificName: 'Enhanced Pharma High-Concentration Ipamorelin (15mg Total)',
     category: 'secretagogues',
     categoryLabel: 'GH Secretagogues (GHRP / GHRH)',
-    priceInr: 18000,
-    originalPriceInr: 21000,
-    priceNpr: 28800,
-    originalPriceNpr: 33600,
+    priceInr: 12300,
+    priceNpr: 19680,
     vialOptions: [
-      { mg: 15, label: '3x 5mg Vials (15mg Total Kit)', priceInr: 18000, priceNpr: 28800 }
+      { mg: 15, label: '3x 5mg Vials (15mg Total Kit)', priceInr: 12300, priceNpr: 19680 }
     ],
     defaultVialMg: 15,
     inStock: true,
@@ -1082,7 +1074,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-ENH-IPA18',
     casNumber: '170851-70-4',
     shortDesc: 'Enhanced Pharma high-yield 3-vial kit (5mg per vial, 15mg total). High concentration for extended protocols and multi-subject assays.',
-    description: 'Enhanced Pharma 5mg vials provide high concentration and flexible reconstitution options. Fixed INR pricing directly from Delhi partner company.',
+    description: 'Enhanced Pharma 5mg vials provide high concentration and flexible reconstitution options. Fixed INR pricing directly from Delhi and Mumbai partners company.',
     highlights: [
       'High-capacity 5mg vials (15mg total peptide)',
       '≥99.4% Analytical purity verification',
@@ -1099,8 +1091,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.enhancedPharma
   },
   {
@@ -1126,7 +1118,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-PS-IPA45',
     casNumber: '170851-70-4',
     shortDesc: 'Peptide Sciences USA benchmark 10-vial research kit (2mg each). The industry reference standard for analytical secretagogue research.',
-    description: 'Peptide Sciences USA is renowned globally for highest-echelon peptide synthesis and stringent HPLC/MS batch documentation. Sourced through our Delhi partner network with fixed INR rate.',
+    description: 'Peptide Sciences USA is renowned globally for highest-echelon peptide synthesis and stringent HPLC/MS batch documentation. Sourced through our Delhi and Mumbai partners network with fixed INR rate.',
     highlights: [
       'Peptide Sciences USA laboratory reference standard',
       '≥99.8% UHPLC chromatographic purity',
@@ -1143,12 +1135,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.peptideSciences
   },
 
-  // ── CJC-1295 KIT RATE LIST JUNE (DIRECT FROM DELHI PEPTIDES PARTNER COMPANY) ──
+  // ── CJC-1295 KIT RATE LIST JUNE (DIRECT FROM DELHI & MUMBAI PEPTIDES PARTNER COMPANIES) ──
   {
     id: 'prod-am-cjc1295-with-dac-2mg-5vials',
     slug: 'anabolic-monster-cjc-1295-with-dac-2mg-5vials',
@@ -1189,8 +1181,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -1233,8 +1225,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -1259,7 +1251,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.6,
     batchNumber: 'DEL-DNK-TVANIO-WD17',
     shortDesc: 'Denik TVANIO trademarked CJC-1295 With DAC 5-vial presentation (2mg x 5). Pharmaceutical-grade bioconjugation for prolonged circulating bioavailability.',
-    description: 'Denik TVANIO CJC With DAC represents Denik\'s flagship long-acting GHRH analogue. Directly sourced through our Delhi partner network with fixed INR pricing.',
+    description: 'Denik TVANIO CJC With DAC represents Denik\'s flagship long-acting GHRH analogue. Directly sourced through our Delhi and Mumbai partners network with fixed INR pricing.',
     highlights: [
       'Denik TVANIO authentic pharmaceutical trademark',
       'With DAC formulation for prolonged multi-day activity',
@@ -1276,8 +1268,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.denik
   },
   {
@@ -1302,7 +1294,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.5,
     batchNumber: 'DEL-DNK-TVANIO-ND14',
     shortDesc: 'Denik TVANIO CJC-1295 Without DAC (5x 2mg vials). Pristine tetrasubstituted peptide for natural pulsatile somatotroph research.',
-    description: 'Denik TVANIO Without DAC is crafted for rapid-action pulsatile GH release protocols. Sourced from our Delhi partner company with direct transit to Nepal in 10–15 working days.',
+    description: 'Denik TVANIO Without DAC is crafted for rapid-action pulsatile GH release protocols. Sourced from our Delhi and Mumbai partners company with direct transit to Nepal in 10–15 working days.',
     highlights: [
       'Denik TVANIO genuine pharmaceutical batch',
       'Without DAC (Mod GRF 1-29) short-acting profile',
@@ -1319,8 +1311,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.denik
   },
   {
@@ -1345,7 +1337,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.7,
     batchNumber: 'DEL-GB-CJCND21',
     shortDesc: 'Gold Bond flagship 10-vial CJC-1295 Without DAC kit (2mg x 10, 20mg total). Highest purity formulation engineered for synergistic synergy with Gold Bond Ipamorelin.',
-    description: 'Gold Bond CJC-1295 No DAC delivers exceptional purity and batch-to-batch consistency. Sourced from our Delhi partner company with direct cold chain transit across Nepal.',
+    description: 'Gold Bond CJC-1295 No DAC delivers exceptional purity and batch-to-batch consistency. Sourced from our Delhi and Mumbai partners company with direct cold chain transit across Nepal.',
     highlights: [
       'Official Gold Bond 10-vial presentation (20mg total active peptide)',
       'Without DAC (Mod GRF 1-29) physiological pulsing profile',
@@ -1362,8 +1354,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -1388,7 +1380,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.6,
     batchNumber: 'DEL-GB-CJCWD18',
     shortDesc: 'Gold Bond verified CJC-1295 with DAC formulation. Extended release profile for stable biological growth hormone elevation.',
-    description: 'Gold Bond CJC-1295 With DAC features stable bioconjugate chemistry for continuous GH receptor signaling. Direct Nepal delivery in 10–15 working days from Delhi partner company.',
+    description: 'Gold Bond CJC-1295 With DAC features stable bioconjugate chemistry for continuous GH receptor signaling. Direct Nepal delivery in 10–15 working days from Delhi and Mumbai partners company.',
     highlights: [
       'Gold Bond verified bioconjugate formulation',
       'With DAC for continuous somatotroph stimulation',
@@ -1405,8 +1397,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -1431,7 +1423,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.8,
     batchNumber: 'DEL-PS-CJCDAC46',
     shortDesc: 'Peptide Sciences USA pinnacle 10-vial CJC-1295 With DAC kit (2mg each). Unrivaled analytical purity and batch verification for discerning institutions.',
-    description: 'Peptide Sciences USA CJC-1295 With DAC is synthesized to the most rigorous chromatography standards in the peptide industry. Sourced through our confidential Delhi partner network.',
+    description: 'Peptide Sciences USA CJC-1295 With DAC is synthesized to the most rigorous chromatography standards in the peptide industry. Sourced through our confidential Delhi and Mumbai partners network.',
     highlights: [
       'Peptide Sciences USA reference-grade synthesis',
       'With DAC (Drug Affinity Complex) for sustained elevation',
@@ -1448,8 +1440,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.peptideSciences
   },
 
@@ -1476,7 +1468,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.4,
     batchNumber: 'DEL-AM-GHRP6',
     shortDesc: 'Anabolic Monster GHRP-6 kit. Potent hexapeptide stimulating robust natural growth hormone release, appetite induction, and recovery.',
-    description: 'Anabolic Monster GHRP-6 is a verified growth hormone secretagogue that stimulates pituitary somatotrophs via the ghrelin/GHS-R1a pathway. Direct cold-chain transit from Delhi partner company to Nepal with flat ₹4,500 shipping & handling.',
+    description: 'Anabolic Monster GHRP-6 is a verified growth hormone secretagogue that stimulates pituitary somatotrophs via the ghrelin/GHS-R1a pathway. Direct cold-chain transit from Delhi and Mumbai partners company to Nepal with flat ₹4,500 shipping & handling.',
     highlights: [
       'Anabolic Monster tamper-evident security seal',
       '≥99.4% HPLC verified pure peptide cake',
@@ -1493,8 +1485,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -1519,7 +1511,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.5,
     batchNumber: 'DEL-AM-GHRP2',
     shortDesc: 'Anabolic Monster GHRP-2 research kit. Clean, high-affinity GHRP secretagogue providing potent pulsatile growth hormone elevations with mild hunger induction.',
-    description: 'Anabolic Monster GHRP-2 brings high-affinity somatotroph stimulation with minimal appetite disturbance compared to GHRP-6. Direct dispatch from our Delhi partner company with insured 10–15 working day Nepal delivery.',
+    description: 'Anabolic Monster GHRP-2 brings high-affinity somatotroph stimulation with minimal appetite disturbance compared to GHRP-6. Direct dispatch from our Delhi and Mumbai partners company with insured 10–15 working day Nepal delivery.',
     highlights: [
       'Anabolic Monster tamper-evident security seal',
       '≥99.5% HPLC purity trace',
@@ -1536,8 +1528,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -1562,7 +1554,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.6,
     batchNumber: 'DEL-DNK-GHRP6',
     shortDesc: 'Denik Pharma clinical-grade GHRP-6 kit. High-yield somatotroph activation for accelerated cellular recovery, joint repair, and appetite stimulation.',
-    description: 'Denik Pharma GHRP-6 delivers pharmaceutical grade purity with batch security verification. Sourced straight from our Delhi partner company with direct temperature-controlled courier to Nepal.',
+    description: 'Denik Pharma GHRP-6 delivers pharmaceutical grade purity with batch security verification. Sourced straight from our Delhi and Mumbai partners company with direct temperature-controlled courier to Nepal.',
     highlights: [
       'Denik Pharma authentic security batch DEL-DNK-GHRP6',
       '≥99.6% HPLC analytical purity',
@@ -1579,8 +1571,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -1605,7 +1597,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.6,
     batchNumber: 'DEL-DNK-GHRP2',
     shortDesc: 'Denik Pharma GHRP-2 pure lyophilized hexapeptide kit. Sharp GH pulse generation for lean muscle development and tissue regeneration.',
-    description: 'Denik Pharma GHRP-2 provides reliable laboratory-grade growth hormone secretagogue activity. Supplied via our verified Delhi partner network.',
+    description: 'Denik Pharma GHRP-2 provides reliable laboratory-grade growth hormone secretagogue activity. Supplied via our verified Delhi and Mumbai partners network.',
     highlights: [
       'Denik Pharma authentic security batch DEL-DNK-GHRP2',
       '≥99.6% Reverse-phase HPLC purity',
@@ -1622,8 +1614,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -1635,12 +1627,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     scientificName: 'Enhanced Pharma High-Potency GHRP-6 Peptide Kit',
     category: 'secretagogues',
     categoryLabel: 'GHRP & Secretagogue Kits',
-    priceInr: 15500,
-    originalPriceInr: 18500,
-    priceNpr: 24800,
-    originalPriceNpr: 29600,
+    priceInr: 12300,
+    priceNpr: 19680,
     vialOptions: [
-      { mg: 10, label: 'Complete 10mg Research Kit', priceInr: 15500, priceNpr: 24800 }
+      { mg: 10, label: 'Complete 10mg Research Kit', priceInr: 12300, priceNpr: 19680 }
     ],
     defaultVialMg: 10,
     inStock: true,
@@ -1648,7 +1638,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.5,
     batchNumber: 'DEL-ENH-GHRP6',
     shortDesc: 'Enhanced Pharma GHRP-6 high-potency research presentation. Proven somatotroph affinity and rapid hunger/anabolic stimulation.',
-    description: 'Enhanced Pharma GHRP-6 is engineered for intensive athletic recovery and lipolytic research protocols. Direct shipment from Delhi partner with cold pack packaging.',
+    description: 'Enhanced Pharma GHRP-6 is engineered for intensive athletic recovery and lipolytic research protocols. Direct shipment from Delhi and Mumbai partners with cold pack packaging.',
     highlights: [
       'Original Enhanced Pharma tamper-evident seal',
       '≥99.5% HPLC analytical purity trace',
@@ -1665,8 +1655,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.ghrpKit
   },
   {
@@ -1708,8 +1698,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -1734,7 +1724,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.7,
     batchNumber: 'DEL-GB-GHRP2',
     shortDesc: 'Gold Bond premium stabilized GHRP-2 kit. Highest biological potency with controlled appetite effects for body recomposition and lean mass research.',
-    description: 'Gold Bond GHRP-2 represents one of the cleanest growth hormone secretagogues available in the Delhi partner catalog. 10–15 working days guaranteed arrival in Nepal.',
+    description: 'Gold Bond GHRP-2 represents one of the cleanest growth hormone secretagogues available in the Delhi and Mumbai partners catalog. 10–15 working days guaranteed arrival in Nepal.',
     highlights: [
       'Gold Bond Labs verified batch authenticity',
       '≥99.7% HPLC analytical purity trace',
@@ -1751,8 +1741,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -1777,12 +1767,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.7,
     batchNumber: 'DEL-GB-G6CJC',
     shortDesc: 'Gold Bond flagship dual combination: GHRP-6 + CJC-1295 Without DAC. Synergistic GHRH + GHS dual receptor activation multiplying natural GH spikes tenfold.',
-    description: 'Gold Bond GHRP-6 + CJC-1295 Without DAC provides simultaneous GHRH and GHS receptor stimulation. This famous synergy produces exponential pituitary GH output without artificial down-regulation. Sourced via Delhi partner company with direct Nepal delivery.',
+    description: 'Gold Bond GHRP-6 + CJC-1295 Without DAC provides simultaneous GHRH and GHS receptor stimulation. This famous synergy produces exponential pituitary GH output without artificial down-regulation. Sourced via Delhi and Mumbai partners company with direct Nepal delivery.',
     highlights: [
       'Dual synergy: GHRP-6 (GHS) + CJC-1295 No DAC (GHRH)',
       'Exponential natural GH spike over single-peptide protocols',
       '≥99.7% HPLC verified purity on both compounds',
-      'Direct transit from Delhi partner (10–15 working days in Nepal)'
+      'Direct transit from Delhi and Mumbai partners (10–15 working days in Nepal)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store at 2°C–8°C.',
@@ -1794,8 +1784,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.goldBond
   },
   {
@@ -1820,7 +1810,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.4,
     batchNumber: 'DEL-THG-GHRP6',
     shortDesc: 'Thaiger Pharma GHRP-6 kit. Renowned sports performance grade secretagogue for deep sleep restoration, joint nourishment, and robust appetite induction.',
-    description: 'Thaiger Pharma GHRP-6 provides proven somatotroph receptor affinity and clean reconstitution. Directly sourced from Delhi partner company.',
+    description: 'Thaiger Pharma GHRP-6 provides proven somatotroph receptor affinity and clean reconstitution. Directly sourced from Delhi and Mumbai partners company.',
     highlights: [
       'Thaiger Pharma holographic security code',
       '≥99.4% HPLC verified purity',
@@ -1837,8 +1827,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.thaiger
   },
   {
@@ -1863,7 +1853,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.3,
     batchNumber: 'DEL-POT-GHRP',
     shortDesc: 'Potencia Biotech GHRP-2 research kit. Superb value-to-potency ratio for prolonged tissue healing and growth hormone secretagogue investigations.',
-    description: 'Potencia Biotech GHRP offers an accessible entry point with solid biological activity. Fixed INR price from our Delhi partner network with guaranteed 10–15 working days Nepal delivery.',
+    description: 'Potencia Biotech GHRP offers an accessible entry point with solid biological activity. Fixed INR price from our Delhi and Mumbai partners network with guaranteed 10–15 working days Nepal delivery.',
     highlights: [
       'Potencia Biotech authentic batch seal',
       'Outstanding value for complete kit',
@@ -1880,8 +1870,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.potencia
   },
   {
@@ -1906,7 +1896,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     purityPercent: 99.8,
     batchNumber: 'DEL-PS-GHRP',
     shortDesc: 'Peptide Sciences USA benchmark GHRP kit. Gold-standard analytical chromatography and mass spec verification for institutional excellence.',
-    description: 'Peptide Sciences USA synthesizes GHRP to the utmost international purity standards. Single-peak analytical certificate of analysis included. Shipped via Delhi partner to all Nepal districts.',
+    description: 'Peptide Sciences USA synthesizes GHRP to the utmost international purity standards. Single-peak analytical certificate of analysis included. Shipped via Delhi and Mumbai partners to all Nepal districts.',
     highlights: [
       'Peptide Sciences USA reference manufacturing',
       '≥99.8% UHPLC chromatographic single peak',
@@ -1923,8 +1913,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Latest Rate List (+ ₹4500 Update)',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.peptideSciences
   },
 
@@ -1951,7 +1941,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     batchNumber: 'DEL-SUN-NOVELTREAT',
     casNumber: '910463-68-2',
     shortDesc: 'Sun Pharma Noveltreat genuine generic semaglutide. Highly economical and widely recognized for metabolic glucose regulation and clinical weight management research.',
-    description: 'Sun Pharma Noveltreat represents an accessible, high-demand generic semaglutide formulation. Sourced directly via our confidential Delhi partner company with fixed INR rate and 10–15 working days delivery across Nepal. (Ask for specific dosage strength and pack rate confirmation).',
+    description: 'Sun Pharma Noveltreat represents an accessible, high-demand generic semaglutide formulation. Sourced directly via our confidential Delhi and Mumbai partners company with fixed INR rate and 10–15 working days delivery across Nepal. (Ask for specific dosage strength and pack rate confirmation).',
     highlights: [
       'Authentic Sun Pharma Noveltreat pharmaceutical manufacturing',
       'Generic semaglutide formulation with accessible pricing',
@@ -1968,7 +1958,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
     activeOffer: 'Generic Semaglutide Option',
     image: BRAND_IMAGES.sunPharma
   },
@@ -1996,13 +1986,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '910463-68-2',
     molecularFormula: 'C187H291N45O59',
     molecularWeight: '4113.58 g/mol',
-    shortDesc: 'Potent GLP-1 agonist with fatty diacid chain modification for extended half-life (~7 days). Sourced from Delhi partner company.',
-    description: 'Semaglutide is a modified GLP-1 analogue engineered with a C18 fatty diacid chain. Note: Rate list pending user update; sourced from Delhi partner with 10–15 working day delivery across Nepal.',
+    shortDesc: 'Potent GLP-1 agonist with fatty diacid chain modification for extended half-life (~7 days). Sourced from Delhi and Mumbai partners company.',
+    description: 'Semaglutide is a modified GLP-1 analogue engineered with a C18 fatty diacid chain. Note: Rate list pending user update; sourced from Delhi and Mumbai partners with 10–15 working day delivery across Nepal.',
     highlights: [
       '≥99.5% Ultra-high purity verified by HPLC',
       'Exact molecular weight confirmed by ESI-MS',
       'Clinical benchmark for metabolic regulation studies',
-      'Nepal Delivery: 10–15 working days from Delhi partner'
+      'Nepal Delivery: 10–15 working days from Delhi and Mumbai partners'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Dry powder is stable during transport; refrigerate at 2°C–8°C long-term.',
@@ -2014,7 +2004,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
     activeOffer: 'Pending User Rate List',
     image: BRAND_IMAGES.denik
   },
@@ -2043,13 +2033,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '2023788-19-2',
     molecularFormula: 'C225H348N48O68',
     molecularWeight: '4813.45 g/mol',
-    shortDesc: 'Groundbreaking dual incretin mimicking both GIP and GLP-1 hormones. Sourced from Delhi partner company.',
-    description: 'Tirzepatide is a twincretin peptide that activates both GIP and GLP-1 receptors. Note: Rate list pending user update; sourced from Delhi partner with 10–15 working day delivery across Nepal.',
+    shortDesc: 'Groundbreaking dual incretin mimicking both GIP and GLP-1 hormones. Sourced from Delhi and Mumbai partners company.',
+    description: 'Tirzepatide is a twincretin peptide that activates both GIP and GLP-1 receptors. Note: Rate list pending user update; sourced from Delhi and Mumbai partners with 10–15 working day delivery across Nepal.',
     highlights: [
       '≥99.6% Peak purity verified by analytical HPLC',
       'Dual GIP/GLP-1 receptor affinity',
       'Triple-filtered sterile synthesis',
-      'Nepal Delivery: 10–15 working days from Delhi partner'
+      'Nepal Delivery: 10–15 working days from Delhi and Mumbai partners'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store at 2°C–8°C. Keep protected from UV light.',
@@ -2061,11 +2051,11 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
     activeOffer: 'Pending User Rate List',
     image: BRAND_IMAGES.denik
   },
-  // ── RETATRUTIDE RATE LIST JUNE (DIRECT FROM DELHI PEPTIDES PARTNER COMPANY) ──
+  // ── RETATRUTIDE RATE LIST JUNE (DIRECT FROM DELHI & MUMBAI PEPTIDES PARTNER COMPANIES) ──
   {
     id: 'prod-gb-retatrutide-10mg-2vials',
     slug: 'gold-bond-retatrutide-10mg-2vials',
@@ -2090,12 +2080,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '2381089-83-2',
     molecularWeight: '4731.33 g/mol',
     shortDesc: 'Gold Bond 2-vial Retatrutide pack (10mg each, 20mg total). Breakthrough triple hormone receptor agonist activating GLP-1, GIP, and glucagon pathways.',
-    description: 'Gold Bond Retatrutide features next-generation triple incretin/glucagon receptor pharmacology for profound metabolic rate enhancement and adipose thermogenesis. Sourced directly from our Delhi partner company with 10–15 working days delivery across Nepal.',
+    description: 'Gold Bond Retatrutide features next-generation triple incretin/glucagon receptor pharmacology for profound metabolic rate enhancement and adipose thermogenesis. Sourced directly from our Delhi and Mumbai partners company with 10–15 working days delivery across Nepal.',
     highlights: [
       'Official Gold Bond 2x 10mg lyophilized sterile vials (20mg total)',
       '≥99.6% HPLC peak analytical purity',
       'Triple agonist synergy (GLP-1 + GIP + Glucagon)',
-      'Direct transit from Delhi partner company (10–15 working days in Nepal)'
+      'Direct transit from Delhi and Mumbai partners company (10–15 working days in Nepal)'
     ],
     reconstitutionWaterMl: 2.0,
     storageInstructions: 'Store unmixed powder in freezer (-20°C) or refrigerator (2°C–8°C). Keep protected from light.',
@@ -2107,9 +2097,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
-    image: BRAND_IMAGES.goldBond
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
+    image: BRAND_IMAGES.goldBondRetatrutide
   },
   {
     id: 'prod-ps-retatrutide-6mg-10vials',
@@ -2135,7 +2125,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '2381089-83-2',
     molecularWeight: '4731.33 g/mol',
     shortDesc: 'Peptide Sciences USA pinnacle 10-vial Retatrutide kit (6mg x 10, 60mg total). The global research benchmark for triple receptor incretin investigations.',
-    description: 'Peptide Sciences USA synthesizes Retatrutide to the highest analytical standards in the world. Unmatched single-peak purity verified by high-resolution spectrometry. Sourced via our verified Delhi partner network.',
+    description: 'Peptide Sciences USA synthesizes Retatrutide to the highest analytical standards in the world. Unmatched single-peak purity verified by high-resolution spectrometry. Sourced via our verified Delhi and Mumbai partners network.',
     highlights: [
       'Peptide Sciences USA reference standard manufacturing',
       '≥99.8% UHPLC chromatographic purity',
@@ -2152,8 +2142,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.peptideSciences
   },
   {
@@ -2180,7 +2170,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '2381089-83-2',
     molecularWeight: '4731.33 g/mol',
     shortDesc: 'Denik Pharma 5-vial research kit of Retatrutide (5mg each, 25mg total). Pharmaceutical grade purity with batch security verification.',
-    description: 'Denik Pharma Retatrutide provides high-stability triple incretin research supplies. Direct cold-chain courier from Delhi partner company to Nepal in 10–15 working days with fixed Indian Rupee rates.',
+    description: 'Denik Pharma Retatrutide provides high-stability triple incretin research supplies. Direct cold-chain courier from Delhi and Mumbai partners company to Nepal in 10–15 working days with fixed Indian Rupee rates.',
     highlights: [
       'Denik Pharma authentic security batch DEL-DNK-RETA22',
       '≥99.5% HPLC verified purity',
@@ -2197,8 +2187,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: false,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.denik
   },
   {
@@ -2210,12 +2200,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     scientificName: 'Enhanced Pharma High-Purity Retatrutide Single Vial',
     category: 'metabolic',
     categoryLabel: 'Metabolic & GLP-1 Research',
-    priceInr: 6500,
-    originalPriceInr: 7800,
-    priceNpr: 10400,
-    originalPriceNpr: 12480,
+    priceInr: 7300,
+    priceNpr: 11680,
     vialOptions: [
-      { mg: 5, label: '5mg Lyophilized Single Vial', priceInr: 6500, priceNpr: 10400 }
+      { mg: 5, label: '5mg Lyophilized Single Vial', priceInr: 7300, priceNpr: 11680 }
     ],
     defaultVialMg: 5,
     inStock: true,
@@ -2225,7 +2213,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     casNumber: '2381089-83-2',
     molecularWeight: '4731.33 g/mol',
     shortDesc: 'Enhanced Pharma accessible single 5mg Retatrutide vial. An ideal trial format for preliminary laboratory evaluations of triple agonist mechanisms.',
-    description: 'Enhanced Pharma 5mg Retatrutide provides an affordable entry point for researchers exploring GLP-1, GIP, and glucagon receptor activation. Fixed INR pricing directly from Delhi partner company.',
+    description: 'Enhanced Pharma 5mg Retatrutide provides an affordable entry point for researchers exploring GLP-1, GIP, and glucagon receptor activation. Fixed INR pricing directly from Delhi and Mumbai partners company.',
     highlights: [
       'Single 5mg vial format for protocol piloting',
       '≥99.4% Analytical purity verification',
@@ -2242,8 +2230,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: false,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'Official June Rate List',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.enhancedPharma
   },
   {
@@ -2271,7 +2259,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     molecularFormula: 'C14H24CuN6O4',
     molecularWeight: '403.92 g/mol',
     shortDesc: 'Vibrant blue copper-tripeptide complex for collagen synthesis, elastin remodeling, and antioxidant study.',
-    description: 'GHK-Cu is a naturally occurring human tripeptide with high affinity for copper ions. Sourced from Delhi partner company.',
+    description: 'GHK-Cu is a naturally occurring human tripeptide with high affinity for copper ions. Sourced from Delhi and Mumbai partners company.',
     highlights: [
       '≥99.7% Ultra-pure deep royal blue lyophilized powder',
       'Rich in bioactive copper tripeptide complex',
@@ -2287,9 +2275,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
     activeOffer: 'Pending User Rate List',
-    image: BRAND_IMAGES.denik
+    image: BRAND_IMAGES.ghkCuFront
   },
   {
     id: 'prod-bacwater',
@@ -2329,8 +2317,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.supplies
   },
   {
@@ -2372,8 +2360,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isPopular: true,
     isFeatured: true,
     deliveryTimeline: '10–15 working days',
-    sourcePartner: 'Delhi Peptides Partner Company',
-    activeOffer: 'June Rate List Verified',
+    sourcePartner: 'Delhi & Mumbai Peptides Partner Companies',
+    activeOffer: 'Current Rate List',
     image: BRAND_IMAGES.supplies
   }
 ];
@@ -2834,7 +2822,7 @@ export const DEMO_USERS: User[] = [
   {
     id: 'user-admin',
     name: 'Anup Katuwal (Store Administrator)',
-    email: 'katuwalanup@gmail.com',
+    email: 'peptidesnepal2026@gmail.com',
     phone: '9808318864',
     role: 'admin',
     address: 'Durbar Marg, Kathmandu',

@@ -73,7 +73,7 @@ export const ShopPage: React.FC = () => {
       image: createSemaglutidePackshotSvg('Sun Pharma'),
       badge: '2°C–8°C Cold Chain',
       tag: 'Metabolic & Retatrutide',
-      desc: 'Pharmaceutical peptide formulation shipped in insulated thermal carriers directly from Delhi to Nepal.',
+      desc: 'Pharmaceutical peptide formulation shipped in insulated thermal carriers directly from Delhi and Mumbai to Nepal.',
       categoryFilter: 'metabolic',
       searchFilter: 'Semaglutide'
     },
@@ -360,7 +360,7 @@ export const ShopPage: React.FC = () => {
             </div>
             <div>
               <span className="font-black text-[#0A1F19] block text-sm sm:text-base">
-                Delhi Partner Sourced · Pre-booking in Advance Only (Strictly NO COD)
+                Delhi & Mumbai Partner Sourced · Pre-booking in Advance Only (Strictly NO COD)
               </span>
               <span className="text-xs text-[#4B635A]">
                 Orders are pre-booked with the supplier only after complete payment. Shipping &amp; Handling is flat <strong>{SHIPPING_LABEL}</strong> extra per order for temperature-controlled cold-chain transit across Nepal ({DELIVERY_WINDOW}).
@@ -433,7 +433,7 @@ export const ShopPage: React.FC = () => {
         </span>
         <span className="hidden sm:flex items-center gap-1.5 font-semibold text-[#0E2A23]">
           <Truck className="w-3.5 h-3.5 text-[#C2362B]" />
-          Delhi Transit to Nepal: {DELIVERY_WINDOW}
+          Delhi & Mumbai Transit to Nepal: {DELIVERY_WINDOW}
         </span>
       </div>
 
@@ -470,12 +470,12 @@ export const ShopPage: React.FC = () => {
       {/* Quick-look detail drawer */}
       <ProductDrawer product={drawerProduct} onClose={() => setDrawerProduct(null)} />
 
-      {/* Nepal Delivery & Delhi Partner Sourcing Notice */}
+      {/* Nepal Delivery & Delhi & Mumbai Partner Sourcing Notice */}
       <div className="bg-[#E4EBE7] rounded-2xl p-6 border border-[#CBD5CF] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#0E2A23]">
         <div className="space-y-1">
-          <strong className="block font-bold">Delhi Partner Sourcing:</strong>
+          <strong className="block font-bold">Delhi & Mumbai Partner Sourcing:</strong>
           <p className="text-[#4B635A]">
-            All peptide products are directly sourced through our exclusive Nepal partnership with premier Delhi peptides suppliers.
+            All peptide products are directly sourced through our exclusive Nepal partnership with premier Delhi and Mumbai peptides suppliers.
           </p>
         </div>
         <div className="space-y-1">
@@ -487,7 +487,7 @@ export const ShopPage: React.FC = () => {
         <div className="space-y-1">
           <strong className="block font-bold">Fixed Indian Rupee Pricing:</strong>
           <p className="text-[#4B635A]">
-            Prices are shown in Nepali rupees (रू), converted from fixed Indian rupee (₹) prices at the official 1:1.60 rate. Active offers and discount codes are posted online here to ensure complete transparency.
+            All prices are listed in Nepali rupees (रू), converted from our Indian supplier rates at a fixed 1:1.60. Active offers and discount codes are posted online here to ensure complete transparency.
           </p>
         </div>
       </div>

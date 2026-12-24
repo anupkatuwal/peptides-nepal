@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
             <h2 className="text-sm font-bold text-white">Contact</h2>
             <ul className="mt-3 space-y-2 text-[15px] text-[#B9C7BF]">
               <li><a href="https://wa.me/9779808318864" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">WhatsApp +977 980-8318864</a></li>
-              <li><a href="mailto:katuwalanup@gmail.com" className="hover:text-white hover:underline underline-offset-4">katuwalanup@gmail.com</a></li>
+              <li><a href="mailto:peptidesnepal2026@gmail.com" className="hover:text-white hover:underline underline-offset-4">peptidesnepal2026@gmail.com</a></li>
               <li><button onClick={() => navigateTo('contact')} className="hover:text-white hover:underline underline-offset-4">Send a message</button></li>
             </ul>
           </div>
