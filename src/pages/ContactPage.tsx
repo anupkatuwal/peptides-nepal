@@ -41,7 +41,7 @@ export const ContactPage: React.FC = () => {
           Sales &amp; Peptide Sourcing Desk
         </h1>
         <p className="text-base text-[#B4C7BE] max-w-3xl leading-relaxed">
-          <strong>Dynamic Pricing &amp; Unlisted Compounds:</strong> Peptide and amino acid prices fluctuate frequently based on international batch synthesis and currency exchange. Not every peptide, blend, or Amino Acid (AA) is listed on this website. If you require a specific compound or custom formulation anywhere in Nepal (Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, or Pokhara), ask us directly.
+          <strong>Pricing, Unlisted Items &amp; Nepal Stock:</strong> Listed prices are not always up to date—if you ask about anything, someone on our team will confirm current pricing and availability for you. Even products not listed on the website are sometimes available on request, and select small non-cold-chain items may already be in stock in Nepal (Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, or Pokhara)—so just ask!
         </p>
 
         {/* Strict Chat Policy Warning Strip */}

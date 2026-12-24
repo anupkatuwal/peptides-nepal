@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useStore } from '../context/StoreContext';
+import { CatalogPricingNote } from './CatalogPricingNote';
 import {
   Truck,
   X,
@@ -12,6 +13,8 @@ import {
   ShieldCheck,
   MapPin,
   MessageSquare,
+  Mail,
+  UserCheck,
 } from 'lucide-react';
 
 export const CartDrawer: React.FC = () => {
@@ -31,6 +34,7 @@ export const CartDrawer: React.FC = () => {
     navigateTo,
     deliveryZone,
     setDeliveryZone,
+    currentUser,
   } = useStore();
 
   const [promoInput, setPromoInput] = useState('');
@@ -61,7 +65,12 @@ export const CartDrawer: React.FC = () => {
     if (res.success) setPromoInput('');
   };
 
-  const handleCheckoutClick = () => {
+  const handleCheckoutClick = (mode: 'signup' | 'guest' = 'signup') => {
+    try {
+      sessionStorage.setItem('pn_checkout_mode', mode);
+    } catch {
+      // ignore storage errors
+    }
     setIsCartOpen(false);
     navigateTo('checkout');
   };
@@ -338,16 +347,45 @@ export const CartDrawer: React.FC = () => {
                 </div>
               </div>
 
-              {/* Primary Checkout CTA + Secondary WhatsApp Inquiry */}
+              <CatalogPricingNote compact />
+
+              {/* Primary Checkout CTA + Guest Option + Secondary WhatsApp Inquiry */}
               <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={handleCheckoutClick}
-                  className="w-full min-h-[46px] py-3 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-black text-sm flex items-center justify-center gap-2 transition-colors"
-                >
-                  <span className="tabular-nums">Proceed to Checkout (रू {totalNpr.toLocaleString()})</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                {currentUser ? (
+                  <>
+                    <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#34D399] font-semibold">
+                      <UserCheck className="w-3.5 h-3.5" />
+                      <span>Signed in as {currentUser.email}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCheckoutClick('signup')}
+                      className="w-full min-h-[46px] py-3 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-black text-sm flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <span className="tabular-nums">Proceed to Checkout (रू {totalNpr.toLocaleString()})</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => handleCheckoutClick('signup')}
+                      className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-black text-sm flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <Mail className="w-4 h-4 shrink-0" />
+                      <span className="tabular-nums">Sign Up with Email &amp; Checkout (रू {totalNpr.toLocaleString()})</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleCheckoutClick('guest')}
+                      className="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-[#16201C] border border-[#395147] hover:border-[#34D399] text-[#F2F7F4] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <span>Checkout as Guest</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                )}
                 <a
                   href={`https://wa.me/9779808318864?text=${encodeURIComponent(whatsappInquiryText)}`}
                   target="_blank"

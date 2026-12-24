@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useStore } from '../context/StoreContext';
 import { COAModal } from '../components/COAModal';
+import { CatalogPricingNote } from '../components/CatalogPricingNote';
 import { BreadcrumbJsonLd, ProductJsonLd } from '../components/JsonLd';
 import { useDocumentMeta } from '../lib/seo';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
@@ -379,9 +380,6 @@ export const ProductDetailPage: React.FC = () => {
               <span className="text-xs text-[#849D92] font-medium block mt-1">
                 Fixed in Indian rupees: <strong>₹ {priceInr.toLocaleString()} INR</strong> (Nepal official peg 1:1.60)
               </span>
-              <span className="text-[10px] text-[#849D92] block mt-1">
-                Prices shown are approximate. Please confirm the current price and any running offers before making payment.
-              </span>
             </div>
 
             <div className="text-right">
@@ -392,6 +390,8 @@ export const ProductDetailPage: React.FC = () => {
               <p className="text-[11px] font-semibold text-[#C2362B] mt-1">Nepal Delivery: 10–14 Days</p>
             </div>
           </div>
+
+          <CatalogPricingNote compact />
 
           {/* Vial / Package Selector */}
           {product.vialOptions.length > 1 && (

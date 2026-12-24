@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { useStore } from '../context/StoreContext';
+import { useStore, authErrorMessage } from '../context/StoreContext';
 import { NEPAL_DISTRICTS } from '../data/initialData';
 import { PaymentMethod } from '../types';
 import { WalletPaymentCard, WALLETS, isWallet } from '../components/WalletPaymentCard';
+import { CatalogPricingNote } from '../components/CatalogPricingNote';
 import { makeOrderNumber } from '../lib/orderNumber';
 import { isPrescriptionOnly } from '../lib/prescription';
 import { 
@@ -15,7 +16,9 @@ import {
   Smartphone,
   Lock,
   ShoppingBag,
-  AlertTriangle
+  AlertTriangle,
+  Mail,
+  UserCheck
 } from 'lucide-react';
 
 export const CheckoutPage: React.FC = () => {
@@ -31,8 +34,23 @@ export const CheckoutPage: React.FC = () => {
     currentUser,
     saveProfile,
     deliveryZone,
-    setDeliveryZone
+    setDeliveryZone,
+    signUpWithEmail,
+    signInWithEmail,
+    signInWithGoogle,
+    resetPassword,
   } = useStore();
+
+  const [checkoutMode, setCheckoutMode] = useState<'signup' | 'signin' | 'guest'>(() => {
+    try {
+      const saved = sessionStorage.getItem('pn_checkout_mode');
+      sessionStorage.removeItem('pn_checkout_mode');
+      if (saved === 'guest') return 'guest';
+    } catch {
+      // ignore storage errors
+    }
+    return 'signup';
+  });
 
   const [customerName, setCustomerName] = useState(currentUser?.name || '');
   const [email, setEmail] = useState(currentUser?.email || '');
@@ -43,6 +61,10 @@ export const CheckoutPage: React.FC = () => {
   const [deliveryNotes, setDeliveryNotes] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('esewa');
   const [transactionRef, setTransactionRef] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [authNotice, setAuthNotice] = useState('');
   // Made once per checkout visit so the customer can write it in the wallet remarks
   // before the order is saved. placeOrder saves the order under this same number.
   const [orderNumber] = useState(makeOrderNumber);
@@ -192,6 +214,236 @@ export const CheckoutPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Checkout Account Status / Mode Banner */}
+      {currentUser ? (
+        <div className="rounded-2xl bg-[#10B981]/10 border border-[#34D399]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[#A7F3D0] font-semibold">
+            <UserCheck className="w-4 h-4 text-[#34D399]" />
+            <span>Signed in as <strong>{currentUser.email}</strong> — order will be saved to your account.</span>
+          </div>
+        </div>
+      ) : checkoutMode === 'guest' ? (
+        <div className="rounded-2xl bg-[#111815] border border-[#273831] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[#B4C7BE]">
+            <Mail className="w-4 h-4 text-[#34D399]" />
+            <span>Checking out as <strong className="text-[#F2F7F4]">Guest</strong>. Enter your email below for order confirmation &amp; tracking.</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCheckoutMode('signup')}
+            className="font-bold text-[#34D399] hover:underline"
+          >
+            Sign up / Sign in with Email instead
+          </button>
+        </div>
+      ) : null}
+
+      {!currentUser && checkoutMode !== 'guest' && (
+        <div className="bg-[#111815] rounded-3xl p-6 sm:p-8 border border-[#273831] shadow-xs max-w-2xl space-y-5">
+          <div className="space-y-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#34D399]">Step 1 · Account or Guest</span>
+            <h2 className="text-xl font-black text-[#F2F7F4]">
+              Sign up with your email or checkout as a guest
+            </h2>
+            <p className="text-xs text-[#B4C7BE]">
+              Create an account with your email to save delivery details and track orders, or continue as a guest.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#16201C] rounded-xl text-xs font-bold" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={checkoutMode === 'signup'}
+              onClick={() => { setCheckoutMode('signup'); setAuthError(''); setAuthNotice(''); }}
+              className={`py-2.5 px-2 rounded-lg transition-colors ${
+                checkoutMode === 'signup' ? 'bg-[#34D399] text-[#04150F]' : 'text-[#B4C7BE] hover:text-[#F2F7F4]'
+              }`}
+            >
+              Sign Up (Email)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={checkoutMode === 'signin'}
+              onClick={() => { setCheckoutMode('signin'); setAuthError(''); setAuthNotice(''); }}
+              className={`py-2.5 px-2 rounded-lg transition-colors ${
+                checkoutMode === 'signin' ? 'bg-[#34D399] text-[#04150F]' : 'text-[#B4C7BE] hover:text-[#F2F7F4]'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={false}
+              onClick={() => { setCheckoutMode('guest'); setAuthError(''); setAuthNotice(''); }}
+              className="py-2.5 px-2 rounded-lg text-[#B4C7BE] hover:text-[#F2F7F4] hover:bg-[#1C2823] transition-colors"
+            >
+              Guest Checkout →
+            </button>
+          </div>
+
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setAuthBusy(true);
+              setAuthError('');
+              setAuthNotice('');
+              try {
+                if (checkoutMode === 'signup') {
+                  if (customerName.trim().length < 2) {
+                    setAuthError('Enter your full name.');
+                    return;
+                  }
+                  if (!/^\+?[0-9 -]{7,20}$/.test(phone.trim())) {
+                    setAuthError('Enter a valid Nepal phone number, e.g. 98XXXXXXXX.');
+                    return;
+                  }
+                  if (authPassword.length < 6) {
+                    setAuthError('Use a password with at least 6 characters.');
+                    return;
+                  }
+                  await signUpWithEmail({ name: customerName, email, password: authPassword, phone });
+                } else {
+                  await signInWithEmail(email, authPassword);
+                }
+              } catch (err) {
+                setAuthError(authErrorMessage(err));
+              } finally {
+                setAuthBusy(false);
+              }
+            }}
+            className="space-y-3.5 text-xs"
+          >
+            {checkoutMode === 'signup' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block font-bold text-[#F2F7F4] mb-1">Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4]"
+                    placeholder="e.g. Aarav Sharma"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-[#F2F7F4] mb-1">Nepal Phone *</label>
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4] font-mono"
+                    placeholder="98XXXXXXXX"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Email Address *</label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4]"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Password *</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={authPassword}
+                  onChange={(e) => setAuthPassword(e.target.value)}
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4]"
+                  placeholder={checkoutMode === 'signup' ? 'At least 6 characters' : 'Your password'}
+                />
+              </div>
+            </div>
+
+            {checkoutMode === 'signin' && (
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!email.trim()) {
+                    setAuthError('Enter your email address first to reset your password.');
+                    return;
+                  }
+                  setAuthBusy(true);
+                  setAuthError('');
+                  try {
+                    await resetPassword(email);
+                    setAuthNotice(`If an account exists for ${email.trim()}, a password reset link has been sent.`);
+                  } catch (err) {
+                    setAuthError(authErrorMessage(err));
+                  } finally {
+                    setAuthBusy(false);
+                  }
+                }}
+                className="text-xs font-bold text-[#34D399] hover:underline"
+              >
+                Forgot password?
+              </button>
+            )}
+
+            {authError && <p className="text-xs text-[#FCA5A5] font-medium" role="alert">{authError}</p>}
+            {authNotice && <p className="text-xs text-[#34D399] font-medium" role="status">{authNotice}</p>}
+
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button
+                type="submit"
+                disabled={authBusy}
+                className="flex-1 py-3 px-4 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-black text-xs disabled:opacity-50 transition-colors"
+              >
+                {authBusy
+                  ? 'Please wait…'
+                  : checkoutMode === 'signup'
+                    ? 'Sign Up with Email & Continue'
+                    : 'Sign In & Continue'}
+              </button>
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={async () => {
+                  setAuthBusy(true);
+                  setAuthError('');
+                  try {
+                    await signInWithGoogle();
+                  } catch (err) {
+                    setAuthError(authErrorMessage(err));
+                  } finally {
+                    setAuthBusy(false);
+                  }
+                }}
+                className="py-3 px-4 rounded-xl bg-[#16201C] border border-[#273831] hover:border-[#34D399] text-[#F2F7F4] font-bold text-xs disabled:opacity-50 transition-colors"
+              >
+                Continue with Google
+              </button>
+            </div>
+          </form>
+
+          <div className="pt-3 border-t border-[#1C2823] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span className="text-[#849D92]">Prefer not to create an account?</span>
+            <button
+              type="button"
+              onClick={() => setCheckoutMode('guest')}
+              className="px-4 py-2 rounded-xl bg-[#16201C] border border-[#395147] hover:border-[#34D399] text-[#F2F7F4] font-bold text-xs transition-colors"
+            >
+              Checkout as Guest →
+            </button>
+          </div>
+        </div>
+      )}
+
+      {(currentUser || checkoutMode === 'guest') && (
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Left Form: Customer & Shipping Details */}
@@ -556,9 +808,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
               <span className="text-2xl font-black">रू {cartTotalNpr.toLocaleString()}</span>
             </div>
-            <p className="text-[10px] text-[#849D92] leading-relaxed">
-              Prices shown are approximate. Please confirm the current price and any running offers before making payment.
-            </p>
+            <CatalogPricingNote compact className="mt-2" />
           </div>
 
           {rxItems.length > 0 && (
@@ -605,6 +855,7 @@ export const CheckoutPage: React.FC = () => {
         </div>
 
       </form>
+      )}
 
     </div>
   );

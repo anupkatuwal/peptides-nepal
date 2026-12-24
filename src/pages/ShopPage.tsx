@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
+import { CatalogPricingNote } from '../components/CatalogPricingNote';
 import { BreadcrumbJsonLd, CollectionPageJsonLd } from '../components/JsonLd';
 import {
   Truck,
@@ -242,6 +243,8 @@ export const ShopPage: React.FC = () => {
           </button>
         </div>
       </header>
+
+      <CatalogPricingNote />
 
       {/* Multi-Facet Filter Panel */}
       <section aria-label="Catalog filters" className="rounded-2xl bg-[#111815] border border-[#273831] p-4 sm:p-5 space-y-4">
