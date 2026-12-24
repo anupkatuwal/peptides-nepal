@@ -65,9 +65,13 @@ const requiredRedirectHosts = [
 ];
 for (const host of requiredRedirectHosts) {
   const match = (vercel.redirects || []).find(
-    (r) => r.permanent === true && r.destination === `${SITE}/:path*` && (r.has || []).some((h) => h.type === "host" && h.value === host)
+    (r) =>
+      r.permanent === true &&
+      r.source === "/(.*)" &&
+      r.destination === `${SITE}/$1` &&
+      (r.has || []).some((h) => h.type === "host" && h.value === host)
   );
-  if (!match) fail(`vercel.json missing permanent 301 redirect for host "${host}" → "${SITE}/:path*"`);
+  if (!match) fail(`vercel.json missing permanent regex redirect /(.*) for host "${host}" → "${SITE}/$1"`);
 }
 
 // ── 2. robots.txt checks ───────────────────────────────────────────────────

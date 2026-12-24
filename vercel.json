@@ -43,69 +43,69 @@
     { "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais", "destination": "/shop/", "permanent": true },
     { "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais/", "destination": "/shop/", "permanent": true },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "peptidesnepal.vercel.app"
         }
       ],
-      "destination": "https://anabolicsnepal.store/:path*",
+      "destination": "https://anabolicsnepal.store/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "peptides-nepal.vercel.app"
         }
       ],
-      "destination": "https://anabolicsnepal.store/:path*",
+      "destination": "https://anabolicsnepal.store/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "peptides.anup-katuwal.com.np"
         }
       ],
-      "destination": "https://anabolicsnepal.store/:path*",
+      "destination": "https://anabolicsnepal.store/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.anabolicsnepal.store"
         }
       ],
-      "destination": "https://anabolicsnepal.store/:path*",
+      "destination": "https://anabolicsnepal.store/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "peptidesnepal.com"
         }
       ],
-      "destination": "https://anabolicsnepal.store/:path*",
+      "destination": "https://anabolicsnepal.store/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.peptidesnepal.com"
         }
       ],
-      "destination": "https://anabolicsnepal.store/:path*",
+      "destination": "https://anabolicsnepal.store/$1",
       "permanent": true
     }
   ],
