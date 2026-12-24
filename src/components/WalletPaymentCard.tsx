@@ -16,7 +16,7 @@ export const WALLETS: Record<WalletId, {
 }> = {
   esewa: {
     label: 'eSewa',
-    accountName: 'Anup Katuwal',
+    accountName: 'Peptides Nepal',
     walletId: '9745947888',
     qrSrc: '/qr/esewa-qr.png',
     color: '#60BB46',
@@ -24,7 +24,7 @@ export const WALLETS: Record<WalletId, {
   },
   khalti: {
     label: 'Khalti',
-    accountName: 'Anup Katuwal',
+    accountName: 'Peptides Nepal',
     walletId: '9808318864',
     qrSrc: '/qr/khalti-qr.png',
     color: '#5C2D91',

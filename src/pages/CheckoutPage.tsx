@@ -449,10 +449,10 @@ export const CheckoutPage: React.FC = () => {
                   <span>Message us on WhatsApp (+977 9808318864)</span>
                 </a>
                 <a
-                  href="mailto:katuwalanup@gmail.com?subject=Peptides%20Nepal%20Payment%20QR%20Request"
+                  href="mailto:peptidesnepal2026@gmail.com?subject=Peptides%20Nepal%20Payment%20QR%20Request"
                   className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#111815] border border-[#273831] text-[#F2F7F4] hover:bg-[#090D0B] text-xs font-bold transition-all text-center"
                 >
-                  <span>Email: katuwalanup@gmail.com</span>
+                  <span>Email: peptidesnepal2026@gmail.com</span>
                 </a>
               </div>
 

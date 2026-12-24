@@ -233,10 +233,10 @@ export const ContactPage: React.FC = () => {
                 <Mail className="w-4 h-4 text-[#B4C7BE] flex-none mt-0.5" />
                 <div>
                   <strong className="text-[#F2F7F4] block">Official Inquiries &amp; Orders Email:</strong>
-                  <a href="mailto:katuwalanup@gmail.com" className="text-[#F2F7F4] font-medium hover:underline">
-                    katuwalanup@gmail.com
+                  <a href="mailto:peptidesnepal2026@gmail.com" className="text-[#F2F7F4] font-medium hover:underline">
+                    peptidesnepal2026@gmail.com
                   </a>
-                  <span className="block text-[10px] text-[#849D92] mt-0.5">Direct response from founder &amp; inventory dispatch</span>
+                  <span className="block text-[10px] text-[#849D92] mt-0.5">Direct response from the Nepal dispatch desk</span>
                 </div>
               </div>
             </div>

@@ -12,7 +12,7 @@ const OUT = path.join(HERE, 'dist');
 // The site's public address. Canonical links, the sitemap and share previews all use it.
 const SITE = (process.env.EDU_SITE_URL || 'https://learnpeptide.vercel.app').replace(/\/$/, '');
 const IG = 'https://www.instagram.com/peptidesnepal/';
-const EMAIL = 'contact@anup-katuwal.com.np';
+const EMAIL = 'peptidesnepal2026@gmail.com';
 const WHATSAPP = '9779745947888'; // +977 974-5947888, digits only for wa.me links
 const WHATSAPP_SHOWN = '+977 974-5947888';
 const waLink = (text = 'Hi Peptides Nepal, I have a question about peptides.') => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;

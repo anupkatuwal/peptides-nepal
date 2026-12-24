@@ -225,17 +225,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Visible Trust Indicators Strip */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-2xl bg-[#111815] border border-[#273831] p-4 flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#34D399]/12 text-[#34D399] flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs font-black text-[#F2F7F4] uppercase tracking-wide">Batch / COA Verified</p>
-                <p className="text-xs text-[#849D92] mt-0.5 tabular-nums">≥99% HPLC purity reports + scratch-off authenticity codes.</p>
-              </div>
-            </div>
-
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-2xl bg-[#111815] border border-[#273831] p-4 flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#34D399]/12 text-[#34D399] flex items-center justify-center shrink-0">
                 <Wallet className="w-5 h-5" />

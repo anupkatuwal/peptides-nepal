@@ -226,23 +226,16 @@ const crumbs = (items) => ({
     itemListElement: items.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${p}` })),
   },
 });
-const AUTHOR_ID = `${SITE}/about/#anup-katuwal`;
-const FOUNDER = {
-  "@type": "Person",
+const AUTHOR_ID = `${SITE}/about/#editorial-team`;
+const EDITORIAL_AUTHOR = {
+  "@type": "Organization",
   "@id": AUTHOR_ID,
-  name: "Anup Katuwal",
+  name: "Peptides Nepal Editorial Team",
   url: `${SITE}/about/`,
-  jobTitle: "Founder and editor, Peptides Nepal",
-  homeLocation: { "@type": "Place", name: "Kathmandu, Nepal" },
-  alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "Pokhara University (NCIT)" },
-    { "@type": "CollegeOrUniversity", name: "Columbia College, Denver" },
-  ],
-  sameAs: ["https://anup-katuwal.com.np/", "https://www.linkedin.com/in/anupkatuwal89", "https://github.com/anupkatuwal"],
 };
 // When the guides were last re-checked against their sources. Update after each review.
 const GUIDES_REVIEWED = "2026-11-28";
-const byline = (dateIso, label = "Published") => `<p class="byline">By <a href="/about/" rel="author">Anup Katuwal</a> · ${label} <time datetime="${esc(dateIso)}">${fmtDate(dateIso)}</time> · Fact-checked against the sources below</p>`;
+const byline = (dateIso, label = "Published") => `<p class="byline">By <a href="/about/" rel="author">Peptides Nepal Editorial Team</a> · ${label} <time datetime="${esc(dateIso)}">${fmtDate(dateIso)}</time> · Fact-checked against the sources below</p>`;
 // Old posts that cover the same thing as a newer, fuller post point search engines at the newer one.
 const DUPLICATE_OF = {
   "how-to-read-a-study-in-60-seconds": "how-to-read-a-peptide-study-in-60-seconds",
@@ -256,8 +249,7 @@ const ORG = {
   url: `${SITE}/`,
   logo: `${SITE}/favicon.svg`,
   sameAs: [IG],
-  founder: { "@id": AUTHOR_ID },
-  email: "katuwalanup@gmail.com",
+  email: "peptidesnepal2026@gmail.com",
   telephone: "+977-9808318864",
   address: {
     "@type": "PostalAddress",
@@ -335,7 +327,7 @@ ${guides.filter((x) => x !== g).map(guideCard).join("\n")}`;
         citation: g.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })),
         dateModified: GUIDES_REVIEWED,
         lastReviewed: GUIDES_REVIEWED,
-        author: FOUNDER,
+        author: EDITORIAL_AUTHOR,
         publisher: ORG,
         isPartOf: { "@type": "CollectionPage", "@id": `${SITE}/guides/`, name: "Peptide guides" },
       },
@@ -442,7 +434,7 @@ ${related.length ? `<h2>Related posts</h2>\n${related.map(postCard).join("\n")}`
         isBasedOn: p.url,
         dateModified: p.date,
         ...(slideText.length || p.body ? { wordCount: `${p.body} ${slideText.join(" ")}`.split(/\s+/).filter(Boolean).length } : {}),
-        author: FOUNDER,
+        author: EDITORIAL_AUTHOR,
         publisher: ORG,
       },
       bc.schema,
@@ -496,9 +488,9 @@ ${guides.map(guideCard).join("\n")}`;
   const body = `<h1>About Peptides Nepal</h1>
 <p class="lede">Peptides Nepal explains peptide science in plain language for people in Nepal, with the source for every claim. It started on Instagram as <a href="${IG}" rel="me noopener">@peptidesnepal</a> in September 2026.</p>
 
-<h2 id="anup-katuwal">Who runs it</h2>
-<p>Peptides Nepal is run by <a href="https://anup-katuwal.com.np/" rel="author">Anup Katuwal</a>, based in Kathmandu. Anup has a background in computer information systems and data analysis (MCIS, NCIT, Pokhara University; BSc, Columbia College, Denver) and competes in men's physique.</p>
-<p><strong>Anup is not a doctor or a pharmacist.</strong> The guides summarize published research and official rules. They are not medical advice.</p>
+<h2 id="editorial-team">Who runs it</h2>
+<p>Peptides Nepal is run by an independent research and editorial team based in Kathmandu, Nepal.</p>
+<p><strong>Our editors are not doctors or pharmacists.</strong> The guides summarize published research and official rules. They are not medical advice.</p>
 
 <h2>Why this page exists</h2>
 <p>Much of what people hear about peptides comes from gym talk, sellers and social media. This page tries to show what the research and the regulators actually say, including when the honest answer is "we don't know yet".</p>
@@ -520,7 +512,7 @@ ${guides.map(guideCard).join("\n")}`;
 <p class="note">Please be aware: this website also has a shop. The guides and posts do not recommend any product, and nothing on these pages is a reason to buy or use one. Talk to a doctor before using any medicine.</p>
 
 <h2>Found a mistake?</h2>
-<p>Email <a href="mailto:katuwalanup@gmail.com">katuwalanup@gmail.com</a> or send a DM to <a href="${IG}" rel="noopener">@peptidesnepal</a> with the page and the source. We'll check it and correct the page if we got it wrong.</p>`;
+<p>Email <a href="mailto:peptidesnepal2026@gmail.com">peptidesnepal2026@gmail.com</a> or send a DM to <a href="${IG}" rel="noopener">@peptidesnepal</a> with the page and the source. We'll check it and correct the page if we got it wrong.</p>`;
   write(path, page({
     path, title: "About Peptides Nepal: who we are and how we check facts", description, active: path, body,
     schema: [{
@@ -532,7 +524,7 @@ ${guides.map(guideCard).join("\n")}`;
       url: `${SITE}${path}`,
       inLanguage: "en",
       mainEntity: ORG,
-    }, { "@context": "https://schema.org", ...FOUNDER, worksFor: { "@id": ORG_ID } }],
+    }, { "@context": "https://schema.org", ...EDITORIAL_AUTHOR }],
   }));
   urls.push([path, fileIsoDate("scripts/build-learn.mjs")]);
 }
@@ -581,7 +573,7 @@ ${AAS.pages.filter((y) => y !== x).map(aasCard).join("\n")}`;
           citation: x.sources.map((q) => ({ "@type": "CreativeWork", name: q.title, url: q.url })),
           dateModified: R,
           lastReviewed: R,
-          author: FOUNDER,
+          author: EDITORIAL_AUTHOR,
           publisher: ORG,
           isPartOf: { "@id": `${SITE}${hubPath}` },
         },
@@ -614,7 +606,7 @@ ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
       url: `${SITE}${hubPath}`,
       inLanguage: "en",
       dateModified: R,
-      author: FOUNDER,
+      author: EDITORIAL_AUTHOR,
       publisher: ORG,
       mainEntity: { "@type": "ItemList", itemListElement: AAS.pages.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${hubPath}${x.slug}/`, name: x.title })) },
     }],
@@ -625,10 +617,10 @@ ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
 // ── /privacy/ and /terms/ (static, so platform reviewers and crawlers can read them without JavaScript) ──
 {
   const UPDATED = "23 October 2026";
-  const CONTACT = `<a href="mailto:katuwalanup@gmail.com">katuwalanup@gmail.com</a> or WhatsApp <a href="https://wa.me/9779808318864" rel="noopener">+977 9808318864</a>`;
+  const CONTACT = `<a href="mailto:peptidesnepal2026@gmail.com">peptidesnepal2026@gmail.com</a> or WhatsApp <a href="https://wa.me/9779808318864" rel="noopener">+977 9808318864</a>`;
 
   const privacyBody = `<h1>Privacy Policy</h1>
-<p class="lede">Peptides Nepal (operated by Anup Katuwal). Website: ${SITE}. Last updated: ${UPDATED}.</p>
+<p class="lede">Peptides Nepal. Website: ${SITE}. Last updated: ${UPDATED}.</p>
 
 <h2>1. Who we are</h2>
 <p>Peptides Nepal publishes educational content about fitness, bodybuilding, weight management, peptide and compound research, and harm reduction. This website also has a shop. Shop orders are fulfilled by a third-party supplier. This policy explains what personal information we collect through the website and our social media channels, why, and your choices.</p>
@@ -697,11 +689,11 @@ ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
 <p>We may update this policy. The "Last updated" date shows the latest version.</p>
 
 <h2>14. Contact</h2>
-<p>Peptides Nepal (operated by Anup Katuwal)<br>${CONTACT}</p>
+<p>Peptides Nepal<br>${CONTACT}</p>
 <p>See also our <a href="/terms/">Terms of Use, Shipping and Returns</a>.</p>`;
 
   const termsBody = `<h1>Terms of Use, Shipping and Returns</h1>
-<p class="lede">Peptides Nepal (operated by Anup Katuwal). Website: ${SITE}. Last updated: ${UPDATED}.</p>
+<p class="lede">Peptides Nepal. Website: ${SITE}. Last updated: ${UPDATED}.</p>
 <p>By using this website or placing an order you agree to these terms. If you do not agree, do not use the site.</p>
 
 <h2>1. Education, not medical advice</h2>
@@ -756,7 +748,7 @@ ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
 <p>We may update these terms. The "Last updated" date shows the latest version. Continued use after a change means you accept it.</p>
 
 <h2>15. Contact</h2>
-<p>Peptides Nepal (operated by Anup Katuwal)<br>${CONTACT}</p>`;
+<p>Peptides Nepal<br>${CONTACT}</p>`;
 
   for (const [path, title, description, body] of [
     ["/privacy/", "Privacy Policy | Peptides Nepal", "How Peptides Nepal collects, uses and shares personal information, and your choices.", privacyBody],

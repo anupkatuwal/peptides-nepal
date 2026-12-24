@@ -9,10 +9,10 @@ export const SITE_URL = (
 export const SITE_NAME = 'Peptides Nepal';
 export const ORG_ID = `${SITE_URL}/#org`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const AUTHOR_ID = `${SITE_URL}/about/#anup-katuwal`;
+export const AUTHOR_ID = `${SITE_URL}/about/#editorial-team`;
 export const INSTAGRAM_URL = 'https://www.instagram.com/peptidesnepal/';
 export const CONTACT_PHONE = '+977-9808318864';
-export const CONTACT_EMAIL = 'katuwalanup@gmail.com';
+export const CONTACT_EMAIL = 'peptidesnepal2026@gmail.com';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 export const NEPAL_SERVICE_AREAS = [

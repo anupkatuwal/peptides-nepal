@@ -2833,8 +2833,8 @@ export const DEMO_USERS: User[] = [
   },
   {
     id: 'user-admin',
-    name: 'Anup Katuwal (Store Administrator)',
-    email: 'katuwalanup@gmail.com',
+    name: 'Peptides Nepal (Store Administrator)',
+    email: 'peptidesnepal2026@gmail.com',
     phone: '9808318864',
     role: 'admin',
     address: 'Durbar Marg, Kathmandu',

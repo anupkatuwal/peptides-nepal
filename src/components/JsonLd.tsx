@@ -66,12 +66,6 @@ export const OrganizationJsonLd: React.FC = () => {
             'Evidence-backed peptide science guides and HPLC batch-verified supply across Nepal, serving Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara.',
           email: CONTACT_EMAIL,
           telephone: CONTACT_PHONE,
-          founder: {
-            '@type': 'Person',
-            '@id': AUTHOR_ID,
-            name: 'Anup Katuwal',
-            url: `${SITE_URL}/about/`,
-          },
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Lazimpat / Baluwatar Corridor',
