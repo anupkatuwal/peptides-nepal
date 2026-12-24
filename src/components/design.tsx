@@ -1,14 +1,5 @@
 import React, { useState } from 'react';
 
-// ---------------------------------------------------------------------------
-// Amino-acid tiles. Colour = chemical property, in prayer-flag colours:
-//   yellow  hydrophobic (avoids water)
-//   blue    positive charge
-//   red     negative charge
-//   green   polar (likes water)
-//   white   special shape (glycine, proline)
-// ---------------------------------------------------------------------------
-
 type Kind = 'hydrophobic' | 'positive' | 'negative' | 'polar' | 'special';
 
 const AMINO: Record<string, { name: string; kind: Kind }> = {
@@ -35,11 +26,11 @@ const AMINO: Record<string, { name: string; kind: Kind }> = {
 };
 
 const KIND_STYLE: Record<Kind, string> = {
-  hydrophobic: 'bg-[#E3A81B] text-[#0E2A23] border-[#E3A81B]',
-  positive: 'bg-[#2152B8] text-white border-[#2152B8]',
-  negative: 'bg-[#C2362B] text-white border-[#C2362B]',
-  polar: 'bg-[#1F8A5B] text-white border-[#1F8A5B]',
-  special: 'bg-white text-[#0E2A23] border-[#0E2A23]',
+  hydrophobic: 'bg-[#F59E0B] text-[#090D0B] border-[#F59E0B]',
+  positive: 'bg-[#3B82F6] text-white border-[#3B82F6]',
+  negative: 'bg-[#EF4444] text-white border-[#EF4444]',
+  polar: 'bg-[#10B981] text-[#04150F] border-[#10B981]',
+  special: 'bg-[#F2F7F4] text-[#090D0B] border-[#F2F7F4]',
 };
 
 export const KIND_LABEL: { kind: Kind; label: string }[] = [
@@ -61,12 +52,12 @@ export const AminoTile: React.FC<{ letter: string; size?: 'lg' | 'sm'; index?: n
 }) => {
   const a = AMINO[letter];
   const dims = size === 'lg'
-    ? 'w-[13vw] h-[17vw] max-w-[64px] max-h-[84px] sm:w-[56px] sm:h-[74px] lg:w-[64px] lg:h-[84px] text-[7vw] sm:text-[32px] lg:text-[38px] rounded-lg border-2'
+    ? 'w-11 h-14 sm:w-[54px] sm:h-[68px] text-xl sm:text-[28px] rounded-lg border-2'
     : 'w-7 h-9 text-base rounded border';
   return (
     <span
       className={`group relative inline-flex items-center justify-center font-display font-black select-none ${dims} ${KIND_STYLE[a.kind]} ${animate ? 'tile-in' : ''}`}
-      style={animate ? { animationDelay: `${index * 45}ms` } : undefined}
+      style={animate ? { animationDelay: `${index * 40}ms` } : undefined}
       title={`${letter}: ${a.name}`}
     >
       <span aria-hidden="true">{letter}</span>
@@ -76,10 +67,10 @@ export const AminoTile: React.FC<{ letter: string; size?: 'lg' | 'sm'; index?: n
 };
 
 export const KindKey: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#3F574D] ${className}`}>
+  <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#B4C7BE] ${className}`}>
     {KIND_LABEL.map(k => (
       <li key={k.kind} className="flex items-center gap-2">
-        <span className={`inline-block w-3.5 h-3.5 rounded-[3px] border-2 ${KIND_STYLE[k.kind]}`} />
+        <span className={`inline-block w-3 h-3 rounded-[3px] border ${KIND_STYLE[k.kind]}`} />
         {k.label}
       </li>
     ))}
@@ -94,17 +85,17 @@ export const SequenceSpeller: React.FC = () => {
 
   return (
     <div>
-      <div role="tablist" aria-label="Choose a peptide" className="flex flex-wrap gap-2 mb-5">
+      <div role="tablist" aria-label="Choose a peptide" className="flex flex-wrap gap-2 mb-4">
         {SEQUENCES.map(s => (
           <button
             key={s.id}
             role="tab"
             aria-selected={s.id === current.id}
             onClick={() => { setCurrent(s); setPicked(null); }}
-            className={`px-3.5 py-1.5 rounded-md text-sm font-semibold border transition-colors ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
               s.id === current.id
-                ? 'bg-[#0E2A23] text-white border-[#0E2A23]'
-                : 'bg-transparent text-[#0E2A23] border-[#CBD5CF] hover:border-[#0E2A23]'
+                ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
+                : 'bg-[#16201C] text-[#B4C7BE] border-[#273831] hover:border-[#34D399] hover:text-[#F2F7F4]'
             }`}
           >
             {s.name}
@@ -112,12 +103,12 @@ export const SequenceSpeller: React.FC = () => {
         ))}
       </div>
 
-      <div key={current.id} className="flex flex-wrap gap-[6px]" aria-label={`${current.name} sequence: ${letters.map(l => AMINO[l].name).join(', ')}`}>
+      <div key={current.id} className="flex flex-wrap gap-1.5" aria-label={`${current.name} sequence: ${letters.map(l => AMINO[l].name).join(', ')}`}>
         {letters.map((l, i) => (
           <button
             key={i}
             onClick={() => setPicked(i)}
-            className={`rounded-lg transition-transform ${picked === i ? '-translate-y-1.5' : 'hover:-translate-y-1'}`}
+            className={`rounded-lg transition-transform ${picked === i ? '-translate-y-1.5 ring-2 ring-[#34D399]' : 'hover:-translate-y-1'}`}
             aria-label={`Position ${i + 1}: ${AMINO[l].name}`}
           >
             <AminoTile letter={l} index={i} animate />
@@ -125,23 +116,25 @@ export const SequenceSpeller: React.FC = () => {
         ))}
       </div>
 
-      <p className="mt-5 text-[15px] text-[#3F574D] min-h-[1.5em]" aria-live="polite">
+      <p className="mt-4 text-sm text-[#B4C7BE] min-h-[1.5em]" aria-live="polite">
         {picked !== null
-          ? <>Position {picked + 1}: <strong className="text-[#0E2A23]">{AMINO[letters[picked]].name}</strong> ({letters[picked]}), {KIND_LABEL.find(k => k.kind === AMINO[letters[picked]].kind)!.label.toLowerCase()}.</>
-          : <><strong className="text-[#0E2A23]">{current.name}:</strong> {current.note} Tap a letter.</>}
+          ? <>Position <span className="tabular-nums font-bold text-[#34D399]">{picked + 1}</span>: <strong className="text-[#F2F7F4]">{AMINO[letters[picked]].name}</strong> ({letters[picked]}), {KIND_LABEL.find(k => k.kind === AMINO[letters[picked]].kind)!.label.toLowerCase()}.</>
+          : <><strong className="text-[#F2F7F4]">{current.name}:</strong> {current.note} Tap any letter to inspect.</>}
       </p>
     </div>
   );
 };
 
-// Evidence status, same colours everywhere on the site.
+// Evidence status chips — WCAG AA contrast on dark surfaces.
 export const StatusChip: React.FC<{ status: string; label?: string }> = ({ status, label }) => {
   const style =
-    status === 'Approved' ? 'bg-[#1F8A5B] text-white'
-      : status === 'In trials' ? 'bg-[#E3A81B] text-[#0E2A23]'
-        : 'bg-[#C2362B] text-white';
+    status === 'Approved'
+      ? 'bg-[#10B981]/20 text-[#34D399] border border-[#34D399]/40'
+      : status === 'In trials'
+      ? 'bg-[#F59E0B]/20 text-[#FBBF24] border border-[#F59E0B]/40'
+      : 'bg-[#EF4444]/20 text-[#FCA5A5] border border-[#EF4444]/40';
   return (
-    <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-[13px] font-semibold whitespace-nowrap ${style}`}>
+    <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap ${style}`}>
       {label || status}
     </span>
   );

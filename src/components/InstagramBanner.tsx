@@ -35,25 +35,24 @@ export const InstagramBanner: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#E4EBE7] text-[#0E2A23] border-b border-[#CBD5CF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-3 text-xs sm:text-sm">
-        <InstagramGlyph className="w-4 h-4 shrink-0 text-[#2152B8]" />
+    <div className="bg-[#111815] text-[#B4C7BE] border-b border-[#273831]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-3 text-xs">
+        <InstagramGlyph className="w-4 h-4 shrink-0 text-[#34D399]" />
         <p className="flex-1 leading-snug">
-          New peptide science posts every other day, with sources.
-          <span className="hidden sm:inline"> Myths, research and plain explanations.</span>
+          <span className="text-[#F2F7F4] font-semibold">Research updates every other day</span> with PubMed sources &amp; WADA checks.
         </p>
         <a
           href={INSTAGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0E2A23] text-white font-semibold hover:bg-[#12352C] transition-colors"
+          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#1C2823] border border-[#395147] text-[#F2F7F4] font-semibold hover:border-[#34D399] hover:text-[#34D399] transition-colors"
         >
-          Follow @peptidesnepal
+          @peptidesnepal
         </a>
         <button
           type="button"
           onClick={close}
-          className="shrink-0 p-1 rounded-full hover:bg-[#CBD5CF]"
+          className="shrink-0 p-1 rounded-lg text-[#849D92] hover:text-[#F2F7F4] hover:bg-[#1C2823] transition-colors"
           aria-label="Close Instagram banner"
         >
           <X className="w-4 h-4" />

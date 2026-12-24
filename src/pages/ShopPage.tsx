@@ -1,28 +1,16 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
 import { BreadcrumbJsonLd, CollectionPageJsonLd } from '../components/JsonLd';
-import { 
-  BRAND_IMAGES, 
-  createBpc157PackshotSvg, 
-  createSemaglutidePackshotSvg 
-} from '../assets/productImages';
-import { 
-  Search, 
-  SlidersHorizontal, 
-  ShieldCheck, 
-  Filter, 
-  Truck, 
-  Tag, 
-  AlertTriangle, 
-  MessageSquare, 
-  Phone, 
+import {
+  Truck,
+  Tag,
+  AlertTriangle,
   X,
-  Eye,
-  Layers,
-  ChevronRight,
-  Maximize2
+  SlidersHorizontal,
+  Scale,
+  RotateCcw,
 } from 'lucide-react';
 
 function readInitialSearchQuery(): string {
@@ -37,104 +25,163 @@ function readInitialSearchQuery(): string {
   return '';
 }
 
+function classifyForm(format?: string, category?: string): string {
+  const f = (format || '').toLowerCase();
+  if (category === 'supplies' || f.includes('water') || f.includes('supply') || f.includes('syringe')) return 'supplies';
+  if (f.includes('kit') || f.includes('10') || f.includes('iu') || f.includes('box')) return 'kit';
+  if (f.includes('oral') || f.includes('capsule') || f.includes('tablet')) return 'oral';
+  if (f.includes('blend') || f.includes('combo') || f.includes('+')) return 'blend';
+  return 'vial';
+}
+
+const FORM_OPTIONS = [
+  { id: 'all', label: 'All Forms' },
+  { id: 'vial', label: 'Lyophilized Vial' },
+  { id: 'kit', label: 'Multi-Vial / HGH Kit' },
+  { id: 'blend', label: 'Peptide Blend' },
+  { id: 'oral', label: 'Oral Capsules' },
+  { id: 'supplies', label: 'Sterile Supplies' },
+] as const;
+
+const PRICE_PRESETS = [
+  { id: 'all', label: 'Any NPR Price', min: '', max: '' },
+  { id: 'under-15k', label: 'Under रू 15,000', min: '', max: '15000' },
+  { id: '15k-35k', label: 'रू 15,000 – 35,000', min: '15000', max: '35000' },
+  { id: '35k-plus', label: 'रू 35,000+', min: '35000', max: '' },
+] as const;
+
 export const ShopPage: React.FC = () => {
-  const { products, navigateTo } = useStore();
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const {
+    products,
+    initialShopCategory,
+    setInitialShopCategory,
+    initialShopQuery,
+    setInitialShopQuery,
+    compareSlugs,
+    setIsCompareOpen,
+  } = useStore();
+
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialShopCategory || 'all');
+  const [selectedForm, setSelectedForm] = useState<string>('all');
   const [selectedBrand, setSelectedBrand] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>(readInitialSearchQuery);
+  const [searchQuery, setSearchQuery] = useState<string>(() => initialShopQuery || readInitialSearchQuery());
   const [sortBy, setSortBy] = useState<'popular' | 'price-asc' | 'price-desc' | 'purity'>('popular');
   const [inStockOnly, setInStockOnly] = useState(false);
-  const [showVisualGallery, setShowVisualGallery] = useState(true);
-  const [galleryModalImage, setGalleryModalImage] = useState<{ url: string; title: string; desc: string; badge: string } | null>(null);
+  const [minPriceNpr, setMinPriceNpr] = useState<string>('');
+  const [maxPriceNpr, setMaxPriceNpr] = useState<string>('');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // Showcase Gallery Cards
-  const showcaseCards = [
-    {
-      id: 'showcase-bpc',
-      title: 'BPC-157 Healing Series',
-      brand: 'Gold Bond Rado & Denik Pharma',
-      image: createBpc157PackshotSvg('Gold Bond Rado'),
-      badge: '≥99.7% HPLC Pure',
-      tag: 'Cellular Repair',
-      desc: 'Authentic sealed borosilicate vials with verified chromatographic test certificates and lot authentication.',
-      categoryFilter: 'recovery',
-      searchFilter: 'BPC'
-    },
-    {
-      id: 'showcase-sema',
-      title: 'Semaglutide & GLP-1 Series',
-      brand: 'Sun Pharma & Metabolic Labs',
-      image: createSemaglutidePackshotSvg('Sun Pharma'),
-      badge: '2°C–8°C Cold Chain',
-      tag: 'Metabolic & Retatrutide',
-      desc: 'Pharmaceutical peptide formulation shipped in insulated thermal carriers directly from Delhi to Nepal.',
-      categoryFilter: 'metabolic',
-      searchFilter: 'Semaglutide'
-    },
-    {
-      id: 'showcase-ghrp',
-      title: 'Somatropin & GHRP Complete Kits',
-      brand: 'Enhanced Pharma & Anabolic Monster',
-      image: BRAND_IMAGES.ghrpKit,
-      badge: '10-Vial Clinical Tray',
-      tag: 'Growth Factor & HGH',
-      desc: 'Complete 10-vial boxed sets with matching diluent ampoules, tamper-evident seals, and scratch-off QR verification.',
-      categoryFilter: 'secretagogues',
-      searchFilter: 'GHRP'
-    },
-    {
-      id: 'showcase-supplies',
-      title: 'Sterile Diluent & Essentials',
-      brand: 'USP Grade Medical Tier',
-      image: BRAND_IMAGES.supplies,
-      badge: 'USP 0.9% Bac Water',
-      tag: 'Preparation Kit',
-      desc: '30ml sterile Bacteriostatic Water multi-dose vials, 31G U-100 precision syringes, and 70% IPA prep pads.',
-      categoryFilter: 'supplies',
-      searchFilter: 'Water'
+  // Sync handoffs when navigating from HomePage quick category pills or instant search
+  useEffect(() => {
+    if (initialShopCategory && initialShopCategory !== 'all') {
+      setSelectedCategory(initialShopCategory);
+      setInitialShopCategory('all');
     }
-  ];
+  }, [initialShopCategory, setInitialShopCategory]);
 
-  // Extract unique brands
-  const brands = ['all', ...Array.from(new Set(products.map(p => p.brand).filter(Boolean))) as string[]];
+  useEffect(() => {
+    if (initialShopQuery) {
+      setSearchQuery(initialShopQuery);
+      setInitialShopQuery('');
+    }
+  }, [initialShopQuery, setInitialShopQuery]);
 
-  // Filter products
-  const filteredProducts = products.filter(product => {
-    // Category
-    if (selectedCategory !== 'all' && product.category !== selectedCategory) {
-      return false;
-    }
-    // Brand
-    if (selectedBrand !== 'all' && product.brand !== selectedBrand) {
-      return false;
-    }
-    // In-stock
-    if (inStockOnly && !product.inStock) {
-      return false;
-    }
-    // Search query
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      const matchName = product.name.toLowerCase().includes(q);
-      const matchBrand = product.brand?.toLowerCase().includes(q);
-      const matchSci = product.scientificName?.toLowerCase().includes(q);
-      const matchBatch = product.batchNumber.toLowerCase().includes(q);
-      const matchDesc = product.description.toLowerCase().includes(q);
-      if (!matchName && !matchBrand && !matchSci && !matchBatch && !matchDesc) {
-        return false;
+  const nprOf = (p: (typeof products)[number]) => p.priceNpr || Math.round(p.priceInr * 1.6);
+
+  const brands = useMemo(
+    () => ['all', ...(Array.from(new Set(products.map(p => p.brand).filter(Boolean))) as string[])],
+    [products]
+  );
+
+  const categories = useMemo(
+    () => [
+      { id: 'all', label: 'All Items', count: products.length },
+      { id: 'recovery', label: 'BPC-157 & Recovery', count: products.filter(p => p.category === 'recovery').length },
+      { id: 'hgh', label: 'HGH Somatropin', count: products.filter(p => p.category === 'hgh').length },
+      { id: 'metabolic', label: 'Metabolic & GLP-1', count: products.filter(p => p.category === 'metabolic').length },
+      { id: 'secretagogues', label: 'GHRP & CJC/Ipam', count: products.filter(p => p.category === 'secretagogues').length },
+      { id: 'longevity', label: 'Longevity & Skin', count: products.filter(p => p.category === 'longevity').length },
+      { id: 'supplies', label: 'Supplies', count: products.filter(p => p.category === 'supplies').length },
+    ],
+    [products]
+  );
+
+  const filteredProducts = useMemo(() => {
+    const minN = minPriceNpr.trim() ? Number(minPriceNpr) : null;
+    const maxN = maxPriceNpr.trim() ? Number(maxPriceNpr) : null;
+
+    return products.filter(product => {
+      if (selectedCategory !== 'all' && product.category !== selectedCategory) return false;
+      if (selectedForm !== 'all' && classifyForm(product.format, product.category) !== selectedForm) return false;
+      if (selectedBrand !== 'all' && product.brand !== selectedBrand) return false;
+      if (inStockOnly && !product.inStock) return false;
+
+      const price = nprOf(product);
+      if (minN !== null && !Number.isNaN(minN) && price < minN) return false;
+      if (maxN !== null && !Number.isNaN(maxN) && price > maxN) return false;
+
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const match =
+          product.name.toLowerCase().includes(q) ||
+          (product.brand || '').toLowerCase().includes(q) ||
+          (product.scientificName || '').toLowerCase().includes(q) ||
+          product.batchNumber.toLowerCase().includes(q) ||
+          product.description.toLowerCase().includes(q) ||
+          (product.format || '').toLowerCase().includes(q);
+        if (!match) return false;
       }
-    }
-    return true;
-  });
+      return true;
+    });
+  }, [products, selectedCategory, selectedForm, selectedBrand, inStockOnly, minPriceNpr, maxPriceNpr, searchQuery]);
 
-  // Sort products by INR price
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortBy === 'price-asc') return a.priceInr - b.priceInr;
-    if (sortBy === 'price-desc') return b.priceInr - a.priceInr;
-    if (sortBy === 'purity') return b.purityPercent - a.purityPercent;
-    // default: popular
-    return (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0);
-  });
+  const sortedProducts = useMemo(() => {
+    return [...filteredProducts].sort((a, b) => {
+      if (sortBy === 'price-asc') return nprOf(a) - nprOf(b);
+      if (sortBy === 'price-desc') return nprOf(b) - nprOf(a);
+      if (sortBy === 'purity') return b.purityPercent - a.purityPercent;
+      return (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0);
+    });
+  }, [filteredProducts, sortBy]);
+
+  const activeChips: { key: string; label: string; clear: () => void }[] = [];
+  if (selectedCategory !== 'all') {
+    const c = categories.find(x => x.id === selectedCategory);
+    activeChips.push({ key: 'cat', label: `Category: ${c?.label || selectedCategory}`, clear: () => setSelectedCategory('all') });
+  }
+  if (selectedForm !== 'all') {
+    const f = FORM_OPTIONS.find(x => x.id === selectedForm);
+    activeChips.push({ key: 'form', label: `Form: ${f?.label || selectedForm}`, clear: () => setSelectedForm('all') });
+  }
+  if (selectedBrand !== 'all') {
+    activeChips.push({ key: 'brand', label: `Brand: ${selectedBrand}`, clear: () => setSelectedBrand('all') });
+  }
+  if (inStockOnly) {
+    activeChips.push({ key: 'stock', label: 'In Stock Only', clear: () => setInStockOnly(false) });
+  }
+  if (minPriceNpr.trim() || maxPriceNpr.trim()) {
+    const minLabel = minPriceNpr.trim() ? `रू ${Number(minPriceNpr).toLocaleString()}` : 'रू 0';
+    const maxLabel = maxPriceNpr.trim() ? `रू ${Number(maxPriceNpr).toLocaleString()}` : 'Any';
+    activeChips.push({
+      key: 'price',
+      label: `Price: ${minLabel} – ${maxLabel}`,
+      clear: () => { setMinPriceNpr(''); setMaxPriceNpr(''); },
+    });
+  }
+  if (searchQuery.trim()) {
+    activeChips.push({ key: 'q', label: `Search: "${searchQuery.trim()}"`, clear: () => setSearchQuery('') });
+  }
+
+  const clearAllFilters = () => {
+    setSelectedCategory('all');
+    setSelectedForm('all');
+    setSelectedBrand('all');
+    setInStockOnly(false);
+    setMinPriceNpr('');
+    setMaxPriceNpr('');
+    setSearchQuery('');
+    setSortBy('popular');
+  };
 
   const collectionItems = useMemo(
     () => sortedProducts.map((p) => ({
@@ -146,7 +193,7 @@ export const ShopPage: React.FC = () => {
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-16 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-16 space-y-6">
       <BreadcrumbJsonLd
         items={[
           { name: 'Peptides Nepal', path: '/' },
@@ -160,250 +207,275 @@ export const ShopPage: React.FC = () => {
         path="/shop/"
         items={collectionItems}
       />
-      
+
       {/* Page Header */}
-      <header className="pb-6 border-b border-[#CBD5CF]">
-        <h1 className="text-4xl sm:text-5xl font-black text-[#0E2A23] leading-[1.05]">Shop Peptides in Nepal</h1>
-        <p className="mt-3 text-[17px] text-[#3F574D] max-w-[66ch]">
-          Every batch has an HPLC purity test you can look up. Prices are in Nepali rupees (fixed from Indian rupee prices at 1:1.60), with cold-chain delivery across Nepal — Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara — in 10 to 14 days.
-        </p>
+      <header className="pb-5 border-b border-[#273831] flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#34D399]">Verified Nepal Catalog</span>
+          <h1 className="mt-1 text-3xl sm:text-5xl font-black text-[#F2F7F4] leading-[1.04]">
+            Shop Peptides in Nepal
+          </h1>
+          <p className="mt-2.5 text-sm sm:text-base text-[#B4C7BE] max-w-[66ch]">
+            Every batch carries a verifiable HPLC purity test. Transparent NPR pricing (pegged 1:1.60 INR) with cold-chain dispatch across Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara in 10–14 days.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          {compareSlugs.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setIsCompareOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#16201C] border border-[#34D399]/50 text-[#34D399] text-xs font-black"
+            >
+              <Scale className="w-4 h-4" />
+              <span className="tabular-nums">Compare ({compareSlugs.length}/3)</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen(v => !v)}
+            className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111815] border border-[#273831] text-xs font-bold text-[#F2F7F4]"
+            aria-expanded={mobileFiltersOpen}
+          >
+            <SlidersHorizontal className="w-4 h-4 text-[#34D399]" />
+            <span>Filters{activeChips.length ? ` (${activeChips.length})` : ''}</span>
+          </button>
+        </div>
       </header>
 
-      {/* Showcase Modal Lightbox */}
-      {galleryModalImage && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#CBD5CF]">
-            <div className="p-4 px-6 border-b border-[#CBD5CF] flex items-center justify-between bg-[#F7F9F8]">
-              <div>
-                <h2 className="font-black text-[#0E2A23] text-base">{galleryModalImage.title}</h2>
-                <p className="text-xs text-[#4B635A]">{galleryModalImage.badge}</p>
-              </div>
-              <button
-                onClick={() => setGalleryModalImage(null)}
-                className="w-8 h-8 rounded-full bg-white border border-[#CBD5CF] flex items-center justify-center text-[#0E2A23] hover:bg-gray-100"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="p-6 bg-neutral-900 flex items-center justify-center">
-              <img
-                src={galleryModalImage.url}
-                alt={galleryModalImage.title}
-                width={800}
-                height={600}
-                decoding="async"
-                className="max-h-[60vh] w-auto max-w-full object-contain rounded-xl shadow-lg"
+      {/* Multi-Facet Filter Panel */}
+      <section aria-label="Catalog filters" className="rounded-2xl bg-[#111815] border border-[#273831] p-4 sm:p-5 space-y-4">
+        {/* Top Row: Search + Sort */}
+        <div className="flex flex-col lg:flex-row lg:items-start gap-4">
+          <div className="flex-1">
+            <SearchBar
+              value={searchQuery}
+              onChange={setSearchQuery}
+              totalResults={sortedProducts.length}
+              onClear={() => setSearchQuery('')}
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0 lg:pt-0.5">
+            <label className="inline-flex items-center gap-2 min-h-[42px] px-3.5 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-bold text-[#F2F7F4] cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={inStockOnly}
+                onChange={(e) => setInStockOnly(e.target.checked)}
+                className="w-4 h-4 rounded accent-[#34D399]"
               />
-            </div>
-            <div className="p-4 px-6 bg-[#F7F9F8] text-xs text-[#4B635A] border-t border-[#CBD5CF]">
-              {galleryModalImage.desc}
+              <span>In Stock Only</span>
+            </label>
+
+            <div className="flex items-center gap-2 text-xs text-[#849D92]">
+              <label htmlFor="shop-sort" className="font-bold">Sort:</label>
+              <select
+                id="shop-sort"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                className="min-h-[42px] px-3 py-2 bg-[#090D0B] border border-[#273831] rounded-xl text-xs font-bold text-[#F2F7F4] focus:outline-none focus:border-[#34D399]"
+              >
+                <option value="popular">Most Popular</option>
+                <option value="price-asc">Price (NPR): Low to High</option>
+                <option value="price-desc">Price (NPR): High to Low</option>
+                <option value="purity">HPLC Purity (Highest)</option>
+              </select>
             </div>
           </div>
         </div>
-      )}
 
-      {/* Control Bar: Categories, Brands, Search & Sort */}
-      <div className="space-y-4">
-        {/* Category Pills with live item counts */}
-        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-          {[
-            { id: 'all', label: `All Items (${products.length})` },
-            { id: 'secretagogues', label: `GHRP & CJC/Ipam (${products.filter(p => p.category === 'secretagogues').length})` },
-            { id: 'recovery', label: `BPC-157 & Recovery (${products.filter(p => p.category === 'recovery').length})` },
-            { id: 'hgh', label: `HGH Somatropin (${products.filter(p => p.category === 'hgh').length})` },
-            { id: 'metabolic', label: `Metabolic & Retatrutide (${products.filter(p => p.category === 'metabolic').length})` },
-            { id: 'longevity', label: `Longevity & Skin (${products.filter(p => p.category === 'longevity').length})` },
-            { id: 'supplies', label: `Supplies (${products.filter(p => p.category === 'supplies').length})` }
-          ].map((cat) => (
+        {/* Category Pills */}
+        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none" role="group" aria-label="Filter by category">
+          {categories.map((cat) => (
             <button
               key={cat.id}
+              type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+              aria-pressed={selectedCategory === cat.id}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-colors tabular-nums ${
                 selectedCategory === cat.id
-                  ? 'bg-[#0E2A23] text-white shadow-xs'
-                  : 'bg-white text-[#0E2A23] hover:bg-[#E4EBE7] border border-[#CBD5CF]'
+                  ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
+                  : 'bg-[#090D0B] text-[#B4C7BE] border-[#273831] hover:border-[#395147] hover:text-[#F2F7F4]'
               }`}
             >
-              {cat.label}
+              {cat.label} ({cat.count})
             </button>
           ))}
         </div>
 
-        {/* Brand Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
-          <span className="font-bold text-[#4B635A] whitespace-nowrap flex items-center gap-1 pl-1">
-            <Tag className="w-3.5 h-3.5" /> Brands:
-          </span>
-          {brands.map((b) => (
-            <button
-              key={b}
-              onClick={() => setSelectedBrand(b)}
-              className={`px-3 py-1 rounded-lg font-semibold whitespace-nowrap transition-all ${
-                selectedBrand === b
-                  ? 'bg-[#3F574D] text-white font-bold'
-                  : 'bg-[#F2F5F3] text-[#0E2A23] hover:bg-[#E4EBE7] border border-[#CBD5CF]'
-              }`}
+        {/* Secondary Facets: Form, Brand, Price Range (always open on desktop, toggleable on mobile) */}
+        <div className={`${mobileFiltersOpen ? 'grid' : 'hidden lg:grid'} grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-[#1C2823]`}>
+          {/* Compound / Form */}
+          <div className="space-y-1.5">
+            <label htmlFor="filter-form" className="text-[11px] font-bold uppercase tracking-wider text-[#849D92] block">
+              Compound / Form
+            </label>
+            <select
+              id="filter-form"
+              value={selectedForm}
+              onChange={(e) => setSelectedForm(e.target.value)}
+              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-semibold text-[#F2F7F4] focus:outline-none focus:border-[#34D399]"
             >
-              {b === 'all' ? 'All Brands' : b}
-            </button>
-          ))}
-        </div>
+              {FORM_OPTIONS.map(f => (
+                <option key={f.id} value={f.id}>{f.label}</option>
+              ))}
+            </select>
+          </div>
 
-        {/* Search, Sort & Toggle Row */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#CBD5CF] shadow-xs space-y-3.5">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-            {/* Search Bar Component */}
-            <div className="flex-1 w-full">
-              <SearchBar
-                value={searchQuery}
-                onChange={setSearchQuery}
-                placeholder="Search peptides by name (e.g. BPC-157, Retatrutide, HGH, GHRP-6, Ipamorelin, Semaglutide)..."
-                totalResults={sortedProducts.length}
-                onClear={() => setSearchQuery('')}
+          {/* Brand */}
+          <div className="space-y-1.5">
+            <label htmlFor="filter-brand" className="text-[11px] font-bold uppercase tracking-wider text-[#849D92] flex items-center gap-1">
+              <Tag className="w-3 h-3 text-[#34D399]" /> Manufacturer / Brand
+            </label>
+            <select
+              id="filter-brand"
+              value={selectedBrand}
+              onChange={(e) => setSelectedBrand(e.target.value)}
+              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-semibold text-[#F2F7F4] focus:outline-none focus:border-[#34D399]"
+            >
+              {brands.map(b => (
+                <option key={b} value={b}>{b === 'all' ? 'All Brands' : b}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* NPR Price Range */}
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#849D92] block">
+              Price Range (NPR)
+            </span>
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                min={0}
+                step={500}
+                value={minPriceNpr}
+                onChange={(e) => setMinPriceNpr(e.target.value)}
+                placeholder="Min रू"
+                aria-label="Minimum price in NPR"
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-semibold text-[#F2F7F4] tabular-nums placeholder:text-[#849D92] focus:outline-none focus:border-[#34D399]"
+              />
+              <span className="text-[#849D92] text-xs">–</span>
+              <input
+                type="number"
+                min={0}
+                step={500}
+                value={maxPriceNpr}
+                onChange={(e) => setMaxPriceNpr(e.target.value)}
+                placeholder="Max रू"
+                aria-label="Maximum price in NPR"
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-semibold text-[#F2F7F4] tabular-nums placeholder:text-[#849D92] focus:outline-none focus:border-[#34D399]"
               />
             </div>
-
-            <div className="flex items-center gap-3 shrink-0 self-end lg:self-start pt-1">
-              {/* In-Stock Only checkbox */}
-              <label className="flex items-center gap-2 text-xs font-semibold text-[#0E2A23] cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={inStockOnly}
-                  onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#0E2A23] focus:ring-0 accent-[#0E2A23]"
-                />
-                <span>In-Stock Only</span>
-              </label>
-
-              {/* Sort Selector */}
-              <div className="flex items-center gap-1.5 text-xs text-[#4B635A]">
-                <span className="font-semibold">Sort:</span>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
-                  className="px-3 py-2 bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl text-xs font-bold text-[#0E2A23] focus:outline-none"
-                >
-                  <option value="popular">Most Popular</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="purity">HPLC Purity (Highest)</option>
-                </select>
-              </div>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {PRICE_PRESETS.map(pr => {
+                const isActive = minPriceNpr === pr.min && maxPriceNpr === pr.max;
+                return (
+                  <button
+                    key={pr.id}
+                    type="button"
+                    onClick={() => { setMinPriceNpr(pr.min); setMaxPriceNpr(pr.max); }}
+                    className={`px-2 py-1 rounded-md text-[10px] font-bold tabular-nums transition-colors ${
+                      isActive
+                        ? 'bg-[#34D399]/20 text-[#34D399] border border-[#34D399]/40'
+                        : 'bg-[#16201C] text-[#849D92] hover:text-[#F2F7F4] border border-[#273831]'
+                    }`}
+                  >
+                    {pr.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Active Search Filter Banner */}
-        {searchQuery.trim() && (
-          <div className="bg-[#E4EBE7] border border-[#CBD5CF] px-4 py-2.5 rounded-xl flex items-center justify-between text-xs text-[#0E2A23]">
-            <div className="flex items-center gap-2">
-              <Search className="w-3.5 h-3.5 text-emerald-800" />
-              <span>
-                Filtering by peptide name: <strong className="text-[#0A1F19]">"{searchQuery}"</strong> ({sortedProducts.length} {sortedProducts.length === 1 ? 'result' : 'results'} found)
+        {/* Active Filter Chips + One-Tap Clear All */}
+        {activeChips.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#1C2823]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#849D92]">Active:</span>
+            {activeChips.map(chip => (
+              <span
+                key={chip.key}
+                className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-lg bg-[#34D399]/12 border border-[#34D399]/35 text-xs font-bold text-[#34D399]"
+              >
+                <span>{chip.label}</span>
+                <button
+                  type="button"
+                  onClick={chip.clear}
+                  className="p-0.5 rounded hover:bg-[#34D399]/20"
+                  aria-label={`Remove ${chip.label}`}
+                >
+                  <X className="w-3 h-3" />
+                </button>
               </span>
-            </div>
+            ))}
             <button
-              onClick={() => setSearchQuery('')}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0E2A23] hover:text-[#0A1F19] bg-white px-2 py-0.5 rounded-md border border-[#CBD5CF] transition-colors"
+              type="button"
+              onClick={clearAllFilters}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-[#FCA5A5] hover:bg-[#EF4444]/15 transition-colors ml-auto"
             >
-              <X className="w-3 h-3" /> Clear Filter
+              <RotateCcw className="w-3 h-3" />
+              <span>Clear all</span>
             </button>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Prominent Shipping Notice, Upfront Payment Policy & GHRP Update Banner */}
-      <div className="bg-[#F7F9F8] border-2 border-[#CBD5CF] rounded-2xl p-5 space-y-3 shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#E4EBE7] pb-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-5 h-5 text-amber-700" />
-            </div>
-            <div>
-              <span className="font-black text-[#0A1F19] block text-sm sm:text-base">
-                Delhi Partner Sourced · 100% Upfront Payment Required (Strictly NO COD)
-              </span>
-              <span className="text-xs text-[#4B635A]">
-                Orders are placed only after complete payment. Shipping &amp; Handling is flat <strong>रू 7,200 (₹4,500 INR)</strong> extra per order for temperature-controlled cold-chain transit across Nepal (minimum 10 to 14 days).
-              </span>
-            </div>
+      {/* Compact Cold-Chain & Unlisted Sourcing Strip */}
+      <div className="rounded-2xl bg-[#111815] border border-[#273831] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center shrink-0">
+            <AlertTriangle className="w-4 h-4" />
           </div>
-          <div className="flex items-center gap-2 self-start md:self-center shrink-0">
-            <span className="px-3 py-1.5 rounded-xl bg-[#0E2A23] text-white font-bold text-xs tracking-wide">
-              रू 7,200 Flat Shipping
-            </span>
-            <span className="px-3 py-1.5 rounded-xl bg-red-100 text-red-800 font-bold text-xs">
-              No COD
-            </span>
+          <div className="space-y-0.5">
+            <p className="font-bold text-[#F2F7F4]">
+              100% Upfront Payment (No COD) · Flat <span className="tabular-nums text-[#34D399]">रू 7,200</span> Cold-Chain Shipping
+            </p>
+            <p className="text-[#849D92] leading-relaxed">
+              Delhi partner sourced, 10–14 days across Nepal. Need an unlisted peptide or compound? Sales-only WhatsApp enquiries welcome.
+            </p>
           </div>
         </div>
-
-        {/* Dynamic Pricing, Unlisted Items & Chat Policy Strip */}
-        <div className="bg-[#E4EBE7] rounded-xl p-4 border border-[#9FB2A8] space-y-2 text-xs text-[#10241E]">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-md bg-[#0E2A23] text-white text-[10px] font-bold uppercase tracking-wider">
-                  Live Sourcing Notice
-                </span>
-                <span className="font-black text-sm text-[#0A1F19]">
-                  Prices Fluctuate Constantly · Ask for Anything Specific (Peptides &amp; AAs)
-                </span>
-              </div>
-              <p className="text-[11px] text-[#1B4A3C] leading-relaxed">
-                Because laboratory synthesis batches and currency exchange shift regularly, product prices change constantly and <strong>not all peptides, blends, or Amino Acids (AAs) are listed on this website</strong>. If you need a specific peptide or compound, ask us directly for live availability and quote.
-              </p>
-            </div>
-            <a
-              href="https://wa.me/9779808318864?text=Namaste!%20I%20have%20a%20specific%20sales%20enquiry%20%2F%20unlisted%20peptide%20sourcing%20request."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs whitespace-nowrap self-start lg:self-center transition-all shadow-xs shrink-0 flex items-center gap-1.5"
-            >
-              <span>Ask for Unlisted Peptides (+977 9808318864)</span>
-            </a>
-          </div>
-
-          <div className="pt-2 border-t border-[#CBD5CF] flex items-start gap-2 text-[11px] text-amber-900 bg-amber-50/80 p-2.5 rounded-lg border border-amber-200/80">
-            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-            <div>
-              <strong>Strict Chat Policy:</strong> Direct WhatsApp and phone chats are <strong>strictly for sales enquiries, order placement, and payment QR</strong>. No spam or general information-only queries. Do your own research — read the extensive evidence guides, dosage calculators, and research summaries on this website and on our Instagram (<a href="https://instagram.com/peptidesnepal" target="_blank" rel="noopener noreferrer" className="font-bold underline text-amber-950">@peptidesnepal</a>) for information on various peptides and Amino Acids (AAs).
-            </div>
-          </div>
-        </div>
-
+        <a
+          href="https://wa.me/9779808318864?text=Namaste!%20I%20have%20a%20specific%20sales%20enquiry%20%2F%20unlisted%20peptide%20sourcing%20request."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2.5 rounded-xl bg-[#16201C] border border-[#34D399]/40 hover:bg-[#34D399] hover:text-[#04150F] text-[#34D399] font-bold whitespace-nowrap self-start lg:self-center transition-colors shrink-0"
+        >
+          Ask for Unlisted Items (+977 9808318864)
+        </a>
       </div>
 
       {/* Results Count Strip */}
-      <div className="flex items-center justify-between text-xs text-[#4B635A]">
-        <h2 className="text-xs font-semibold text-[#4B635A]">
-          Showing <strong className="text-[#0E2A23]">{sortedProducts.length}</strong> verified products
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#849D92]">
+        <h2 className="text-xs font-bold text-[#B4C7BE]">
+          Showing <strong className="text-[#F2F7F4] tabular-nums">{sortedProducts.length}</strong> of{' '}
+          <span className="tabular-nums">{products.length}</span> verified products
         </h2>
-        <span className="flex items-center gap-1.5 font-semibold text-[#0E2A23]">
-          <Truck className="w-3.5 h-3.5 text-[#C2362B]" />
-          Delhi Transit to Nepal: 10–14 Days Guaranteed
+        <span className="inline-flex items-center gap-1.5 font-semibold text-[#B4C7BE]">
+          <Truck className="w-3.5 h-3.5 text-[#34D399]" />
+          Delhi Partner Cold-Chain: 10–14 Days Across Nepal
         </span>
       </div>
 
-      {/* Products Grid */}
+      {/* Products Grid or Empty State */}
       {sortedProducts.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 text-center border border-[#CBD5CF] space-y-3">
-          <p className="text-base font-bold text-[#0E2A23]">No products found matching your criteria</p>
-          <p className="text-xs text-[#4B635A]">Try clearing your search terms or changing brand/category filters.</p>
+        <div className="bg-[#111815] rounded-3xl p-12 text-center border border-[#273831] space-y-3">
+          <p className="text-lg font-black text-[#F2F7F4]">No products match your current filters</p>
+          <p className="text-xs text-[#849D92] max-w-md mx-auto">
+            Try widening your NPR price range, clearing search terms, or resetting all filters.
+          </p>
           <button
-            onClick={() => {
-              setSelectedCategory('all');
-              setSelectedBrand('all');
-              setSearchQuery('');
-              setInStockOnly(false);
-            }}
-            className="px-4 py-2 rounded-full bg-[#0E2A23] text-white text-xs font-bold mt-2"
+            type="button"
+            onClick={clearAllFilters}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] text-xs font-black mt-2 transition-colors"
           >
-            Reset Filters
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Clear all filters</span>
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {sortedProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -411,32 +483,31 @@ export const ShopPage: React.FC = () => {
       )}
 
       {/* Nepal Delivery & Delhi Partner Sourcing Notice */}
-      <section aria-labelledby="nepal-delivery-heading" className="bg-[#E4EBE7] rounded-2xl p-6 border border-[#CBD5CF] space-y-4 text-xs text-[#0E2A23]">
-        <h2 id="nepal-delivery-heading" className="text-sm font-black text-[#0E2A23]">
+      <section aria-labelledby="nepal-delivery-heading" className="bg-[#111815] rounded-2xl p-6 border border-[#273831] space-y-4 text-xs">
+        <h2 id="nepal-delivery-heading" className="text-sm font-black text-[#F2F7F4]">
           Nepal Bhari Cold-Chain Delivery — Kathmandu Valley &amp; Pokhara
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div className="space-y-1">
-            <h3 className="font-bold text-[#0E2A23]">Delhi Partner Sourcing</h3>
-            <p className="text-[#4B635A]">
-              All peptide products are directly sourced through our exclusive Nepal partnership with premier Delhi peptides suppliers, with verifiable HPLC batch testing.
+            <h3 className="font-bold text-[#34D399]">Delhi Partner Sourcing</h3>
+            <p className="text-[#B4C7BE] leading-relaxed">
+              Sourced through our exclusive Nepal partnership with premier Delhi peptide suppliers, with verifiable HPLC batch testing.
             </p>
           </div>
           <div className="space-y-1">
-            <h3 className="font-bold text-[#0E2A23]">10–14 Days Across Nepal</h3>
-            <p className="text-[#4B635A]">
+            <h3 className="font-bold text-[#34D399]">10–14 Days Across Nepal</h3>
+            <p className="text-[#B4C7BE] leading-relaxed">
               Insulated cold-chain dispatch to Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara, and major cities across Nepal (10–14 din vitra safe delivery).
             </p>
           </div>
           <div className="space-y-1">
-            <h3 className="font-bold text-[#0E2A23]">NPR Pricing &amp; eSewa / Khalti</h3>
-            <p className="text-[#4B635A]">
+            <h3 className="font-bold text-[#34D399]">NPR Pricing &amp; eSewa / Khalti</h3>
+            <p className="text-[#B4C7BE] leading-relaxed">
               Prices are shown in Nepali rupees (रू NPR, 1:1.60 INR peg). eSewa, Khalti, Fonepay, ra bank transfer bata surakshit upfront payment.
             </p>
           </div>
         </div>
       </section>
-
     </div>
   );
 };
