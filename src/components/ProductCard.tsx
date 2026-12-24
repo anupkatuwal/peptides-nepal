@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 import { getBrandImage } from '../assets/productImages';
-import { ShoppingBag, Check, Thermometer, FileCheck2, MessageCircle } from 'lucide-react';
+import { ShoppingBag, Check, Eye, Scale, ShieldCheck, MessageCircle } from 'lucide-react';
 import { isPrescriptionOnly, RX_SHORT } from '../lib/prescription';
 import { productCode, stockLabel, stockLevel, storageNote } from '../lib/catalogGroups';
 import { ASK_PRICE_LABEL, PRICE_NOTE_SHORT, askPriceUrl } from '../lib/storePolicy';
@@ -13,16 +13,17 @@ interface ProductCardProps {
   onOpenDetails?: (product: Product) => void;
 }
 
-const STOCK_STYLES: Record<string, string> = {
-  in: 'bg-[#E3F2EA] text-[#14603F] border-[#9FD0B7]',
-  low: 'bg-amber-50 text-amber-900 border-amber-300',
-  out: 'bg-[#F2F5F3] text-[#6F877C] border-[#CBD5CF]',
-};
-
-export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails }) => {
-  const { addToCart, navigateTo } = useStore();
+export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  const {
+    addToCart,
+    navigateTo,
+    setQuickViewSlug,
+    compareSlugs,
+    toggleCompare,
+  } = useStore();
   const [selectedVialMg, setSelectedVialMg] = useState<number>(product.defaultVialMg);
   const [isAdded, setIsAdded] = useState(false);
+  const [compareLimitHit, setCompareLimitHit] = useState(false);
 
   const brandImage = (product.image && !product.image.includes('unsplash'))
     ? product.image
@@ -32,55 +33,122 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
   const priceInr = selectedOption ? selectedOption.priceInr : product.priceInr;
   const originalPriceInr = selectedOption?.originalPriceInr || product.originalPriceInr;
   const priceNpr = selectedOption?.priceNpr || (product.priceNpr || Math.round(priceInr * 1.6));
-  const originalPriceNpr = selectedOption?.originalPriceNpr || (product.originalPriceNpr || (originalPriceInr ? Math.round(originalPriceInr * 1.6) : undefined));
+  const originalPriceNpr = originalPriceInr ? Math.round(originalPriceInr * 1.6) : undefined;
+  const isCompared = compareSlugs.includes(product.slug);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!product.inStock) return;
+    if (product.priceOnRequest) {
+      window.open(askPriceUrl(product.name), '_blank', 'noopener,noreferrer');
+      return;
+    }
     addToCart(product, selectedVialMg, 1);
     setIsAdded(true);
     setTimeout(() => setIsAdded(false), 1800);
+  };
+
+  const handleQuickView = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setQuickViewSlug(product.slug);
+  };
+
+  const handleCompare = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const res = toggleCompare(product.slug);
+    if (res.limitReached) {
+      setCompareLimitHit(true);
+      setTimeout(() => setCompareLimitHit(false), 2200);
+    }
   };
 
   const handleCardClick = () => {
     navigateTo('product-detail', { slug: product.slug });
   };
 
-  const code = productCode(product);
-  const level = stockLevel(product);
+  const altText = product.brand && !product.name.toLowerCase().startsWith(product.brand.toLowerCase())
+    ? `${product.brand} ${product.name}`
+    : product.name;
 
   return (
     <article
       onClick={handleCardClick}
-      className="group bg-white rounded-xl border border-[#CBD5CF] overflow-hidden hover:border-[#0E2A23] transition-colors flex flex-col cursor-pointer"
+      className="group bg-[#111815] rounded-2xl border border-[#273831] hover:border-[#34D399]/60 overflow-hidden transition-all flex flex-col cursor-pointer shadow-sm"
     >
-      <div className="relative aspect-[4/3] bg-[#F7F9F8] border-b border-[#E4EBE7] overflow-hidden">
+      {/* Media + Status Badges + Quick Actions */}
+      <div className="relative aspect-[4/3] bg-[#090D0B] border-b border-[#273831] overflow-hidden">
         <img
           src={brandImage}
-          alt={`${product.brand ? product.brand + ' ' : ''}${product.name}`}
-          className="w-full h-full object-cover"
-          width={600}
-          height={450}
+          alt={altText}
+          width={480}
+          height={360}
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
           loading="lazy"
           decoding="async"
-          sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw"
           onError={(e) => {
             (e.target as HTMLImageElement).src = getBrandImage(product.brand, product.name, product.category);
           }}
         />
-        {product.activeOffer && (
-          <span className="absolute top-3 left-3 px-2 py-1 rounded-md bg-[#C2362B] text-white text-xs font-semibold">
-            {product.activeOffer}
+
+        {/* Top-left Stock & Offer Badges */}
+        <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+          <span
+            className={`px-2 py-0.5 rounded-md text-[11px] font-bold backdrop-blur-sm ${
+              product.inStock
+                ? 'bg-[#090D0B]/90 text-[#34D399] border border-[#34D399]/40'
+                : 'bg-[#090D0B]/90 text-[#FCA5A5] border border-[#EF4444]/40'
+            }`}
+          >
+            {product.inStock ? 'In Stock' : 'Out of Stock'}
           </span>
-        )}
+          {product.activeOffer && (
+            <span className="px-2 py-0.5 rounded-md bg-[#F59E0B] text-[#090D0B] text-[11px] font-black">
+              {product.activeOffer}
+            </span>
+          )}
+        </div>
+
+        {/* Top-right Compare & Quick View Triggers */}
+        <div className="absolute top-3 right-3 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleCompare}
+            aria-pressed={isCompared}
+            aria-label={isCompared ? `Remove ${product.name} from compare` : `Compare ${product.name}`}
+            title={isCompared ? 'Remove from compare' : 'Compare (up to 3)'}
+            className={`min-w-[34px] min-h-[34px] px-2 rounded-lg text-[11px] font-bold backdrop-blur-sm border inline-flex items-center gap-1 transition-colors ${
+              isCompared
+                ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
+                : 'bg-[#090D0B]/85 text-[#F2F7F4] border-[#273831] hover:border-[#34D399]'
+            }`}
+          >
+            <Scale className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={handleQuickView}
+            aria-label={`Quick view ${product.name}`}
+            title="Quick view"
+            className="min-w-[34px] min-h-[34px] px-2 rounded-lg bg-[#090D0B]/85 text-[#F2F7F4] border border-[#273831] hover:border-[#34D399] hover:text-[#34D399] backdrop-blur-sm inline-flex items-center justify-center transition-colors"
+          >
+            <Eye className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
-      <div className="p-5 flex-1 flex flex-col">
-        <p className="text-[13px] text-[#4B635A]">
-          {product.brand ? `${product.brand}, ` : ''}{product.categoryLabel.toLowerCase()}
-        </p>
-        <h3 className="mt-1 font-bold text-lg text-[#0E2A23] leading-snug group-hover:underline underline-offset-4">
-          {/* A real link so the product can be opened in a new tab, shared, and crawled.
-              A plain click is left to the card's own handler. */}
+      {/* Card Body */}
+      <div className="p-4 sm:p-5 flex-1 flex flex-col">
+        <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[#849D92]">
+          <span className="truncate">{product.brand || product.categoryLabel}</span>
+          {isPrescriptionOnly(product) && (
+            <span className="shrink-0 px-1.5 py-0.5 rounded bg-[#EF4444]/15 text-[#FCA5A5] border border-[#EF4444]/35 text-[10px] font-bold">
+              ℞ {RX_SHORT}
+            </span>
+          )}
+        </div>
+
+        <h3 className="mt-1 font-black text-base sm:text-lg text-[#F2F7F4] leading-snug group-hover:text-[#34D399] transition-colors">
+          {/* Real crawlable link for middle-click, sharing, and search engines */}
           <a
             href={`/products/${product.slug}/`}
             onClick={(e) => {
@@ -94,66 +162,49 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
             {product.name}
           </a>
         </h3>
-        {isPrescriptionOnly(product) && (
-          <p className="mt-2 inline-flex self-start items-center gap-1 px-2 py-0.5 rounded-md border border-[#C2362B] text-[#C2362B] text-xs font-bold">
-            ℞ {RX_SHORT}
-          </p>
-        )}
-        <p className="mt-2 text-sm text-[#3F574D] line-clamp-2">{product.shortDesc}</p>
 
-        {/* Spec strip: code/CAS, form, purity + COA, storage, stock */}
-        <div className="mt-3 space-y-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="px-2 py-0.5 rounded-md border border-[#CBD5CF] bg-[#F2F5F3] text-[11px] font-mono text-[#0E2A23]">
-              {code.label} {code.value}
-            </span>
-            {product.format && (
-              <span className="px-2 py-0.5 rounded-md border border-[#CBD5CF] bg-[#F2F5F3] text-[11px] font-semibold text-[#3F574D]">
-                {product.format}
-              </span>
-            )}
-            <span className="px-2 py-0.5 rounded-md border border-[#9FD0B7] bg-[#E3F2EA] text-[11px] font-bold text-[#14603F] inline-flex items-center gap-1">
-              <FileCheck2 className="w-3 h-3" />
-              {product.purityPercent}% HPLC{product.coaUrl ? ' · COA' : ''}
-            </span>
+        {/* Standardized Spec Rows (Concentration/Dosage, Unit Size, COA/Lab Status) */}
+        <dl className="mt-3 rounded-xl bg-[#090D0B] border border-[#1C2823] divide-y divide-[#1C2823] text-xs">
+          <div className="flex items-center justify-between gap-2 px-3 py-2">
+            <dt className="text-[#849D92]">Dosage / Option</dt>
+            <dd className="font-bold text-[#F2F7F4] tabular-nums text-right truncate">
+              {selectedOption?.label || `${product.defaultVialMg} mg`}
+            </dd>
           </div>
-
-          <p className="text-[12px] text-[#4B635A] flex items-start gap-1.5">
-            <Thermometer className="w-3.5 h-3.5 shrink-0 mt-px text-[#4B635A]" />
-            <span className="line-clamp-2">{storageNote(product)}</span>
-          </p>
-
-          <div className="flex items-center justify-between gap-2">
-            <span
-              className={`px-2 py-0.5 rounded-md border text-[11px] font-bold ${STOCK_STYLES[level]}`}
-            >
-              {stockLabel(product)}
-            </span>
-            {onOpenDetails && (
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onOpenDetails(product);
-                }}
-                className="text-[11px] font-bold text-[#0E2A23] underline underline-offset-4 hover:text-[#12352C]"
-              >
-                Details
-              </button>
-            )}
+          <div className="flex items-center justify-between gap-2 px-3 py-2">
+            <dt className="text-[#849D92]">Unit / Format</dt>
+            <dd className="font-semibold text-[#B4C7BE] text-right truncate">
+              {product.format || 'Lyophilized Vial'}
+            </dd>
           </div>
-        </div>
+          <div className="flex items-center justify-between gap-2 px-3 py-2">
+            <dt className="text-[#849D92] inline-flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#34D399]" /> COA / Purity
+            </dt>
+            <dd className="font-bold text-[#34D399] tabular-nums text-right truncate">
+              {product.purityPercent}% · <span className="font-mono text-[#B4C7BE] font-normal">{product.batchNumber}</span>
+            </dd>
+          </div>
+        </dl>
 
+        {/* Option Switcher when multiple vial sizes exist */}
         {product.vialOptions.length > 1 && (
-          <div className="mt-4 flex gap-2 flex-wrap" onClick={(e) => e.stopPropagation()} role="group" aria-label="Choose a size">
+          <div
+            className="mt-3 flex gap-1.5 flex-wrap"
+            onClick={(e) => e.stopPropagation()}
+            role="group"
+            aria-label="Choose concentration"
+          >
             {product.vialOptions.map((opt) => (
               <button
                 key={opt.mg}
+                type="button"
                 onClick={() => setSelectedVialMg(opt.mg)}
                 aria-pressed={selectedVialMg === opt.mg}
-                className={`px-3 py-1.5 text-sm rounded-md border transition-colors ${
+                className={`px-2.5 py-1 text-xs rounded-lg border font-bold tabular-nums transition-colors ${
                   selectedVialMg === opt.mg
-                    ? 'bg-[#0E2A23] text-white border-[#0E2A23] font-semibold'
-                    : 'bg-white text-[#0E2A23] border-[#CBD5CF] hover:border-[#0E2A23]'
+                    ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
+                    : 'bg-[#16201C] text-[#B4C7BE] border-[#273831] hover:border-[#34D399]'
                 }`}
               >
                 {opt.mg} mg
@@ -162,44 +213,54 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           </div>
         )}
 
-        <div className="mt-auto pt-5 flex items-end justify-between gap-3">
+        {compareLimitHit && (
+          <p className="mt-2 text-[11px] text-[#FBBF24] bg-[#F59E0B]/10 border border-[#F59E0B]/30 rounded-lg px-2.5 py-1.5" role="status">
+            Compare tray holds max 3 items.
+          </p>
+        )}
+
+        {/* Price + Single Primary Action Button */}
+        <div className="mt-auto pt-4 flex items-end justify-between gap-3">
           <div>
             {product.priceOnRequest ? (
-              <span className="text-lg font-extrabold text-[#0E2A23]">{ASK_PRICE_LABEL}</span>
+              <span className="text-xl font-black text-[#F2F7F4]">{ASK_PRICE_LABEL}</span>
             ) : (
               <div className="flex items-baseline gap-2">
-                <span className="text-xl font-extrabold text-[#0E2A23]">रू {priceNpr.toLocaleString()}</span>
-                {originalPriceInr && (
-                  <span className="text-sm text-[#6F877C] line-through">रू {Math.round(originalPriceInr * 1.6).toLocaleString()}</span>
+                <span className="tabular-nums text-xl font-black text-[#F2F7F4]">
+                  रू {priceNpr.toLocaleString()}
+                </span>
+                {originalPriceNpr && (
+                  <span className="tabular-nums text-xs text-[#849D92] line-through">
+                    रू {originalPriceNpr.toLocaleString()}
+                  </span>
                 )}
               </div>
             )}
-            <span className="block text-[11px] text-[#6F877C] mt-0.5">{PRICE_NOTE_SHORT}</span>
+            <span className="text-[11px] text-[#849D92] block">{PRICE_NOTE_SHORT}</span>
           </div>
-          {product.priceOnRequest ? (
-            <a
-              href={askPriceUrl(product.name)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-1.5 bg-[#0E2A23] text-white hover:bg-[#12352C] transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" /> {ASK_PRICE_LABEL}
-            </a>
-          ) : (
+
           <button
+            type="button"
+            disabled={!product.inStock}
             onClick={handleAddToCart}
-            disabled={level === 'out'}
-            className={`px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-colors ${
-              level === 'out'
-                ? 'bg-[#E4EBE7] text-[#6F877C] cursor-not-allowed'
+            className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-black inline-flex items-center gap-1.5 transition-colors shrink-0 ${
+              !product.inStock
+                ? 'bg-[#1C2823] text-[#849D92] cursor-not-allowed'
                 : isAdded
-                  ? 'bg-[#1F8A5B] text-white'
-                  : 'bg-[#0E2A23] text-white hover:bg-[#12352C]'
+                ? 'bg-[#10B981] text-[#04150F]'
+                : 'bg-[#34D399] hover:bg-[#24B883] text-[#04150F]'
             }`}
           >
-            {level === 'out' ? <>Out of stock</> : isAdded ? <><Check className="w-4 h-4" /> Added</> : <><ShoppingBag className="w-4 h-4" /> Add to cart</>}
+            {product.priceOnRequest ? (
+              <><MessageCircle className="w-4 h-4" /> {ASK_PRICE_LABEL}</>
+            ) : isAdded ? (
+              <><Check className="w-4 h-4" /> Added</>
+            ) : !product.inStock ? (
+              <span>Out of Stock</span>
+            ) : (
+              <><ShoppingBag className="w-4 h-4" /> Add to Cart</>
+            )}
           </button>
-          )}
         </div>
       </div>
     </article>

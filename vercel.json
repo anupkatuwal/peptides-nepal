@@ -4,6 +4,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/shop", "destination": "/shop/index.html" },
+    { "source": "/shop/", "destination": "/shop/index.html" },
     { "source": "/guides", "destination": "/guides/index.html" },
     { "source": "/guides/", "destination": "/guides/index.html" },
     { "source": "/guides/:slug", "destination": "/guides/:slug/index.html" },
@@ -29,7 +31,7 @@
     { "source": "/auth/tiktok/callback", "destination": "/auth/tiktok/callback/index.html" },
     { "source": "/auth/tiktok/callback/", "destination": "/auth/tiktok/callback/index.html" },
     {
-      "source": "/((?!assets/|fonts/|qr/|data/|guides/|posts/|products/|myth-or-fact/|steroids/|about/|privacy/|terms/|auth/|favicon\\.svg|og-image\\.png|googlebe5c6877a9634ad2\\.html|ac2bc0a7d86395eca9eff18b691bd343\\.txt|tiktokwzNKFVmpXKYaVea8PxUsOmoVIXUcaa0G\\.txt|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
+      "source": "/((?!assets/|fonts/|qr/|data/|shop/|guides/|posts/|products/|myth-or-fact/|steroids/|about/|privacy/|terms/|auth/|favicon\\.svg|og-image\\.png|googlebe5c6877a9634ad2\\.html|ac2bc0a7d86395eca9eff18b691bd343\\.txt|tiktokwzNKFVmpXKYaVea8PxUsOmoVIXUcaa0G\\.txt|robots\\.txt|sitemap\\.xml|llms\\.txt|privacy\\.html|support\\.html|404\\.html|styles\\.css).*)",
       "destination": "/index.html"
     }
   ],
@@ -38,17 +40,72 @@
     { "source": "/products/denik-somatropin-hgh-100iu-kit/", "destination": "/products/denik-pharma-ototropin-100iu/", "permanent": true },
     { "source": "/products/denik-bpc-157-lyophilized-vial", "destination": "/products/denik-bpc/", "permanent": true },
     { "source": "/products/denik-bpc-157-lyophilized-vial/", "destination": "/products/denik-bpc/", "permanent": true },
-    { "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais", "destination": "/", "permanent": true },
-    { "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais/", "destination": "/", "permanent": true },
+    { "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais", "destination": "/shop/", "permanent": true },
+    { "source": "/products/specialty-sourcing-anabolics-sarms-serms-hcg-ais/", "destination": "/shop/", "permanent": true },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "peptidesnepal.vercel.app"
+        }
+      ],
+      "destination": "https://anabolicsnepal.store/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "peptides-nepal.vercel.app"
         }
       ],
-      "destination": "https://peptides.anup-katuwal.com.np/:path*",
+      "destination": "https://anabolicsnepal.store/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "peptides.anup-katuwal.com.np"
+        }
+      ],
+      "destination": "https://anabolicsnepal.store/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.anabolicsnepal.store"
+        }
+      ],
+      "destination": "https://anabolicsnepal.store/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "peptidesnepal.com"
+        }
+      ],
+      "destination": "https://anabolicsnepal.store/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.peptidesnepal.com"
+        }
+      ],
+      "destination": "https://anabolicsnepal.store/$1",
       "permanent": true
     }
   ],
@@ -88,6 +145,15 @@
         { "key": "Referrer-Policy", "value": "no-referrer" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/(robots\\.txt|sitemap\\.xml|llms\\.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
       ]
     },
     {

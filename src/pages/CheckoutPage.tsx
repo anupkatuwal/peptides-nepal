@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { DELIVERY_WINDOW, PAYMENT_NOTE, SHIPPING_LABEL } from '../lib/storePolicy';
-import { useStore } from '../context/StoreContext';
+import { useStore, authErrorMessage } from '../context/StoreContext';
 import { NEPAL_DISTRICTS } from '../data/initialData';
 import { PaymentMethod } from '../types';
 import { WalletPaymentCard, WALLETS, isWallet } from '../components/WalletPaymentCard';
+import { CatalogPricingNote } from '../components/CatalogPricingNote';
 import { makeOrderNumber } from '../lib/orderNumber';
 import { isPrescriptionOnly } from '../lib/prescription';
 import { 
@@ -16,7 +17,9 @@ import {
   Smartphone,
   Lock,
   ShoppingBag,
-  AlertTriangle
+  AlertTriangle,
+  Mail,
+  UserCheck
 } from 'lucide-react';
 
 export const CheckoutPage: React.FC = () => {
@@ -30,23 +33,55 @@ export const CheckoutPage: React.FC = () => {
     placeOrder, 
     navigateTo, 
     currentUser,
-    saveProfile
+    saveProfile,
+    deliveryZone,
+    setDeliveryZone,
+    signUpWithEmail,
+    signInWithEmail,
+    signInWithGoogle,
+    resetPassword,
   } = useStore();
+
+  const [checkoutMode, setCheckoutMode] = useState<'signup' | 'signin' | 'guest'>(() => {
+    try {
+      const saved = sessionStorage.getItem('pn_checkout_mode');
+      sessionStorage.removeItem('pn_checkout_mode');
+      if (saved === 'guest') return 'guest';
+    } catch {
+      // ignore storage errors
+    }
+    return 'signup';
+  });
 
   const [customerName, setCustomerName] = useState(currentUser?.name || '');
   const [email, setEmail] = useState(currentUser?.email || '');
   const [phone, setPhone] = useState(currentUser?.phone || '98');
   const [address, setAddress] = useState(currentUser?.address || '');
-  const [city, setCity] = useState(currentUser?.city || 'Kathmandu');
-  const [district, setDistrict] = useState(currentUser?.district || 'Kathmandu');
+  const [city, setCity] = useState(currentUser?.city || (deliveryZone === 'outside-valley' ? 'Pokhara' : 'Kathmandu'));
+  const [district, setDistrict] = useState(currentUser?.district || (deliveryZone === 'outside-valley' ? 'Kaski (Pokhara)' : 'Kathmandu'));
   const [deliveryNotes, setDeliveryNotes] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('esewa');
   const [transactionRef, setTransactionRef] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [authNotice, setAuthNotice] = useState('');
   // Made once per checkout visit so the customer can write it in the wallet remarks
   // before the order is saved. placeOrder saves the order under this same number.
   const [orderNumber] = useState(makeOrderNumber);
   // Prescription medicines in the cart (growth hormone, GLP-1 family) need the buyer's confirmation.
   const [rxConfirmed, setRxConfirmed] = useState(false);
+
+  const handleZoneChange = (zone: 'kathmandu-valley' | 'outside-valley') => {
+    setDeliveryZone(zone);
+    if (zone === 'kathmandu-valley') {
+      setCity('Kathmandu');
+      setDistrict('Kathmandu');
+    } else if (['Kathmandu', 'Lalitpur', 'Bhaktapur'].includes(district)) {
+      setCity('Pokhara');
+      setDistrict('Kaski (Pokhara)');
+    }
+  };
 
   // Sign-in finishes after the page opens: fill in saved details the customer has not typed over.
   useEffect(() => {
@@ -64,14 +99,14 @@ export const CheckoutPage: React.FC = () => {
   if (cart.length === 0) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-[#E4EBE7] text-[#0E2A23] mx-auto flex items-center justify-center">
+        <div className="w-16 h-16 rounded-full bg-[#16201C] text-[#F2F7F4] mx-auto flex items-center justify-center">
           <ShoppingBag className="w-8 h-8 opacity-70" />
         </div>
-        <h2 className="text-xl font-bold text-[#0E2A23]">Your cart is empty</h2>
-        <p className="text-xs text-[#4B635A]">Add peptides to your cart before proceeding to checkout.</p>
+        <h1 className="text-xl font-bold text-[#F2F7F4]">Your cart is empty</h1>
+        <p className="text-xs text-[#B4C7BE]">Add peptides to your cart before proceeding to checkout.</p>
         <button
           onClick={() => navigateTo('shop')}
-          className="px-6 py-2.5 rounded-full bg-[#0E2A23] text-white text-xs font-bold"
+          className="px-6 py-2.5 rounded-full bg-[#34D399] text-[#04150F] text-xs font-bold"
         >
           Return to Catalog
         </button>
@@ -115,70 +150,347 @@ export const CheckoutPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       
-      {/* Breadcrumb */}
-      <button
-        onClick={() => navigateTo('shop')}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B635A] hover:text-[#0E2A23]"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        <span>Continue Shopping</span>
-      </button>
+      {/* Breadcrumb + 3-Step Confirmation Progress */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <button
+          onClick={() => navigateTo('shop')}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B4C7BE] hover:text-[#34D399]"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Continue Shopping</span>
+        </button>
 
-      <div className="border-b border-[#CBD5CF] pb-4">
-        <h1 className="text-3xl font-black text-[#0E2A23] tracking-tight">
-          Secure Nepal Checkout
-        </h1>
-        <p className="text-xs text-[#4B635A] mt-1">
-          Same-day cold-chain dispatch for orders in Kathmandu Valley. Express insured delivery nationwide.
-        </p>
+        <ol className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-wider" aria-label="Checkout progress">
+          <li className="flex items-center gap-1.5 text-[#34D399]">
+            <span className="w-5 h-5 rounded-full bg-[#34D399]/20 border border-[#34D399] text-[#34D399] inline-flex items-center justify-center"><Check className="w-3 h-3" /></span>
+            <span>Cart</span>
+          </li>
+          <li className="flex items-center gap-1.5 text-[#F2F7F4]">
+            <span className="w-5 h-5 rounded-full bg-[#34D399] text-[#04150F] inline-flex items-center justify-center tabular-nums">2</span>
+            <span>Details &amp; Payment</span>
+          </li>
+          <li className="flex items-center gap-1.5 text-[#849D92]">
+            <span className="w-5 h-5 rounded-full bg-[#16201C] border border-[#273831] text-[#849D92] inline-flex items-center justify-center tabular-nums">3</span>
+            <span>Confirmed</span>
+          </li>
+        </ol>
       </div>
 
+      <div className="border-b border-[#273831] pb-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-black text-[#F2F7F4] tracking-tight">
+            Secure Nepal Checkout
+          </h1>
+          <p className="text-xs text-[#B4C7BE] mt-1">
+            Cold-chain insured delivery across Kathmandu Valley and nationwide Nepal ({DELIVERY_WINDOW}).
+          </p>
+        </div>
+
+        {/* Synced Delivery Zone Selector */}
+        <div className="inline-flex p-1 rounded-xl bg-[#111815] border border-[#273831] text-xs font-bold" role="group" aria-label="Delivery zone">
+          <button
+            type="button"
+            onClick={() => handleZoneChange('kathmandu-valley')}
+            aria-pressed={deliveryZone === 'kathmandu-valley'}
+            className={`px-3.5 py-2 rounded-lg transition-colors ${
+              deliveryZone === 'kathmandu-valley'
+                ? 'bg-[#34D399] text-[#04150F]'
+                : 'text-[#B4C7BE] hover:text-[#F2F7F4]'
+            }`}
+          >
+            Kathmandu Valley
+          </button>
+          <button
+            type="button"
+            onClick={() => handleZoneChange('outside-valley')}
+            aria-pressed={deliveryZone === 'outside-valley'}
+            className={`px-3.5 py-2 rounded-lg transition-colors ${
+              deliveryZone === 'outside-valley'
+                ? 'bg-[#34D399] text-[#04150F]'
+                : 'text-[#B4C7BE] hover:text-[#F2F7F4]'
+            }`}
+          >
+            Outside Valley (Pokhara &amp; Nepal)
+          </button>
+        </div>
+      </div>
+
+      {/* Checkout Account Status / Mode Banner */}
+      {currentUser ? (
+        <div className="rounded-2xl bg-[#10B981]/10 border border-[#34D399]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[#A7F3D0] font-semibold">
+            <UserCheck className="w-4 h-4 text-[#34D399]" />
+            <span>Signed in as <strong>{currentUser.email}</strong> — order will be saved to your account.</span>
+          </div>
+        </div>
+      ) : checkoutMode === 'guest' ? (
+        <div className="rounded-2xl bg-[#111815] border border-[#273831] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[#B4C7BE]">
+            <Mail className="w-4 h-4 text-[#34D399]" />
+            <span>Checking out as <strong className="text-[#F2F7F4]">Guest</strong>. Enter your email below for order confirmation &amp; tracking.</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCheckoutMode('signup')}
+            className="font-bold text-[#34D399] hover:underline"
+          >
+            Sign up / Sign in with Email instead
+          </button>
+        </div>
+      ) : null}
+
+      {!currentUser && checkoutMode !== 'guest' && (
+        <div className="bg-[#111815] rounded-3xl p-6 sm:p-8 border border-[#273831] shadow-xs max-w-2xl space-y-5">
+          <div className="space-y-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#34D399]">Step 1 · Account or Guest</span>
+            <h2 className="text-xl font-black text-[#F2F7F4]">
+              Sign up with your email or checkout as a guest
+            </h2>
+            <p className="text-xs text-[#B4C7BE]">
+              Create an account with your email to save delivery details and track orders, or continue as a guest.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#16201C] rounded-xl text-xs font-bold" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={checkoutMode === 'signup'}
+              onClick={() => { setCheckoutMode('signup'); setAuthError(''); setAuthNotice(''); }}
+              className={`py-2.5 px-2 rounded-lg transition-colors ${
+                checkoutMode === 'signup' ? 'bg-[#34D399] text-[#04150F]' : 'text-[#B4C7BE] hover:text-[#F2F7F4]'
+              }`}
+            >
+              Sign Up (Email)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={checkoutMode === 'signin'}
+              onClick={() => { setCheckoutMode('signin'); setAuthError(''); setAuthNotice(''); }}
+              className={`py-2.5 px-2 rounded-lg transition-colors ${
+                checkoutMode === 'signin' ? 'bg-[#34D399] text-[#04150F]' : 'text-[#B4C7BE] hover:text-[#F2F7F4]'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={false}
+              onClick={() => { setCheckoutMode('guest'); setAuthError(''); setAuthNotice(''); }}
+              className="py-2.5 px-2 rounded-lg text-[#B4C7BE] hover:text-[#F2F7F4] hover:bg-[#1C2823] transition-colors"
+            >
+              Guest Checkout →
+            </button>
+          </div>
+
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setAuthBusy(true);
+              setAuthError('');
+              setAuthNotice('');
+              try {
+                if (checkoutMode === 'signup') {
+                  if (customerName.trim().length < 2) {
+                    setAuthError('Enter your full name.');
+                    return;
+                  }
+                  if (!/^\+?[0-9 -]{7,20}$/.test(phone.trim())) {
+                    setAuthError('Enter a valid Nepal phone number, e.g. 98XXXXXXXX.');
+                    return;
+                  }
+                  if (authPassword.length < 6) {
+                    setAuthError('Use a password with at least 6 characters.');
+                    return;
+                  }
+                  await signUpWithEmail({ name: customerName, email, password: authPassword, phone });
+                } else {
+                  await signInWithEmail(email, authPassword);
+                }
+              } catch (err) {
+                setAuthError(authErrorMessage(err));
+              } finally {
+                setAuthBusy(false);
+              }
+            }}
+            className="space-y-3.5 text-xs"
+          >
+            {checkoutMode === 'signup' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block font-bold text-[#F2F7F4] mb-1">Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4]"
+                    placeholder="e.g. Aarav Sharma"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-[#F2F7F4] mb-1">Nepal Phone *</label>
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4] font-mono"
+                    placeholder="98XXXXXXXX"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Email Address *</label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4]"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Password *</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={authPassword}
+                  onChange={(e) => setAuthPassword(e.target.value)}
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4]"
+                  placeholder={checkoutMode === 'signup' ? 'At least 6 characters' : 'Your password'}
+                />
+              </div>
+            </div>
+
+            {checkoutMode === 'signin' && (
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!email.trim()) {
+                    setAuthError('Enter your email address first to reset your password.');
+                    return;
+                  }
+                  setAuthBusy(true);
+                  setAuthError('');
+                  try {
+                    await resetPassword(email);
+                    setAuthNotice(`If an account exists for ${email.trim()}, a password reset link has been sent.`);
+                  } catch (err) {
+                    setAuthError(authErrorMessage(err));
+                  } finally {
+                    setAuthBusy(false);
+                  }
+                }}
+                className="text-xs font-bold text-[#34D399] hover:underline"
+              >
+                Forgot password?
+              </button>
+            )}
+
+            {authError && <p className="text-xs text-[#FCA5A5] font-medium" role="alert">{authError}</p>}
+            {authNotice && <p className="text-xs text-[#34D399] font-medium" role="status">{authNotice}</p>}
+
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button
+                type="submit"
+                disabled={authBusy}
+                className="flex-1 py-3 px-4 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-black text-xs disabled:opacity-50 transition-colors"
+              >
+                {authBusy
+                  ? 'Please wait…'
+                  : checkoutMode === 'signup'
+                    ? 'Sign Up with Email & Continue'
+                    : 'Sign In & Continue'}
+              </button>
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={async () => {
+                  setAuthBusy(true);
+                  setAuthError('');
+                  try {
+                    await signInWithGoogle();
+                  } catch (err) {
+                    setAuthError(authErrorMessage(err));
+                  } finally {
+                    setAuthBusy(false);
+                  }
+                }}
+                className="py-3 px-4 rounded-xl bg-[#16201C] border border-[#273831] hover:border-[#34D399] text-[#F2F7F4] font-bold text-xs disabled:opacity-50 transition-colors"
+              >
+                Continue with Google
+              </button>
+            </div>
+          </form>
+
+          <div className="pt-3 border-t border-[#1C2823] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span className="text-[#849D92]">Prefer not to create an account?</span>
+            <button
+              type="button"
+              onClick={() => setCheckoutMode('guest')}
+              className="px-4 py-2 rounded-xl bg-[#16201C] border border-[#395147] hover:border-[#34D399] text-[#F2F7F4] font-bold text-xs transition-colors"
+            >
+              Checkout as Guest →
+            </button>
+          </div>
+        </div>
+      )}
+
+      {(currentUser || checkoutMode === 'guest') && (
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Left Form: Customer & Shipping Details */}
         <div className="lg:col-span-7 space-y-6">
           
           {/* Section 1: Customer Contact */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#CBD5CF] shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-[#0E2A23] flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#0E2A23] text-white text-xs flex items-center justify-center font-bold">1</span>
+          <div className="bg-[#111815] rounded-3xl p-6 sm:p-8 border border-[#273831] shadow-xs space-y-4">
+            <h2 className="text-base font-bold text-[#F2F7F4] flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#34D399] text-[#04150F] text-xs flex items-center justify-center font-bold">1</span>
               <span>Customer Information</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block font-bold text-[#0E2A23] mb-1">Full Name *</label>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Full Name *</label>
                 <input
                   type="text"
                   required
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full p-3 bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl focus:outline-none focus:border-[#0E2A23] text-[#0E2A23] font-medium"
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4] font-medium"
                   placeholder="e.g. Aarav Sharma"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-[#0E2A23] mb-1">Email Address *</label>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Email Address *</label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full p-3 bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl focus:outline-none focus:border-[#0E2A23] text-[#0E2A23] font-medium"
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4] font-medium"
                   placeholder="name@example.com"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-bold text-[#0E2A23] mb-1">Nepal Mobile Number (for Courier &amp; OTP) *</label>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Nepal Mobile Number (for Courier &amp; OTP) *</label>
                 <input
                   type="tel"
                   required
                   pattern="[0-9]{10}"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full p-3 bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl focus:outline-none focus:border-[#0E2A23] text-[#0E2A23] font-mono font-bold"
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4] font-mono font-bold"
                   placeholder="98XXXXXXXX"
                 />
               </div>
@@ -186,15 +498,15 @@ export const CheckoutPage: React.FC = () => {
           </div>
 
           {/* Section 2: Delivery Address */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#CBD5CF] shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-[#0E2A23] flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#0E2A23] text-white text-xs flex items-center justify-center font-bold">2</span>
+          <div className="bg-[#111815] rounded-3xl p-6 sm:p-8 border border-[#273831] shadow-xs space-y-4">
+            <h2 className="text-base font-bold text-[#F2F7F4] flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#34D399] text-[#04150F] text-xs flex items-center justify-center font-bold">2</span>
               <span>Delivery Address in Nepal</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block font-bold text-[#0E2A23] mb-1">District / Region *</label>
+                <label className="block font-bold text-[#F2F7F4] mb-1">District / Region *</label>
                 <select
                   value={district}
                   onChange={(e) => {
@@ -204,7 +516,7 @@ export const CheckoutPage: React.FC = () => {
                     else if (e.target.value.includes('Bhaktapur')) setCity('Bhaktapur');
                     else if (e.target.value.includes('Pokhara')) setCity('Pokhara');
                   }}
-                  className="w-full p-3 bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl focus:outline-none focus:border-[#0E2A23] text-[#0E2A23] font-medium"
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4] font-medium"
                 >
                   {NEPAL_DISTRICTS.map((d) => (
                     <option key={d} value={d}>{d}</option>
@@ -213,36 +525,36 @@ export const CheckoutPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-[#0E2A23] mb-1">City / Municipality *</label>
+                <label className="block font-bold text-[#F2F7F4] mb-1">City / Municipality *</label>
                 <input
                   type="text"
                   required
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full p-3 bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl focus:outline-none focus:border-[#0E2A23] text-[#0E2A23] font-medium"
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4] font-medium"
                   placeholder="e.g. Kathmandu, Lalitpur, Pokhara"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-bold text-[#0E2A23] mb-1">Street Address &amp; Nearby Landmark *</label>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Street Address &amp; Nearby Landmark *</label>
                 <input
                   type="text"
                   required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full p-3 bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl focus:outline-none focus:border-[#0E2A23] text-[#0E2A23] font-medium"
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4] font-medium"
                   placeholder="e.g. Baluwatar, Near Embassy, Ward 4, House #12"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-bold text-[#0E2A23] mb-1">Courier Delivery Instructions (Optional)</label>
+                <label className="block font-bold text-[#F2F7F4] mb-1">Courier Delivery Instructions (Optional)</label>
                 <textarea
                   rows={2}
                   value={deliveryNotes}
                   onChange={(e) => setDeliveryNotes(e.target.value)}
-                  className="w-full p-3 bg-[#F2F5F3] border border-[#CBD5CF] rounded-xl focus:outline-none focus:border-[#0E2A23] text-[#0E2A23]"
+                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl focus:outline-none focus:border-[#34D399] text-[#F2F7F4]"
                   placeholder="e.g. Call before coming; leave with security guard if unavailable"
                 />
               </div>
@@ -250,9 +562,9 @@ export const CheckoutPage: React.FC = () => {
           </div>
 
           {/* Section 3: Payment Method Selector */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#CBD5CF] shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-[#0E2A23] flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#0E2A23] text-white text-xs flex items-center justify-center font-bold">3</span>
+          <div className="bg-[#111815] rounded-3xl p-6 sm:p-8 border border-[#273831] shadow-xs space-y-4">
+            <h2 className="text-base font-bold text-[#F2F7F4] flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#34D399] text-[#04150F] text-xs flex items-center justify-center font-bold">3</span>
               <span>Payment Option</span>
             </h2>
 
@@ -262,7 +574,7 @@ export const CheckoutPage: React.FC = () => {
                 className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
                   paymentMethod === 'esewa'
                     ? 'border-[#60BB46] bg-[#60BB46]/10 shadow-xs'
-                    : 'border-[#CBD5CF] bg-[#F2F5F3] hover:bg-[#E4EBE7]'
+                    : 'border-[#273831] bg-[#090D0B] hover:bg-[#16201C]'
                 }`}
               >
                 <input
@@ -274,11 +586,11 @@ export const CheckoutPage: React.FC = () => {
                   className="mt-1 text-[#60BB46] focus:ring-0"
                 />
                 <div>
-                  <div className="flex items-center gap-1.5 font-bold text-[#0E2A23]">
+                  <div className="flex items-center gap-1.5 font-bold text-[#F2F7F4]">
                     <span className="w-4 h-4 rounded-full bg-[#60BB46] text-white flex items-center justify-center text-[10px] font-black">e</span>
                     <span>eSewa Wallet / QR</span>
                   </div>
-                  <p className="text-[11px] text-[#4B635A] mt-0.5">Scan our QR or send to eSewa ID {WALLETS.esewa.walletId}</p>
+                  <p className="text-[11px] text-[#B4C7BE] mt-0.5">Scan our QR or send to eSewa ID {WALLETS.esewa.walletId}</p>
                 </div>
               </label>
 
@@ -287,7 +599,7 @@ export const CheckoutPage: React.FC = () => {
                 className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
                   paymentMethod === 'khalti'
                     ? 'border-[#5C2D91] bg-[#5C2D91]/10 shadow-xs'
-                    : 'border-[#CBD5CF] bg-[#F2F5F3] hover:bg-[#E4EBE7]'
+                    : 'border-[#273831] bg-[#090D0B] hover:bg-[#16201C]'
                 }`}
               >
                 <input
@@ -299,24 +611,24 @@ export const CheckoutPage: React.FC = () => {
                   className="mt-1 text-[#5C2D91] focus:ring-0"
                 />
                 <div>
-                  <div className="flex items-center gap-1.5 font-bold text-[#0E2A23]">
+                  <div className="flex items-center gap-1.5 font-bold text-[#F2F7F4]">
                     <span className="w-4 h-4 rounded-full bg-[#5C2D91] text-white flex items-center justify-center text-[10px] font-black">K</span>
                     <span>Khalti Digital Wallet</span>
                   </div>
-                  <p className="text-[11px] text-[#4B635A] mt-0.5">Scan our QR or send to Khalti ID {WALLETS.khalti.walletId}</p>
+                  <p className="text-[11px] text-[#B4C7BE] mt-0.5">Scan our QR or send to Khalti ID {WALLETS.khalti.walletId}</p>
                 </div>
               </label>
 
               {/* No COD Notice Box */}
-              <div className="p-4 rounded-2xl border border-red-200 bg-red-50/80 flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-red-200 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+              <div className="p-4 rounded-2xl border border-[#EF4444]/35 bg-[#EF4444]/12/80 flex items-start gap-3">
+                <div className="w-5 h-5 rounded-full bg-red-200 text-[#FCA5A5] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                   ✕
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5 font-bold text-red-900">
                     <span>Pre-booking in advance only · No Cash on Delivery (COD)</span>
                   </div>
-                  <p className="text-[11px] text-red-700 mt-0.5 leading-relaxed">
+                  <p className="text-[11px] text-[#FCA5A5] mt-0.5 leading-relaxed">
                     {PAYMENT_NOTE} If the order is not delivered within {DELIVERY_WINDOW}, the full amount is refunded.
                   </p>
                 </div>
@@ -326,8 +638,8 @@ export const CheckoutPage: React.FC = () => {
               <label 
                 className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
                   paymentMethod === 'bank_transfer'
-                    ? 'border-[#0E2A23] bg-[#0E2A23]/10 shadow-xs'
-                    : 'border-[#CBD5CF] bg-[#F2F5F3] hover:bg-[#E4EBE7]'
+                    ? 'border-[#34D399] bg-[#0E2A23]/10 shadow-xs'
+                    : 'border-[#273831] bg-[#090D0B] hover:bg-[#16201C]'
                 }`}
               >
                 <input
@@ -336,14 +648,14 @@ export const CheckoutPage: React.FC = () => {
                   value="bank_transfer"
                   checked={paymentMethod === 'bank_transfer'}
                   onChange={() => setPaymentMethod('bank_transfer')}
-                  className="mt-1 text-[#0E2A23] focus:ring-0"
+                  className="mt-1 text-[#F2F7F4] focus:ring-0"
                 />
                 <div>
-                  <div className="flex items-center gap-1.5 font-bold text-[#0E2A23]">
-                    <QrCode className="w-4 h-4 text-[#0E2A23]" />
+                  <div className="flex items-center gap-1.5 font-bold text-[#F2F7F4]">
+                    <QrCode className="w-4 h-4 text-[#F2F7F4]" />
                     <span>Bank Transfer</span>
                   </div>
-                  <p className="text-[11px] text-[#4B635A] mt-0.5">We send our bank account details on WhatsApp after you order</p>
+                  <p className="text-[11px] text-[#B4C7BE] mt-0.5">We send our bank account details on WhatsApp after you order</p>
                 </div>
               </label>
             </div>
@@ -359,14 +671,14 @@ export const CheckoutPage: React.FC = () => {
             )}
 
             {/* Ask for QR or Bank Account Info Box */}
-            <div className="bg-[#F7F9F8] border border-[#9FB2A8] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="bg-[#0D1310] border border-[#395147] rounded-2xl p-4 sm:p-5 space-y-3">
               <div className="flex items-start gap-2.5">
-                <QrCode className="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
+                <QrCode className="w-5 h-5 text-[#34D399] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <h4 className="text-xs font-bold text-[#0A1F19]">
+                  <h3 className="text-xs font-bold text-[#F2F7F4]">
                     How payment works
-                  </h4>
-                  <p className="text-[11px] text-[#3F574D] leading-relaxed">
+                  </h3>
+                  <p className="text-[11px] text-[#B4C7BE] leading-relaxed">
                     {isWallet(paymentMethod)
                       ? `Pay with the ${WALLETS[paymentMethod].label} details above and place your order, or place your order first and pay from the confirmation page. Either way, write Order Number ${orderNumber} in the remarks. Once your payment arrives, we confirm your order and send it. Questions? Message us:`
                       : "Place your order first. We'll then send you our payment details on WhatsApp or email. Once your payment arrives, we confirm your order and send it. You can also message us now:"}
@@ -389,15 +701,15 @@ export const CheckoutPage: React.FC = () => {
                 </a>
                 <a
                   href="mailto:peptidesnepal2026@gmail.com?subject=Peptides%20Nepal%20Payment%20QR%20Request"
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-[#CBD5CF] text-[#0E2A23] hover:bg-[#F2F5F3] text-xs font-bold transition-all text-center"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#111815] border border-[#273831] text-[#F2F7F4] hover:bg-[#090D0B] text-xs font-bold transition-all text-center"
                 >
                   <span>Email: peptidesnepal2026@gmail.com</span>
                 </a>
               </div>
 
               {(
-                <div className="pt-2 border-t border-[#CBD5CF] space-y-1.5">
-                  <label className="block text-[11px] font-bold text-[#0E2A23]">
+                <div className="pt-2 border-t border-[#273831] space-y-1.5">
+                  <label className="block text-[11px] font-bold text-[#F2F7F4]">
                     Payment reference (optional — only if you've already paid)
                   </label>
                   <input
@@ -406,9 +718,9 @@ export const CheckoutPage: React.FC = () => {
                     onChange={(e) => setTransactionRef(e.target.value)}
                     maxLength={100}
                     placeholder="e.g. eSewa or bank transaction ID"
-                    className="w-full p-2.5 bg-white border border-[#CBD5CF] rounded-xl text-xs text-[#0E2A23] focus:outline-none focus:border-[#0E2A23]"
+                    className="w-full p-2.5 bg-[#111815] border border-[#273831] rounded-xl text-xs text-[#F2F7F4] focus:outline-none focus:border-[#34D399]"
                   />
-                  <p className="text-[10px] text-gray-500">
+                  <p className="text-[10px] text-[#849D92]">
                     After paying, send us the payment screenshot on WhatsApp so we can confirm your order quickly.
                   </p>
                 </div>
@@ -419,23 +731,23 @@ export const CheckoutPage: React.FC = () => {
         </div>
 
         {/* Right Sticky Order Summary Card */}
-        <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#CBD5CF] shadow-sm space-y-6 lg:sticky lg:top-24">
-          <div className="border-b border-[#E4EBE7] pb-3 space-y-2">
-            <h2 className="text-lg font-bold text-[#0E2A23]">
+        <div className="lg:col-span-5 bg-[#111815] rounded-3xl p-6 sm:p-8 border border-[#273831] shadow-sm space-y-6 lg:sticky lg:top-24">
+          <div className="border-b border-[#1C2823] pb-3 space-y-2">
+            <h2 className="text-lg font-bold text-[#F2F7F4]">
               Order Summary ({cart.reduce((s, i) => s + i.quantity, 0)} items)
             </h2>
-            <p className="text-xs text-[#4B635A]">Prices in Nepali rupees (रू NPR)</p>
-            <p className="text-[11px] text-[#4B635A]">
-              Order Number: <strong className="font-mono text-[#0E2A23]">{orderNumber}</strong>
+            <p className="text-xs text-[#B4C7BE]">Prices in Nepali rupees (रू NPR)</p>
+            <p className="text-[11px] text-[#B4C7BE]">
+              Order Number: <strong className="font-mono text-[#F2F7F4]">{orderNumber}</strong>
             </p>
 
             {/* Mandatory Policy Banner */}
-            <div className="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+            <div className="bg-[#F59E0B]/10 border border-[#F59E0B]/45 rounded-xl p-3 text-xs text-[#FDE68A] space-y-1">
               <div className="flex items-center gap-1.5 font-bold">
-                <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+                <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0" />
                 <span>100% Complete Payment Required (No COD)</span>
               </div>
-              <p className="text-[11px] text-amber-800 leading-relaxed">
+              <p className="text-[11px] text-[#FBBF24] leading-relaxed">
                 Orders are shipped only after full payment is confirmed. Flat {SHIPPING_LABEL} shipping &amp; handling covers insured cross-border cold-chain courier from our Delhi and Mumbai partner companies ({DELIVERY_WINDOW} across Nepal). Not delivered in that window? Money back.
               </p>
             </div>
@@ -446,14 +758,14 @@ export const CheckoutPage: React.FC = () => {
             {cart.map((item) => (
               <div key={item.id} className="flex justify-between items-center text-xs gap-2">
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-[#0E2A23] truncate">{item.product.name}</p>
-                  <p className="text-[#4B635A]">
+                  <p className="font-bold text-[#F2F7F4] truncate">{item.product.name}</p>
+                  <p className="text-[#B4C7BE]">
                     {item.product.brand && <span className="font-semibold">{item.product.brand} · </span>}
                     {item.selectedVialMg}mg · Qty: {item.quantity}
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="font-bold text-[#0E2A23] whitespace-nowrap block">
+                  <span className="font-bold text-[#F2F7F4] whitespace-nowrap block">
                     रू {Math.round(item.unitPriceInr * item.quantity * 1.6).toLocaleString()}
                   </span>
                 </div>
@@ -462,38 +774,36 @@ export const CheckoutPage: React.FC = () => {
           </div>
 
           {/* Price Breakdown */}
-          <div className="border-t border-[#E4EBE7] pt-4 space-y-2 text-xs text-[#4B635A]">
+          <div className="border-t border-[#1C2823] pt-4 space-y-2 text-xs text-[#B4C7BE]">
             <div className="flex justify-between">
               <span>Subtotal</span>
-              <span className="font-bold text-[#0E2A23]">रू {Math.round(cartSubtotal * 1.6).toLocaleString()}</span>
+              <span className="font-bold text-[#F2F7F4]">रू {Math.round(cartSubtotal * 1.6).toLocaleString()}</span>
             </div>
             <div className="flex justify-between items-start">
               <div>
                 <span className="block font-medium">Shipping &amp; Handling</span>
-                <span className="text-[10px] text-gray-500">Direct Delhi & Mumbai to Nepal Cold-Chain ({DELIVERY_WINDOW})</span>
+                <span className="text-[10px] text-[#849D92]">Direct Delhi &amp; Mumbai to Nepal Cold-Chain ({DELIVERY_WINDOW})</span>
               </div>
               <div className="text-right">
-                <span className="font-bold text-[#0E2A23]">रू {Math.round(cartDeliveryFee * 1.6).toLocaleString()}</span>
-                <span className="text-[10px] text-gray-500 block">₹ {cartDeliveryFee.toLocaleString()} INR</span>
+                <span className="font-bold text-[#F2F7F4]">रू {Math.round(cartDeliveryFee * 1.6).toLocaleString()}</span>
+                <span className="text-[10px] text-[#849D92] block">₹ {cartDeliveryFee.toLocaleString()} INR</span>
               </div>
             </div>
             {cartDiscount > 0 && (
-              <div className="flex justify-between text-emerald-700 font-bold">
+              <div className="flex justify-between text-[#34D399] font-bold">
                 <span>Partner Discount Applied</span>
                 <span>- रू {Math.round(cartDiscount * 1.6).toLocaleString()}</span>
               </div>
             )}
-            <div className="border-t border-[#E4EBE7] pt-3 flex justify-between items-baseline text-base font-bold text-[#0E2A23]">
+            <div className="border-t border-[#1C2823] pt-3 flex justify-between items-baseline text-base font-bold text-[#F2F7F4]">
               <span>Payable Total:</span>
               <span className="text-2xl font-black">रू {cartTotalNpr.toLocaleString()}</span>
             </div>
-            <p className="text-[10px] text-gray-500 leading-relaxed">
-              Prices shown are approximate. Please confirm the current price and any running offers before making payment.
-            </p>
+            <CatalogPricingNote compact className="mt-2" />
           </div>
 
           {rxItems.length > 0 && (
-            <div className="rounded-2xl border border-[#C2362B] bg-red-50 p-4 text-sm text-[#7A1F17] space-y-2">
+            <div className="rounded-2xl border border-[#EF4444]/45 bg-[#EF4444]/12 p-4 text-sm text-[#FCA5A5] space-y-2">
               <p className="font-bold">℞ Valid prescription required</p>
               <p>
                 {rxItems.map(i => i.product.name).join(', ')} {rxItems.length === 1 ? 'is a prescription medicine' : 'are prescription medicines'}.
@@ -524,18 +834,19 @@ export const CheckoutPage: React.FC = () => {
             </span>
           </button>
 
-          <div className="text-[11px] text-gray-500 text-center space-y-1">
-            <p className="flex items-center justify-center gap-1 text-emerald-700 font-semibold">
+          <div className="text-[11px] text-[#849D92] text-center space-y-1">
+            <p className="flex items-center justify-center gap-1 text-[#34D399] font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Insulated Cold Pack &amp; Discreet Courier</span>
             </p>
-            <p className="font-medium text-[#0E2A23]">
+            <p className="font-medium text-[#F2F7F4]">
               Direct dispatch from our Delhi and Mumbai partner companies. Delivery in Nepal takes {DELIVERY_WINDOW}. Not delivered in that window? Money back.
             </p>
           </div>
         </div>
 
       </form>
+      )}
 
     </div>
   );

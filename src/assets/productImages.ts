@@ -1,29 +1,29 @@
-import denikVial from './images/denik_peptide_vial_1790721065417.jpg';
-import enhancedBox from './images/enhanced_pharma_box_1790721080943.jpg';
-import goldBondVial from './images/gold_bond_pep_1790721109874.jpg';
-import ghrpKit from './images/ghrp_complete_kit_1790721096495.jpg';
-import vialMacro from './images/real/vial_macro.jpg';
-import oralCaps from './images/real/oral_caps.jpg';
-import pharmaVials from './images/real/pharma_vials.jpg';
-import labBottles from './images/real/lab_bottles.jpg';
-import suppliesWater from './images/real/supplies_water.jpg';
-// Product photographs supplied by the store, one per listing where the brand matches.
-import nordex150iu from './images/real/nordex_150iu.jpg';
-import nordexVialsScratch from './images/real/nordex_vials_scratch.jpg';
-import potenciaSomaGrow from './images/real/potencia_somagrow.jpg';
-import headonSomatropin from './images/real/headon_somatropin.jpg';
-import ghkCuFront from './images/real/ghkcu_front.jpg';
-import ghkCuBack from './images/real/ghkcu_back.jpg';
-import nanoxBpcTb500 from './images/real/nanox_bpc_tb500.jpg';
-import goldBondRetatrutide from './images/real/goldbond_retatrutide.jpg';
-import meditechTestoDepot from './images/real/meditech_testo_depot.jpg';
-import epHghFrag from './images/real/ep_hgh_frag.jpg';
-import epGlutathione from './images/real/ep_glutathione.jpg';
-import epTb500 from './images/real/ep_tb500.jpg';
-import fbiotechStack from './images/real/fbiotech_stack.jpg';
-import fbiotech16iu from './images/real/fbiotech_16iu.jpg';
-import westotropin140iu from './images/real/westotropin_140iu.jpg';
-import biomoleculeHgh100 from './images/real/biomolecule_hgh100.jpg';
+import denikVial from './images/denik_peptide_vial_1790721065417.webp';
+import enhancedBox from './images/enhanced_pharma_box_1790721080943.webp';
+import goldBondVial from './images/gold_bond_pep_1790721109874.webp';
+import ghrpKit from './images/ghrp_complete_kit_1790721096495.webp';
+import vialMacro from './images/real/vial_macro.webp';
+import oralCaps from './images/real/oral_caps.webp';
+import pharmaVials from './images/real/pharma_vials.webp';
+import labBottles from './images/real/lab_bottles.webp';
+import suppliesWater from './images/real/supplies_water.webp';
+// Photographs of the stock itself, one per listing where the brand matches.
+import nordex150iu from './images/real/nordex_150iu.webp';
+import nordexVialsScratch from './images/real/nordex_vials_scratch.webp';
+import potenciaSomaGrow from './images/real/potencia_somagrow.webp';
+import headonSomatropin from './images/real/headon_somatropin.webp';
+import ghkCuFront from './images/real/ghkcu_front.webp';
+import ghkCuBack from './images/real/ghkcu_back.webp';
+import nanoxBpcTb500 from './images/real/nanox_bpc_tb500.webp';
+import goldBondRetatrutide from './images/real/goldbond_retatrutide.webp';
+import meditechTestoDepot from './images/real/meditech_testo_depot.webp';
+import epHghFrag from './images/real/ep_hgh_frag.webp';
+import epGlutathione from './images/real/ep_glutathione.webp';
+import epTb500 from './images/real/ep_tb500.webp';
+import fbiotechStack from './images/real/fbiotech_stack.webp';
+import fbiotech16iu from './images/real/fbiotech_16iu.webp';
+import westotropin140iu from './images/real/westotropin_140iu.webp';
+import biomoleculeHgh100 from './images/real/biomolecule_hgh100.webp';
 
 // Text placed inside the SVGs below must be XML-escaped: a bare "&" or "<" in a
 // product or brand name makes the whole image fail to render.
@@ -677,7 +677,7 @@ export function createColdChainBoxSvg(): string {
     <g transform="translate(240, 200)">
       <rect x="0" y="0" width="160" height="150" rx="10" fill="#F0FDF4" stroke="#4ADE80" stroke-width="2"/>
       <circle cx="80" cy="55" r="28" fill="#DCFCE7"/>
-      <text x="80" y="60" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="18" font-weight="900" fill="#15803D">10-14D</text>
+      <text x="80" y="60" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="18" font-weight="900" fill="#15803D">10-15D</text>
       <text x="80" y="100" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="900" fill="#166534">NEPAL TRANSIT</text>
       <text x="80" y="120" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#15803D">Delhi & Mumbai Partners Direct</text>
     </g>

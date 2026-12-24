@@ -5,7 +5,7 @@ import { Mail, Lock, User, Phone, ArrowRight } from 'lucide-react';
 type Mode = 'signin' | 'signup' | 'reset';
 
 const inputClass =
-  'w-full pl-10 pr-3 py-3 bg-white border border-[#CBD5CF] rounded-xl text-sm text-[#0E2A23] placeholder:text-[#8A9C94] focus:outline-none focus:ring-2 focus:ring-[#2152B8]/40';
+  'w-full pl-10 pr-3 py-3 bg-[#111815] border border-[#273831] rounded-xl text-sm text-[#F2F7F4] placeholder:text-[#8A9C94] focus:outline-none focus:ring-2 focus:ring-[#2152B8]/40';
 
 const Field: React.FC<{
   icon: React.ReactNode;
@@ -13,9 +13,9 @@ const Field: React.FC<{
   children: React.ReactNode;
 }> = ({ icon, label, children }) => (
   <label className="block space-y-1.5">
-    <span className="text-xs font-bold text-[#0E2A23]">{label}</span>
+    <span className="text-xs font-bold text-[#F2F7F4]">{label}</span>
     <span className="relative block">
-      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4B635A]">{icon}</span>
+      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#B4C7BE]">{icon}</span>
       {children}
     </span>
   </label>
@@ -82,17 +82,17 @@ export const AuthPanel: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#CBD5CF] shadow-xs space-y-6">
+      <div className="bg-[#111815] rounded-3xl p-6 sm:p-8 border border-[#273831] shadow-xs space-y-6">
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#4B635A]">Customer Portal</span>
-          <h1 className="text-2xl font-black text-[#0E2A23] tracking-tight">{title}</h1>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#B4C7BE]">Customer Portal</span>
+          <h1 className="text-2xl font-black text-[#F2F7F4] tracking-tight">{title}</h1>
           {mode === 'signup' && (
-            <p className="text-sm text-[#4B635A]">Save your delivery details and see your orders.</p>
+            <p className="text-sm text-[#B4C7BE]">Save your delivery details and see your orders.</p>
           )}
         </div>
 
         {mode !== 'reset' && (
-          <div className="grid grid-cols-2 gap-1 p-1 bg-[#E4EBE7] rounded-full" role="tablist">
+          <div className="grid grid-cols-2 gap-1 p-1 bg-[#16201C] rounded-full" role="tablist">
             {(['signin', 'signup'] as const).map(m => (
               <button
                 key={m}
@@ -101,7 +101,7 @@ export const AuthPanel: React.FC = () => {
                 aria-selected={mode === m}
                 onClick={() => switchMode(m)}
                 className={`py-2 rounded-full text-sm font-bold transition-colors ${
-                  mode === m ? 'bg-[#0E2A23] text-white' : 'text-[#4B635A] hover:text-[#0E2A23]'
+                  mode === m ? 'bg-[#34D399] text-[#04150F]' : 'text-[#B4C7BE] hover:text-[#F2F7F4]'
                 }`}
               >
                 {m === 'signin' ? 'Sign in' : 'Create account'}
@@ -148,13 +148,13 @@ export const AuthPanel: React.FC = () => {
             </button>
           )}
 
-          {error && <p className="text-sm text-red-700 font-medium" role="alert">{error}</p>}
-          {notice && <p className="text-sm text-emerald-800 font-medium" role="status">{notice}</p>}
+          {error && <p className="text-sm text-[#FCA5A5] font-medium" role="alert">{error}</p>}
+          {notice && <p className="text-sm text-[#34D399] font-medium" role="status">{notice}</p>}
 
           <button
             type="submit"
             disabled={busy || !email.trim()}
-            className="w-full py-3 rounded-xl bg-[#0E2A23] text-white text-sm font-bold hover:bg-[#10241E] disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-[#34D399] text-[#04150F] text-sm font-bold hover:bg-[#10241E] disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {busy ? 'Please wait…' : mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send reset link'}
             {!busy && <ArrowRight className="w-4 h-4" />}
@@ -170,15 +170,15 @@ export const AuthPanel: React.FC = () => {
         {mode !== 'reset' && (
           <>
             <div className="flex items-center gap-3 text-xs text-[#8A9C94]">
-              <span className="flex-1 h-px bg-[#E4EBE7]" />
+              <span className="flex-1 h-px bg-[#16201C]" />
               or
-              <span className="flex-1 h-px bg-[#E4EBE7]" />
+              <span className="flex-1 h-px bg-[#16201C]" />
             </div>
             <button
               type="button"
               disabled={busy}
               onClick={() => void run(signInWithGoogle)}
-              className="w-full py-3 rounded-xl bg-white border border-[#CBD5CF] text-sm font-bold text-[#0E2A23] hover:bg-[#F2F5F3] disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-[#111815] border border-[#273831] text-sm font-bold text-[#F2F7F4] hover:bg-[#090D0B] disabled:opacity-50 flex items-center justify-center gap-2"
             >
               <svg viewBox="0 0 48 48" className="w-4 h-4" aria-hidden="true">
                 <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />

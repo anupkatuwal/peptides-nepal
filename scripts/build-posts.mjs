@@ -33,7 +33,7 @@ const httpsOn = (url, hosts) => {
   } catch { return false; }
 };
 const POST_HOSTS = ["instagram.com"];
-const SITE = "https://peptides.anup-katuwal.com.np";
+const SITE = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://anabolicsnepal.store").replace(/\/+$/, "");
 const IMAGE_HOSTS = ["static.metricool.com"];
 
 // ── 1. Optional merge of a Metricool response ──────────────────────────────

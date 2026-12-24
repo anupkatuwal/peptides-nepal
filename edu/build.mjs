@@ -12,12 +12,12 @@ const OUT = path.join(HERE, 'dist');
 // The site's public address. Canonical links, the sitemap and share previews all use it.
 const SITE = (process.env.EDU_SITE_URL || 'https://learnpeptide.vercel.app').replace(/\/$/, '');
 const IG = 'https://www.instagram.com/peptidesnepal/';
-const EMAIL = 'contact@anup-katuwal.com.np';
+const EMAIL = 'peptidesnepal2026@gmail.com';
 const WHATSAPP = '9779745947888'; // +977 974-5947888, digits only for wa.me links
 const WHATSAPP_SHOWN = '+977 974-5947888';
 const waLink = (text = 'Hi Peptides Nepal, I have a question about peptides.') => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 const mailLink = (subject = 'Question for Peptides Nepal') => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
-const OLD_MEDIA_HOST = 'peptides.anup-katuwal.com.np';
+const OLD_MEDIA_HOSTS = new Set(['peptides.anup-katuwal.com.np', 'anabolicsnepal.store', 'peptidesnepal.vercel.app', 'peptides-nepal.vercel.app']);
 const BUILT = new Date().toISOString().slice(0, 10);
 
 const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/posts.json'), 'utf8'));
@@ -83,7 +83,7 @@ function parsePost(p) {
   const media = (p.images || []).map(u => {
     try {
       const url = new URL(u);
-      if (url.hostname === OLD_MEDIA_HOST && url.pathname.startsWith('/media/')) return url.pathname; // copied locally
+      if (OLD_MEDIA_HOSTS.has(url.hostname) && url.pathname.startsWith('/media/')) return url.pathname; // copied locally
     } catch { /* keep as is */ }
     return u;
   });
