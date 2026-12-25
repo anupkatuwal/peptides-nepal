@@ -99,7 +99,7 @@ export const ProductDetailPage: React.FC = () => {
       />
       
       {/* Back button & Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#B4C7BE]">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#4A5750]">
         <a
           href="/shop/"
           onClick={(e) => {
@@ -107,21 +107,21 @@ export const ProductDetailPage: React.FC = () => {
             e.preventDefault();
             navigateTo('shop');
           }}
-          className="hover:text-[#F2F7F4] flex items-center gap-1 transition-colors"
+          className="hover:text-[#16201B] flex items-center gap-1 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Shop</span>
         </a>
         <span>/</span>
-        <span className="text-[#F2F7F4]">{product.categoryLabel}</span>
+        <span className="text-[#16201B]">{product.categoryLabel}</span>
         {product.brand && (
           <>
             <span>/</span>
-            <span className="text-[#F2F7F4] font-medium">{product.brand}</span>
+            <span className="text-[#16201B] font-medium">{product.brand}</span>
           </>
         )}
         <span>/</span>
-        <span className="text-[#F2F7F4] font-bold">{product.name}</span>
+        <span className="text-[#16201B] font-bold">{product.name}</span>
       </nav>
 
       {/* Main Product Info Section */}
@@ -131,7 +131,7 @@ export const ProductDetailPage: React.FC = () => {
         <div className="lg:col-span-6 space-y-4">
           
           {/* Main Visual Viewport */}
-          <div className="aspect-4/3 bg-[#111815] rounded-3xl border border-[#273831] overflow-hidden relative shadow-sm group">
+          <div className="aspect-4/3 bg-[#FFFFFF] rounded-3xl border border-[#E2DDD3] overflow-hidden relative shadow-sm group">
             <img
               src={activePhoto.url}
               alt={`${product.name} - ${activePhoto.title}`}
@@ -149,24 +149,24 @@ export const ProductDetailPage: React.FC = () => {
                 <span>{product.purityPercent}% HPLC Verified</span>
               </span>
               {product.brand && (
-                <span className="inline-block px-3 py-1 rounded-full bg-[#34D399] text-[#04150F] text-xs font-bold shadow-md">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#184B3C] text-[#FFFFFF] text-xs font-bold shadow-md">
                   Brand: {product.brand}
                 </span>
               )}
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#111815]/95 backdrop-blur-xs text-[#F2F7F4] text-[11px] font-mono font-bold shadow-xs">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFFFFF]/95 backdrop-blur-xs text-[#16201B] text-[11px] font-mono font-bold shadow-xs">
                 Lot: {product.batchNumber}
               </span>
             </div>
 
             {/* Angle Indicator Top-Right */}
             <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full bg-[#111815]/95 backdrop-blur-xs text-[#F2F7F4] text-[11px] font-bold shadow-xs border border-[#273831]">
+              <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 backdrop-blur-xs text-[#16201B] text-[11px] font-bold shadow-xs border border-[#E2DDD3]">
                 {activePhoto.badge}
               </span>
               <button
                 type="button"
                 onClick={() => setIsLightboxOpen(true)}
-                className="w-8 h-8 rounded-full bg-[#111815]/90 hover:bg-[#111815] text-[#F2F7F4] flex items-center justify-center shadow-md hover:scale-105 transition-all"
+                className="w-8 h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#16201B] flex items-center justify-center shadow-md hover:scale-105 transition-all"
                 title="Expand Fullscreen Studio View"
               >
                 <Maximize2 className="w-4 h-4" />
@@ -177,7 +177,7 @@ export const ProductDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveAngleIndex((prev) => (prev > 0 ? prev - 1 : galleryItems.length - 1))}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#111815]/85 hover:bg-[#111815] text-[#F2F7F4] flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFFFF]/85 hover:bg-[#FFFFFF] text-[#16201B] flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
               title="Previous Angle"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -185,7 +185,7 @@ export const ProductDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveAngleIndex((prev) => (prev < galleryItems.length - 1 ? prev + 1 : 0))}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#111815]/85 hover:bg-[#111815] text-[#F2F7F4] flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFFFF]/85 hover:bg-[#FFFFFF] text-[#16201B] flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
               title="Next Angle"
             >
               <ChevronRight className="w-5 h-5" />
@@ -194,7 +194,7 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Interactive Multi-Angle Thumbnail Bar */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold text-[#B4C7BE] px-1">
+            <div className="flex items-center justify-between text-xs font-bold text-[#4A5750] px-1">
               <span>Studio Angles &amp; Quality Inspection</span>
               <span>{activeAngleIndex + 1} of {galleryItems.length} Views</span>
             </div>
@@ -207,13 +207,13 @@ export const ProductDetailPage: React.FC = () => {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveAngleIndex(idx)}
-                    className={`relative rounded-2xl overflow-hidden border-2 text-left transition-all p-1 bg-[#111815] ${
+                    className={`relative rounded-2xl overflow-hidden border-2 text-left transition-all p-1 bg-[#FFFFFF] ${
                       isActive 
-                        ? 'border-[#34D399] ring-2 ring-[#0E2A23]/30 shadow-md scale-[1.02]' 
-                        : 'border-[#273831] hover:border-[#6F877C] opacity-80 hover:opacity-100'
+                        ? 'border-[#184B3C] ring-2 ring-[#0E2A23]/30 shadow-md scale-[1.02]' 
+                        : 'border-[#E2DDD3] hover:border-[#8C8578] opacity-80 hover:opacity-100'
                     }`}
                   >
-                    <div className="aspect-4/3 rounded-xl overflow-hidden bg-[#090D0B]">
+                    <div className="aspect-4/3 rounded-xl overflow-hidden bg-[#FAF8F4]">
                       <img 
                         src={item.url} 
                         alt={`${product.name} - ${item.title}`} 
@@ -225,7 +225,7 @@ export const ProductDetailPage: React.FC = () => {
                       />
                     </div>
                     <div className="mt-1 px-1">
-                      <span className={`block text-[10px] font-bold truncate ${isActive ? 'text-[#F2F7F4]' : 'text-[#B4C7BE]'}`}>
+                      <span className={`block text-[10px] font-bold truncate ${isActive ? 'text-[#16201B]' : 'text-[#4A5750]'}`}>
                         {item.title}
                       </span>
                     </div>
@@ -235,10 +235,10 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Active Angle Description Caption */}
-            <div className="p-3 bg-[#0D1310] rounded-2xl border border-[#273831] text-xs text-[#B4C7BE] flex items-start gap-2.5">
+            <div className="p-3 bg-[#F3F0EA] rounded-2xl border border-[#E2DDD3] text-xs text-[#4A5750] flex items-start gap-2.5">
               <Sparkles className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
               <div>
-                <strong className="font-bold text-[#F2F7F4] block">{activePhoto.title}:</strong>
+                <strong className="font-bold text-[#16201B] block">{activePhoto.title}:</strong>
                 <span className="leading-relaxed">{activePhoto.caption}</span>
               </div>
             </div>
@@ -247,16 +247,16 @@ export const ProductDetailPage: React.FC = () => {
           {/* Lightbox Modal */}
           {isLightboxOpen && (
             <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-200">
-              <div className="relative max-w-4xl w-full bg-[#111815] rounded-3xl overflow-hidden shadow-2xl border border-[#273831]">
+              <div className="relative max-w-4xl w-full bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-2xl border border-[#E2DDD3]">
                 {/* Modal Header */}
-                <div className="p-4 px-6 border-b border-[#273831] flex items-center justify-between bg-[#0D1310]">
+                <div className="p-4 px-6 border-b border-[#E2DDD3] flex items-center justify-between bg-[#F3F0EA]">
                   <div>
-                    <h2 className="font-black text-[#F2F7F4] text-base">{product.name}</h2>
-                    <p className="text-xs text-[#B4C7BE]">{activePhoto.title} · {activePhoto.badge}</p>
+                    <h2 className="font-black text-[#16201B] text-base">{product.name}</h2>
+                    <p className="text-xs text-[#4A5750]">{activePhoto.title} · {activePhoto.badge}</p>
                   </div>
                   <button
                     onClick={() => setIsLightboxOpen(false)}
-                    className="w-9 h-9 rounded-full bg-[#111815] border border-[#273831] flex items-center justify-center text-[#F2F7F4] hover:bg-[#1C2823]"
+                    className="w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#E2DDD3] flex items-center justify-center text-[#16201B] hover:bg-[#EAE6DD]"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -274,26 +274,26 @@ export const ProductDetailPage: React.FC = () => {
                   />
                   <button
                     onClick={() => setActiveAngleIndex((prev) => (prev > 0 ? prev - 1 : galleryItems.length - 1))}
-                    className="absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#111815]/85 hover:bg-[#111815] text-[#F2F7F4] flex items-center justify-center shadow-lg"
+                    className="absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FFFFFF]/85 hover:bg-[#FFFFFF] text-[#16201B] flex items-center justify-center shadow-lg"
                   >
                     <ChevronLeft className="w-6 h-6" />
                   </button>
                   <button
                     onClick={() => setActiveAngleIndex((prev) => (prev < galleryItems.length - 1 ? prev + 1 : 0))}
-                    className="absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#111815]/85 hover:bg-[#111815] text-[#F2F7F4] flex items-center justify-center shadow-lg"
+                    className="absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FFFFFF]/85 hover:bg-[#FFFFFF] text-[#16201B] flex items-center justify-center shadow-lg"
                   >
                     <ChevronRight className="w-6 h-6" />
                   </button>
                 </div>
 
                 {/* Modal Thumbnails */}
-                <div className="p-4 bg-[#0D1310] border-t border-[#273831] flex items-center justify-center gap-3 overflow-x-auto">
+                <div className="p-4 bg-[#F3F0EA] border-t border-[#E2DDD3] flex items-center justify-center gap-3 overflow-x-auto">
                   {galleryItems.map((item, idx) => (
                     <button
                       key={item.id}
                       onClick={() => setActiveAngleIndex(idx)}
                       className={`w-16 h-12 rounded-lg overflow-hidden border-2 transition-all ${
-                        activeAngleIndex === idx ? 'border-[#34D399] scale-105 shadow-sm' : 'border-[#395147] opacity-60 hover:opacity-100'
+                        activeAngleIndex === idx ? 'border-[#184B3C] scale-105 shadow-sm' : 'border-[#C9C2B5] opacity-60 hover:opacity-100'
                       }`}
                     >
                       <img src={item.url} alt={`${product.name} - ${item.title}`} width={64} height={48} loading="lazy" decoding="async" className="w-full h-full object-cover" />
@@ -305,12 +305,12 @@ export const ProductDetailPage: React.FC = () => {
           )}
 
           {/* Highlights Box */}
-          <div className="bg-[#0D1310] rounded-2xl p-5 border border-[#273831] space-y-2.5">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#F2F7F4] flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-[#34D399]" />
+          <div className="bg-[#F3F0EA] rounded-2xl p-5 border border-[#E2DDD3] space-y-2.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#16201B] flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-[#184B3C]" />
               <span>Delhi &amp; Mumbai Partner Quality Verification</span>
             </h2>
-            <ul className="space-y-1.5 text-xs text-[#B4C7BE]">
+            <ul className="space-y-1.5 text-xs text-[#4A5750]">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
                 <span>Sourced from Delhi & Mumbai Peptides Partner Companies (Nepal Exclusive Partner)</span>
@@ -337,7 +337,7 @@ export const ProductDetailPage: React.FC = () => {
         <div className="lg:col-span-6 space-y-6">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold text-[#B4C7BE] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#4A5750] uppercase tracking-wider">
                 {product.categoryLabel}
               </span>
               {product.brand && (
@@ -346,47 +346,47 @@ export const ProductDetailPage: React.FC = () => {
                 </span>
               )}
               {product.format && (
-                <span className="text-xs font-semibold text-[#F2F7F4] bg-[#090D0B] border border-[#273831] px-2 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-[#16201B] bg-[#FAF8F4] border border-[#E2DDD3] px-2 py-0.5 rounded-full">
                   {product.format}
                 </span>
               )}
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-[#F2F7F4] tracking-tight mt-1">
+            <h1 className="text-3xl sm:text-4xl font-black text-[#16201B] tracking-tight mt-1">
               {product.name}
             </h1>
-            <p className="text-xs text-[#B4C7BE] font-medium mt-1">
+            <p className="text-xs text-[#4A5750] font-medium mt-1">
               {product.scientificName}
             </p>
             {isPrescriptionOnly(product) && (
-              <p role="note" className="mt-3 text-sm text-[#FCA5A5] bg-[#EF4444]/12 border border-[#EF4444]/45 rounded-xl p-3">
+              <p role="note" className="mt-3 text-sm text-[#991B1B] bg-[#EF4444]/12 border border-[#EF4444]/45 rounded-xl p-3">
                 <strong>℞ </strong>{rxNotice(product)}
               </p>
             )}
           </div>
 
           {/* Pricing in NPR, with the INR price it is fixed from */}
-          <div className="bg-[#111815] p-4 rounded-2xl border border-[#273831] flex items-baseline justify-between">
+          <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#E2DDD3] flex items-baseline justify-between">
             <div>
-              <span className="text-xs text-[#B4C7BE] block font-bold">
+              <span className="text-xs text-[#4A5750] block font-bold">
                 {product.priceOnRequest ? 'Price on request' : 'Price in Nepali rupees (NPR)'}
               </span>
               <div className="flex items-baseline gap-2 mt-0.5">
                 {product.priceOnRequest ? (
-                  <span className="text-3xl font-black text-[#F2F7F4]">{ASK_PRICE_LABEL}</span>
+                  <span className="text-3xl font-black text-[#16201B]">{ASK_PRICE_LABEL}</span>
                 ) : (
                   <>
-                    <span className="text-3xl font-black text-[#F2F7F4]">
+                    <span className="text-3xl font-black text-[#16201B]">
                       रू {priceNpr.toLocaleString()}
                     </span>
                     {originalPriceInr && (
-                      <span className="text-sm text-[#849D92] line-through">
+                      <span className="text-sm text-[#6E7B74] line-through">
                         रू {Math.round(originalPriceInr * 1.6).toLocaleString()}
                       </span>
                     )}
                   </>
                 )}
               </div>
-              <span className="text-[11px] text-[#849D92] block mt-1">{PRICE_NOTE}</span>
+              <span className="text-[11px] text-[#6E7B74] block mt-1">{PRICE_NOTE}</span>
               <a
                 href={askPriceUrl(product.name)}
                 target="_blank"
@@ -398,7 +398,7 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             <div className="text-right">
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#34D399] bg-[#10B981]/12 px-3 py-1 rounded-full border border-[#34D399]/35">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#184B3C] bg-[#10B981]/12 px-3 py-1 rounded-full border border-[#184B3C]/35">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
                 Delhi & Mumbai Partner Sourced
               </span>
@@ -411,7 +411,7 @@ export const ProductDetailPage: React.FC = () => {
           {/* Vial / Package Selector */}
           {product.vialOptions.length > 1 && (
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-[#F2F7F4]">
+              <label className="block text-xs font-bold text-[#16201B]">
                 Select Option:
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -421,14 +421,14 @@ export const ProductDetailPage: React.FC = () => {
                     onClick={() => setSelectedVialMg(opt.mg)}
                     className={`p-3 rounded-xl border text-left transition-all ${
                       selectedVialMg === opt.mg
-                        ? 'border-[#34D399] bg-[#16201C] shadow-xs'
-                        : 'border-[#273831] bg-[#111815] hover:bg-[#090D0B]'
+                        ? 'border-[#184B3C] bg-[#F3F0EA] shadow-xs'
+                        : 'border-[#E2DDD3] bg-[#FFFFFF] hover:bg-[#FAF8F4]'
                     }`}
                   >
-                    <span className="font-bold text-sm text-[#F2F7F4] block">
+                    <span className="font-bold text-sm text-[#16201B] block">
                       {opt.label}
                     </span>
-                    <span className="text-xs font-semibold text-[#B4C7BE] mt-0.5 block">
+                    <span className="text-xs font-semibold text-[#4A5750] mt-0.5 block">
                       रू {Math.round(opt.priceInr * 1.6).toLocaleString()}
                     </span>
                   </button>
@@ -440,19 +440,19 @@ export const ProductDetailPage: React.FC = () => {
           {/* Quantity and Actions */}
           <div className="space-y-3 pt-2">
             <div className="flex items-center gap-4">
-              <div className="flex items-center border border-[#273831] bg-[#111815] rounded-xl">
+              <div className="flex items-center border border-[#E2DDD3] bg-[#FFFFFF] rounded-xl">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-3.5 py-2.5 text-[#F2F7F4] hover:bg-[#090D0B] rounded-l-xl font-bold"
+                  className="px-3.5 py-2.5 text-[#16201B] hover:bg-[#FAF8F4] rounded-l-xl font-bold"
                 >
                   -
                 </button>
-                <span className="px-4 py-2 text-sm font-bold text-[#F2F7F4] text-center w-12">
+                <span className="px-4 py-2 text-sm font-bold text-[#16201B] text-center w-12">
                   {quantity}
                 </span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="px-3.5 py-2.5 text-[#F2F7F4] hover:bg-[#090D0B] rounded-r-xl font-bold"
+                  className="px-3.5 py-2.5 text-[#16201B] hover:bg-[#FAF8F4] rounded-r-xl font-bold"
                 >
                   +
                 </button>
@@ -473,7 +473,7 @@ export const ProductDetailPage: React.FC = () => {
                 className={`flex-1 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 ${
                   isAdded
                     ? 'bg-emerald-700 text-white'
-                    : 'bg-[#34D399] text-[#04150F] hover:bg-[#24B883]'
+                    : 'bg-[#184B3C] text-[#FFFFFF] hover:bg-[#11382D]'
                 }`}
               >
                 {isAdded ? (
@@ -494,7 +494,7 @@ export const ProductDetailPage: React.FC = () => {
             {!product.priceOnRequest && (
               <button
                 onClick={handleBuyNow}
-                className="w-full min-h-[46px] py-3.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#090D0B] font-black text-sm shadow-sm transition-colors text-center tabular-nums"
+                className="w-full min-h-[46px] py-3.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#FAF8F4] font-black text-sm shadow-sm transition-colors text-center tabular-nums"
               >
                 Express Checkout (रू {(priceNpr * quantity).toLocaleString()}) →
               </button>
@@ -503,18 +503,18 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Batch COA Quick Action */}
           {coa && (
-            <div className="bg-[#16201C] rounded-2xl p-4 border border-[#273831] flex items-center justify-between">
+            <div className="bg-[#F3F0EA] rounded-2xl p-4 border border-[#E2DDD3] flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold text-[#F2F7F4]">
+                <p className="text-xs font-bold text-[#16201B]">
                   Analytical Report: {coa.batchNumber}
                 </p>
-                <p className="text-[11px] text-[#B4C7BE]">
+                <p className="text-[11px] text-[#4A5750]">
                   {coa.purityPercent}% Purity · Verified {coa.testDate}
                 </p>
               </div>
               <button
                 onClick={() => setCoaModalOpen(true)}
-                className="px-3 py-1.5 bg-[#111815] text-[#F2F7F4] text-xs font-bold rounded-lg border border-[#395147] hover:bg-[#090D0B]"
+                className="px-3 py-1.5 bg-[#FFFFFF] text-[#16201B] text-xs font-bold rounded-lg border border-[#C9C2B5] hover:bg-[#FAF8F4]"
               >
                 View Certificate (COA)
               </button>
@@ -522,26 +522,26 @@ export const ProductDetailPage: React.FC = () => {
           )}
 
           {/* Brand One-Time Verification & Unboxing Video Policy */}
-          <div className="bg-[#0D1310] border border-[#395147] rounded-2xl p-4 space-y-2 text-xs text-[#B4C7BE]">
-            <div className="flex items-center gap-1.5 font-bold text-[#F2F7F4]">
-              <ShieldCheck className="w-4 h-4 text-[#34D399] shrink-0" />
+          <div className="bg-[#F3F0EA] border border-[#C9C2B5] rounded-2xl p-4 space-y-2 text-xs text-[#4A5750]">
+            <div className="flex items-center gap-1.5 font-bold text-[#16201B]">
+              <ShieldCheck className="w-4 h-4 text-[#184B3C] shrink-0" />
               <span>Brand-Specific One-Time Verification &amp; Unboxing Video</span>
             </div>
-            <p className="text-[11px] text-[#B4C7BE] leading-relaxed">
+            <p className="text-[11px] text-[#4A5750] leading-relaxed">
               Every genuine box features a <strong>one-time scratch-off security code</strong> to verify directly on the brand's official website (e.g. <em>Enhanced Pharmaceuticals</em>). Codes can only be redeemed once.
             </p>
-            <div className="bg-[#F59E0B]/10 border border-[#F59E0B]/35 p-2.5 rounded-xl text-[10px] text-[#FDE68A] space-y-1">
+            <div className="bg-[#F59E0B]/10 border border-[#F59E0B]/35 p-2.5 rounded-xl text-[10px] text-[#92400E] space-y-1">
               <p>
                 📹 <strong>Unboxing Video Requirement:</strong> We strongly recommend taking an uncut video of opening your delivery package and verifying the code. While our high-end supplies are 100% accurately dosed and a defect has never occurred, this video serves as proof to claim your money back if needed.
               </p>
-              <p className="text-[#FBBF24] italic">
+              <p className="text-[#B45309] italic">
                 *Make your informed decision before purchasing. We are not responsible for your purchase or what you do with it.
               </p>
             </div>
           </div>
 
           {/* Quick Notice */}
-          <div className="text-[11px] text-[#B4C7BE] flex items-start gap-2 bg-[#111815]/80 p-3 rounded-xl border border-[#273831]">
+          <div className="text-[11px] text-[#4A5750] flex items-start gap-2 bg-[#FFFFFF]/80 p-3 rounded-xl border border-[#E2DDD3]">
             <AlertTriangle className="w-4 h-4 text-amber-600 flex-none mt-0.5" />
             <p>
               Research &amp; educational standard. Follow sterile handling, proper reconstitution with Bacteriostatic Water, and cold chain storage.
@@ -552,10 +552,10 @@ export const ProductDetailPage: React.FC = () => {
       </div>
 
       {/* ── Tabs for Detailed Specifications ── */}
-      <div className="bg-[#111815] rounded-3xl border border-[#273831] overflow-hidden shadow-xs">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#E2DDD3] overflow-hidden shadow-xs">
         
         {/* Tab Headers */}
-        <div className="flex border-b border-[#273831] bg-[#0D1310] overflow-x-auto">
+        <div className="flex border-b border-[#E2DDD3] bg-[#F3F0EA] overflow-x-auto">
           {[
             { id: 'overview', label: 'Overview & Science' },
             { id: 'reconstitution', label: 'Reconstitution & Storage' },
@@ -567,8 +567,8 @@ export const ProductDetailPage: React.FC = () => {
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-6 py-3.5 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${
                 activeTab === tab.id
-                  ? 'border-[#34D399] text-[#F2F7F4] bg-[#111815]'
-                  : 'border-transparent text-[#849D92] hover:text-[#F2F7F4]'
+                  ? 'border-[#184B3C] text-[#16201B] bg-[#FFFFFF]'
+                  : 'border-transparent text-[#6E7B74] hover:text-[#16201B]'
               }`}
             >
               {tab.label}
@@ -577,22 +577,22 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* Tab Content Body */}
-        <div className="p-6 sm:p-8 text-sm leading-relaxed text-[#F2F7F4]">
+        <div className="p-6 sm:p-8 text-sm leading-relaxed text-[#16201B]">
           
           {activeTab === 'overview' && (
             <div className="space-y-4 max-w-3xl">
-              <h2 className="text-lg font-bold text-[#F2F7F4]">
+              <h2 className="text-lg font-bold text-[#16201B]">
                 Preclinical Background &amp; Mechanisms
               </h2>
-              <p className="text-[#B4C7BE] leading-relaxed">
+              <p className="text-[#4A5750] leading-relaxed">
                 {product.description}
               </p>
 
-              <div className="bg-[#090D0B] p-4 rounded-xl border border-[#273831] space-y-2 mt-4">
-                <h3 className="font-bold text-xs text-[#F2F7F4] uppercase tracking-wide">
+              <div className="bg-[#FAF8F4] p-4 rounded-xl border border-[#E2DDD3] space-y-2 mt-4">
+                <h3 className="font-bold text-xs text-[#16201B] uppercase tracking-wide">
                   Clinical Dosage Context in Academic Trials
                 </h3>
-                <p className="text-xs text-[#B4C7BE]">
+                <p className="text-xs text-[#4A5750]">
                   {product.dosageExample}
                 </p>
               </div>
@@ -602,16 +602,16 @@ export const ProductDetailPage: React.FC = () => {
           {activeTab === 'reconstitution' && (
             <div className="space-y-6 max-w-3xl">
               <div className="space-y-2">
-                <h2 className="text-lg font-bold text-[#F2F7F4]">
+                <h2 className="text-lg font-bold text-[#16201B]">
                   How to Reconstitute Lyophilized Peptides
                 </h2>
-                <p className="text-xs text-[#B4C7BE]">
-                  Recommended diluent: <strong className="text-[#F2F7F4]">Bacteriostatic Water (0.9% Benzyl Alcohol)</strong>.
+                <p className="text-xs text-[#4A5750]">
+                  Recommended diluent: <strong className="text-[#16201B]">Bacteriostatic Water (0.9% Benzyl Alcohol)</strong>.
                 </p>
               </div>
 
-              <div className="bg-[#090D0B] p-5 rounded-2xl border border-[#273831] space-y-3 text-xs text-[#B4C7BE]">
-                <h3 className="font-bold text-sm text-[#F2F7F4]">Step-by-Step Sterile Mixing Guide:</h3>
+              <div className="bg-[#FAF8F4] p-5 rounded-2xl border border-[#E2DDD3] space-y-3 text-xs text-[#4A5750]">
+                <h3 className="font-bold text-sm text-[#16201B]">Step-by-Step Sterile Mixing Guide:</h3>
                 <ol className="list-decimal list-inside space-y-2">
                   <li>Disinfect rubber stoppers of both vials with 70% isopropyl alcohol prep pads.</li>
                   <li>Using a sterile syringe, draw {product.reconstitutionWaterMl || 2.0} ml of Bacteriostatic Water.</li>
@@ -623,11 +623,11 @@ export const ProductDetailPage: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-[#F2F7F4] flex items-center gap-2">
+                <h3 className="font-bold text-sm text-[#16201B] flex items-center gap-2">
                   <ThermometerSnowflake className="w-4 h-4 text-blue-600" />
                   <span>Storage &amp; Temperature Control</span>
                 </h3>
-                <p className="text-xs text-[#B4C7BE] leading-relaxed">
+                <p className="text-xs text-[#4A5750] leading-relaxed">
                   {product.storageInstructions}
                 </p>
               </div>
@@ -636,41 +636,41 @@ export const ProductDetailPage: React.FC = () => {
 
           {activeTab === 'chemical' && (
             <div className="space-y-4 max-w-3xl">
-              <h2 className="text-lg font-bold text-[#F2F7F4]">
+              <h2 className="text-lg font-bold text-[#16201B]">
                 Biochemical &amp; Structural Data
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 {product.casNumber && (
-                  <div className="bg-[#090D0B] p-3 rounded-xl border border-[#273831]">
-                    <span className="text-[#849D92] block font-mono text-[10px] uppercase">CAS Registry Number</span>
-                    <span className="font-bold text-[#F2F7F4] font-mono text-sm">{product.casNumber}</span>
+                  <div className="bg-[#FAF8F4] p-3 rounded-xl border border-[#E2DDD3]">
+                    <span className="text-[#6E7B74] block font-mono text-[10px] uppercase">CAS Registry Number</span>
+                    <span className="font-bold text-[#16201B] font-mono text-sm">{product.casNumber}</span>
                   </div>
                 )}
                 {product.molecularFormula && (
-                  <div className="bg-[#090D0B] p-3 rounded-xl border border-[#273831]">
-                    <span className="text-[#849D92] block font-mono text-[10px] uppercase">Molecular Formula</span>
-                    <span className="font-bold text-[#F2F7F4] font-mono">{product.molecularFormula}</span>
+                  <div className="bg-[#FAF8F4] p-3 rounded-xl border border-[#E2DDD3]">
+                    <span className="text-[#6E7B74] block font-mono text-[10px] uppercase">Molecular Formula</span>
+                    <span className="font-bold text-[#16201B] font-mono">{product.molecularFormula}</span>
                   </div>
                 )}
                 {product.molecularWeight && (
-                  <div className="bg-[#090D0B] p-3 rounded-xl border border-[#273831]">
-                    <span className="text-[#849D92] block font-mono text-[10px] uppercase">Molecular Mass</span>
-                    <span className="font-bold text-[#F2F7F4] font-mono">{product.molecularWeight}</span>
+                  <div className="bg-[#FAF8F4] p-3 rounded-xl border border-[#E2DDD3]">
+                    <span className="text-[#6E7B74] block font-mono text-[10px] uppercase">Molecular Mass</span>
+                    <span className="font-bold text-[#16201B] font-mono">{product.molecularWeight}</span>
                   </div>
                 )}
-                <div className="bg-[#090D0B] p-3 rounded-xl border border-[#273831]">
-                  <span className="text-[#849D92] block font-mono text-[10px] uppercase">Current Batch</span>
-                  <span className="font-bold text-[#F2F7F4] font-mono">{product.batchNumber}</span>
+                <div className="bg-[#FAF8F4] p-3 rounded-xl border border-[#E2DDD3]">
+                  <span className="text-[#6E7B74] block font-mono text-[10px] uppercase">Current Batch</span>
+                  <span className="font-bold text-[#16201B] font-mono">{product.batchNumber}</span>
                 </div>
               </div>
 
               {product.sequence && (
-                <div className="bg-[#090D0B] p-4 rounded-xl border border-[#273831] space-y-1">
-                  <span className="text-[10px] text-[#849D92] font-bold uppercase tracking-wider block">
+                <div className="bg-[#FAF8F4] p-4 rounded-xl border border-[#E2DDD3] space-y-1">
+                  <span className="text-[10px] text-[#6E7B74] font-bold uppercase tracking-wider block">
                     Amino Acid Sequence:
                   </span>
-                  <code className="text-xs text-[#F2F7F4] font-mono break-all block">
+                  <code className="text-xs text-[#16201B] font-mono break-all block">
                     {product.sequence}
                   </code>
                 </div>
@@ -682,41 +682,41 @@ export const ProductDetailPage: React.FC = () => {
             <div className="space-y-4 max-w-3xl">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-bold text-[#F2F7F4]">
+                  <h2 className="text-lg font-bold text-[#16201B]">
                     Batch Certificate of Analysis: {coa.batchNumber}
                   </h2>
-                  <p className="text-xs text-[#849D92]">
+                  <p className="text-xs text-[#6E7B74]">
                     Tested by {coa.testingLab} on {coa.testDate}
                   </p>
                 </div>
                 <button
                   onClick={() => setCoaModalOpen(true)}
-                  className="px-4 py-2 bg-[#34D399] text-[#04150F] text-xs font-bold rounded-xl"
+                  className="px-4 py-2 bg-[#184B3C] text-[#FFFFFF] text-xs font-bold rounded-xl"
                 >
                   Inspect Full Certificate
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-[#090D0B] p-4 rounded-2xl border border-[#273831]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-[#FAF8F4] p-4 rounded-2xl border border-[#E2DDD3]">
                 <div>
-                  <span className="text-[#849D92] block text-[10px]">HPLC Purity</span>
-                  <span className="text-[#34D399] font-black text-base">{coa.purityPercent}%</span>
+                  <span className="text-[#6E7B74] block text-[10px]">HPLC Purity</span>
+                  <span className="text-[#184B3C] font-black text-base">{coa.purityPercent}%</span>
                 </div>
                 <div>
-                  <span className="text-[#849D92] block text-[10px]">Heavy Metals</span>
-                  <span className="text-[#F2F7F4] font-bold">{coa.heavyMetals}</span>
+                  <span className="text-[#6E7B74] block text-[10px]">Heavy Metals</span>
+                  <span className="text-[#16201B] font-bold">{coa.heavyMetals}</span>
                 </div>
                 <div>
-                  <span className="text-[#849D92] block text-[10px]">Endotoxins</span>
-                  <span className="text-[#F2F7F4] font-bold">{coa.endotoxinLevel}</span>
+                  <span className="text-[#6E7B74] block text-[10px]">Endotoxins</span>
+                  <span className="text-[#16201B] font-bold">{coa.endotoxinLevel}</span>
                 </div>
                 <div>
-                  <span className="text-[#849D92] block text-[10px]">Mass Confirmed</span>
-                  <span className="text-[#F2F7F4] font-bold">{coa.molecularMassFound}</span>
+                  <span className="text-[#6E7B74] block text-[10px]">Mass Confirmed</span>
+                  <span className="text-[#16201B] font-bold">{coa.molecularMassFound}</span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#B4C7BE] italic">
+              <p className="text-xs text-[#4A5750] italic">
                 Notes: {coa.notes}
               </p>
             </div>

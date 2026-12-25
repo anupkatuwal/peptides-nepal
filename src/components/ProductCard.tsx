@@ -73,10 +73,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <article
       onClick={handleCardClick}
-      className="group bg-[#111815] rounded-2xl border border-[#273831] hover:border-[#34D399]/60 overflow-hidden transition-all flex flex-col cursor-pointer shadow-sm"
+      className="group bg-[#FFFFFF] rounded-2xl border border-[#E2DDD3] hover:border-[#184B3C]/60 overflow-hidden transition-all flex flex-col cursor-pointer shadow-sm"
     >
       {/* Media + Status Badges + Quick Actions */}
-      <div className="relative aspect-[4/3] bg-[#090D0B] border-b border-[#273831] overflow-hidden">
+      <div className="relative aspect-[4/3] bg-[#FAF8F4] border-b border-[#E2DDD3] overflow-hidden">
         <img
           src={brandImage}
           alt={altText}
@@ -95,14 +95,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <span
             className={`px-2 py-0.5 rounded-md text-[11px] font-bold backdrop-blur-sm ${
               product.inStock
-                ? 'bg-[#090D0B]/90 text-[#34D399] border border-[#34D399]/40'
-                : 'bg-[#090D0B]/90 text-[#FCA5A5] border border-[#EF4444]/40'
+                ? 'bg-[#FAF8F4]/90 text-[#184B3C] border border-[#184B3C]/40'
+                : 'bg-[#FAF8F4]/90 text-[#991B1B] border border-[#EF4444]/40'
             }`}
           >
             {product.inStock ? 'In Stock' : 'Out of Stock'}
           </span>
           {product.activeOffer && (
-            <span className="px-2 py-0.5 rounded-md bg-[#F59E0B] text-[#090D0B] text-[11px] font-black">
+            <span className="px-2 py-0.5 rounded-md bg-[#F59E0B] text-[#FAF8F4] text-[11px] font-black">
               {product.activeOffer}
             </span>
           )}
@@ -118,8 +118,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             title={isCompared ? 'Remove from compare' : 'Compare (up to 3)'}
             className={`min-w-[34px] min-h-[34px] px-2 rounded-lg text-[11px] font-bold backdrop-blur-sm border inline-flex items-center gap-1 transition-colors ${
               isCompared
-                ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
-                : 'bg-[#090D0B]/85 text-[#F2F7F4] border-[#273831] hover:border-[#34D399]'
+                ? 'bg-[#184B3C] text-[#FFFFFF] border-[#184B3C]'
+                : 'bg-[#FAF8F4]/85 text-[#16201B] border-[#E2DDD3] hover:border-[#184B3C]'
             }`}
           >
             <Scale className="w-3.5 h-3.5" />
@@ -129,7 +129,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             onClick={handleQuickView}
             aria-label={`Quick view ${product.name}`}
             title="Quick view"
-            className="min-w-[34px] min-h-[34px] px-2 rounded-lg bg-[#090D0B]/85 text-[#F2F7F4] border border-[#273831] hover:border-[#34D399] hover:text-[#34D399] backdrop-blur-sm inline-flex items-center justify-center transition-colors"
+            className="min-w-[34px] min-h-[34px] px-2 rounded-lg bg-[#FAF8F4]/85 text-[#16201B] border border-[#E2DDD3] hover:border-[#184B3C] hover:text-[#184B3C] backdrop-blur-sm inline-flex items-center justify-center transition-colors"
           >
             <Eye className="w-3.5 h-3.5" />
           </button>
@@ -138,16 +138,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
       {/* Card Body */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[#849D92]">
+        <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[#6E7B74]">
           <span className="truncate">{product.brand || product.categoryLabel}</span>
           {isPrescriptionOnly(product) && (
-            <span className="shrink-0 px-1.5 py-0.5 rounded bg-[#EF4444]/15 text-[#FCA5A5] border border-[#EF4444]/35 text-[10px] font-bold">
+            <span className="shrink-0 px-1.5 py-0.5 rounded bg-[#EF4444]/15 text-[#991B1B] border border-[#EF4444]/35 text-[10px] font-bold">
               ℞ {RX_SHORT}
             </span>
           )}
         </div>
 
-        <h3 className="mt-1 font-black text-base sm:text-lg text-[#F2F7F4] leading-snug group-hover:text-[#34D399] transition-colors">
+        <h3 className="mt-1 font-black text-base sm:text-lg text-[#16201B] leading-snug group-hover:text-[#184B3C] transition-colors">
           {/* Real crawlable link for middle-click, sharing, and search engines */}
           <a
             href={`/products/${product.slug}/`}
@@ -164,25 +164,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </h3>
 
         {/* Standardized Spec Rows (Concentration/Dosage, Unit Size, COA/Lab Status) */}
-        <dl className="mt-3 rounded-xl bg-[#090D0B] border border-[#1C2823] divide-y divide-[#1C2823] text-xs">
+        <dl className="mt-3 rounded-xl bg-[#FAF8F4] border border-[#EAE6DD] divide-y divide-[#EAE6DD] text-xs">
           <div className="flex items-center justify-between gap-2 px-3 py-2">
-            <dt className="text-[#849D92]">Dosage / Option</dt>
-            <dd className="font-bold text-[#F2F7F4] tabular-nums text-right truncate">
+            <dt className="text-[#6E7B74]">Dosage / Option</dt>
+            <dd className="font-bold text-[#16201B] tabular-nums text-right truncate">
               {selectedOption?.label || `${product.defaultVialMg} mg`}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2 px-3 py-2">
-            <dt className="text-[#849D92]">Unit / Format</dt>
-            <dd className="font-semibold text-[#B4C7BE] text-right truncate">
+            <dt className="text-[#6E7B74]">Unit / Format</dt>
+            <dd className="font-semibold text-[#4A5750] text-right truncate">
               {product.format || 'Lyophilized Vial'}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2 px-3 py-2">
-            <dt className="text-[#849D92] inline-flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#34D399]" /> COA / Purity
+            <dt className="text-[#6E7B74] inline-flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#184B3C]" /> COA / Purity
             </dt>
-            <dd className="font-bold text-[#34D399] tabular-nums text-right truncate">
-              {product.purityPercent}% · <span className="font-mono text-[#B4C7BE] font-normal">{product.batchNumber}</span>
+            <dd className="font-bold text-[#184B3C] tabular-nums text-right truncate">
+              {product.purityPercent}% · <span className="font-mono text-[#4A5750] font-normal">{product.batchNumber}</span>
             </dd>
           </div>
         </dl>
@@ -203,8 +203,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 aria-pressed={selectedVialMg === opt.mg}
                 className={`px-2.5 py-1 text-xs rounded-lg border font-bold tabular-nums transition-colors ${
                   selectedVialMg === opt.mg
-                    ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
-                    : 'bg-[#16201C] text-[#B4C7BE] border-[#273831] hover:border-[#34D399]'
+                    ? 'bg-[#184B3C] text-[#FFFFFF] border-[#184B3C]'
+                    : 'bg-[#F3F0EA] text-[#4A5750] border-[#E2DDD3] hover:border-[#184B3C]'
                 }`}
               >
                 {opt.mg} mg
@@ -214,7 +214,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         )}
 
         {compareLimitHit && (
-          <p className="mt-2 text-[11px] text-[#FBBF24] bg-[#F59E0B]/10 border border-[#F59E0B]/30 rounded-lg px-2.5 py-1.5" role="status">
+          <p className="mt-2 text-[11px] text-[#B45309] bg-[#F59E0B]/10 border border-[#F59E0B]/30 rounded-lg px-2.5 py-1.5" role="status">
             Compare tray holds max 3 items.
           </p>
         )}
@@ -223,20 +223,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className="mt-auto pt-4 flex items-end justify-between gap-3">
           <div>
             {product.priceOnRequest ? (
-              <span className="text-xl font-black text-[#F2F7F4]">{ASK_PRICE_LABEL}</span>
+              <span className="text-xl font-black text-[#16201B]">{ASK_PRICE_LABEL}</span>
             ) : (
               <div className="flex items-baseline gap-2">
-                <span className="tabular-nums text-xl font-black text-[#F2F7F4]">
+                <span className="tabular-nums text-xl font-black text-[#16201B]">
                   रू {priceNpr.toLocaleString()}
                 </span>
                 {originalPriceNpr && (
-                  <span className="tabular-nums text-xs text-[#849D92] line-through">
+                  <span className="tabular-nums text-xs text-[#6E7B74] line-through">
                     रू {originalPriceNpr.toLocaleString()}
                   </span>
                 )}
               </div>
             )}
-            <span className="text-[11px] text-[#849D92] block">{PRICE_NOTE_SHORT}</span>
+            <span className="text-[11px] text-[#6E7B74] block">{PRICE_NOTE_SHORT}</span>
           </div>
 
           <button
@@ -245,10 +245,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             onClick={handleAddToCart}
             className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-black inline-flex items-center gap-1.5 transition-colors shrink-0 ${
               !product.inStock
-                ? 'bg-[#1C2823] text-[#849D92] cursor-not-allowed'
+                ? 'bg-[#EAE6DD] text-[#6E7B74] cursor-not-allowed'
                 : isAdded
-                ? 'bg-[#10B981] text-[#04150F]'
-                : 'bg-[#34D399] hover:bg-[#24B883] text-[#04150F]'
+                ? 'bg-[#10B981] text-[#FFFFFF]'
+                : 'bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF]'
             }`}
           >
             {product.priceOnRequest ? (

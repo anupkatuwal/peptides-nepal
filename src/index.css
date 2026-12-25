@@ -1,59 +1,57 @@
 @import "tailwindcss";
 
-/* Peptides Nepal — High-Contrast Dark Athletic Editorial Design System
-   - Deep obsidian surfaces with crisp 1px emerald-slate borders for zero visual mud.
-   - High-contrast off-white typography (WCAG AAA primary, AA+ secondary).
-   - Tabular numerals enforced on prices, purity %, dosages, and counters.
-   - Semantic status colours: Emerald (Verified / In Stock / Approved),
-     Amber (In Trials / Notice), Crimson (Rx / Not Approved / Out of Stock). */
+/* Peptides Nepal — Warm Daylight Clinical & Editorial Design System
+   - Warm alabaster canvas (#FAF8F4) with crisp white surfaces and 1px warm-stone borders.
+   - Deep charcoal-forest typography (#16201B) with WCAG AA+ secondary slate.
+   - Tabular numerals enforced on prices, purity %, dosages, and counters. */
 @theme {
   --font-sans: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
 
-  --color-canvas: #090D0B;
-  --color-surface: #111815;
-  --color-elevated: #16201C;
-  --color-muted: #1C2823;
-  --color-line: #273831;
-  --color-line-strong: #395147;
+  --color-canvas: #FAF8F4;
+  --color-surface: #FFFFFF;
+  --color-elevated: #F3F0EA;
+  --color-muted: #EAE6DD;
+  --color-line: #E2DDD3;
+  --color-line-strong: #C9C2B5;
 
-  --color-ink: #F2F7F4;
-  --color-ink-soft: #B4C7BE;
-  --color-ink-muted: #849D92;
+  --color-ink: #16201B;
+  --color-ink-soft: #4A5750;
+  --color-ink-muted: #6E7B74;
 
-  --color-accent: #34D399;
-  --color-accent-hover: #24B883;
-  --color-accent-ink: #04150F;
+  --color-accent: #184B3C;
+  --color-accent-hover: #11382D;
+  --color-accent-ink: #FFFFFF;
 
-  --color-flag-blue: #60A5FA;
+  --color-flag-blue: #1D4ED8;
   --color-flag-red: #F87171;
-  --color-flag-green: #34D399;
+  --color-flag-green: #184B3C;
   --color-flag-yellow: #F59E0B;
 }
 
 :root {
-  color-scheme: dark;
-  --surface-canvas: #090D0B;
-  --surface-card: #111815;
-  --surface-elevated: #16201C;
-  --border-subtle: #273831;
-  --text-primary: #F2F7F4;
-  --text-secondary: #B4C7BE;
-  --text-muted: #849D92;
-  --accent-primary: #34D399;
+  color-scheme: light;
+  --surface-canvas: #FAF8F4;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #F3F0EA;
+  --border-subtle: #E2DDD3;
+  --text-primary: #16201B;
+  --text-secondary: #4A5750;
+  --text-muted: #6E7B74;
+  --accent-primary: #184B3C;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #090D0B;
-  color: #F2F7F4;
+  background-color: #FAF8F4;
+  color: #16201B;
 }
 
 body {
   font-family: var(--font-sans);
   font-variation-settings: "wdth" 100;
-  background-color: #090D0B;
-  color: #F2F7F4;
+  background-color: #FAF8F4;
+  color: #16201B;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -80,7 +78,7 @@ h1, h2, h3, .font-display {
 
 /* High-contrast accessible focus ring (WCAG AA/AAA). */
 :focus-visible {
-  outline: 2px solid #34D399;
+  outline: 2px solid #184B3C;
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -91,7 +89,7 @@ h1, h2, h3, .font-display {
   100% { background-position: 200% 0; }
 }
 .skeleton {
-  background: linear-gradient(90deg, #16201C 25%, #202E28 50%, #16201C 75%);
+  background: linear-gradient(90deg, #F3F0EA 25%, #E6E1D6 50%, #F3F0EA 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
@@ -128,6 +126,6 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #0D1310; }
-::-webkit-scrollbar-thumb { background: #2D4038; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #3D564C; }
+::-webkit-scrollbar-track { background: #F3F0EA; }
+::-webkit-scrollbar-thumb { background: #C9C2B5; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #A8A092; }

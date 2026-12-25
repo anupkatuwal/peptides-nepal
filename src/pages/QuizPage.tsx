@@ -4,6 +4,7 @@ import { HelpCircle, CheckCircle2, XCircle, RotateCcw, Award, ArrowRight } from 
 
 export const QuizPage: React.FC = () => {
   const { quizQuestions, navigateTo } = useStore();
+  const visibleQuestions = quizQuestions.slice(0, 5);
   const [userAnswers, setUserAnswers] = useState<Record<string, 'myth' | 'fact'>>({});
 
   const handleSelectAnswer = (questionId: string, answer: 'myth' | 'fact') => {
@@ -12,7 +13,7 @@ export const QuizPage: React.FC = () => {
   };
 
   const answeredCount = Object.keys(userAnswers).length;
-  const correctCount = quizQuestions.filter(q => userAnswers[q.id] === q.answer).length;
+  const correctCount = visibleQuestions.filter(q => userAnswers[q.id] === q.answer).length;
 
   const handleReset = () => {
     setUserAnswers({});
@@ -24,24 +25,24 @@ export const QuizPage: React.FC = () => {
       
       {/* Page Header */}
       <div className="text-center space-y-3 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16201C] text-[#F2F7F4] text-xs font-bold">
-          <HelpCircle className="w-4 h-4 text-[#B4C7BE]" />
-          <span>Scientific Fact-Checking</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3F0EA] text-[#16201B] text-xs font-bold">
+          <HelpCircle className="w-4 h-4 text-[#4A5750]" />
+          <span>Daily Rotation · 5 Questions</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-[#F2F7F4] tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-black text-[#16201B] tracking-tight">
           Peptide Myth or Fact Quiz
         </h1>
-        <p className="text-sm sm:text-base text-[#B4C7BE] leading-relaxed">
-          Test your knowledge against common internet peptide myths, regulatory half-truths, and clinical realities.
+        <p className="text-sm sm:text-base text-[#4A5750] leading-relaxed">
+          Five evidence-checked claims rotated fresh each day—test your knowledge against common peptide myths and clinical realities.
         </p>
 
         {/* Progress & Score Pill */}
         <div className="pt-2 flex items-center justify-center gap-3">
-          <span className="px-3.5 py-1 rounded-full bg-[#111815] border border-[#273831] text-xs font-bold text-[#F2F7F4]">
-            Answered: {answeredCount} / {quizQuestions.length}
+          <span className="px-3.5 py-1 rounded-full bg-[#FFFFFF] border border-[#E2DDD3] text-xs font-bold text-[#16201B]">
+            Answered: {answeredCount} / {visibleQuestions.length}
           </span>
           {answeredCount > 0 && (
-            <span className="px-3.5 py-1 rounded-full bg-[#10B981]/15 border border-[#34D399]/45 text-xs font-black text-[#34D399]">
+            <span className="px-3.5 py-1 rounded-full bg-[#10B981]/15 border border-[#184B3C]/45 text-xs font-black text-[#184B3C]">
               Score: {correctCount} Correct
             </span>
           )}
@@ -50,7 +51,7 @@ export const QuizPage: React.FC = () => {
 
       {/* Quiz Cards */}
       <div className="space-y-6">
-        {quizQuestions.map((q, idx) => {
+        {visibleQuestions.map((q, idx) => {
           const userAns = userAnswers[q.id];
           const isAnswered = !!userAns;
           const isCorrect = userAns === q.answer;
@@ -58,19 +59,19 @@ export const QuizPage: React.FC = () => {
           return (
             <div
               key={q.id}
-              className={`bg-[#111815] rounded-3xl p-6 sm:p-8 border transition-all ${
+              className={`bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border transition-all ${
                 isAnswered
                   ? isCorrect
-                    ? 'border-[#34D399]/45 shadow-md bg-[#10B981]/12/20'
+                    ? 'border-[#184B3C]/45 shadow-md bg-[#10B981]/12/20'
                     : 'border-red-300 shadow-md bg-[#EF4444]/12/20'
-                  : 'border-[#273831] shadow-xs'
+                  : 'border-[#E2DDD3] shadow-xs'
               }`}
             >
               {/* Question Number */}
-              <div className="flex items-center justify-between text-xs font-bold text-[#B4C7BE] mb-3">
+              <div className="flex items-center justify-between text-xs font-bold text-[#4A5750] mb-3">
                 <span>Statement #{idx + 1}</span>
                 {isAnswered && (
-                  <span className={`flex items-center gap-1 font-bold ${isCorrect ? 'text-[#34D399]' : 'text-[#FCA5A5]'}`}>
+                  <span className={`flex items-center gap-1 font-bold ${isCorrect ? 'text-[#184B3C]' : 'text-[#991B1B]'}`}>
                     {isCorrect ? (
                       <>
                         <CheckCircle2 className="w-4 h-4" /> Correct!
@@ -85,7 +86,7 @@ export const QuizPage: React.FC = () => {
               </div>
 
               {/* Statement */}
-              <h2 className="text-lg sm:text-xl font-bold text-[#F2F7F4] leading-snug mb-5">
+              <h2 className="text-lg sm:text-xl font-bold text-[#16201B] leading-snug mb-5">
                 "{q.statement}"
               </h2>
 
@@ -100,8 +101,8 @@ export const QuizPage: React.FC = () => {
                         ? 'bg-emerald-700 text-white font-black'
                         : userAns === 'myth'
                         ? 'bg-red-600 text-white'
-                        : 'bg-[#16201C] text-[#849D92] opacity-60'
-                      : 'bg-[#090D0B] hover:bg-[#16201C] text-[#F2F7F4] border border-[#273831]'
+                        : 'bg-[#F3F0EA] text-[#6E7B74] opacity-60'
+                      : 'bg-[#FAF8F4] hover:bg-[#F3F0EA] text-[#16201B] border border-[#E2DDD3]'
                   }`}
                 >
                   Myth
@@ -116,8 +117,8 @@ export const QuizPage: React.FC = () => {
                         ? 'bg-emerald-700 text-white font-black'
                         : userAns === 'fact'
                         ? 'bg-red-600 text-white'
-                        : 'bg-[#16201C] text-[#849D92] opacity-60'
-                      : 'bg-[#090D0B] hover:bg-[#16201C] text-[#F2F7F4] border border-[#273831]'
+                        : 'bg-[#F3F0EA] text-[#6E7B74] opacity-60'
+                      : 'bg-[#FAF8F4] hover:bg-[#F3F0EA] text-[#16201B] border border-[#E2DDD3]'
                   }`}
                 >
                   Fact
@@ -126,19 +127,19 @@ export const QuizPage: React.FC = () => {
 
               {/* Explanation Reveal */}
               {isAnswered && (
-                <div className="mt-5 pt-4 border-t border-[#273831] space-y-2 animate-in fade-in duration-200 text-xs">
+                <div className="mt-5 pt-4 border-t border-[#E2DDD3] space-y-2 animate-in fade-in duration-200 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-[#F2F7F4]">
+                    <span className="font-bold text-[#16201B]">
                       Answer: This statement is a{' '}
-                      <strong className={`uppercase ${q.answer === 'fact' ? 'text-[#34D399]' : 'text-[#FBBF24]'}`}>
+                      <strong className={`uppercase ${q.answer === 'fact' ? 'text-[#184B3C]' : 'text-[#B45309]'}`}>
                         {q.answer}
                       </strong>.
                     </span>
                   </div>
-                  <p className="text-[#B4C7BE] leading-relaxed">
+                  <p className="text-[#4A5750] leading-relaxed">
                     {q.explanation}
                   </p>
-                  <p className="text-[11px] text-[#849D92] italic">
+                  <p className="text-[11px] text-[#6E7B74] italic">
                     Source: {q.reference}
                   </p>
                 </div>
@@ -149,14 +150,14 @@ export const QuizPage: React.FC = () => {
       </div>
 
       {/* Completion Score Card */}
-      {answeredCount === quizQuestions.length && (
-        <div className="bg-[#111815] border border-[#273831] rounded-3xl p-8 text-white text-center space-y-4 shadow-xl animate-in zoom-in-95">
-          <Award className="w-12 h-12 text-[#E3A81B] mx-auto" />
+      {answeredCount === visibleQuestions.length && (
+        <div className="bg-[#FFFFFF] border border-[#E2DDD3] rounded-3xl p-8 text-[#16201B] text-center space-y-4 shadow-md animate-in zoom-in-95">
+          <Award className="w-12 h-12 text-[#B45309] mx-auto" />
           <h2 className="text-2xl font-black">
-            Quiz Complete! You scored {correctCount} / {quizQuestions.length}
+            Quiz Complete! You scored {correctCount} / {visibleQuestions.length}
           </h2>
-          <p className="text-sm text-[#B9C7BF] max-w-md mx-auto">
-            {correctCount >= 7
+          <p className="text-sm text-[#4A5750] max-w-md mx-auto">
+            {correctCount >= 4
               ? "Exceptional! You have a keen scientific eye for identifying peptide hype and reading research accurately."
               : "Great effort! Peptide marketing can be confusing. Revisit our plain-language research guide to review clinical trial evidence."}
           </p>
@@ -164,16 +165,16 @@ export const QuizPage: React.FC = () => {
           <div className="flex justify-center gap-3 pt-2">
             <button
               onClick={handleReset}
-              className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-[#1C2823]/20 text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
+              className="px-5 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#E2DDD3] hover:border-[#184B3C] text-[#16201B] font-bold text-xs flex items-center gap-1.5 transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Retake Quiz</span>
             </button>
             <button
               onClick={() => navigateTo('shop')}
-              className="px-6 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#090D0B] font-black text-xs transition-colors flex items-center gap-1.5"
+              className="px-6 py-2.5 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-white font-bold text-xs transition-colors flex items-center gap-1.5"
             >
-              <span>Explore Verified Peptides</span>
+              <span>Browse Catalog</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

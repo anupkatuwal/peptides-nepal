@@ -45,6 +45,7 @@ import { getBrandImage, withProductPhoto } from '../assets/productImages';
 import { makeOrderNumber, isOrderNumber } from '../lib/orderNumber';
 import { applyCatalogueFixes, resolveProductSlug } from '../data/catalogueFixes';
 import { DELIVERY_WINDOW, SHIPPING_INR, toNpr } from '../lib/storePolicy';
+import { selectDailyQuizQuestions } from '../lib/dailyQuiz';
 import { 
   INITIAL_PRODUCTS, 
   INITIAL_COAS, 
@@ -225,7 +226,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [coas] = useState<BatchCOA[]>(INITIAL_COAS);
   // Guides & Quiz
   const [guides] = useState<GuideItem[]>(INITIAL_GUIDES);
-  const [quizQuestions] = useState<QuizQuestion[]>(INITIAL_QUIZ);
+  const [quizQuestions] = useState<QuizQuestion[]>(() => selectDailyQuizQuestions(INITIAL_QUIZ, new Date(), 5));
 
   // User Auth: customers and the admin both sign in with Firebase Auth.
   // Nobody is signed in until Firebase says so; there is no demo account.

@@ -578,6 +578,111 @@
       "answer": "myth",
       "explanation": "HPLC and mass spectrometry check purity and identity. They do not show a product is sterile, free of endotoxin, correctly dosed, safe or legal. In a 2024 study, peptides bought online claiming 99% purity failed on several of these.",
       "reference": "Ashraf et al., J Med Internet Res 2024 (doi:10.2196/65440); FDA guidance on synthetic peptide impurities (2021)"
+    },
+    {
+      "id": "q6",
+      "statement": "Retatrutide is already approved by the FDA for weight loss.",
+      "answer": "myth",
+      "explanation": "Retatrutide is still an investigational triple agonist (GLP-1, GIP, and glucagon receptors) in Phase 3 clinical trials. It is not yet approved by the FDA or Nepal's DDA.",
+      "reference": "Jastreboff et al., NEJM 2023; Eli Lilly TRIUMPH Phase 3 trial registry"
+    },
+    {
+      "id": "q7",
+      "statement": "Reconstituted peptides should be stored refrigerated (2°C to 8°C) and never shaken vigorously.",
+      "answer": "fact",
+      "explanation": "Once mixed with bacteriostatic water, peptide chains are fragile in solution. Swirling gently prevents foaming/denaturation, and refrigeration slows bacterial growth and degradation.",
+      "reference": "USP <797> Pharmaceutical Compounding; standard lyophilized peptide stability protocols"
+    },
+    {
+      "id": "q8",
+      "statement": "MK-677 (Ibutamoren) is a peptide hormone that must be injected.",
+      "answer": "myth",
+      "explanation": "MK-677 is a non-peptide, orally active ghrelin receptor agonist (growth hormone secretagogue), not a peptide—though it is still prohibited in tested sports by WADA.",
+      "reference": "WADA Prohibited List S2 (Growth Hormone Secretagogues); Svensson et al., JCEM 1998"
+    },
+    {
+      "id": "q9",
+      "statement": "Bacteriostatic water contains 0.9% benzyl alcohol to inhibit bacterial growth after the vial is punctured.",
+      "answer": "fact",
+      "explanation": "Unlike plain sterile water (single-use only), bacteriostatic water includes 0.9% benzyl alcohol as a preservative so multi-dose vials can be drawn from safely for up to ~28 days when refrigerated.",
+      "reference": "USP Bacteriostatic Water for Injection monograph"
+    },
+    {
+      "id": "q10",
+      "statement": "CJC-1295 with DAC has the exact same half-life as Ipamorelin.",
+      "answer": "myth",
+      "explanation": "CJC-1295 with DAC binds albumin and has a half-life of roughly 6–8 days, whereas Ipamorelin is a short-acting ghrelin mimetic with a half-life of around 2 hours.",
+      "reference": "Teichman et al., JCEM 2006; Gobburu et al., Pharm Res 1999"
+    },
+    {
+      "id": "q11",
+      "statement": "Somatropin (HGH) is a 191-amino-acid prescription medicine, not an unscheduled supplement.",
+      "answer": "fact",
+      "explanation": "Recombinant human growth hormone (somatropin) is a regulated prescription biologic indicated for specific clinical deficiencies and requires medical oversight.",
+      "reference": "WHO INN Somatropin; Nepal DDA & FDA prescribing guidelines"
+    },
+    {
+      "id": "q12",
+      "statement": "If a lyophilized peptide vial arrives as a dry powder instead of a solid puck, the peptide is ruined.",
+      "answer": "myth",
+      "explanation": "Freeze-dried (lyophilized) cakes often break into loose powder during transit vibration. Physical appearance of the dry cake alone does not mean loss of potency.",
+      "reference": "Tang & Pikal, Pharmaceutical Research (lyophilization cake structure review)"
+    },
+    {
+      "id": "q13",
+      "statement": "GHK-Cu is a naturally occurring copper-binding tripeptide studied in skin and wound-healing research.",
+      "answer": "fact",
+      "explanation": "GHK (glycyl-L-histidyl-L-lysine) is found naturally in human plasma and complexes with copper(II). It is widely studied in dermatology and collagen synthesis research.",
+      "reference": "Pickart & Margolina, Int J Mol Sci 2018 (doi:10.3390/ijms19071987)"
+    },
+    {
+      "id": "q14",
+      "statement": "Taking higher doses of GLP-1 agonists always speeds up fat loss safely without extra side effects.",
+      "answer": "myth",
+      "explanation": "Clinical trials use slow, multi-week dose titration because jumping to high doses sharply increases nausea, vomiting, dehydration, and gallbladder/pancreatic risk.",
+      "reference": "STEP-1 & SURMOUNT-1 clinical trial dosing protocols, NEJM"
+    },
+    {
+      "id": "q15",
+      "statement": "U-100 insulin syringes measure 100 units per 1 mL, so 10 units equals 0.1 mL.",
+      "answer": "fact",
+      "explanation": "Standard U-100 syringes are calibrated at 100 IU per 1.0 mL. Knowing the exact mL volume per unit is essential to avoid 10x dosing errors when reconstituting peptides.",
+      "reference": "ISO 8537 Sterile single-use syringes for insulin"
+    },
+    {
+      "id": "q16",
+      "statement": "Unreconstituted (dry) lyophilized peptides degrade within 24 hours at room temperature.",
+      "answer": "myth",
+      "explanation": "Sealed, dry lyophilized vials are far more stable than mixed liquid solutions and typically tolerate short ambient shipping well, though long-term storage is best frozen or refrigerated.",
+      "reference": "USP <1178> Good Repackaging & Peptide Stability Guidelines"
+    },
+    {
+      "id": "q17",
+      "statement": "WADA prohibits all non-approved research peptides for competitive athletes under Section S0.",
+      "answer": "fact",
+      "explanation": "Even if a compound is not named individually on the WADA list, Section S0 covers any pharmacological substance not approved for human therapeutic use by any governmental health authority.",
+      "reference": "WADA 2026 Prohibited List, Section S0 (Non-Approved Substances)"
+    },
+    {
+      "id": "q18",
+      "statement": "TB-500 and Thymosin Beta-4 are completely unrelated molecules.",
+      "answer": "myth",
+      "explanation": "TB-500 is a synthetic peptide fragment modeled after the active actin-binding region (Ac-LKKTETQ) of the naturally occurring 43-amino-acid protein Thymosin Beta-4.",
+      "reference": "Goldstein et al., Ann N Y Acad Sci 2012; WADA S2 technical notes"
+    },
+    {
+      "id": "q19",
+      "statement": "Epitalon (Epithalamin synthetic tetrapeptide) was originally studied in Russian gerontology research rather than large US/EU Phase 3 trials.",
+      "answer": "fact",
+      "explanation": "Epitalon (Ala-Glu-Asp-Gly) comes primarily from St. Petersburg Institute of Bioregulation studies; it lacks large-scale Western randomized Phase 3 approval.",
+      "reference": "Khavinson et al., Neuroendocrinology Letters (Epitalon studies)"
+    },
+    {
+      "id": "q20",
+      "statement": "Mixing two different peptides in the same syringe is always safe because all peptides share the same pH.",
+      "answer": "myth",
+      "explanation": "Different peptides require different pH buffers and solvents to stay soluble; mixing incompatible solutions in one syringe can cause precipitation or clumping.",
+      "reference": "Pharmaceutical peptide formulation & compatibility principles"
     }
   ]
 }

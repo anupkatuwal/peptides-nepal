@@ -60,16 +60,16 @@ export const Navbar: React.FC = () => {
   const isAdmin = currentUser?.role === 'admin';
 
   return (
-    <header className="sticky top-0 z-40 bg-[#090D0B]/92 backdrop-blur-md border-b border-[#273831]">
+    <header className="sticky top-0 z-40 bg-[#FAF8F4]/92 backdrop-blur-md border-b border-[#E2DDD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6">
         <a href="/" onClick={handleLinkClick('home')} className="flex items-center gap-3 shrink-0 group" aria-label="Peptides Nepal home">
           <BrandMark />
           <span className="text-left">
-            <span className="block font-black text-base sm:text-lg text-[#F2F7F4] tracking-tight leading-none group-hover:text-[#34D399] transition-colors">
+            <span className="block font-black text-base sm:text-lg text-[#16201B] tracking-tight leading-none group-hover:text-[#184B3C] transition-colors">
               Peptides Nepal
             </span>
-            <span className="hidden sm:block text-[10px] font-bold text-[#849D92] tracking-[0.14em] uppercase mt-1">
-              anabolicsnepal.store · HPLC Verified
+            <span className="hidden sm:block text-[11px] font-medium text-[#6E7B74] tracking-wide mt-0.5">
+              Kathmandu · Pokhara · Nepal
             </span>
           </span>
         </a>
@@ -83,10 +83,10 @@ export const Navbar: React.FC = () => {
                 href={l.href}
                 onClick={handleLinkClick(l.view)}
                 aria-current={active ? 'page' : undefined}
-                className={`px-3.5 py-2 text-sm rounded-lg transition-colors font-semibold ${
+                className={`px-3.5 py-2 text-sm rounded-lg transition-colors ${
                   active
-                    ? 'bg-[#16201C] text-[#34D399] ring-1 ring-[#34D399]/35'
-                    : 'text-[#B4C7BE] hover:text-[#F2F7F4] hover:bg-[#111815]'
+                    ? 'bg-[#EAE6DD] text-[#184B3C] font-bold'
+                    : 'text-[#4A5750] font-medium hover:text-[#16201B] hover:bg-[#F3F0EA]'
                 }`}
               >
                 {l.label}
@@ -109,12 +109,12 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsCompareOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl bg-[#16201C] border border-[#34D399]/40 text-[#34D399] text-xs font-bold hover:bg-[#1C2823] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl bg-[#F3F0EA] border border-[#184B3C]/40 text-[#184B3C] text-xs font-bold hover:bg-[#EAE6DD] transition-colors"
               aria-label={`Compare ${compareSlugs.length} selected products`}
             >
               <Scale className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Compare</span>
-              <span className="tabular-nums px-1.5 py-0.5 rounded-md bg-[#34D399] text-[#04150F] text-[11px] font-black leading-none">
+              <span className="tabular-nums px-1.5 py-0.5 rounded-md bg-[#184B3C] text-[#FFFFFF] text-[11px] font-black leading-none">
                 {compareSlugs.length}
               </span>
             </button>
@@ -122,7 +122,7 @@ export const Navbar: React.FC = () => {
 
           <button
             onClick={() => go('account')}
-            className="min-w-[40px] min-h-[40px] p-2 rounded-xl text-[#B4C7BE] hover:text-[#F2F7F4] hover:bg-[#16201C] transition-colors flex items-center justify-center"
+            className="min-w-[40px] min-h-[40px] p-2 rounded-xl text-[#4A5750] hover:text-[#16201B] hover:bg-[#F3F0EA] transition-colors flex items-center justify-center"
             aria-label="Your account and orders"
           >
             <User className="w-5 h-5" />
@@ -130,21 +130,21 @@ export const Navbar: React.FC = () => {
 
           <button
             onClick={() => setIsCartOpen(true)}
-            className="relative inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[40px] rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-bold text-xs sm:text-sm transition-colors shadow-sm"
+            className="relative inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[40px] rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-bold text-xs sm:text-sm transition-colors shadow-sm"
             aria-label={`Open cart drawer, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
           >
             <ShoppingBag className="w-4 h-4 shrink-0" />
             <span className="hidden md:inline tabular-nums">
               {cartCount > 0 ? `रू ${cartSubtotalNpr.toLocaleString()}` : 'Cart'}
             </span>
-            <span className="tabular-nums min-w-[20px] h-5 px-1.5 rounded-md bg-[#04150F] text-[#34D399] text-[11px] font-black flex items-center justify-center">
+            <span className="tabular-nums min-w-[20px] h-5 px-1.5 rounded-md bg-[#FFFFFF] text-[#184B3C] text-[11px] font-black flex items-center justify-center">
               {cartCount}
             </span>
           </button>
 
           <button
             onClick={() => setOpen(!open)}
-            className="lg:hidden min-w-[42px] min-h-[42px] p-2 rounded-xl text-[#F2F7F4] bg-[#111815] border border-[#273831] hover:bg-[#16201C] flex items-center justify-center"
+            className="lg:hidden min-w-[42px] min-h-[42px] p-2 rounded-xl text-[#16201B] bg-[#FFFFFF] border border-[#E2DDD3] hover:bg-[#F3F0EA] flex items-center justify-center"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
@@ -154,7 +154,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {open && (
-        <nav className="lg:hidden border-t border-[#273831] bg-[#0D1310] px-4 py-3 space-y-1" aria-label="Mobile">
+        <nav className="lg:hidden border-t border-[#E2DDD3] bg-[#F3F0EA] px-4 py-3 space-y-1" aria-label="Mobile">
           {LINKS.map(l => {
             const active = l.match.includes(currentView);
             return (
@@ -164,23 +164,23 @@ export const Navbar: React.FC = () => {
                 onClick={handleLinkClick(l.view)}
                 className={`flex items-center justify-between w-full px-3.5 min-h-[46px] rounded-xl text-base transition-colors ${
                   active
-                    ? 'bg-[#16201C] font-bold text-[#34D399] border border-[#34D399]/30'
-                    : 'text-[#B4C7BE] hover:bg-[#111815] hover:text-[#F2F7F4]'
+                    ? 'bg-[#F3F0EA] font-bold text-[#184B3C] border border-[#184B3C]/30'
+                    : 'text-[#4A5750] hover:bg-[#FFFFFF] hover:text-[#16201B]'
                 }`}
               >
                 <span>{l.label}</span>
-                {active && <span className="w-2 h-2 rounded-full bg-[#34D399]" />}
+                {active && <span className="w-2 h-2 rounded-full bg-[#184B3C]" />}
               </a>
             );
           })}
           {isAdmin && (
-            <div className="flex gap-3 pt-3 border-t border-[#273831] mt-2">
+            <div className="flex gap-3 pt-3 border-t border-[#E2DDD3] mt-2">
               <button onClick={() => go('admin')} className="px-3.5 py-2.5 rounded-lg bg-[#F59E0B]/15 text-[#F59E0B] text-sm font-bold">
                 Admin dashboard
               </button>
               <button
                 onClick={() => { switchUserRole('customer'); setOpen(false); }}
-                className="px-3.5 py-2.5 rounded-lg bg-[#16201C] text-[#B4C7BE] text-sm font-semibold"
+                className="px-3.5 py-2.5 rounded-lg bg-[#F3F0EA] text-[#4A5750] text-sm font-semibold"
               >
                 Sign out admin
               </button>

@@ -118,21 +118,20 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="pb-12">
-      {/* ── Above-the-Fold Hero: Value Prop + Instant Search + Category Pills + Trust Bar ── */}
-      <section className="relative border-b border-[#273831] bg-gradient-to-b from-[#0E1613] via-[#0A100D] to-[#090D0B]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-14">
+      {/* ── Above-the-Fold Hero: Editorial Value Prop + Search + Quick Categories ── */}
+      <section className="border-b border-[#E2DDD3] bg-[#FAF8F4]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-12">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#34D399]/10 border border-[#34D399]/30 text-[#34D399] text-xs font-bold tracking-wide uppercase">
-              <BadgeCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>HPLC Batch-Verified · Nepal Cold-Chain Supply</span>
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#184B3C]">
+              Kathmandu · Lalitpur · Bhaktapur · Pokhara
+            </p>
 
-            <h1 className="mt-4 text-3xl sm:text-5xl lg:text-[56px] font-black text-[#F2F7F4] leading-[1.04] tracking-tight">
-              Lab-verified peptides &amp; plain-language science for Nepal.
+            <h1 className="mt-3 text-3xl sm:text-5xl lg:text-[54px] font-black text-[#16201B] leading-[1.05] tracking-tight">
+              Peptides &amp; plain-language science for Nepal.
             </h1>
 
-            <p className="prose-serif mt-4 text-base sm:text-lg text-[#B4C7BE] max-w-[60ch]">
-              Transparent NPR pricing, batch-verifiable HPLC purity certificates, and PubMed-cited guides.
+            <p className="prose-serif mt-4 text-base sm:text-lg text-[#4A5750] max-w-[58ch]">
+              Transparent NPR pricing, batch-verifiable lab reports, and PubMed-cited guides.
               Cold-chain dispatch across Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara in 10–15 working days.
             </p>
           </div>
@@ -141,7 +140,7 @@ export const HomePage: React.FC = () => {
           <form onSubmit={submitHeroSearch} className="mt-7 max-w-2xl relative">
             <div className="flex flex-col sm:flex-row gap-2.5">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#34D399] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#184B3C] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={heroQuery}
@@ -150,14 +149,14 @@ export const HomePage: React.FC = () => {
                   onChange={(e) => setHeroQuery(e.target.value)}
                   placeholder="Search BPC-157, Retatrutide, HGH, GHRP-6, Semaglutide, or batch code..."
                   aria-label="Instant product search"
-                  className="w-full min-h-[48px] pl-11 pr-10 py-3 rounded-xl bg-[#111815] border border-[#273831] text-sm text-[#F2F7F4] placeholder:text-[#849D92] focus:outline-none focus:border-[#34D399] focus:ring-2 focus:ring-[#34D399]/20"
+                  className="w-full min-h-[48px] pl-11 pr-10 py-3 rounded-xl bg-[#FFFFFF] border border-[#E2DDD3] text-sm text-[#16201B] placeholder:text-[#6E7B74] focus:outline-none focus:border-[#184B3C] focus:ring-2 focus:ring-[#184B3C]/20"
                 />
                 {heroQuery && (
                   <button
                     type="button"
                     onClick={() => setHeroQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#849D92] hover:text-[#F2F7F4]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#6E7B74] hover:text-[#16201B]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -165,7 +164,7 @@ export const HomePage: React.FC = () => {
               </div>
               <button
                 type="submit"
-                className="min-h-[48px] px-6 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-black text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0"
+                className="min-h-[48px] px-6 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0"
               >
                 <span>Search Catalog</span>
                 <ArrowRight className="w-4 h-4" />
@@ -174,7 +173,7 @@ export const HomePage: React.FC = () => {
 
             {/* Instant Search Dropdown */}
             {searchFocused && instantMatches.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl bg-[#111815] border border-[#395147] shadow-2xl overflow-hidden divide-y divide-[#1C2823]">
+              <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl bg-[#FFFFFF] border border-[#C9C2B5] shadow-2xl overflow-hidden divide-y divide-[#EAE6DD]">
                 {instantMatches.map(p => {
                   const npr = p.priceNpr || Math.round(p.priceInr * 1.6);
                   return (
@@ -182,15 +181,15 @@ export const HomePage: React.FC = () => {
                       key={p.id}
                       type="button"
                       onMouseDown={() => navigateTo('product-detail', { slug: p.slug })}
-                      className="w-full px-4 py-3 text-left hover:bg-[#16201C] flex items-center justify-between gap-3 transition-colors"
+                      className="w-full px-4 py-3 text-left hover:bg-[#F3F0EA] flex items-center justify-between gap-3 transition-colors"
                     >
                       <div className="min-w-0">
-                        <span className="text-sm font-bold text-[#F2F7F4] block truncate">{p.name}</span>
-                        <span className="text-xs text-[#849D92] block truncate">
+                        <span className="text-sm font-bold text-[#16201B] block truncate">{p.name}</span>
+                        <span className="text-xs text-[#6E7B74] block truncate">
                           {p.brand ? `${p.brand} · ` : ''}{p.purityPercent}% HPLC · Lot {p.batchNumber}
                         </span>
                       </div>
-                      <span className="tabular-nums text-sm font-black text-[#34D399] shrink-0">
+                      <span className="tabular-nums text-sm font-black text-[#184B3C] shrink-0">
                         रू {npr.toLocaleString()}
                       </span>
                     </button>
@@ -198,7 +197,7 @@ export const HomePage: React.FC = () => {
                 })}
                 <button
                   type="submit"
-                  className="w-full px-4 py-2.5 text-xs font-bold text-[#34D399] bg-[#0D1310] hover:bg-[#16201C] text-center"
+                  className="w-full px-4 py-2.5 text-xs font-bold text-[#184B3C] bg-[#F3F0EA] hover:bg-[#F3F0EA] text-center"
                 >
                   View all matches for &ldquo;{heroQuery.trim()}&rdquo; in Shop →
                 </button>
@@ -217,7 +216,7 @@ export const HomePage: React.FC = () => {
                   e.preventDefault();
                   navigateTo('shop', { category: cat.id, query: '' });
                 }}
-                className="px-3.5 py-2 rounded-xl bg-[#111815] hover:bg-[#16201C] border border-[#273831] hover:border-[#34D399] text-xs font-bold text-[#B4C7BE] hover:text-[#F2F7F4] whitespace-nowrap transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F3F0EA] border border-[#E2DDD3] hover:border-[#184B3C] text-xs font-bold text-[#4A5750] hover:text-[#16201B] whitespace-nowrap transition-colors"
               >
                 {cat.label}
               </a>
@@ -226,33 +225,33 @@ export const HomePage: React.FC = () => {
 
           {/* Visible Trust Indicators Strip */}
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-2xl bg-[#111815] border border-[#273831] p-4 flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#34D399]/12 text-[#34D399] flex items-center justify-center shrink-0">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#184B3C]/12 text-[#184B3C] flex items-center justify-center shrink-0">
                 <Wallet className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-black text-[#F2F7F4] uppercase tracking-wide">Transparent NPR Pricing</p>
-                <p className="text-xs text-[#849D92] mt-0.5 tabular-nums">Pegged 1:1.60 INR · eSewa, Khalti, Fonepay &amp; Bank.</p>
+                <p className="text-xs font-black text-[#16201B] uppercase tracking-wide">Transparent NPR Pricing</p>
+                <p className="text-xs text-[#6E7B74] mt-0.5 tabular-nums">Pegged 1:1.60 INR · eSewa, Khalti, Fonepay &amp; Bank.</p>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#111815] border border-[#273831] p-4 flex items-start gap-3">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#F59E0B]/12 text-[#F59E0B] flex items-center justify-center shrink-0">
                 <Truck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-black text-[#F2F7F4] uppercase tracking-wide">Nepal Cold-Chain (10–15 days)</p>
-                <p className="text-xs text-[#849D92] mt-0.5">Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi &amp; Pokhara.</p>
+                <p className="text-xs font-black text-[#16201B] uppercase tracking-wide">Nepal Cold-Chain (10–15 days)</p>
+                <p className="text-xs text-[#6E7B74] mt-0.5">Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi &amp; Pokhara.</p>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#111815] border border-[#273831] p-4 flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#60A5FA]/12 text-[#60A5FA] flex items-center justify-center shrink-0">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#1D4ED8]/12 text-[#1D4ED8] flex items-center justify-center shrink-0">
                 <FlaskConical className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-black text-[#F2F7F4] uppercase tracking-wide">PubMed &amp; WADA Cited</p>
-                <p className="text-xs text-[#849D92] mt-0.5">Plain-language DDA &amp; anti-doping status on every guide.</p>
+                <p className="text-xs font-black text-[#16201B] uppercase tracking-wide">PubMed &amp; WADA Cited</p>
+                <p className="text-xs text-[#6E7B74] mt-0.5">Plain-language DDA &amp; anti-doping status on every guide.</p>
               </div>
             </div>
           </div>
@@ -264,13 +263,13 @@ export const HomePage: React.FC = () => {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#34D399]">Lab-Tested Catalog</span>
-              <h2 className="mt-1 text-2xl sm:text-4xl font-black text-[#F2F7F4] leading-tight">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">Lab-Tested Catalog</span>
+              <h2 className="mt-1 text-2xl sm:text-4xl font-black text-[#16201B] leading-tight">
                 Featured supply across Nepal
               </h2>
-              <p className="mt-2 text-sm text-[#B4C7BE] max-w-[62ch]">
+              <p className="mt-2 text-sm text-[#4A5750] max-w-[62ch]">
                 Compare specs side-by-side, inspect Quick View without losing scroll position, or browse all{' '}
-                <span className="tabular-nums font-bold text-[#F2F7F4]">{products.length}</span> verified listings.
+                <span className="tabular-nums font-bold text-[#16201B]">{products.length}</span> verified listings.
               </p>
             </div>
             <a
@@ -280,7 +279,7 @@ export const HomePage: React.FC = () => {
                 e.preventDefault();
                 navigateTo('shop', { category: 'all', query: '' });
               }}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#16201C] border border-[#395147] hover:border-[#34D399] text-[#F2F7F4] hover:text-[#34D399] font-bold text-sm inline-flex items-center gap-2 transition-colors"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#C9C2B5] hover:border-[#184B3C] text-[#16201B] hover:text-[#184B3C] font-bold text-sm inline-flex items-center gap-2 transition-colors"
             >
               <span>See all {products.length} products</span>
               <ArrowRight className="w-4 h-4" />
@@ -293,22 +292,22 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* ── Evidence Board + Interactive Amino Sequence ── */}
-      <section className="border-y border-[#273831] bg-[#0D1310]">
+      <section className="border-y border-[#E2DDD3] bg-[#F3F0EA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-14">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#34D399]">Evidence &amp; Regulation</span>
-              <h2 className="mt-1 text-2xl sm:text-4xl font-black text-[#F2F7F4] leading-tight">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">Evidence &amp; Regulation</span>
+              <h2 className="mt-1 text-2xl sm:text-4xl font-black text-[#16201B] leading-tight">
                 Where each peptide stands
               </h2>
-              <p className="prose-serif mt-3 text-base text-[#B4C7BE]">
+              <p className="prose-serif mt-3 text-base text-[#4A5750]">
                 One question decides most of what you should believe: has it been approved for people, is it still in trials,
                 or has it only been studied in labs and animals?
               </p>
               <dl className="mt-6 space-y-3 text-sm">
-                <div className="flex gap-3 items-start"><dt><StatusChip status="Approved" /></dt><dd className="text-[#B4C7BE] pt-0.5">Licensed medicine, prescribed by a doctor.</dd></div>
-                <div className="flex gap-3 items-start"><dt><StatusChip status="In trials" /></dt><dd className="text-[#B4C7BE] pt-0.5">Being tested in people. Not approved yet.</dd></div>
-                <div className="flex gap-3 items-start"><dt><StatusChip status="Not approved" /></dt><dd className="text-[#B4C7BE] pt-0.5">Lab and animal studies only.</dd></div>
+                <div className="flex gap-3 items-start"><dt><StatusChip status="Approved" /></dt><dd className="text-[#4A5750] pt-0.5">Licensed medicine, prescribed by a doctor.</dd></div>
+                <div className="flex gap-3 items-start"><dt><StatusChip status="In trials" /></dt><dd className="text-[#4A5750] pt-0.5">Being tested in people. Not approved yet.</dd></div>
+                <div className="flex gap-3 items-start"><dt><StatusChip status="Not approved" /></dt><dd className="text-[#4A5750] pt-0.5">Lab and animal studies only.</dd></div>
               </dl>
               <div className="mt-6">
                 <a
@@ -318,7 +317,7 @@ export const HomePage: React.FC = () => {
                     e.preventDefault();
                     navigateTo('guides');
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16201C] border border-[#395147] hover:border-[#34D399] text-xs font-bold text-[#F2F7F4] hover:text-[#34D399] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#C9C2B5] hover:border-[#184B3C] text-xs font-bold text-[#16201B] hover:text-[#184B3C] transition-colors"
                 >
                   <span>Read all evidence guides</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -326,9 +325,9 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <ul className="border-t border-[#273831] min-w-0">
+            <ul className="border-t border-[#E2DDD3] min-w-0">
               {guides.map(g => (
-                <li key={g.id} className="border-b border-[#273831]">
+                <li key={g.id} className="border-b border-[#E2DDD3]">
                   <a
                     href={`/guides/${g.slug || g.id}/`}
                     onClick={(e) => {
@@ -336,11 +335,11 @@ export const HomePage: React.FC = () => {
                       e.preventDefault();
                       navigateTo('guides', { id: g.id });
                     }}
-                    className="w-full text-left py-4 flex items-center gap-4 group hover:bg-[#111815] px-3 -mx-3 rounded-xl transition-colors"
+                    className="w-full text-left py-4 flex items-center gap-4 group hover:bg-[#FFFFFF] px-3 -mx-3 rounded-xl transition-colors"
                   >
                     <span className="flex-1 min-w-0">
-                      <span className="block text-base sm:text-lg font-bold text-[#F2F7F4] group-hover:text-[#34D399] transition-colors">{g.name}</span>
-                      <span className="block text-xs text-[#849D92] truncate mt-0.5">{g.aka}</span>
+                      <span className="block text-base sm:text-lg font-bold text-[#16201B] group-hover:text-[#184B3C] transition-colors">{g.name}</span>
+                      <span className="block text-xs text-[#6E7B74] truncate mt-0.5">{g.aka}</span>
                     </span>
                     <StatusChip status={g.status} label={g.badge} />
                   </a>
@@ -350,11 +349,11 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Interactive Peptide Sequence Explorer */}
-          <div className="rounded-2xl bg-[#111815] border border-[#273831] p-6 sm:p-8">
-            <h3 className="text-lg font-black text-[#F2F7F4]">Interactive amino-acid sequence explorer</h3>
-            <p className="text-xs text-[#849D92] mt-1 mb-5">Each tile represents one amino acid in the peptide chain. Tap any letter to inspect its chemical property.</p>
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-6 sm:p-8">
+            <h3 className="text-lg font-black text-[#16201B]">Interactive amino-acid sequence explorer</h3>
+            <p className="text-xs text-[#6E7B74] mt-1 mb-5">Each tile represents one amino acid in the peptide chain. Tap any letter to inspect its chemical property.</p>
             <SequenceSpeller />
-            <KindKey className="mt-5 pt-4 border-t border-[#1C2823]" />
+            <KindKey className="mt-5 pt-4 border-t border-[#EAE6DD]" />
           </div>
         </div>
       </section>
@@ -362,10 +361,10 @@ export const HomePage: React.FC = () => {
       {/* ── Quick Tools: Myth Quiz + Batch COA Lookup ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 grid lg:grid-cols-2 gap-6">
         {q && (
-          <div className="rounded-2xl bg-[#111815] border border-[#273831] p-6 sm:p-8 flex flex-col">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-6 sm:p-8 flex flex-col">
             <span className="text-xs font-bold uppercase tracking-widest text-[#F59E0B]">Evidence Check</span>
-            <h2 className="mt-1 text-2xl font-black text-[#F2F7F4]">Myth or fact?</h2>
-            <p className="prose-serif mt-4 text-lg text-[#F2F7F4]">&ldquo;{q.statement}&rdquo;</p>
+            <h2 className="mt-1 text-2xl font-black text-[#16201B]">Myth or fact?</h2>
+            <p className="prose-serif mt-4 text-lg text-[#16201B]">&ldquo;{q.statement}&rdquo;</p>
             <div className="mt-6 flex gap-3">
               {(['myth', 'fact'] as const).map(choice => (
                 <button
@@ -374,8 +373,8 @@ export const HomePage: React.FC = () => {
                   aria-pressed={guess === choice}
                   className={`flex-1 min-h-[44px] py-2.5 rounded-xl border font-bold text-sm capitalize transition-colors ${
                     guess === choice
-                      ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
-                      : 'bg-[#16201C] border-[#273831] text-[#F2F7F4] hover:border-[#34D399]'
+                      ? 'bg-[#184B3C] text-[#FFFFFF] border-[#184B3C]'
+                      : 'bg-[#F3F0EA] border-[#E2DDD3] text-[#16201B] hover:border-[#184B3C]'
                   }`}
                 >
                   {choice}
@@ -383,11 +382,11 @@ export const HomePage: React.FC = () => {
               ))}
             </div>
             {guess && (
-              <div className="mt-5 text-sm rounded-xl bg-[#090D0B] border border-[#273831] p-4" aria-live="polite">
-                <p className={`font-bold ${guess === q.answer ? 'text-[#34D399]' : 'text-[#FCA5A5]'}`}>
+              <div className="mt-5 text-sm rounded-xl bg-[#FAF8F4] border border-[#E2DDD3] p-4" aria-live="polite">
+                <p className={`font-bold ${guess === q.answer ? 'text-[#184B3C]' : 'text-[#991B1B]'}`}>
                   {guess === q.answer ? 'Correct.' : 'Not quite.'} It&rsquo;s a {q.answer}.
                 </p>
-                <p className="mt-1 text-[#B4C7BE] text-xs leading-relaxed">{q.explanation}</p>
+                <p className="mt-1 text-[#4A5750] text-xs leading-relaxed">{q.explanation}</p>
               </div>
             )}
             <a
@@ -397,17 +396,17 @@ export const HomePage: React.FC = () => {
                 e.preventDefault();
                 navigateTo('quiz');
               }}
-              className="mt-auto pt-6 self-start text-sm font-bold text-[#34D399] hover:underline underline-offset-4"
+              className="mt-auto pt-6 self-start text-sm font-bold text-[#184B3C] hover:underline underline-offset-4"
             >
               Try all {quizQuestions.length} questions →
             </a>
           </div>
         )}
 
-        <div className="rounded-2xl bg-[#111815] border border-[#273831] p-6 sm:p-8 flex flex-col">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#34D399]">COA Verification</span>
-          <h2 className="mt-1 text-2xl font-black text-[#F2F7F4]">Check a lab result</h2>
-          <p className="mt-3 text-sm text-[#B4C7BE] max-w-[46ch]">
+        <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-6 sm:p-8 flex flex-col">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">COA Verification</span>
+          <h2 className="mt-1 text-2xl font-black text-[#16201B]">Check a lab result</h2>
+          <p className="mt-3 text-sm text-[#4A5750] max-w-[46ch]">
             Every box carries a batch code. Enter it to verify HPLC purity and view the analytical certificate.
           </p>
           <form onSubmit={lookUp} className="mt-6 flex flex-col sm:flex-row gap-3">
@@ -417,14 +416,14 @@ export const HomePage: React.FC = () => {
               value={batch}
               onChange={e => setBatch(e.target.value)}
               placeholder="e.g. PN-2026-BPC157"
-              className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-[#273831] bg-[#090D0B] text-sm font-mono text-[#F2F7F4] placeholder:text-[#849D92] focus:outline-none focus:border-[#34D399]"
+              className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-[#E2DDD3] bg-[#FAF8F4] text-sm font-mono text-[#16201B] placeholder:text-[#6E7B74] focus:outline-none focus:border-[#184B3C]"
             />
-            <button type="submit" className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-black text-sm transition-colors">
+            <button type="submit" className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black text-sm transition-colors">
               Show result
             </button>
           </form>
-          {batchError && <p className="mt-3 text-xs text-[#FCA5A5] bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl px-3 py-2" role="alert">{batchError}</p>}
-          <button onClick={() => navigateTo('lab-results')} className="mt-auto pt-6 self-start text-sm font-bold text-[#34D399] hover:underline underline-offset-4">
+          {batchError && <p className="mt-3 text-xs text-[#991B1B] bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl px-3 py-2" role="alert">{batchError}</p>}
+          <button onClick={() => navigateTo('lab-results')} className="mt-auto pt-6 self-start text-sm font-bold text-[#184B3C] hover:underline underline-offset-4">
             See all lab results →
           </button>
         </div>
@@ -432,17 +431,17 @@ export const HomePage: React.FC = () => {
 
       {/* ── Instagram Research Feed (with Skeleton Loader + Error Recovery) ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
-        <div className="rounded-3xl bg-[#111815] border border-[#273831] p-6 sm:p-10">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#E2DDD3] p-6 sm:p-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#34D399]">@peptidesnepal</span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#F2F7F4] leading-tight">Latest research posts</h2>
-              <p className="mt-1.5 text-sm text-[#B4C7BE] max-w-[52ch]">A new science breakdown every other day, with sources cited in the first comment.</p>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">@peptidesnepal</span>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#16201B] leading-tight">Latest research posts</h2>
+              <p className="mt-1.5 text-sm text-[#4A5750] max-w-[52ch]">A new science breakdown every other day, with sources cited in the first comment.</p>
             </div>
             <div className="flex items-center gap-2.5">
               <a
                 href="/posts/"
-                className="px-4 py-2.5 rounded-xl bg-[#16201C] border border-[#273831] hover:border-[#34D399] text-[#F2F7F4] font-bold text-xs transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#E2DDD3] hover:border-[#184B3C] text-[#16201B] font-bold text-xs transition-colors"
               >
                 All posts archive
               </a>
@@ -450,7 +449,7 @@ export const HomePage: React.FC = () => {
                 href={INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] font-black text-xs transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black text-xs transition-colors"
               >
                 Follow Instagram
               </a>
@@ -468,19 +467,19 @@ export const HomePage: React.FC = () => {
               ))}
             </div>
           ) : postsError ? (
-            <div className="mt-8 rounded-2xl bg-[#090D0B] border border-[#273831] p-6 text-center space-y-3" role="alert">
-              <p className="text-sm font-bold text-[#F2F7F4]">Could not load the latest Instagram posts.</p>
-              <p className="text-xs text-[#849D92]">You can retry loading the feed or view the static archive directly.</p>
+            <div className="mt-8 rounded-2xl bg-[#FAF8F4] border border-[#E2DDD3] p-6 text-center space-y-3" role="alert">
+              <p className="text-sm font-bold text-[#16201B]">Could not load the latest Instagram posts.</p>
+              <p className="text-xs text-[#6E7B74]">You can retry loading the feed or view the static archive directly.</p>
               <div className="flex items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={loadPosts}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#34D399] text-[#04150F] text-xs font-black"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#184B3C] text-[#FFFFFF] text-xs font-black"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Retry
                 </button>
-                <a href="/posts/" className="px-4 py-2 rounded-xl bg-[#16201C] border border-[#273831] text-xs font-bold text-[#F2F7F4]">
+                <a href="/posts/" className="px-4 py-2 rounded-xl bg-[#F3F0EA] border border-[#E2DDD3] text-xs font-bold text-[#16201B]">
                   Open /posts/ Archive
                 </a>
               </div>
@@ -490,7 +489,7 @@ export const HomePage: React.FC = () => {
               {posts.map(p => (
                 <li key={p.id}>
                   <a href={p.url} target="_blank" rel="noopener noreferrer" className="block group">
-                    <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-[#090D0B] border border-[#273831]">
+                    <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-[#FAF8F4] border border-[#E2DDD3]">
                       {p.images?.[0] && (
                         <img
                           src={p.images[0]}
@@ -504,8 +503,8 @@ export const HomePage: React.FC = () => {
                         />
                       )}
                     </div>
-                    <p className="mt-3 text-xs text-[#849D92] tabular-nums">{shortDate(p.date)}</p>
-                    <p className="mt-1 text-sm font-bold text-[#F2F7F4] leading-snug group-hover:text-[#34D399] transition-colors">{firstLine(p.caption)}</p>
+                    <p className="mt-3 text-xs text-[#6E7B74] tabular-nums">{shortDate(p.date)}</p>
+                    <p className="mt-1 text-sm font-bold text-[#16201B] leading-snug group-hover:text-[#184B3C] transition-colors">{firstLine(p.caption)}</p>
                   </a>
                 </li>
               ))}

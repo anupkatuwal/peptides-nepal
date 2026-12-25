@@ -77,10 +77,10 @@ export const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090D0B] text-[#F2F7F4] selection:bg-[#34D399]/30 selection:text-[#F2F7F4]">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#16201B] selection:bg-[#184B3C]/30 selection:text-[#16201B]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#34D399] focus:text-[#04150F] focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#184B3C] focus:text-[#FFFFFF] focus:font-bold"
       >
         Skip to main content
       </a>

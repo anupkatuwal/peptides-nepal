@@ -32,29 +32,29 @@ export const ContactPage: React.FC = () => {
       />
       
       {/* Header */}
-      <div className="border-b border-[#273831] pb-6 space-y-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16201C] text-[#F2F7F4] text-xs font-bold">
+      <div className="border-b border-[#E2DDD3] pb-6 space-y-4">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3F0EA] text-[#16201B] text-xs font-bold">
           <MessageSquare className="w-4 h-4" />
           <span>Nepal Sales Desk &amp; Sourcing Inquiries</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-[#F2F7F4] tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-black text-[#16201B] tracking-tight">
           Sales &amp; Peptide Sourcing Desk
         </h1>
-        <p className="text-base text-[#B4C7BE] max-w-3xl leading-relaxed">
+        <p className="text-base text-[#4A5750] max-w-3xl leading-relaxed">
           <strong>Pricing, Unlisted Items &amp; Nepal Stock:</strong> Listed prices are not always up to date—if you ask about anything, someone on our team will confirm current pricing and availability for you. Even products not listed on the website are sometimes available on request, and select small non-cold-chain items may already be in stock in Nepal (Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, or Pokhara)—so just ask!
         </p>
 
         {/* Strict Chat Policy Warning Strip */}
-        <div className="bg-[#F59E0B]/10 border-2 border-[#F59E0B]/45 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 text-xs text-[#FDE68A]">
+        <div className="bg-[#F59E0B]/10 border-2 border-[#F59E0B]/45 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 text-xs text-[#92400E]">
           <ShieldCheck className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
           <div className="space-y-1.5">
-            <h2 className="font-bold text-sm text-[#FDE68A]">
+            <h2 className="font-bold text-sm text-[#92400E]">
               ⚠️ Strict Policy: Direct Chats Are for Sales Enquiries Only
             </h2>
-            <p className="leading-relaxed text-[#FDE68A]">
-              <strong>No spam or information-only queries in the chat.</strong> Please do your own research before reaching out. We have published extensive educational breakdowns, clinical trials, and dosage calculators directly on this website, as well as on our Instagram (<a href="https://instagram.com/peptidesnepal" target="_blank" rel="noopener noreferrer" className="font-bold underline text-[#FDE68A] hover:text-[#F2F7F4]">@peptidesnepal</a>) covering various peptides, secretagogues, and Amino Acids (AAs).
+            <p className="leading-relaxed text-[#92400E]">
+              <strong>No spam or information-only queries in the chat.</strong> Please do your own research before reaching out. We have published extensive educational breakdowns, clinical trials, and dosage calculators directly on this website, as well as on our Instagram (<a href="https://instagram.com/peptidesnepal" target="_blank" rel="noopener noreferrer" className="font-bold underline text-[#92400E] hover:text-[#16201B]">@peptidesnepal</a>) covering various peptides, secretagogues, and Amino Acids (AAs).
             </p>
-            <p className="text-[11px] font-semibold text-[#FBBF24]">
+            <p className="text-[11px] font-semibold text-[#B45309]">
               Our direct WhatsApp and phone lines are strictly dedicated to purchase orders, specific peptide/AA sourcing requests, and payment QR dispatch.
             </p>
           </div>
@@ -64,21 +64,21 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         
         {/* Left Contact Form */}
-        <div className="lg:col-span-7 bg-[#111815] rounded-3xl p-6 sm:p-8 border border-[#273831] shadow-xs space-y-6">
-          <h2 className="text-lg font-bold text-[#F2F7F4]">
+        <div className="lg:col-span-7 bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border border-[#E2DDD3] shadow-xs space-y-6">
+          <h2 className="text-lg font-bold text-[#16201B]">
             Send Us a Message
           </h2>
 
           {submitted ? (
-            <div className="p-8 rounded-2xl bg-[#10B981]/12 border border-[#34D399]/35 text-center space-y-3 animate-in fade-in">
+            <div className="p-8 rounded-2xl bg-[#10B981]/12 border border-[#184B3C]/35 text-center space-y-3 animate-in fade-in">
               <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-              <h3 className="text-lg font-bold text-[#A7F3D0]">Message Received!</h3>
-              <p className="text-xs text-[#34D399] max-w-md mx-auto">
+              <h3 className="text-lg font-bold text-[#14532D]">Message Received!</h3>
+              <p className="text-xs text-[#184B3C] max-w-md mx-auto">
                 Thank you for reaching out. One of our laboratory associates will respond to your email or WhatsApp within 12 business hours.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
-                className="px-5 py-2 rounded-full bg-[#34D399] text-[#04150F] text-xs font-bold mt-2"
+                className="px-5 py-2 rounded-full bg-[#184B3C] text-[#FFFFFF] text-xs font-bold mt-2"
               >
                 Send Another Message
               </button>
@@ -87,25 +87,25 @@ export const ContactPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-[#F2F7F4] mb-1">Your Name *</label>
+                  <label className="block font-bold text-[#16201B] mb-1">Your Name *</label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl text-[#F2F7F4] font-medium focus:outline-none focus:border-[#34D399]"
+                    className="w-full p-3 bg-[#FAF8F4] border border-[#E2DDD3] rounded-xl text-[#16201B] font-medium focus:outline-none focus:border-[#184B3C]"
                     placeholder="e.g. Suman Thapa"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#F2F7F4] mb-1">Email Address *</label>
+                  <label className="block font-bold text-[#16201B] mb-1">Email Address *</label>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl text-[#F2F7F4] font-medium focus:outline-none focus:border-[#34D399]"
+                    className="w-full p-3 bg-[#FAF8F4] border border-[#E2DDD3] rounded-xl text-[#16201B] font-medium focus:outline-none focus:border-[#184B3C]"
                     placeholder="suman@example.com"
                   />
                 </div>
@@ -113,22 +113,22 @@ export const ContactPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-[#F2F7F4] mb-1">Mobile / WhatsApp Number</label>
+                  <label className="block font-bold text-[#16201B] mb-1">Mobile / WhatsApp Number</label>
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl text-[#F2F7F4] font-mono font-medium focus:outline-none focus:border-[#34D399]"
+                    className="w-full p-3 bg-[#FAF8F4] border border-[#E2DDD3] rounded-xl text-[#16201B] font-mono font-medium focus:outline-none focus:border-[#184B3C]"
                     placeholder="98XXXXXXXX"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#F2F7F4] mb-1">Subject</label>
+                  <label className="block font-bold text-[#16201B] mb-1">Subject</label>
                   <select
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl text-[#F2F7F4] font-medium focus:outline-none focus:border-[#34D399]"
+                    className="w-full p-3 bg-[#FAF8F4] border border-[#E2DDD3] rounded-xl text-[#16201B] font-medium focus:outline-none focus:border-[#184B3C]"
                   >
                     <option value="Product / Cold-Chain Inquiry">Cold-Chain &amp; Delivery Inquiry</option>
                     <option value="Batch COA Verification">Batch HPLC Certificate Question</option>
@@ -140,20 +140,20 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-[#F2F7F4] mb-1">Your Message *</label>
+                <label className="block font-bold text-[#16201B] mb-1">Your Message *</label>
                 <textarea
                   rows={4}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full p-3 bg-[#090D0B] border border-[#273831] rounded-xl text-[#F2F7F4] font-medium focus:outline-none focus:border-[#34D399]"
+                  className="w-full p-3 bg-[#FAF8F4] border border-[#E2DDD3] rounded-xl text-[#16201B] font-medium focus:outline-none focus:border-[#184B3C]"
                   placeholder="How can we assist you?"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full bg-[#34D399] text-[#04150F] font-bold text-xs hover:bg-[#10241E] shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-full bg-[#184B3C] text-[#FFFFFF] font-bold text-xs hover:bg-[#10241E] shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Inquiry</span>
@@ -166,7 +166,7 @@ export const ContactPage: React.FC = () => {
         <div className="lg:col-span-5 space-y-6">
           
           {/* Quick WhatsApp & Direct Help */}
-          <div className="bg-[#111815] rounded-3xl p-6 text-[#F2F7F4] border border-[#34D399]/35 space-y-4 shadow-sm">
+          <div className="bg-[#FFFFFF] rounded-3xl p-6 text-[#16201B] border border-[#184B3C]/35 space-y-4 shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-base flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-[#E3A81B]" />
@@ -193,75 +193,75 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Operational Hours & Dispatch Location */}
-          <div className="bg-[#111815] rounded-3xl p-6 border border-[#273831] shadow-xs space-y-4 text-xs">
-            <h2 className="font-bold text-sm text-[#F2F7F4] uppercase tracking-wide">
+          <div className="bg-[#FFFFFF] rounded-3xl p-6 border border-[#E2DDD3] shadow-xs space-y-4 text-xs">
+            <h2 className="font-bold text-sm text-[#16201B] uppercase tracking-wide">
               Kathmandu Operations &amp; Nepal Dispatch
             </h2>
 
-            <div className="space-y-3 text-[#B4C7BE]">
+            <div className="space-y-3 text-[#4A5750]">
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#B4C7BE] flex-none mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#4A5750] flex-none mt-0.5" />
                 <div>
-                  <strong className="text-[#F2F7F4] block">Central Storage Facility &amp; Service Areas:</strong>
+                  <strong className="text-[#16201B] block">Central Storage Facility &amp; Service Areas:</strong>
                   <span>Lazimpat / Baluwatar Corridor, Kathmandu 44600, Nepal</span>
-                  <span className="block text-[11px] text-[#B4C7BE] mt-0.5">
+                  <span className="block text-[11px] text-[#4A5750] mt-0.5">
                     Delivering across Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara &amp; Nepal bhari.
                   </span>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-[#B4C7BE] flex-none mt-0.5" />
+                <Phone className="w-4 h-4 text-[#4A5750] flex-none mt-0.5" />
                 <div>
-                  <strong className="text-[#F2F7F4] block">Phone / WhatsApp Support:</strong>
-                  <a href="tel:+9779808318864" className="text-[#F2F7F4] font-mono hover:underline">
+                  <strong className="text-[#16201B] block">Phone / WhatsApp Support:</strong>
+                  <a href="tel:+9779808318864" className="text-[#16201B] font-mono hover:underline">
                     +977 9808318864
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-[#B4C7BE] flex-none mt-0.5" />
+                <Clock className="w-4 h-4 text-[#4A5750] flex-none mt-0.5" />
                 <div>
-                  <strong className="text-[#F2F7F4] block">Dispatch Hours:</strong>
+                  <strong className="text-[#16201B] block">Dispatch Hours:</strong>
                   <span>Sunday – Friday: 9:00 AM – 6:00 PM</span>
-                  <span className="block text-[#849D92]">Closed Saturdays &amp; National Public Holidays</span>
+                  <span className="block text-[#6E7B74]">Closed Saturdays &amp; National Public Holidays</span>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#B4C7BE] flex-none mt-0.5" />
+                <Mail className="w-4 h-4 text-[#4A5750] flex-none mt-0.5" />
                 <div>
-                  <strong className="text-[#F2F7F4] block">Official Inquiries &amp; Orders Email:</strong>
-                  <a href="mailto:peptidesnepal2026@gmail.com" className="text-[#F2F7F4] font-medium hover:underline">
+                  <strong className="text-[#16201B] block">Official Inquiries &amp; Orders Email:</strong>
+                  <a href="mailto:peptidesnepal2026@gmail.com" className="text-[#16201B] font-medium hover:underline">
                     peptidesnepal2026@gmail.com
                   </a>
-                  <span className="block text-[10px] text-[#849D92] mt-0.5">Direct response from the Nepal dispatch desk</span>
+                  <span className="block text-[10px] text-[#6E7B74] mt-0.5">Direct response from the Nepal dispatch desk</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* FAQ Accordion Summary */}
-          <div className="bg-[#16201C] rounded-3xl p-6 border border-[#273831] space-y-3 text-xs">
-            <h2 className="font-bold text-sm text-[#F2F7F4]">
+          <div className="bg-[#F3F0EA] rounded-3xl p-6 border border-[#E2DDD3] space-y-3 text-xs">
+            <h2 className="font-bold text-sm text-[#16201B]">
               Frequently Asked Questions
             </h2>
             <div className="space-y-2">
-              <details className="bg-[#111815] p-3 rounded-xl border border-[#273831]">
-                <summary className="font-bold text-[#F2F7F4] cursor-pointer">
+              <details className="bg-[#FFFFFF] p-3 rounded-xl border border-[#E2DDD3]">
+                <summary className="font-bold text-[#16201B] cursor-pointer">
                   How are cold-chain peptides shipped?
                 </summary>
-                <p className="text-[#B4C7BE] mt-1.5 leading-relaxed">
+                <p className="text-[#4A5750] mt-1.5 leading-relaxed">
                   Lyophilized (freeze-dried) powder is stable at ambient temperature for 30–60 days, but we package every shipment in thermal insulated pouches with frozen gel refrigerant to ensure zero thermal degradation during transit across Nepal.
                 </p>
               </details>
 
-              <details className="bg-[#111815] p-3 rounded-xl border border-[#273831]">
-                <summary className="font-bold text-[#F2F7F4] cursor-pointer">
+              <details className="bg-[#FFFFFF] p-3 rounded-xl border border-[#E2DDD3]">
+                <summary className="font-bold text-[#16201B] cursor-pointer">
                   Is Cash on Delivery (COD) available in Nepal?
                 </summary>
-                <p className="text-[#B4C7BE] mt-1.5 leading-relaxed">
+                <p className="text-[#4A5750] mt-1.5 leading-relaxed">
                   No. Due to cross-border temperature-controlled cold-chain customs clearance directly from our Delhi and Mumbai partner companies, all orders must be paid 100% upfront. Orders are placed strictly after full payment confirmation. We accept eSewa, Khalti, Fonepay, Direct Bank Transfer (NIC Asia, Nabil), and Indian UPI / IMPS.
                 </p>
               </details>

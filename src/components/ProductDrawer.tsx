@@ -26,7 +26,7 @@ interface ProductDrawerProps {
 const STOCK_STYLES: Record<string, string> = {
   in: 'bg-[#E3F2EA] text-[#14603F] border-[#9FD0B7]',
   low: 'bg-amber-50 text-amber-900 border-amber-300',
-  out: 'bg-[#F2F5F3] text-[#6F877C] border-[#CBD5CF]',
+  out: 'bg-[#F2F5F3] text-[#8C8578] border-[#CBD5CF]',
 };
 
 /**
@@ -249,7 +249,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
               <div className="text-xl font-extrabold text-[#0E2A23]">
                 {product.priceOnRequest ? ASK_PRICE_LABEL : `रू ${priceNpr.toLocaleString()}`}
               </div>
-              <div className="text-[11px] text-[#6F877C] mt-0.5">{PRICE_NOTE_SHORT}</div>
+              <div className="text-[11px] text-[#8C8578] mt-0.5">{PRICE_NOTE_SHORT}</div>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -276,7 +276,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
                 disabled={level === 'out'}
                 className={`px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-colors ${
                   level === 'out'
-                    ? 'bg-[#E4EBE7] text-[#6F877C] cursor-not-allowed'
+                    ? 'bg-[#E4EBE7] text-[#8C8578] cursor-not-allowed'
                     : isAdded
                       ? 'bg-[#1F8A5B] text-white'
                       : 'bg-[#0E2A23] text-white hover:bg-[#12352C]'

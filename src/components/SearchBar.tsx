@@ -29,8 +29,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     <div className={`space-y-3 w-full ${className}`}>
       {/* Input container */}
       <div className="relative flex items-center">
-        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#849D92] pointer-events-none flex items-center">
-          <Search className="w-4 h-4 text-[#34D399]" />
+        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E7B74] pointer-events-none flex items-center">
+          <Search className="w-4 h-4 text-[#184B3C]" />
         </div>
 
         <input
@@ -38,7 +38,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full pl-10 pr-28 py-3 bg-[#090D0B] text-sm text-[#F2F7F4] placeholder:text-[#849D92] rounded-xl border border-[#273831] focus:outline-none focus:border-[#34D399] focus:ring-2 focus:ring-[#34D399]/20 transition-all"
+          className="w-full pl-10 pr-28 py-3 bg-[#FAF8F4] text-sm text-[#16201B] placeholder:text-[#6E7B74] rounded-xl border border-[#E2DDD3] focus:outline-none focus:border-[#184B3C] focus:ring-2 focus:ring-[#184B3C]/20 transition-all"
           aria-label="Search peptides by name, brand, or batch"
         />
 
@@ -47,7 +47,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             <button
               type="button"
               onClick={handleClear}
-              className="p-1.5 rounded-lg text-[#849D92] hover:text-[#F2F7F4] hover:bg-[#1C2823] transition-colors"
+              className="p-1.5 rounded-lg text-[#6E7B74] hover:text-[#16201B] hover:bg-[#EAE6DD] transition-colors"
               title="Clear search"
               aria-label="Clear search query"
             >
@@ -56,7 +56,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           )}
 
           {typeof totalResults === 'number' && value.trim() && (
-            <span className="tabular-nums px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#34D399] text-[#04150F]">
+            <span className="tabular-nums px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#184B3C] text-[#FFFFFF]">
               {totalResults} {totalResults === 1 ? 'match' : 'matches'}
             </span>
           )}
@@ -66,8 +66,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       {/* Quick peptide filter chips */}
       {suggestions && suggestions.length > 0 && (
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none text-xs">
-          <span className="text-[11px] font-bold text-[#849D92] flex items-center gap-1 shrink-0 mr-0.5">
-            <Sparkles className="w-3 h-3 text-[#34D399]" /> Quick:
+          <span className="text-[11px] font-bold text-[#6E7B74] flex items-center gap-1 shrink-0 mr-0.5">
+            <Sparkles className="w-3 h-3 text-[#184B3C]" /> Quick:
           </span>
           {suggestions.map((name) => {
             const isActive = value.toLowerCase() === name.toLowerCase();
@@ -78,8 +78,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 onClick={() => onChange(isActive ? '' : name)}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-[#34D399] text-[#04150F] font-bold'
-                    : 'bg-[#16201C] hover:bg-[#1C2823] text-[#B4C7BE] hover:text-[#F2F7F4] border border-[#273831]'
+                    ? 'bg-[#184B3C] text-[#FFFFFF] font-bold'
+                    : 'bg-[#F3F0EA] hover:bg-[#EAE6DD] text-[#4A5750] hover:text-[#16201B] border border-[#E2DDD3]'
                 }`}
               >
                 {name}

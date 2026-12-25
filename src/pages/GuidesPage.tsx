@@ -60,17 +60,17 @@ export const GuidesPage: React.FC = () => {
         items={guideCollectionItems}
       />
       <header className="max-w-3xl">
-        <h1 className="text-4xl sm:text-6xl font-black text-[#F2F7F4] leading-[1.02]">The peptide evidence guide</h1>
-        <p className="prose-serif mt-5 text-lg text-[#B4C7BE]">
+        <h1 className="text-4xl sm:text-6xl font-black text-[#16201B] leading-[1.02]">The peptide evidence guide</h1>
+        <p className="prose-serif mt-5 text-lg text-[#4A5750]">
           Plain-language summaries of the peptides people in Nepal ask about most: what they are, what the research shows,
           their status with Nepal's DDA and the World Anti-Doping Agency, and the studies you can read yourself.
         </p>
       </header>
 
-      <dl className="mt-8 grid sm:grid-cols-3 gap-x-8 gap-y-3 text-[15px] border-y border-[#273831] py-5">
-        <div className="flex gap-3 items-start"><dt><StatusChip status="Approved" /></dt><dd className="text-[#B4C7BE] pt-1">A licensed medicine, prescribed by a doctor.</dd></div>
-        <div className="flex gap-3 items-start"><dt><StatusChip status="In trials" /></dt><dd className="text-[#B4C7BE] pt-1">Being tested in people. Not approved anywhere yet.</dd></div>
-        <div className="flex gap-3 items-start"><dt><StatusChip status="Not approved" /></dt><dd className="text-[#B4C7BE] pt-1">Mostly animal or lab studies.</dd></div>
+      <dl className="mt-8 grid sm:grid-cols-3 gap-x-8 gap-y-3 text-[15px] border-y border-[#E2DDD3] py-5">
+        <div className="flex gap-3 items-start"><dt><StatusChip status="Approved" /></dt><dd className="text-[#4A5750] pt-1">A licensed medicine, prescribed by a doctor.</dd></div>
+        <div className="flex gap-3 items-start"><dt><StatusChip status="In trials" /></dt><dd className="text-[#4A5750] pt-1">Being tested in people. Not approved anywhere yet.</dd></div>
+        <div className="flex gap-3 items-start"><dt><StatusChip status="Not approved" /></dt><dd className="text-[#4A5750] pt-1">Mostly animal or lab studies.</dd></div>
       </dl>
 
       <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -81,7 +81,7 @@ export const GuidesPage: React.FC = () => {
               onClick={() => setStatusFilter(item.id)}
               aria-pressed={statusFilter === item.id}
               className={`px-4 py-2 rounded-md text-sm font-semibold border whitespace-nowrap transition-colors ${
-                statusFilter === item.id ? 'bg-[#34D399] text-[#04150F] border-[#34D399]' : 'bg-transparent text-[#F2F7F4] border-[#273831] hover:border-[#34D399]'
+                statusFilter === item.id ? 'bg-[#184B3C] text-[#FFFFFF] border-[#184B3C]' : 'bg-transparent text-[#16201B] border-[#E2DDD3] hover:border-[#184B3C]'
               }`}
             >
               {item.label}
@@ -90,32 +90,32 @@ export const GuidesPage: React.FC = () => {
         </div>
         <label className="relative w-full sm:w-80">
           <span className="sr-only">Search the guides</span>
-          <Search className="w-4 h-4 text-[#B4C7BE] absolute left-3.5 top-3.5" />
+          <Search className="w-4 h-4 text-[#4A5750] absolute left-3.5 top-3.5" />
           <input
             type="search"
             placeholder="Search: WADA, weight, healing"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#111815] border-2 border-[#273831] rounded-lg text-[15px] text-[#F2F7F4] focus:outline-none focus:border-[#34D399]"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#FFFFFF] border-2 border-[#E2DDD3] rounded-lg text-[15px] text-[#16201B] focus:outline-none focus:border-[#184B3C]"
           />
         </label>
       </div>
 
       {filteredGuides.length === 0 && (
-        <p className="mt-12 text-[#B4C7BE]">No guide matches that. Try another word, or choose All.</p>
+        <p className="mt-12 text-[#4A5750]">No guide matches that. Try another word, or choose All.</p>
       )}
 
       <div className="mt-6">
         {filteredGuides.map((guide) => (
-          <article key={guide.id} id={guide.id} className="scroll-mt-24 py-10 border-b border-[#273831]">
+          <article key={guide.id} id={guide.id} className="scroll-mt-24 py-10 border-b border-[#E2DDD3]">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F2F7F4]">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#16201B]">
                   <a href={`/guides/${guide.slug || guide.id}/`} className="hover:underline underline-offset-4">
                     {guide.name}
                   </a>
                 </h2>
-                <p className="mt-1 text-[15px] text-[#B4C7BE]">Also known as {guide.aka}</p>
+                <p className="mt-1 text-[15px] text-[#4A5750]">Also known as {guide.aka}</p>
               </div>
               <StatusChip status={guide.status} label={guide.badge} />
             </div>
@@ -124,8 +124,8 @@ export const GuidesPage: React.FC = () => {
               <dl className="space-y-5">
                 {guide.facts.map((fact, index) => (
                   <div key={index}>
-                    <dt className="font-bold text-[#F2F7F4]">{fact.label}</dt>
-                    <dd className="prose-serif mt-1 text-[17px] text-[#F2F7F4] max-w-[65ch]">{fact.text}</dd>
+                    <dt className="font-bold text-[#16201B]">{fact.label}</dt>
+                    <dd className="prose-serif mt-1 text-[17px] text-[#16201B] max-w-[65ch]">{fact.text}</dd>
                   </div>
                 ))}
               </dl>
@@ -133,21 +133,21 @@ export const GuidesPage: React.FC = () => {
               <aside className="space-y-5 text-[15px]">
                 {guide.nepalRegulatoryStatus && (
                   <div className="border-l-4 border-[#2152B8] pl-4">
-                    <p className="font-bold text-[#F2F7F4]">In Nepal (DDA)</p>
-                    <p className="mt-1 text-[#B4C7BE]">{guide.nepalRegulatoryStatus}</p>
+                    <p className="font-bold text-[#16201B]">In Nepal (DDA)</p>
+                    <p className="mt-1 text-[#4A5750]">{guide.nepalRegulatoryStatus}</p>
                   </div>
                 )}
                 {guide.dopingStatus && (
                   <div className="border-l-4 border-[#EF4444]/45 pl-4">
-                    <p className="font-bold text-[#F2F7F4]">In sport (WADA)</p>
-                    <p className="mt-1 text-[#B4C7BE]">{guide.dopingStatus}</p>
+                    <p className="font-bold text-[#16201B]">In sport (WADA)</p>
+                    <p className="mt-1 text-[#4A5750]">{guide.dopingStatus}</p>
                   </div>
                 )}
               </aside>
             </div>
 
             <div className="mt-8">
-              <h3 className="text-sm font-bold text-[#F2F7F4]">Sources</h3>
+              <h3 className="text-sm font-bold text-[#16201B]">Sources</h3>
               <ul className="mt-2 space-y-1.5">
                 {guide.sources.map((s, idx) => (
                   <li key={idx}>

@@ -234,9 +234,13 @@ for (const file of htmlFiles) {
       if (!offer || offer.priceCurrency !== "NPR") {
         fail(`${rel}: Product Offer missing NPR priceCurrency`);
       } else {
-        const expectedFormatted = `रू ${Number(offer.price).toLocaleString("en-IN")}`;
-        if (!html.includes(expectedFormatted)) {
-          fail(`${rel}: Product JSON-LD price (${offer.price} NPR) does not match rendered HTML (${expectedFormatted})`);
+        if (offer.price !== undefined) {
+          const expectedFormatted = `रू ${Number(offer.price).toLocaleString("en-IN")}`;
+          if (!html.includes(expectedFormatted)) {
+            fail(`${rel}: Product JSON-LD price (${offer.price} NPR) does not match rendered HTML (${expectedFormatted})`);
+          }
+        } else if (!html.includes("Ask for price")) {
+          fail(`${rel}: Product JSON-LD omits price but HTML does not show "Ask for price"`);
         }
         const expectedStockText = offer.availability === "https://schema.org/InStock" ? "In stock" : "Out of stock";
         if (!html.includes(expectedStockText)) {

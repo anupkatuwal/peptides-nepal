@@ -36,15 +36,17 @@ async function run() {
   });
 
   try {
-    const [{ INITIAL_PRODUCTS }, { DEFAULT_SITE_URL, VIEW_META }] = await Promise.all([
+    const [{ INITIAL_PRODUCTS, INITIAL_QUIZ }, { DEFAULT_SITE_URL, VIEW_META }, { selectDailyQuizQuestions }] = await Promise.all([
       vite.ssrLoadModule('/src/data/initialData.ts'),
       vite.ssrLoadModule('/src/lib/seo.ts'),
+      vite.ssrLoadModule('/src/lib/dailyQuiz.ts'),
     ]);
 
     assert.ok(Array.isArray(INITIAL_PRODUCTS) && INITIAL_PRODUCTS.length > 0, 'INITIAL_PRODUCTS must be non-empty');
     for (const product of INITIAL_PRODUCTS) {
       assert.ok(product.id && product.name && product.slug, `Product missing required identity fields: ${JSON.stringify(product.id)}`);
       const hasValidPrice =
+        product.priceOnRequest === true ||
         (typeof product.priceNpr === 'number' && product.priceNpr > 0) ||
         (typeof product.priceInr === 'number' && product.priceInr > 0);
       assert.ok(hasValidPrice, `Invalid priceInr/priceNpr for ${product.id}`);
@@ -53,6 +55,17 @@ async function run() {
       assert.ok(!serialized.includes('99% HPLC'), `Banned HPLC claim found in ${product.id}`);
       assert.ok(!serialized.includes('katuwalanup@gmail.com'), `Personal email leaked in ${product.id}`);
     }
+
+    assert.ok(Array.isArray(INITIAL_QUIZ) && INITIAL_QUIZ.length >= 15, 'INITIAL_QUIZ preset should have at least 15 questions');
+    const dayA = selectDailyQuizQuestions(INITIAL_QUIZ, new Date('2026-12-25T10:00:00Z'), 5);
+    const dayB = selectDailyQuizQuestions(INITIAL_QUIZ, new Date('2026-12-26T10:00:00Z'), 5);
+    assert.equal(dayA.length, 5, 'Daily quiz must display at most 5 questions');
+    assert.equal(dayB.length, 5, 'Daily quiz must display at most 5 questions');
+    assert.notDeepEqual(
+      dayA.map((q) => q.id),
+      dayB.map((q) => q.id),
+      'Daily quiz must rotate questions across different days'
+    );
 
     assert.equal(DEFAULT_SITE_URL, 'https://anabolicsnepal.store', 'DEFAULT_SITE_URL must match production domain');
     assert.ok(VIEW_META.home && VIEW_META.shop && VIEW_META.contact, 'VIEW_META must define core routes');

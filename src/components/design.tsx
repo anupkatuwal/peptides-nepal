@@ -26,11 +26,11 @@ const AMINO: Record<string, { name: string; kind: Kind }> = {
 };
 
 const KIND_STYLE: Record<Kind, string> = {
-  hydrophobic: 'bg-[#F59E0B] text-[#090D0B] border-[#F59E0B]',
-  positive: 'bg-[#3B82F6] text-white border-[#3B82F6]',
-  negative: 'bg-[#EF4444] text-white border-[#EF4444]',
-  polar: 'bg-[#10B981] text-[#04150F] border-[#10B981]',
-  special: 'bg-[#F2F7F4] text-[#090D0B] border-[#F2F7F4]',
+  hydrophobic: 'bg-[#F59E0B] text-[#16201B] border-[#D97706]',
+  positive: 'bg-[#2563EB] text-white border-[#1D4ED8]',
+  negative: 'bg-[#DC2626] text-white border-[#B91C1C]',
+  polar: 'bg-[#184B3C] text-white border-[#11382D]',
+  special: 'bg-[#FFFFFF] text-[#16201B] border-[#C9C2B5]',
 };
 
 export const KIND_LABEL: { kind: Kind; label: string }[] = [
@@ -67,7 +67,7 @@ export const AminoTile: React.FC<{ letter: string; size?: 'lg' | 'sm'; index?: n
 };
 
 export const KindKey: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#B4C7BE] ${className}`}>
+  <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#4A5750] ${className}`}>
     {KIND_LABEL.map(k => (
       <li key={k.kind} className="flex items-center gap-2">
         <span className={`inline-block w-3 h-3 rounded-[3px] border ${KIND_STYLE[k.kind]}`} />
@@ -94,8 +94,8 @@ export const SequenceSpeller: React.FC = () => {
             onClick={() => { setCurrent(s); setPicked(null); }}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
               s.id === current.id
-                ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
-                : 'bg-[#16201C] text-[#B4C7BE] border-[#273831] hover:border-[#34D399] hover:text-[#F2F7F4]'
+                ? 'bg-[#184B3C] text-white border-[#184B3C]'
+                : 'bg-[#FFFFFF] text-[#4A5750] border-[#E2DDD3] hover:border-[#184B3C] hover:text-[#16201B]'
             }`}
           >
             {s.name}
@@ -108,7 +108,7 @@ export const SequenceSpeller: React.FC = () => {
           <button
             key={i}
             onClick={() => setPicked(i)}
-            className={`rounded-lg transition-transform ${picked === i ? '-translate-y-1.5 ring-2 ring-[#34D399]' : 'hover:-translate-y-1'}`}
+            className={`rounded-lg transition-transform ${picked === i ? '-translate-y-1.5 ring-2 ring-[#184B3C]' : 'hover:-translate-y-1'}`}
             aria-label={`Position ${i + 1}: ${AMINO[l].name}`}
           >
             <AminoTile letter={l} index={i} animate />
@@ -116,23 +116,23 @@ export const SequenceSpeller: React.FC = () => {
         ))}
       </div>
 
-      <p className="mt-4 text-sm text-[#B4C7BE] min-h-[1.5em]" aria-live="polite">
+      <p className="mt-4 text-sm text-[#4A5750] min-h-[1.5em]" aria-live="polite">
         {picked !== null
-          ? <>Position <span className="tabular-nums font-bold text-[#34D399]">{picked + 1}</span>: <strong className="text-[#F2F7F4]">{AMINO[letters[picked]].name}</strong> ({letters[picked]}), {KIND_LABEL.find(k => k.kind === AMINO[letters[picked]].kind)!.label.toLowerCase()}.</>
-          : <><strong className="text-[#F2F7F4]">{current.name}:</strong> {current.note} Tap any letter to inspect.</>}
+          ? <>Position <span className="tabular-nums font-bold text-[#184B3C]">{picked + 1}</span>: <strong className="text-[#16201B]">{AMINO[letters[picked]].name}</strong> ({letters[picked]}), {KIND_LABEL.find(k => k.kind === AMINO[letters[picked]].kind)!.label.toLowerCase()}.</>
+          : <><strong className="text-[#16201B]">{current.name}:</strong> {current.note} Tap any letter to inspect.</>}
       </p>
     </div>
   );
 };
 
-// Evidence status chips — WCAG AA contrast on dark surfaces.
+// Evidence status chips — WCAG AA contrast on daylight surfaces.
 export const StatusChip: React.FC<{ status: string; label?: string }> = ({ status, label }) => {
   const style =
     status === 'Approved'
-      ? 'bg-[#10B981]/20 text-[#34D399] border border-[#34D399]/40'
+      ? 'bg-[#ECFDF5] text-[#14532D] border border-[#BBF7D0]'
       : status === 'In trials'
-      ? 'bg-[#F59E0B]/20 text-[#FBBF24] border border-[#F59E0B]/40'
-      : 'bg-[#EF4444]/20 text-[#FCA5A5] border border-[#EF4444]/40';
+      ? 'bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A]'
+      : 'bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]';
   return (
     <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap ${style}`}>
       {label || status}

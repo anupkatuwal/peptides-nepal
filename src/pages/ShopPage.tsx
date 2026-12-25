@@ -228,13 +228,13 @@ export const ShopPage: React.FC = () => {
       />
 
       {/* Page Header */}
-      <header className="pb-5 border-b border-[#273831] flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <header className="pb-5 border-b border-[#E2DDD3] flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#34D399]">Verified Nepal Catalog</span>
-          <h1 className="mt-1 text-3xl sm:text-5xl font-black text-[#F2F7F4] leading-[1.04]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">Verified Nepal Catalog</span>
+          <h1 className="mt-1 text-3xl sm:text-5xl font-black text-[#16201B] leading-[1.04]">
             Shop Peptides in Nepal
           </h1>
-          <p className="mt-2.5 text-sm sm:text-base text-[#B4C7BE] max-w-[66ch]">
+          <p className="mt-2.5 text-sm sm:text-base text-[#4A5750] max-w-[66ch]">
             Every batch carries a verifiable HPLC purity test. Transparent NPR pricing (pegged 1:1.60 INR) with cold-chain dispatch across Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara in 10–15 working days.
           </p>
         </div>
@@ -244,7 +244,7 @@ export const ShopPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsCompareOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#16201C] border border-[#34D399]/50 text-[#34D399] text-xs font-black"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#184B3C]/50 text-[#184B3C] text-xs font-black"
             >
               <Scale className="w-4 h-4" />
               <span className="tabular-nums">Compare ({compareSlugs.length}/3)</span>
@@ -253,10 +253,10 @@ export const ShopPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(v => !v)}
-            className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111815] border border-[#273831] text-xs font-bold text-[#F2F7F4]"
+            className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E2DDD3] text-xs font-bold text-[#16201B]"
             aria-expanded={mobileFiltersOpen}
           >
-            <SlidersHorizontal className="w-4 h-4 text-[#34D399]" />
+            <SlidersHorizontal className="w-4 h-4 text-[#184B3C]" />
             <span>Filters{activeChips.length ? ` (${activeChips.length})` : ''}</span>
           </button>
         </div>
@@ -277,8 +277,8 @@ export const ShopPage: React.FC = () => {
                 aria-pressed={active}
                 className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors ${
                   active
-                    ? 'bg-[#34D399] border-[#34D399] text-[#04150F]'
-                    : 'bg-[#111815] border-[#273831] text-[#B4C7BE] hover:text-[#F2F7F4] hover:border-[#34D399]'
+                    ? 'bg-[#184B3C] border-[#184B3C] text-[#FFFFFF]'
+                    : 'bg-[#FFFFFF] border-[#E2DDD3] text-[#4A5750] hover:text-[#16201B] hover:border-[#184B3C]'
                 }`}
               >
                 {group.label}
@@ -287,13 +287,13 @@ export const ShopPage: React.FC = () => {
             );
           })}
         </div>
-        <div className="inline-flex rounded-xl border border-[#273831] bg-[#111815] p-1" role="group" aria-label="Catalogue layout">
+        <div className="inline-flex rounded-xl border border-[#E2DDD3] bg-[#FFFFFF] p-1" role="group" aria-label="Catalogue layout">
           <button
             type="button"
             onClick={() => setViewMode('grid')}
             aria-pressed={viewMode === 'grid'}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
-              viewMode === 'grid' ? 'bg-[#34D399] text-[#04150F]' : 'text-[#849D92] hover:text-[#F2F7F4]'
+              viewMode === 'grid' ? 'bg-[#184B3C] text-[#FFFFFF]' : 'text-[#6E7B74] hover:text-[#16201B]'
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" /> Grid
@@ -303,7 +303,7 @@ export const ShopPage: React.FC = () => {
             onClick={() => setViewMode('table')}
             aria-pressed={viewMode === 'table'}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
-              viewMode === 'table' ? 'bg-[#34D399] text-[#04150F]' : 'text-[#849D92] hover:text-[#F2F7F4]'
+              viewMode === 'table' ? 'bg-[#184B3C] text-[#FFFFFF]' : 'text-[#6E7B74] hover:text-[#16201B]'
             }`}
           >
             <Rows3 className="w-3.5 h-3.5" /> Table
@@ -312,7 +312,7 @@ export const ShopPage: React.FC = () => {
       </section>
 
       {/* Multi-Facet Filter Panel */}
-      <section aria-label="Catalog filters" className="rounded-2xl bg-[#111815] border border-[#273831] p-4 sm:p-5 space-y-4">
+      <section aria-label="Catalog filters" className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 sm:p-5 space-y-4">
         {/* Top Row: Search + Sort */}
         <div className="flex flex-col lg:flex-row lg:items-start gap-4">
           <div className="flex-1">
@@ -325,23 +325,23 @@ export const ShopPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0 lg:pt-0.5">
-            <label className="inline-flex items-center gap-2 min-h-[42px] px-3.5 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-bold text-[#F2F7F4] cursor-pointer select-none">
+            <label className="inline-flex items-center gap-2 min-h-[42px] px-3.5 rounded-xl bg-[#FAF8F4] border border-[#E2DDD3] text-xs font-bold text-[#16201B] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={inStockOnly}
                 onChange={(e) => setInStockOnly(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#34D399]"
+                className="w-4 h-4 rounded accent-[#184B3C]"
               />
               <span>In Stock Only</span>
             </label>
 
-            <div className="flex items-center gap-2 text-xs text-[#849D92]">
+            <div className="flex items-center gap-2 text-xs text-[#6E7B74]">
               <label htmlFor="shop-sort" className="font-bold">Sort:</label>
               <select
                 id="shop-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="min-h-[42px] px-3 py-2 bg-[#090D0B] border border-[#273831] rounded-xl text-xs font-bold text-[#F2F7F4] focus:outline-none focus:border-[#34D399]"
+                className="min-h-[42px] px-3 py-2 bg-[#FAF8F4] border border-[#E2DDD3] rounded-xl text-xs font-bold text-[#16201B] focus:outline-none focus:border-[#184B3C]"
               >
                 <option value="popular">Most Popular</option>
                 <option value="price-asc">Price (NPR): Low to High</option>
@@ -362,8 +362,8 @@ export const ShopPage: React.FC = () => {
               aria-pressed={selectedCategory === cat.id}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-colors tabular-nums ${
                 selectedCategory === cat.id
-                  ? 'bg-[#34D399] text-[#04150F] border-[#34D399]'
-                  : 'bg-[#090D0B] text-[#B4C7BE] border-[#273831] hover:border-[#395147] hover:text-[#F2F7F4]'
+                  ? 'bg-[#184B3C] text-[#FFFFFF] border-[#184B3C]'
+                  : 'bg-[#FAF8F4] text-[#4A5750] border-[#E2DDD3] hover:border-[#C9C2B5] hover:text-[#16201B]'
               }`}
             >
               {cat.label} ({cat.count})
@@ -372,17 +372,17 @@ export const ShopPage: React.FC = () => {
         </div>
 
         {/* Secondary Facets: Form, Brand, Price Range (always open on desktop, toggleable on mobile) */}
-        <div className={`${mobileFiltersOpen ? 'grid' : 'hidden lg:grid'} grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-[#1C2823]`}>
+        <div className={`${mobileFiltersOpen ? 'grid' : 'hidden lg:grid'} grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-[#EAE6DD]`}>
           {/* Compound / Form */}
           <div className="space-y-1.5">
-            <label htmlFor="filter-form" className="text-[11px] font-bold uppercase tracking-wider text-[#849D92] block">
+            <label htmlFor="filter-form" className="text-[11px] font-bold uppercase tracking-wider text-[#6E7B74] block">
               Compound / Form
             </label>
             <select
               id="filter-form"
               value={selectedForm}
               onChange={(e) => setSelectedForm(e.target.value)}
-              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-semibold text-[#F2F7F4] focus:outline-none focus:border-[#34D399]"
+              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#E2DDD3] text-xs font-semibold text-[#16201B] focus:outline-none focus:border-[#184B3C]"
             >
               {FORM_OPTIONS.map(f => (
                 <option key={f.id} value={f.id}>{f.label}</option>
@@ -392,14 +392,14 @@ export const ShopPage: React.FC = () => {
 
           {/* Brand */}
           <div className="space-y-1.5">
-            <label htmlFor="filter-brand" className="text-[11px] font-bold uppercase tracking-wider text-[#849D92] flex items-center gap-1">
-              <Tag className="w-3 h-3 text-[#34D399]" /> Manufacturer / Brand
+            <label htmlFor="filter-brand" className="text-[11px] font-bold uppercase tracking-wider text-[#6E7B74] flex items-center gap-1">
+              <Tag className="w-3 h-3 text-[#184B3C]" /> Manufacturer / Brand
             </label>
             <select
               id="filter-brand"
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
-              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-semibold text-[#F2F7F4] focus:outline-none focus:border-[#34D399]"
+              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#E2DDD3] text-xs font-semibold text-[#16201B] focus:outline-none focus:border-[#184B3C]"
             >
               {brands.map(b => (
                 <option key={b} value={b}>{b === 'all' ? 'All Brands' : b}</option>
@@ -409,7 +409,7 @@ export const ShopPage: React.FC = () => {
 
           {/* NPR Price Range */}
           <div className="space-y-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#849D92] block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E7B74] block">
               Price Range (NPR)
             </span>
             <div className="flex items-center gap-2">
@@ -421,9 +421,9 @@ export const ShopPage: React.FC = () => {
                 onChange={(e) => setMinPriceNpr(e.target.value)}
                 placeholder="Min रू"
                 aria-label="Minimum price in NPR"
-                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-semibold text-[#F2F7F4] tabular-nums placeholder:text-[#849D92] focus:outline-none focus:border-[#34D399]"
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#E2DDD3] text-xs font-semibold text-[#16201B] tabular-nums placeholder:text-[#6E7B74] focus:outline-none focus:border-[#184B3C]"
               />
-              <span className="text-[#849D92] text-xs">–</span>
+              <span className="text-[#6E7B74] text-xs">–</span>
               <input
                 type="number"
                 min={0}
@@ -432,7 +432,7 @@ export const ShopPage: React.FC = () => {
                 onChange={(e) => setMaxPriceNpr(e.target.value)}
                 placeholder="Max रू"
                 aria-label="Maximum price in NPR"
-                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#090D0B] border border-[#273831] text-xs font-semibold text-[#F2F7F4] tabular-nums placeholder:text-[#849D92] focus:outline-none focus:border-[#34D399]"
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#E2DDD3] text-xs font-semibold text-[#16201B] tabular-nums placeholder:text-[#6E7B74] focus:outline-none focus:border-[#184B3C]"
               />
             </div>
             <div className="flex flex-wrap gap-1.5 pt-1">
@@ -445,8 +445,8 @@ export const ShopPage: React.FC = () => {
                     onClick={() => { setMinPriceNpr(pr.min); setMaxPriceNpr(pr.max); }}
                     className={`px-2 py-1 rounded-md text-[10px] font-bold tabular-nums transition-colors ${
                       isActive
-                        ? 'bg-[#34D399]/20 text-[#34D399] border border-[#34D399]/40'
-                        : 'bg-[#16201C] text-[#849D92] hover:text-[#F2F7F4] border border-[#273831]'
+                        ? 'bg-[#184B3C]/20 text-[#184B3C] border border-[#184B3C]/40'
+                        : 'bg-[#F3F0EA] text-[#6E7B74] hover:text-[#16201B] border border-[#E2DDD3]'
                     }`}
                   >
                     {pr.label}
@@ -459,18 +459,18 @@ export const ShopPage: React.FC = () => {
 
         {/* Active Filter Chips + One-Tap Clear All */}
         {activeChips.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#1C2823]">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#849D92]">Active:</span>
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#EAE6DD]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E7B74]">Active:</span>
             {activeChips.map(chip => (
               <span
                 key={chip.key}
-                className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-lg bg-[#34D399]/12 border border-[#34D399]/35 text-xs font-bold text-[#34D399]"
+                className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-lg bg-[#184B3C]/12 border border-[#184B3C]/35 text-xs font-bold text-[#184B3C]"
               >
                 <span>{chip.label}</span>
                 <button
                   type="button"
                   onClick={chip.clear}
-                  className="p-0.5 rounded hover:bg-[#34D399]/20"
+                  className="p-0.5 rounded hover:bg-[#184B3C]/20"
                   aria-label={`Remove ${chip.label}`}
                 >
                   <X className="w-3 h-3" />
@@ -480,7 +480,7 @@ export const ShopPage: React.FC = () => {
             <button
               type="button"
               onClick={clearAllFilters}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-[#FCA5A5] hover:bg-[#EF4444]/15 transition-colors ml-auto"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-[#991B1B] hover:bg-[#EF4444]/15 transition-colors ml-auto"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Clear all</span>
@@ -490,16 +490,16 @@ export const ShopPage: React.FC = () => {
       </section>
 
       {/* Compact Cold-Chain & Unlisted Sourcing Strip */}
-      <div className="rounded-2xl bg-[#111815] border border-[#273831] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
+      <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center shrink-0">
             <AlertTriangle className="w-4 h-4" />
           </div>
           <div className="space-y-0.5">
-            <p className="font-bold text-[#F2F7F4]">
-              100% Upfront Payment (No COD) · Flat <span className="tabular-nums text-[#34D399]">रू 7,200</span> Cold-Chain Shipping
+            <p className="font-bold text-[#16201B]">
+              100% Upfront Payment (No COD) · Flat <span className="tabular-nums text-[#184B3C]">रू 7,200</span> Cold-Chain Shipping
             </p>
-            <p className="text-[#849D92] leading-relaxed">
+            <p className="text-[#6E7B74] leading-relaxed">
               Delhi &amp; Mumbai partner sourced, 10–15 working days across Nepal. Need an unlisted peptide or compound? Sales-only WhatsApp enquiries welcome.
             </p>
           </div>
@@ -508,7 +508,7 @@ export const ShopPage: React.FC = () => {
           href="https://wa.me/9779808318864?text=Namaste!%20I%20have%20a%20specific%20sales%20enquiry%20%2F%20unlisted%20peptide%20sourcing%20request."
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2.5 rounded-xl bg-[#16201C] border border-[#34D399]/40 hover:bg-[#34D399] hover:text-[#04150F] text-[#34D399] font-bold whitespace-nowrap self-start lg:self-center transition-colors shrink-0"
+          className="px-4 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#184B3C]/40 hover:bg-[#184B3C] hover:text-[#FFFFFF] text-[#184B3C] font-bold whitespace-nowrap self-start lg:self-center transition-colors shrink-0"
         >
           Ask for Unlisted Items (+977 9808318864)
         </a>
@@ -525,28 +525,28 @@ export const ShopPage: React.FC = () => {
       </div>
 
       {/* Results Count Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#849D92]">
-        <h2 className="text-xs font-bold text-[#B4C7BE]">
-          Showing <strong className="text-[#F2F7F4] tabular-nums">{sortedProducts.length}</strong> of{' '}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E7B74]">
+        <h2 className="text-xs font-bold text-[#4A5750]">
+          Showing <strong className="text-[#16201B] tabular-nums">{sortedProducts.length}</strong> of{' '}
           <span className="tabular-nums">{products.length}</span> verified products
         </h2>
-        <span className="inline-flex items-center gap-1.5 font-semibold text-[#B4C7BE]">
-          <Truck className="w-3.5 h-3.5 text-[#34D399]" />
+        <span className="inline-flex items-center gap-1.5 font-semibold text-[#4A5750]">
+          <Truck className="w-3.5 h-3.5 text-[#184B3C]" />
           Delhi &amp; Mumbai Partner Cold-Chain: 10–15 Working Days Across Nepal
         </span>
       </div>
 
       {/* Products Grid or Empty State */}
       {sortedProducts.length === 0 ? (
-        <div className="bg-[#111815] rounded-3xl p-12 text-center border border-[#273831] space-y-3">
-          <p className="text-lg font-black text-[#F2F7F4]">No products match your current filters</p>
-          <p className="text-xs text-[#849D92] max-w-md mx-auto">
+        <div className="bg-[#FFFFFF] rounded-3xl p-12 text-center border border-[#E2DDD3] space-y-3">
+          <p className="text-lg font-black text-[#16201B]">No products match your current filters</p>
+          <p className="text-xs text-[#6E7B74] max-w-md mx-auto">
             Try widening your NPR price range, clearing search terms, or resetting all filters.
           </p>
           <button
             type="button"
             onClick={clearAllFilters}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#34D399] hover:bg-[#24B883] text-[#04150F] text-xs font-black mt-2 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] text-xs font-black mt-2 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Clear all filters</span>
@@ -563,26 +563,26 @@ export const ShopPage: React.FC = () => {
       )}
 
       {/* Nepal delivery and Delhi & Mumbai partner sourcing notice */}
-      <section aria-labelledby="nepal-delivery-heading" className="bg-[#111815] rounded-2xl p-6 border border-[#273831] space-y-4 text-xs">
-        <h2 id="nepal-delivery-heading" className="text-sm font-black text-[#F2F7F4]">
+      <section aria-labelledby="nepal-delivery-heading" className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#E2DDD3] space-y-4 text-xs">
+        <h2 id="nepal-delivery-heading" className="text-sm font-black text-[#16201B]">
           Nepal Bhari Cold-Chain Delivery — Kathmandu Valley &amp; Pokhara
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div className="space-y-1">
-            <h3 className="font-bold text-[#34D399]">Delhi &amp; Mumbai Partner Sourcing</h3>
-            <p className="text-[#B4C7BE] leading-relaxed">
+            <h3 className="font-bold text-[#184B3C]">Delhi &amp; Mumbai Partner Sourcing</h3>
+            <p className="text-[#4A5750] leading-relaxed">
               Sourced through our exclusive Nepal partnership with premier Delhi and Mumbai peptide suppliers, with verifiable HPLC batch testing.
             </p>
           </div>
           <div className="space-y-1">
-            <h3 className="font-bold text-[#34D399]">10–15 Working Days Across Nepal</h3>
-            <p className="text-[#B4C7BE] leading-relaxed">
+            <h3 className="font-bold text-[#184B3C]">10–15 Working Days Across Nepal</h3>
+            <p className="text-[#4A5750] leading-relaxed">
               Insulated cold-chain dispatch to Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara, and major cities across Nepal (10–15 working days bhitra safe delivery).
             </p>
           </div>
           <div className="space-y-1">
-            <h3 className="font-bold text-[#34D399]">NPR Pricing &amp; eSewa / Khalti</h3>
-            <p className="text-[#B4C7BE] leading-relaxed">
+            <h3 className="font-bold text-[#184B3C]">NPR Pricing &amp; eSewa / Khalti</h3>
+            <p className="text-[#4A5750] leading-relaxed">
               Prices are shown in Nepali rupees (रू NPR, 1:1.60 INR peg). eSewa, Khalti, Fonepay, ra bank transfer bata surakshit upfront payment.
             </p>
           </div>
