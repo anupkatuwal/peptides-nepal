@@ -186,9 +186,9 @@ export const CartDrawer: React.FC = () => {
                 <div className="w-16 h-16 rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] text-[#6E7B74] mx-auto flex items-center justify-center">
                   <ShoppingBag className="w-7 h-7 opacity-70" />
                 </div>
-                <h3 className="text-base font-black text-[#16201B]">Your cart is empty</h3>
-                <p className="text-xs text-[#6E7B74] max-w-xs mx-auto">
-                  Browse HPLC-verified peptides, HGH kits, and sterile supplies with transparent NPR pricing.
+                <h3 className="text-base font-black text-[#16201B]">No direct cart for Rx or peptides</h3>
+                <p className="text-xs text-[#6E7B74] max-w-xs mx-auto leading-relaxed">
+                  anabolicsnepal.store is an Informational Pharmacy Directory. Direct cart and checkout are disabled for prescription medications, peptides, and controlled substances.
                 </p>
                 <button
                   type="button"
@@ -198,7 +198,7 @@ export const CartDrawer: React.FC = () => {
                   }}
                   className="px-5 py-2.5 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] text-xs font-black transition-colors"
                 >
-                  Explore Catalog →
+                  Open Pharmacy Directory →
                 </button>
               </div>
             ) : (

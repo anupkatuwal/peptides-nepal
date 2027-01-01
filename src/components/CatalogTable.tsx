@@ -1,55 +1,47 @@
 import React from 'react';
 import { Product } from '../types';
-import { useStore } from '../context/StoreContext';
-import { ShoppingBag, Thermometer, FileCheck2, MessageCircle } from 'lucide-react';
-import { ASK_PRICE_LABEL, askPriceUrl } from '../lib/storePolicy';
+import { Thermometer, FileCheck2, ExternalLink } from 'lucide-react';
 import { isPrescriptionOnly } from '../lib/prescription';
-import { productCode, stockLabel, stockLevel, storageNote } from '../lib/catalogGroups';
+import { productCode, storageNote } from '../lib/catalogGroups';
+import { resolveOutboundPharmacyLink } from '../lib/directoryConfig';
+import { trackOutboundDirectoryClick } from '../lib/analytics';
 
 interface CatalogTableProps {
   products: Product[];
   onOpenDetails: (product: Product) => void;
 }
 
-const DOT: Record<string, string> = {
-  in: 'bg-[#1F8A5B]',
-  low: 'bg-amber-500',
-  out: 'bg-[#9FB2A8]',
-};
-
 /**
- * Dense comparison view of the same catalogue the grid shows. On narrow screens
- * it falls back to stacked rows, so it stays readable without a sideways scroll.
+ * Dense comparison view of the Informational Pharmacy Directory.
+ * No direct cart or checkout buttons are rendered for prescription medications or peptides.
  */
 export const CatalogTable: React.FC<CatalogTableProps> = ({ products, onOpenDetails }) => {
-  const { addToCart } = useStore();
-
   return (
     <div className="bg-white rounded-2xl border border-[#CBD5CF] overflow-hidden">
       {/* Column headings: desktop only */}
-      <div className="hidden lg:grid grid-cols-[minmax(0,2.4fr)_1fr_1fr_1.1fr_0.9fr_auto] gap-3 px-4 py-2.5 bg-[#F7F9F8] border-b border-[#CBD5CF] text-[11px] font-black uppercase tracking-wider text-[#4B635A]">
-        <span>Product</span>
+      <div className="hidden lg:grid grid-cols-[minmax(0,2.4fr)_1fr_1fr_1.1fr_1fr_auto] gap-3 px-4 py-2.5 bg-[#F7F9F8] border-b border-[#CBD5CF] text-[11px] font-black uppercase tracking-wider text-[#4B635A]">
+        <span>Directory Entry</span>
         <span>Code / CAS</span>
         <span>Form</span>
-        <span>Storage</span>
-        <span>Stock</span>
-        <span className="text-right">Price</span>
+        <span>Storage Context</span>
+        <span>Status</span>
+        <span className="text-right">Verification</span>
       </div>
 
       <ul className="divide-y divide-[#E4EBE7]">
         {products.map(product => {
           const code = productCode(product);
-          const level = stockLevel(product);
-          const priceNpr = product.priceNpr ?? Math.round(product.priceInr * 1.6);
+          const outbound = resolveOutboundPharmacyLink(product);
 
           return (
             <li
               key={product.id}
-              className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.4fr)_1fr_1fr_1.1fr_0.9fr_auto] gap-2 lg:gap-3 px-4 py-3 items-center hover:bg-[#F7F9F8] transition-colors"
+              className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.4fr)_1fr_1fr_1.1fr_1fr_auto] gap-2 lg:gap-3 px-4 py-3 items-center hover:bg-[#F7F9F8] transition-colors"
             >
-              {/* Product */}
+              {/* Directory Entry */}
               <div className="min-w-0">
                 <button
+                  type="button"
                   onClick={() => onOpenDetails(product)}
                   className="text-left font-bold text-sm text-[#0E2A23] hover:underline underline-offset-4"
                 >
@@ -58,11 +50,10 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({ products, onOpenDeta
                 <p className="text-[11px] text-[#4B635A] truncate">
                   {product.brand ? `${product.brand} · ` : ''}
                   <span className="inline-flex items-center gap-0.5">
-                    <FileCheck2 className="w-3 h-3 text-[#1F8A5B]" />
-                    {product.purityPercent}% HPLC
+                    <FileCheck2 className="w-3 h-3 text-[#1F8A5B]" aria-hidden="true" />
+                    Reference Lot {product.batchNumber}
                   </span>
-                  {product.coaUrl ? ' · COA on file' : ''}
-                  {isPrescriptionOnly(product) ? ' · ℞' : ''}
+                  {isPrescriptionOnly(product) ? ' · ℞ Prescription Only' : ''}
                 </p>
               </div>
 
@@ -80,57 +71,45 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({ products, onOpenDeta
 
               {/* Storage */}
               <div className="text-[11px] lg:text-xs text-[#3F574D] flex items-start gap-1 min-w-0">
-                <Thermometer className="w-3 h-3 mt-0.5 shrink-0 text-[#4B635A]" />
-                <span className="truncate" title={storageNote(product)}>
-                  {storageNote(product)}
-                </span>
+                <Thermometer className="w-3 h-3 mt-0.5 shrink-0 text-[#4B635A]" aria-hidden="true" />
+                <span className="truncate">{storageNote(product)}</span>
               </div>
 
-              {/* Stock */}
-              <div className="text-[11px] lg:text-xs text-[#3F574D] flex items-center gap-1.5">
-                <span className={`w-2 h-2 rounded-full shrink-0 ${DOT[level]}`} />
-                {stockLabel(product)}
+              {/* Directory Status */}
+              <div className="text-[11px] lg:text-xs text-[#3F574D] font-semibold">
+                {isPrescriptionOnly(product) ? 'Rx · Directory Only' : 'Reference · No Cart'}
               </div>
 
-              {/* Price and actions */}
-              <div className="flex items-center justify-between lg:justify-end gap-3 pt-1 lg:pt-0">
-                <div className="text-right">
-                  <div className="font-extrabold text-sm text-[#0E2A23] whitespace-nowrap">
-                    {product.priceOnRequest ? ASK_PRICE_LABEL : `रू ${priceNpr.toLocaleString()}`}
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => onOpenDetails(product)}
-                    className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-[#CBD5CF] text-[#0E2A23] hover:bg-white whitespace-nowrap"
-                  >
-                    Details
-                  </button>
-                  {product.priceOnRequest ? (
-                    <a
-                      href={askPriceUrl(product.name)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Ask for the price of ${product.name}`}
-                      className="p-2 rounded-lg bg-[#0E2A23] text-white hover:bg-[#12352C]"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                  <button
-                    onClick={() => addToCart(product, product.defaultVialMg, 1)}
-                    disabled={level === 'out'}
-                    aria-label={`Add ${product.name} to cart`}
-                    className={`p-2 rounded-lg ${
-                      level === 'out'
-                        ? 'bg-[#E4EBE7] text-[#9FB2A8] cursor-not-allowed'
-                        : 'bg-[#0E2A23] text-white hover:bg-[#12352C]'
-                    }`}
-                  >
-                    <ShoppingBag className="w-3.5 h-3.5" />
-                  </button>
-                  )}
-                </div>
+              {/* Actions */}
+              <div className="flex items-center justify-between lg:justify-end gap-2 pt-1 lg:pt-0">
+                <button
+                  type="button"
+                  onClick={() => onOpenDetails(product)}
+                  className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-[#CBD5CF] text-[#0E2A23] hover:bg-white whitespace-nowrap"
+                >
+                  Details
+                </button>
+                <a
+                  href={outbound.url}
+                  target="_blank"
+                  rel={outbound.rel}
+                  onClick={() =>
+                    trackOutboundDirectoryClick({
+                      destinationUrl: outbound.url,
+                      label: outbound.label,
+                      sourceName: outbound.sourceName,
+                      listingSlug: product.slug,
+                      listingCategory: product.category,
+                      isSponsored: outbound.isSponsored,
+                      isOfficialRegulator: outbound.isOfficialRegulator,
+                    })
+                  }
+                  aria-label={`Verify licensed pharmacy status for ${product.name}`}
+                  className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#0E2A23] text-white hover:bg-[#12352C] inline-flex items-center gap-1 whitespace-nowrap"
+                >
+                  <span>Verify DDA</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
               </div>
             </li>
           );

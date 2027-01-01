@@ -45,6 +45,8 @@ import { getBrandImage, withProductPhoto } from '../assets/productImages';
 import { makeOrderNumber, isOrderNumber } from '../lib/orderNumber';
 import { applyCatalogueFixes, resolveProductSlug } from '../data/catalogueFixes';
 import { DELIVERY_WINDOW, SHIPPING_INR, toNpr } from '../lib/storePolicy';
+import { isDirectoryOnlyProduct } from '../lib/directoryConfig';
+import { trackPageView, trackSessionReferral } from '../lib/analytics';
 import { selectDailyQuizQuestions } from '../lib/dailyQuiz';
 import { 
   INITIAL_PRODUCTS, 
@@ -192,11 +194,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     () => applyCatalogueFixes(INITIAL_PRODUCTS).map(withProductPhoto),
   );
 
-  // Cart
+  // Cart (never retains prescription medications, peptides, or directory-only entries)
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('pn_cart_v3');
-      return saved ? JSON.parse(saved) : [];
+      const parsed: CartItem[] = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed)
+        ? parsed.filter((item) => item?.product && !isDirectoryOnlyProduct(item.product))
+        : [];
     } catch {
       return [];
     }
@@ -519,13 +524,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  // Deep links: /shop/, /products/<slug>/ (the crawlable pages built by
-  // scripts/build-products.mjs) and #view hashes for everything else.
+  // Deep links: /shop/, /locations/, /products/<slug>/ (the crawlable pages built by
+  // scripts/build-learn.mjs & scripts/build-products.mjs) and #view hashes for everything else.
   useEffect(() => {
+    trackSessionReferral();
     const handleRoute = (e?: Event) => {
       const product = window.location.pathname.match(/^\/products\/([^/]+)\/?$/);
       if (product) {
         navigateTo('product-detail', { slug: decodeURIComponent(product[1]) });
+        return;
+      }
+      if (/^\/locations\/?$/.test(window.location.pathname)) {
+        navigateTo('locations');
         return;
       }
       if (/^\/shop\/?$/.test(window.location.pathname)) {
@@ -553,7 +563,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       } else if (hash.startsWith('batch/')) {
         const batch = hash.replace('batch/', '');
         navigateTo('lab-results', { batch });
-      } else if (['shop', 'guides', 'lab-results', 'calculator', 'quiz', 'cart', 'checkout', 'account', 'admin', 'contact'].includes(hash)) {
+      } else if (['shop', 'locations', 'guides', 'lab-results', 'calculator', 'quiz', 'cart', 'checkout', 'account', 'admin', 'contact'].includes(hash)) {
         navigateTo(hash);
       }
     };
@@ -580,11 +590,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try {
       const onRoot = window.location.pathname === '/';
       if (view === 'product-detail' && params?.slug) {
-        // Products get a real URL that search engines can index and people can share.
         const path = `/products/${params.slug}/`;
         if (window.location.pathname !== path || window.location.hash) history.pushState(null, '', path);
+        trackPageView(path);
+      } else if (view === 'locations') {
+        const target = `/locations/${window.location.search || ''}${window.location.hash || ''}`;
+        if (window.location.pathname !== '/locations/') history.pushState(null, '', target);
+        trackPageView('/locations/');
       } else if (view === 'shop') {
-        // Shop catalog gets a real crawlable /shop/ URL (syncing ?q= search query when provided).
         const queryParam = typeof params?.query === 'string' && params.query.trim()
           ? `?q=${encodeURIComponent(params.query.trim())}`
           : (params?.query === '' ? '' : window.location.search || '');
@@ -592,13 +605,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (window.location.pathname + window.location.search !== target || window.location.hash) {
           history.pushState(null, '', target);
         }
+        trackPageView('/shop/');
       } else if (!onRoot) {
-        // Leaving a product/shop page: go back to the root URL with the view as a hash.
-        history.pushState(null, '', view !== 'home' ? `/#${view}` : '/');
+        const target = view !== 'home' ? `/#${view}` : '/';
+        history.pushState(null, '', target);
+        trackPageView(target);
       } else if (view !== 'home') {
         window.location.hash = view;
+        trackPageView(`/#${view}`);
       } else if (window.location.hash) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
+        trackPageView('/');
       }
     } catch {
       // safe fallback
@@ -657,11 +674,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  // Cart operations
+  // Cart operations (strictly blocked for prescription medications, peptides, and directory-only entries)
   const addToCart = (product: Product, vialMg: number, quantity: number = 1) => {
-    // Stock with no settled rate is quoted over WhatsApp, so it never enters a
-    // cart: there is no figure to charge against.
-    if (product.priceOnRequest) return;
+    if (isDirectoryOnlyProduct(product) || product.priceOnRequest) return;
     const selectedOption = product.vialOptions.find(o => o.mg === vialMg) || product.vialOptions[0];
     const unitPriceInr = selectedOption ? selectedOption.priceInr : product.priceInr;
     const unitPriceNpr = selectedOption?.priceNpr || (product.priceNpr || Math.round(unitPriceInr * 1.6));

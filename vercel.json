@@ -6,6 +6,8 @@
   "rewrites": [
     { "source": "/shop", "destination": "/shop/index.html" },
     { "source": "/shop/", "destination": "/shop/index.html" },
+    { "source": "/locations", "destination": "/locations/index.html" },
+    { "source": "/locations/", "destination": "/locations/index.html" },
     { "source": "/guides", "destination": "/guides/index.html" },
     { "source": "/guides/", "destination": "/guides/index.html" },
     { "source": "/guides/:slug", "destination": "/guides/:slug/index.html" },
@@ -31,7 +33,7 @@
     { "source": "/auth/tiktok/callback", "destination": "/auth/tiktok/callback/index.html" },
     { "source": "/auth/tiktok/callback/", "destination": "/auth/tiktok/callback/index.html" },
     {
-      "source": "/((?!assets/|fonts/|qr/|data/|shop/|guides/|posts/|products/|myth-or-fact/|steroids/|about/|privacy/|terms/|auth/|favicon\\.svg|og-image\\.png|googlebe5c6877a9634ad2\\.html|ac2bc0a7d86395eca9eff18b691bd343\\.txt|tiktokwzNKFVmpXKYaVea8PxUsOmoVIXUcaa0G\\.txt|robots\\.txt|sitemap\\.xml|llms\\.txt|privacy\\.html|support\\.html|404\\.html|styles\\.css).*)",
+      "source": "/((?!assets/|fonts/|qr/|data/|shop/|locations/|guides/|posts/|products/|myth-or-fact/|steroids/|about/|privacy/|terms/|auth/|favicon\\.svg|og-image\\.png|googlebe5c6877a9634ad2\\.html|ac2bc0a7d86395eca9eff18b691bd343\\.txt|tiktokwzNKFVmpXKYaVea8PxUsOmoVIXUcaa0G\\.txt|robots\\.txt|sitemap\\.xml|llms\\.txt|privacy\\.html|support\\.html|404\\.html|styles\\.css).*)",
       "destination": "/index.html"
     }
   ],

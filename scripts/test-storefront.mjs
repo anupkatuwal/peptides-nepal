@@ -36,10 +36,22 @@ async function run() {
   });
 
   try {
-    const [{ INITIAL_PRODUCTS, INITIAL_QUIZ }, { DEFAULT_SITE_URL, VIEW_META }, { selectDailyQuizQuestions }] = await Promise.all([
+    const [
+      { INITIAL_PRODUCTS, INITIAL_QUIZ },
+      { DEFAULT_SITE_URL, VIEW_META },
+      { selectDailyQuizQuestions },
+      { NEPAL_LOCATIONS, ORGANIZATION_AREA_SERVED },
+      { buildSocialUtmUrl, SOCIAL_SAME_AS },
+      { isDirectoryOnlyProduct, resolveOutboundPharmacyLink, LEGAL_WELLNESS_SUPPLEMENTS },
+      { inspectReferralSource },
+    ] = await Promise.all([
       vite.ssrLoadModule('/src/data/initialData.ts'),
       vite.ssrLoadModule('/src/lib/seo.ts'),
       vite.ssrLoadModule('/src/lib/dailyQuiz.ts'),
+      vite.ssrLoadModule('/src/lib/locations.ts'),
+      vite.ssrLoadModule('/src/lib/socialUtm.ts'),
+      vite.ssrLoadModule('/src/lib/directoryConfig.ts'),
+      vite.ssrLoadModule('/src/lib/analytics.ts'),
     ]);
 
     assert.ok(Array.isArray(INITIAL_PRODUCTS) && INITIAL_PRODUCTS.length > 0, 'INITIAL_PRODUCTS must be non-empty');
@@ -54,6 +66,7 @@ async function run() {
       assert.ok(!serialized.includes('Batch / COA Verified'), `Banned claim found in ${product.id}`);
       assert.ok(!serialized.includes('99% HPLC'), `Banned HPLC claim found in ${product.id}`);
       assert.ok(!serialized.includes('katuwalanup@gmail.com'), `Personal email leaked in ${product.id}`);
+      assert.equal(isDirectoryOnlyProduct(product), true, `Prescription/peptide product ${product.id} must be directory-only`);
     }
 
     assert.ok(Array.isArray(INITIAL_QUIZ) && INITIAL_QUIZ.length >= 15, 'INITIAL_QUIZ preset should have at least 15 questions');
@@ -68,7 +81,23 @@ async function run() {
     );
 
     assert.equal(DEFAULT_SITE_URL, 'https://anabolicsnepal.store', 'DEFAULT_SITE_URL must match production domain');
-    assert.ok(VIEW_META.home && VIEW_META.shop && VIEW_META.contact, 'VIEW_META must define core routes');
+    assert.ok(VIEW_META.home && VIEW_META.shop && VIEW_META.locations && VIEW_META.contact, 'VIEW_META must define core routes including locations');
+
+    // Verify Nepal Tier 1–3 locations, social entity graph, UTM builder, outbound rel, wellness separation, and AI referral detection
+    assert.equal(NEPAL_LOCATIONS.length, 17, 'Expected 17 Tier 1–3 Nepal cities');
+    assert.ok(ORGANIZATION_AREA_SERVED.length >= 18, 'ORGANIZATION_AREA_SERVED must include Nepal + 17 cities');
+    assert.equal(SOCIAL_SAME_AS.length, 3, 'SOCIAL_SAME_AS must include Instagram, Facebook, and TikTok');
+    const utmSample = buildSocialUtmUrl({ path: '/locations/', source: 'tiktok', campaign: 'kathmandu' });
+    assert.equal(
+      utmSample,
+      'https://anabolicsnepal.store/locations/?utm_source=tiktok&utm_medium=social&utm_campaign=kathmandu'
+    );
+    const outbound = resolveOutboundPharmacyLink();
+    assert.ok(outbound.rel.includes('noopener') && outbound.rel.includes('noreferrer') && outbound.rel.includes('nofollow'));
+    assert.equal(LEGAL_WELLNESS_SUPPLEMENTS.length, 4, 'Expected 4 separated legal wellness supplement categories');
+    const aiRef = inspectReferralSource('', 'https://www.perplexity.ai/search?q=peptides+nepal', '/guides/');
+    assert.equal(aiRef.category, 'ai_search');
+    assert.equal(aiRef.source, 'perplexity');
   } finally {
     await vite.close();
   }
@@ -90,7 +119,7 @@ async function run() {
     assert.ok(size < 500 * 1024, `Chunk ${jsFile} is ${(size / 1024).toFixed(1)} KB, expected < 500 KB`);
   }
 
-  const lazyExpected = ['ShopPage-', 'ProductDetailPage-', 'AdminDashboardPage-', 'vendor-firestore-', 'vendor-firebase-', 'vendor-react-'];
+  const lazyExpected = ['ShopPage-', 'LocationsPage-', 'ProductDetailPage-', 'AdminDashboardPage-', 'vendor-firestore-', 'vendor-firebase-', 'vendor-react-'];
   for (const prefix of lazyExpected) {
     assert.ok(
       jsFiles.some((f) => f.startsWith(prefix)),
@@ -98,7 +127,7 @@ async function run() {
     );
   }
 
-  console.log(`PASS: ${webpFiles.length} WebP assets verified, catalogue & SEO invariants passed, main entry ${entryJs} is ${(entrySize / 1024).toFixed(1)} KB (< 500 KB), ${jsFiles.length} JS chunks generated.`);
+  console.log(`PASS: ${webpFiles.length} WebP assets verified, directory/locations/UTM/analytics & SEO invariants passed, main entry ${entryJs} is ${(entrySize / 1024).toFixed(1)} KB (< 500 KB), ${jsFiles.length} JS chunks generated.`);
 }
 
 run().catch((err) => {

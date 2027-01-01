@@ -1,29 +1,31 @@
 import React, { useState, useMemo } from 'react';
-import { ASK_PRICE_LABEL, DELIVERY_WINDOW, PRICE_NOTE, askPriceUrl } from '../lib/storePolicy';
 import { useStore } from '../context/StoreContext';
 import { COAModal } from '../components/COAModal';
-import { CatalogPricingNote } from '../components/CatalogPricingNote';
+import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
+import { FakeUglWarning } from '../components/FakeUglWarning';
 import { BreadcrumbJsonLd, ProductJsonLd } from '../components/JsonLd';
 import { useDocumentMeta } from '../lib/seo';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
-import { BatchCOA } from '../types';
-import { getBrandImage, getProductGallery, ProductGalleryItem } from '../assets/productImages';
+import {
+  DIRECTORY_TITLE,
+  MEDICAL_REVIEW_METADATA,
+  OFFICIAL_VERIFICATION_LINKS,
+  resolveOutboundPharmacyLink,
+} from '../lib/directoryConfig';
+import { trackOutboundDirectoryClick } from '../lib/analytics';
+import { getProductGallery } from '../assets/productImages';
 import { 
   ArrowLeft, 
   ShieldCheck, 
-  ShoppingBag, 
-  Check, 
-  FileText, 
   ThermometerSnowflake, 
-  HelpCircle, 
   AlertTriangle,
   Award,
-  Share2,
   CheckCircle2,
   Maximize2,
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  ExternalLink,
   X
 } from 'lucide-react';
 
@@ -31,17 +33,13 @@ export const ProductDetailPage: React.FC = () => {
   const { 
     products, 
     selectedProductSlug, 
-    addToCart, 
     navigateTo, 
     getCOAByBatch,
-    setIsCartOpen 
   } = useStore();
 
   const product = products.find(p => p.slug === selectedProductSlug) || products[0];
 
   const [selectedVialMg, setSelectedVialMg] = useState<number>(product.defaultVialMg);
-  const [quantity, setQuantity] = useState<number>(1);
-  const [isAdded, setIsAdded] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'reconstitution' | 'chemical' | 'coa'>('overview');
   const [coaModalOpen, setCoaModalOpen] = useState(false);
 
@@ -56,44 +54,28 @@ export const ProductDetailPage: React.FC = () => {
   const activePhoto = galleryItems[activeAngleIndex] || galleryItems[0];
 
   const selectedOption = product.vialOptions.find(o => o.mg === selectedVialMg) || product.vialOptions[0];
-  const priceInr = selectedOption ? selectedOption.priceInr : product.priceInr;
-  const originalPriceInr = selectedOption?.originalPriceInr || product.originalPriceInr;
-  const priceNpr = selectedOption?.priceNpr || (product.priceNpr || Math.round(priceInr * 1.6));
-  const originalPriceNpr = selectedOption?.originalPriceNpr || (product.originalPriceNpr || (originalPriceInr ? Math.round(originalPriceInr * 1.6) : undefined));
   const coa = getCOAByBatch(product.batchNumber);
+  const outbound = useMemo(() => resolveOutboundPharmacyLink(product), [product]);
 
-  // Sync tab title, canonical, OG/Twitter tags to the active product and rendered NPR price.
+  // Sync tab title, canonical, OG/Twitter tags to the active directory entry.
   useDocumentMeta({
-    title: `${product.name} in Nepal: रू ${priceNpr.toLocaleString('en-IN')} | Peptides Nepal`,
-    description: `${product.brand && !product.name.toLowerCase().startsWith(product.brand.toLowerCase()) ? `${product.brand} ` : ''}${product.name} — रू ${priceNpr.toLocaleString('en-IN')} NPR. ${product.purityPercent}% HPLC purity, batch ${product.batchNumber}. Cold-chain delivery across Kathmandu Valley, Pokhara & Nepal (10–15 working days).`.slice(0, 160),
+    title: `${product.name} — ${DIRECTORY_TITLE} | Peptides Nepal`,
+    description: `${product.brand && !product.name.toLowerCase().startsWith(product.brand.toLowerCase()) ? `${product.brand} ` : ''}${product.name}: informational pharmacy directory entry, DDA/FDA/WHO regulatory verification guidance, and counterfeit/UGL risk warnings for Nepal.`.slice(0, 160),
     canonicalPath: `/products/${product.slug}/`,
     image: product.image && product.image.startsWith('/assets/products/') ? product.image : undefined,
-    ogType: 'product',
+    ogType: 'article',
   });
 
-  const handleAddToCart = () => {
-    addToCart(product, selectedVialMg, quantity);
-    setIsAdded(true);
-    setTimeout(() => setIsAdded(false), 2000);
-  };
-
-  const handleBuyNow = () => {
-    addToCart(product, selectedVialMg, quantity);
-    setIsCartOpen(false);
-    navigateTo('checkout');
-  };
-
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <ProductJsonLd
         product={product}
-        renderedPriceNpr={priceNpr}
         selectedOptionLabel={selectedOption?.label}
       />
       <BreadcrumbJsonLd
         items={[
           { name: 'Peptides Nepal', path: '/' },
-          { name: 'Shop', path: '/shop/' },
+          { name: DIRECTORY_TITLE, path: '/shop/' },
           { name: product.name, path: `/products/${product.slug}/` },
         ]}
       />
@@ -110,7 +92,7 @@ export const ProductDetailPage: React.FC = () => {
           className="hover:text-[#16201B] flex items-center gap-1 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Shop</span>
+          <span>{DIRECTORY_TITLE}</span>
         </a>
         <span>/</span>
         <span className="text-[#16201B]">{product.categoryLabel}</span>
@@ -123,6 +105,9 @@ export const ProductDetailPage: React.FC = () => {
         <span>/</span>
         <span className="text-[#16201B] font-bold">{product.name}</span>
       </nav>
+
+      {/* Persistent Informational Pharmacy Directory Disclaimer */}
+      <DirectoryDisclaimer />
 
       {/* Main Product Info Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -304,36 +289,30 @@ export const ProductDetailPage: React.FC = () => {
             </div>
           )}
 
-          {/* Highlights Box */}
+          {/* Regulatory & Reference Notes Box */}
           <div className="bg-[#F3F0EA] rounded-2xl p-5 border border-[#E2DDD3] space-y-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#16201B] flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-[#184B3C]" />
-              <span>Delhi &amp; Mumbai Partner Quality Verification</span>
+              <Award className="w-4 h-4 text-[#184B3C]" aria-hidden="true" />
+              <span>Regulatory &amp; Reference Specifications</span>
             </h2>
             <ul className="space-y-1.5 text-xs text-[#4A5750]">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
-                <span>Sourced from Delhi & Mumbai Peptides Partner Companies (Nepal Exclusive Partner)</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" aria-hidden="true" />
+                <span>Informational Pharmacy Directory entry only — no direct checkout or dispensing on this website.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
-                <span>Prices in Nepali rupees (रू NPR) · Verifiable batch testing</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" aria-hidden="true" />
+                <span>Confirm active Nepal DDA registration and licensed pharmacy status before obtaining any prescription medicine.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
-                <span>Delivery Timeline: Minimum 10 days, usually within 14 days across Nepal (Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara)</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" aria-hidden="true" />
+                <span>Review our <a href="/guides/" className="text-[#184B3C] font-bold underline underline-offset-2">Evidence Guides</a> and <a href="/locations/" className="text-[#184B3C] font-bold underline underline-offset-2">Nepal City Guides</a> for WADA and clinical safety context.</span>
               </li>
-              {product.highlights.map((h, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-none mt-0.5" />
-                  <span>{h}</span>
-                </li>
-              ))}
             </ul>
           </div>
         </div>
 
-        {/* Right Info & Actions */}
+        {/* Right Info & Outbound Verification Actions (No Cart / No Checkout) */}
         <div className="lg:col-span-6 space-y-6">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -364,61 +343,19 @@ export const ProductDetailPage: React.FC = () => {
             )}
           </div>
 
-          {/* Pricing in NPR, with the INR price it is fixed from */}
-          <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#E2DDD3] flex items-baseline justify-between">
-            <div>
-              <span className="text-xs text-[#4A5750] block font-bold">
-                {product.priceOnRequest ? 'Price on request' : 'Price in Nepali rupees (NPR)'}
-              </span>
-              <div className="flex items-baseline gap-2 mt-0.5">
-                {product.priceOnRequest ? (
-                  <span className="text-3xl font-black text-[#16201B]">{ASK_PRICE_LABEL}</span>
-                ) : (
-                  <>
-                    <span className="text-3xl font-black text-[#16201B]">
-                      रू {priceNpr.toLocaleString()}
-                    </span>
-                    {originalPriceInr && (
-                      <span className="text-sm text-[#6E7B74] line-through">
-                        रू {Math.round(originalPriceInr * 1.6).toLocaleString()}
-                      </span>
-                    )}
-                  </>
-                )}
-              </div>
-              <span className="text-[11px] text-[#6E7B74] block mt-1">{PRICE_NOTE}</span>
-              <a
-                href={askPriceUrl(product.name)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold transition-colors"
-              >
-                {ASK_PRICE_LABEL} on WhatsApp
-              </a>
-            </div>
-
-            <div className="text-right">
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#184B3C] bg-[#10B981]/12 px-3 py-1 rounded-full border border-[#184B3C]/35">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                Delhi & Mumbai Partner Sourced
-              </span>
-              <p className="text-[11px] font-semibold text-[#C2362B] mt-1">Nepal Delivery: {DELIVERY_WINDOW}</p>
-            </div>
-          </div>
-
-          <CatalogPricingNote compact />
-
-          {/* Vial / Package Selector */}
+          {/* Reference Spec Selector (Informational Only) */}
           {product.vialOptions.length > 1 && (
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-[#16201B]">
-                Select Option:
-              </label>
-              <div className="grid grid-cols-2 gap-3">
+              <span className="block text-xs font-bold text-[#16201B]">
+                Reference Formats / Strengths:
+              </span>
+              <div className="grid grid-cols-2 gap-3" role="group" aria-label="Reference strengths">
                 {product.vialOptions.map((opt) => (
                   <button
                     key={opt.mg}
+                    type="button"
                     onClick={() => setSelectedVialMg(opt.mg)}
+                    aria-pressed={selectedVialMg === opt.mg}
                     className={`p-3 rounded-xl border text-left transition-all ${
                       selectedVialMg === opt.mg
                         ? 'border-[#184B3C] bg-[#F3F0EA] shadow-xs'
@@ -428,8 +365,8 @@ export const ProductDetailPage: React.FC = () => {
                     <span className="font-bold text-sm text-[#16201B] block">
                       {opt.label}
                     </span>
-                    <span className="text-xs font-semibold text-[#4A5750] mt-0.5 block">
-                      रू {Math.round(opt.priceInr * 1.6).toLocaleString()}
+                    <span className="text-[11px] font-semibold text-[#6E7B74] mt-0.5 block">
+                      Reference listing only
                     </span>
                   </button>
                 ))}
@@ -437,115 +374,100 @@ export const ProductDetailPage: React.FC = () => {
             </div>
           )}
 
-          {/* Quantity and Actions */}
-          <div className="space-y-3 pt-2">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center border border-[#E2DDD3] bg-[#FFFFFF] rounded-xl">
-                <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-3.5 py-2.5 text-[#16201B] hover:bg-[#FAF8F4] rounded-l-xl font-bold"
-                >
-                  -
-                </button>
-                <span className="px-4 py-2 text-sm font-bold text-[#16201B] text-center w-12">
-                  {quantity}
-                </span>
-                <button
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="px-3.5 py-2.5 text-[#16201B] hover:bg-[#FAF8F4] rounded-r-xl font-bold"
-                >
-                  +
-                </button>
-              </div>
-
-              {product.priceOnRequest ? (
-                <a
-                  href={askPriceUrl(product.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-[#0E2A23] text-white hover:bg-[#10241E]"
-                >
-                  <span>{ASK_PRICE_LABEL} on WhatsApp</span>
-                </a>
-              ) : (
-              <button
-                onClick={handleAddToCart}
-                className={`flex-1 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 ${
-                  isAdded
-                    ? 'bg-emerald-700 text-white'
-                    : 'bg-[#184B3C] text-[#FFFFFF] hover:bg-[#11382D]'
-                }`}
-              >
-                {isAdded ? (
-                  <>
-                    <Check className="w-4 h-4" />
-                    <span>Added to Cart</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>Add to Cart (रू {(priceNpr * quantity).toLocaleString()})</span>
-                  </>
-                )}
-              </button>
-              )}
+          {/* Outbound Licensed Pharmacy & DDA Verification Block (No Cart/Checkout) */}
+          <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E2DDD3] space-y-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#184B3C] block">
+                Informational Directory Only · No Direct Checkout
+              </span>
+              <p className="text-xs text-[#4A5750] leading-relaxed">
+                {outbound.verificationNote}
+              </p>
             </div>
 
-            {!product.priceOnRequest && (
-              <button
-                onClick={handleBuyNow}
-                className="w-full min-h-[46px] py-3.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#FAF8F4] font-black text-sm shadow-sm transition-colors text-center tabular-nums"
+            <div className="space-y-2">
+              <a
+                href={outbound.url}
+                target="_blank"
+                rel={outbound.rel}
+                onClick={() =>
+                  trackOutboundDirectoryClick({
+                    destinationUrl: outbound.url,
+                    label: outbound.label,
+                    sourceName: outbound.sourceName,
+                    listingSlug: product.slug,
+                    listingCategory: product.category,
+                    isSponsored: outbound.isSponsored,
+                    isOfficialRegulator: outbound.isOfficialRegulator,
+                  })
+                }
+                className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
               >
-                Express Checkout (रू {(priceNpr * quantity).toLocaleString()}) →
-              </button>
-            )}
+                <span>{outbound.label}</span>
+                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </a>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {OFFICIAL_VERIFICATION_LINKS.slice(1).map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel={link.rel}
+                    onClick={() =>
+                      trackOutboundDirectoryClick({
+                        destinationUrl: link.url,
+                        label: link.label,
+                        sourceName: link.sourceName,
+                        listingSlug: product.slug,
+                        listingCategory: 'regulatory_guidance',
+                        isSponsored: link.isSponsored,
+                        isOfficialRegulator: link.isOfficialRegulator,
+                      })
+                    }
+                    className="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-[#F3F0EA] border border-[#C9C2B5] hover:border-[#184B3C] text-[#16201B] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>{link.sourceName}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Batch COA Quick Action */}
+          {/* Visible Fake-UGL Warning Block Placed Directly Near Outbound Links */}
+          <FakeUglWarning />
+
+          {/* Batch COA Reference Quick Action */}
           {coa && (
-            <div className="bg-[#F3F0EA] rounded-2xl p-4 border border-[#E2DDD3] flex items-center justify-between">
+            <div className="bg-[#F3F0EA] rounded-2xl p-4 border border-[#E2DDD3] flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold text-[#16201B]">
-                  Analytical Report: {coa.batchNumber}
+                  Reference Analytical Record: {coa.batchNumber}
                 </p>
                 <p className="text-[11px] text-[#4A5750]">
-                  {coa.purityPercent}% Purity · Verified {coa.testDate}
+                  Documented {coa.testDate} · Educational COA reference only
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setCoaModalOpen(true)}
-                className="px-3 py-1.5 bg-[#FFFFFF] text-[#16201B] text-xs font-bold rounded-lg border border-[#C9C2B5] hover:bg-[#FAF8F4]"
+                className="px-3 py-1.5 bg-[#FFFFFF] text-[#16201B] text-xs font-bold rounded-lg border border-[#C9C2B5] hover:bg-[#FAF8F4] shrink-0"
               >
-                View Certificate (COA)
+                Inspect Record
               </button>
             </div>
           )}
 
-          {/* Brand One-Time Verification & Unboxing Video Policy */}
-          <div className="bg-[#F3F0EA] border border-[#C9C2B5] rounded-2xl p-4 space-y-2 text-xs text-[#4A5750]">
-            <div className="flex items-center gap-1.5 font-bold text-[#16201B]">
-              <ShieldCheck className="w-4 h-4 text-[#184B3C] shrink-0" />
-              <span>Brand-Specific One-Time Verification &amp; Unboxing Video</span>
-            </div>
-            <p className="text-[11px] text-[#4A5750] leading-relaxed">
-              Every genuine box features a <strong>one-time scratch-off security code</strong> to verify directly on the brand's official website (e.g. <em>Enhanced Pharmaceuticals</em>). Codes can only be redeemed once.
-            </p>
-            <div className="bg-[#F59E0B]/10 border border-[#F59E0B]/35 p-2.5 rounded-xl text-[10px] text-[#92400E] space-y-1">
-              <p>
-                📹 <strong>Unboxing Video Requirement:</strong> We strongly recommend taking an uncut video of opening your delivery package and verifying the code. While our high-end supplies are 100% accurately dosed and a defect has never occurred, this video serves as proof to claim your money back if needed.
-              </p>
-              <p className="text-[#B45309] italic">
-                *Make your informed decision before purchasing. We are not responsible for your purchase or what you do with it.
+          {/* Medical Disclaimer & Reviewer Placeholder */}
+          <div className="text-[11px] text-[#4A5750] flex items-start gap-2 bg-[#FFFFFF]/80 p-3.5 rounded-xl border border-[#E2DDD3] space-y-1">
+            <AlertTriangle className="w-4 h-4 text-amber-600 flex-none mt-0.5" aria-hidden="true" />
+            <div className="space-y-1">
+              <p>{MEDICAL_REVIEW_METADATA.disclaimer}</p>
+              <p className="text-[10px] text-[#6E7B74]">
+                <strong>Clinical Reviewer:</strong> {MEDICAL_REVIEW_METADATA.reviewerPlaceholder}
               </p>
             </div>
-          </div>
-
-          {/* Quick Notice */}
-          <div className="text-[11px] text-[#4A5750] flex items-start gap-2 bg-[#FFFFFF]/80 p-3 rounded-xl border border-[#E2DDD3]">
-            <AlertTriangle className="w-4 h-4 text-amber-600 flex-none mt-0.5" />
-            <p>
-              Research &amp; educational standard. Follow sterile handling, proper reconstitution with Bacteriostatic Water, and cold chain storage.
-            </p>
           </div>
         </div>
 

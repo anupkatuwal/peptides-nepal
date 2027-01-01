@@ -2,12 +2,26 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
-import { CatalogPricingNote } from '../components/CatalogPricingNote';
-import { BreadcrumbJsonLd, CollectionPageJsonLd } from '../components/JsonLd';
+import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
+import { FakeUglWarning } from '../components/FakeUglWarning';
+import { LegalWellnessSection } from '../components/LegalWellnessSection';
+import {
+  BreadcrumbJsonLd,
+  CollectionPageJsonLd,
+  FaqPageJsonLd,
+  MedicalWebPageJsonLd,
+} from '../components/JsonLd';
 import { Product } from '../types';
 import { CatalogTable } from '../components/CatalogTable';
 import { ProductDrawer } from '../components/ProductDrawer';
-import { GUARANTEES } from '../lib/storePolicy';
+import {
+  DIRECTORY_FAQS,
+  DIRECTORY_TITLE,
+  MEDICAL_REVIEW_METADATA,
+  OFFICIAL_VERIFICATION_LINKS,
+  resolveOutboundPharmacyLink,
+} from '../lib/directoryConfig';
+import { trackOutboundDirectoryClick } from '../lib/analytics';
 import {
   CATALOG_GROUPS,
   CatalogGroupId,
@@ -17,15 +31,16 @@ import {
   searchTokensFor,
 } from '../lib/catalogGroups';
 import {
-  Truck,
   Tag,
-  AlertTriangle,
   X,
   SlidersHorizontal,
   Scale,
   RotateCcw,
   LayoutGrid,
   Rows3,
+  ExternalLink,
+  ShieldCheck,
+  MapPin,
 } from 'lucide-react';
 
 function readInitialSearchQuery(): string {
@@ -59,7 +74,7 @@ const FORM_OPTIONS = [
 ] as const;
 
 const PRICE_PRESETS = [
-  { id: 'all', label: 'Any NPR Price', min: '', max: '' },
+  { id: 'all', label: 'Any Reference Range', min: '', max: '' },
   { id: 'under-15k', label: 'Under रू 15,000', min: '', max: '15000' },
   { id: '15k-35k', label: 'रू 15,000 – 35,000', min: '15000', max: '35000' },
   { id: '35k-plus', label: 'रू 35,000+', min: '35000', max: '' },
@@ -74,6 +89,7 @@ export const ShopPage: React.FC = () => {
     setInitialShopQuery,
     compareSlugs,
     setIsCompareOpen,
+    navigateTo,
   } = useStore();
 
   const [selectedCategory, setSelectedCategory] = useState<string>(initialShopCategory || 'all');
@@ -88,6 +104,8 @@ export const ShopPage: React.FC = () => {
   const [selectedGroup, setSelectedGroup] = useState<CatalogGroupId>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [drawerProduct, setDrawerProduct] = useState<Product | null>(null);
+
+  const primaryOutbound = useMemo(() => resolveOutboundPharmacyLink(), []);
 
   // Sync handoffs when navigating from HomePage quick category pills or instant search
   useEffect(() => {
@@ -113,13 +131,13 @@ export const ShopPage: React.FC = () => {
 
   const categories = useMemo(
     () => [
-      { id: 'all', label: 'All Items', count: products.length },
+      { id: 'all', label: 'All Directory Entries', count: products.length },
       { id: 'recovery', label: 'BPC-157 & Recovery', count: products.filter(p => p.category === 'recovery').length },
       { id: 'hgh', label: 'HGH Somatropin', count: products.filter(p => p.category === 'hgh').length },
       { id: 'metabolic', label: 'Metabolic & GLP-1', count: products.filter(p => p.category === 'metabolic').length },
       { id: 'secretagogues', label: 'GHRP & CJC/Ipam', count: products.filter(p => p.category === 'secretagogues').length },
       { id: 'longevity', label: 'Longevity & Skin', count: products.filter(p => p.category === 'longevity').length },
-      { id: 'supplies', label: 'Supplies', count: products.filter(p => p.category === 'supplies').length },
+      { id: 'supplies', label: 'Sterile Supplies', count: products.filter(p => p.category === 'supplies').length },
     ],
     [products]
   );
@@ -176,14 +194,14 @@ export const ShopPage: React.FC = () => {
     activeChips.push({ key: 'brand', label: `Brand: ${selectedBrand}`, clear: () => setSelectedBrand('all') });
   }
   if (inStockOnly) {
-    activeChips.push({ key: 'stock', label: 'In Stock Only', clear: () => setInStockOnly(false) });
+    activeChips.push({ key: 'stock', label: 'Reference Listed Only', clear: () => setInStockOnly(false) });
   }
   if (minPriceNpr.trim() || maxPriceNpr.trim()) {
     const minLabel = minPriceNpr.trim() ? `रू ${Number(minPriceNpr).toLocaleString()}` : 'रू 0';
     const maxLabel = maxPriceNpr.trim() ? `रू ${Number(maxPriceNpr).toLocaleString()}` : 'Any';
     activeChips.push({
       key: 'price',
-      label: `Price: ${minLabel} – ${maxLabel}`,
+      label: `Reference Range: ${minLabel} – ${maxLabel}`,
       clear: () => { setMinPriceNpr(''); setMaxPriceNpr(''); },
     });
   }
@@ -216,30 +234,46 @@ export const ShopPage: React.FC = () => {
       <BreadcrumbJsonLd
         items={[
           { name: 'Peptides Nepal', path: '/' },
-          { name: 'Shop', path: '/shop/' },
+          { name: DIRECTORY_TITLE, path: '/shop/' },
         ]}
       />
       <CollectionPageJsonLd
         id="shop-collection"
-        name="Peptides Nepal Shop Catalog"
-        description="HPLC-verified peptides, HGH kits, and sterile supplies with transparent NPR pricing and cold-chain delivery across Nepal — Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara."
+        name="Informational Pharmacy Directory for Nepal"
+        description="Informational Pharmacy Directory with DDA, FDA, and WHO public guidance, counterfeit/UGL warnings, and separated legal wellness supplements. No direct checkout for prescription medications or peptides."
         path="/shop/"
         items={collectionItems}
       />
+      <MedicalWebPageJsonLd
+        id="directory-medical-page"
+        path="/shop/"
+        headline="Informational Pharmacy Directory for Nepal"
+        description="Informational reference directory covering regulatory status, counterfeit/UGL risks, and licensed pharmacy verification guidance aligned with Nepal DDA, FDA, and WHO."
+        aboutName="Pharmacy Verification and Peptide Safety in Nepal"
+      />
+      <FaqPageJsonLd id="directory-faq" path="/shop/" faqs={DIRECTORY_FAQS} />
 
       {/* Page Header */}
       <header className="pb-5 border-b border-[#E2DDD3] flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">Verified Nepal Catalog</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">
+            Informational Outbound Directory Only · No Direct Checkout
+          </span>
           <h1 className="mt-1 text-3xl sm:text-5xl font-black text-[#16201B] leading-[1.04]">
-            Shop Peptides in Nepal
+            {DIRECTORY_TITLE}
           </h1>
-          <p className="mt-2.5 text-sm sm:text-base text-[#4A5750] max-w-[66ch]">
-            Every batch carries a verifiable HPLC purity test. Transparent NPR pricing (pegged 1:1.60 INR) with cold-chain dispatch across Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara in 10–15 working days.
+          <p className="mt-2.5 text-sm sm:text-base text-[#4A5750] max-w-[68ch]">
+            Educational compound reference and outbound pharmacy verification directory for readers in Nepal. We do not sell, dispense, or process direct cart orders for prescription medications, peptides, or controlled substances.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="#wellness-supplements"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#E3F2EA] border border-[#9FD0B7] text-[#14603F] text-xs font-bold hover:bg-[#D4ECDF] transition-colors"
+          >
+            <span>Legal Wellness Supplements ↓</span>
+          </a>
           {compareSlugs.length > 0 && (
             <button
               type="button"
@@ -262,7 +296,8 @@ export const ShopPage: React.FC = () => {
         </div>
       </header>
 
-      <CatalogPricingNote />
+      {/* Persistent DDA / FDA / WHO Compliance Disclaimer */}
+      <DirectoryDisclaimer />
 
       {/* Catalogue groups and layout toggle */}
       <section aria-label="Catalogue groups" className="flex flex-wrap items-center justify-between gap-3">
@@ -489,59 +524,77 @@ export const ShopPage: React.FC = () => {
         )}
       </section>
 
-      {/* Compact Cold-Chain & Unlisted Sourcing Strip */}
-      <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
+      {/* Outbound Licensed Pharmacy & Regulatory Verification Strip */}
+      <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center shrink-0">
-            <AlertTriangle className="w-4 h-4" />
+          <div className="w-9 h-9 rounded-xl bg-[#184B3C]/12 text-[#184B3C] flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
           </div>
-          <div className="space-y-0.5">
-            <p className="font-bold text-[#16201B]">
-              100% Upfront Payment (No COD) · Flat <span className="tabular-nums text-[#184B3C]">रू 7,200</span> Cold-Chain Shipping
+          <div className="space-y-1">
+            <p className="font-black text-[#16201B]">
+              Outbound Licensed Pharmacy &amp; DDA Verification Only (No Direct Sales)
             </p>
-            <p className="text-[#6E7B74] leading-relaxed">
-              Delhi &amp; Mumbai partner sourced, 10–15 working days across Nepal. Need an unlisted peptide or compound? Sales-only WhatsApp enquiries welcome.
+            <p className="text-[#4A5750] leading-relaxed max-w-2xl">
+              {primaryOutbound.verificationNote}
             </p>
           </div>
         </div>
-        <a
-          href="https://wa.me/9779808318864?text=Namaste!%20I%20have%20a%20specific%20sales%20enquiry%20%2F%20unlisted%20peptide%20sourcing%20request."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-4 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#184B3C]/40 hover:bg-[#184B3C] hover:text-[#FFFFFF] text-[#184B3C] font-bold whitespace-nowrap self-start lg:self-center transition-colors shrink-0"
-        >
-          Ask for Unlisted Items (+977 9808318864)
-        </a>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={primaryOutbound.url}
+            target="_blank"
+            rel={primaryOutbound.rel}
+            onClick={() =>
+              trackOutboundDirectoryClick({
+                destinationUrl: primaryOutbound.url,
+                label: primaryOutbound.label,
+                sourceName: primaryOutbound.sourceName,
+                listingCategory: 'directory_primary',
+                isSponsored: primaryOutbound.isSponsored,
+                isOfficialRegulator: primaryOutbound.isOfficialRegulator,
+              })
+            }
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-bold whitespace-nowrap transition-colors"
+          >
+            <span>{primaryOutbound.label}</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </a>
+          <a
+            href="/locations/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              navigateTo('locations');
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#C9C2B5] hover:border-[#184B3C] text-[#16201B] font-bold whitespace-nowrap transition-colors"
+          >
+            <MapPin className="w-3.5 h-3.5 text-[#184B3C]" aria-hidden="true" />
+            <span>Nepal City Guides</span>
+          </a>
+        </div>
       </div>
 
-      {/* What the store guarantees */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {GUARANTEES.map((g) => (
-          <div key={g.id} className="bg-white rounded-2xl border border-[#CBD5CF] p-4 space-y-1.5">
-            <h3 className="font-black text-[13px] text-[#0E2A23] leading-snug">{g.title}</h3>
-            <p className="text-[11px] text-[#4B635A] leading-relaxed">{g.text}</p>
-          </div>
-        ))}
-      </div>
+      {/* Prominent Fake-UGL Warning Block Adjacent to Outbound Links */}
+      <FakeUglWarning />
 
       {/* Results Count Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E7B74]">
         <h2 className="text-xs font-bold text-[#4A5750]">
           Showing <strong className="text-[#16201B] tabular-nums">{sortedProducts.length}</strong> of{' '}
-          <span className="tabular-nums">{products.length}</span> verified products
+          <span className="tabular-nums">{products.length}</span> informational directory entries
         </h2>
         <span className="inline-flex items-center gap-1.5 font-semibold text-[#4A5750]">
-          <Truck className="w-3.5 h-3.5 text-[#184B3C]" />
-          Delhi &amp; Mumbai Partner Cold-Chain: 10–15 Working Days Across Nepal
+          <ShieldCheck className="w-3.5 h-3.5 text-[#184B3C]" aria-hidden="true" />
+          Informational Reference Only · No Cart or Direct Checkout for Rx / Peptides
         </span>
       </div>
 
-      {/* Products Grid or Empty State */}
+      {/* Directory Entries Grid or Table */}
       {sortedProducts.length === 0 ? (
         <div className="bg-[#FFFFFF] rounded-3xl p-12 text-center border border-[#E2DDD3] space-y-3">
-          <p className="text-lg font-black text-[#16201B]">No products match your current filters</p>
+          <p className="text-lg font-black text-[#16201B]">No directory entries match your current filters</p>
           <p className="text-xs text-[#6E7B74] max-w-md mx-auto">
-            Try widening your NPR price range, clearing search terms, or resetting all filters.
+            Try widening your search terms or resetting all filters.
           </p>
           <button
             type="button"
@@ -562,32 +615,58 @@ export const ShopPage: React.FC = () => {
         </div>
       )}
 
-      {/* Nepal delivery and Delhi & Mumbai partner sourcing notice */}
-      <section aria-labelledby="nepal-delivery-heading" className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#E2DDD3] space-y-4 text-xs">
-        <h2 id="nepal-delivery-heading" className="text-sm font-black text-[#16201B]">
-          Nepal Bhari Cold-Chain Delivery — Kathmandu Valley &amp; Pokhara
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="space-y-1">
-            <h3 className="font-bold text-[#184B3C]">Delhi &amp; Mumbai Partner Sourcing</h3>
-            <p className="text-[#4A5750] leading-relaxed">
-              Sourced through our exclusive Nepal partnership with premier Delhi and Mumbai peptide suppliers, with verifiable HPLC batch testing.
-            </p>
-          </div>
-          <div className="space-y-1">
-            <h3 className="font-bold text-[#184B3C]">10–15 Working Days Across Nepal</h3>
-            <p className="text-[#4A5750] leading-relaxed">
-              Insulated cold-chain dispatch to Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara, and major cities across Nepal (10–15 working days bhitra safe delivery).
-            </p>
-          </div>
-          <div className="space-y-1">
-            <h3 className="font-bold text-[#184B3C]">NPR Pricing &amp; eSewa / Khalti</h3>
-            <p className="text-[#4A5750] leading-relaxed">
-              Prices are shown in Nepali rupees (रू NPR, 1:1.60 INR peg). eSewa, Khalti, Fonepay, ra bank transfer bata surakshit upfront payment.
-            </p>
-          </div>
+      {/* Directory FAQs (native accessible <details> synced with FAQPage JSON-LD) */}
+      <section aria-labelledby="directory-faq-heading" className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#E2DDD3] space-y-4">
+        <div>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#184B3C]">Directory Governance &amp; Safety</span>
+          <h2 id="directory-faq-heading" className="mt-1 text-lg sm:text-xl font-black text-[#16201B]">
+            Frequently Asked Questions
+          </h2>
+        </div>
+        <div className="divide-y divide-[#EAE6DD]">
+          {DIRECTORY_FAQS.map((faq) => (
+            <details key={faq.q} className="py-3 group" open>
+              <summary className="text-sm font-bold text-[#16201B] cursor-pointer list-item">
+                {faq.q}
+              </summary>
+              <p className="mt-2 text-xs sm:text-sm text-[#4A5750] leading-relaxed">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+        <div className="pt-3 border-t border-[#EAE6DD] text-[11px] text-[#6E7B74] space-y-1">
+          <p>
+            <strong className="text-[#16201B]">Medical Review Status:</strong> {MEDICAL_REVIEW_METADATA.reviewerPlaceholder}
+          </p>
+          <p>
+            <strong className="text-[#16201B]">Regulatory Citations:</strong>{' '}
+            {OFFICIAL_VERIFICATION_LINKS.map((l, idx) => (
+              <React.Fragment key={l.url}>
+                {idx > 0 ? ' · ' : ''}
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel={l.rel}
+                  onClick={() =>
+                    trackOutboundDirectoryClick({
+                      destinationUrl: l.url,
+                      label: l.label,
+                      sourceName: l.sourceName,
+                      listingCategory: 'directory_citation',
+                      isOfficialRegulator: true,
+                    })
+                  }
+                  className="text-[#184B3C] underline underline-offset-2"
+                >
+                  {l.sourceName}
+                </a>
+              </React.Fragment>
+            ))}
+          </p>
         </div>
       </section>
+
+      {/* Clearly Separated Legal Wellness Supplements Section */}
+      <LegalWellnessSection />
 
       <ProductDrawer product={drawerProduct} onClose={() => setDrawerProduct(null)} />
     </div>

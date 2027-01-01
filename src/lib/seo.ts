@@ -1,41 +1,46 @@
 import { useEffect } from 'react';
+import { NEPAL_LOCATIONS } from './locations';
+import { SOCIAL_PROFILES } from './socialUtm';
 
 export const DEFAULT_SITE_URL = 'https://anabolicsnepal.store';
 
 export const SITE_URL = (
   import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL
-).replace(/\/+$/, '');
+).replace(/^http:\/\//i, 'https://').replace(/\/+$/, '');
 
 export const SITE_NAME = 'Peptides Nepal';
 export const ORG_ID = `${SITE_URL}/#org`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const AUTHOR_ID = `${SITE_URL}/about/#editorial-team`;
-export const INSTAGRAM_URL = 'https://www.instagram.com/peptidesnepal/';
+export const INSTAGRAM_URL = SOCIAL_PROFILES.instagram.url;
+export const FACEBOOK_URL = SOCIAL_PROFILES.facebook.url;
+export const TIKTOK_URL = SOCIAL_PROFILES.tiktok.url;
 export const CONTACT_PHONE = '+977-9808318864';
 export const CONTACT_EMAIL = 'peptidesnepal2026@gmail.com';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 export const NEPAL_SERVICE_AREAS = [
   'Nepal',
-  'Kathmandu',
-  'Lalitpur',
-  'Bhaktapur',
-  'Madhyapur Thimi',
-  'Pokhara',
+  ...NEPAL_LOCATIONS.map((loc) =>
+    loc.alternateName ? `${loc.name} (${loc.alternateName})` : loc.name
+  ),
 ] as const;
 
-/** Build an absolute canonical URL on SITE_URL with no fragments or query strings. */
+/** Build an absolute HTTPS canonical URL on SITE_URL with no fragments or query strings. */
 export function canonicalUrl(path: string): string {
   const clean = (path || '/').split('#')[0].split('?')[0];
   if (!clean || clean === '/') return `${SITE_URL}/`;
   const withLead = clean.startsWith('/') ? clean : `/${clean}`;
-  return `${SITE_URL}${withLead}`;
+  const withSlash = withLead.endsWith('/') || /\.[a-z0-9]+$/i.test(withLead)
+    ? withLead
+    : `${withLead}/`;
+  return `${SITE_URL}${withSlash}`;
 }
 
-/** Resolve a local image path to an absolute URL on SITE_URL. */
+/** Resolve a local image path to an absolute HTTPS URL on SITE_URL. */
 export function absoluteAssetUrl(pathOrUrl?: string): string {
   if (!pathOrUrl) return DEFAULT_OG_IMAGE;
-  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl.replace(/^http:\/\//i, 'https://');
   if (pathOrUrl.startsWith('data:')) return DEFAULT_OG_IMAGE;
   const clean = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
   return `${SITE_URL}${clean}`;
@@ -52,17 +57,24 @@ export interface DocumentMeta {
 
 export const VIEW_META: Record<string, DocumentMeta> = {
   home: {
-    title: 'Peptides Nepal | Lab-Verified Peptides & Evidence Guides in Nepal',
+    title: 'Peptides Nepal | Evidence Guides & Informational Pharmacy Directory',
     description:
-      'Plain-language peptide science and HPLC batch-verified supply across Nepal — Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara. Transparent NPR pricing with eSewa & Khalti.',
+      'Plain-language peptide science, steroid harm reduction, and an Informational Pharmacy Directory aligned with Nepal DDA, FDA, and WHO public guidance across Nepal.',
     canonicalPath: '/',
     ogType: 'website',
   },
   shop: {
-    title: 'Shop Peptides in Nepal (Kathmandu, Lalitpur, Pokhara) | Peptides Nepal',
+    title: 'Informational Pharmacy Directory for Nepal | Peptides Nepal',
     description:
-      'Browse HPLC-tested research peptides, HGH, and sterile supplies in Nepali rupees (NPR). Cold-chain delivery across Nepal including Kathmandu Valley, Madhyapur Thimi, and Pokhara.',
+      'Informational Pharmacy Directory for Nepal with DDA, FDA, and WHO safety context, fake-UGL risk warnings, and separated legal wellness supplements. No direct checkout for prescription medications or peptides.',
     canonicalPath: '/shop/',
+    ogType: 'website',
+  },
+  locations: {
+    title: 'Nepal City Guides & Harm-Reduction Hub (Tier 1–3 Cities) | Peptides Nepal',
+    description:
+      'Localized pharmacy verification, climate/storage realities, bloodwork context, and harm-reduction FAQs across Kathmandu, Lalitpur, Pokhara, Bharatpur, Biratnagar, Butwal, Birgunj, and 17 Nepal cities.',
+    canonicalPath: '/locations/',
     ogType: 'website',
   },
   guides: {
@@ -80,16 +92,16 @@ export const VIEW_META: Record<string, DocumentMeta> = {
     ogType: 'article',
   },
   'lab-results': {
-    title: 'Batch HPLC Lab Results & COA Verification | Peptides Nepal',
+    title: 'Reference Analytical Reports & Batch Literacy | Peptides Nepal',
     description:
-      'Look up independent HPLC purity and mass spectrometry Certificates of Analysis (COAs) by batch number for peptides supplied across Nepal.',
+      'Educational overview of HPLC purity, mass spectrometry reports, and counterfeit/UGL verification risks in Nepal.',
     canonicalPath: '/',
     ogType: 'website',
   },
   calculator: {
-    title: 'Peptide Reconstitution & Dosage Calculator | Peptides Nepal',
+    title: 'Peptide Reconstitution Math Reference | Peptides Nepal',
     description:
-      'Reference peptide reconstitution calculator for bacteriostatic water dilution and U-100 syringe unit conversions. Educational reference tool.',
+      'Educational concentration and dilution math reference for understanding laboratory reconstitution terminology.',
     canonicalPath: '/',
     ogType: 'website',
   },
@@ -101,33 +113,33 @@ export const VIEW_META: Record<string, DocumentMeta> = {
     ogType: 'website',
   },
   contact: {
-    title: 'Contact & Nepal Sales Desk (Kathmandu Dispatch) | Peptides Nepal',
+    title: 'Contact & Editorial Corrections Desk (Kathmandu, Nepal) | Peptides Nepal',
     description:
-      'Contact Peptides Nepal for verified orders, unlisted peptide sourcing, eSewa/Khalti payment support, and delivery across Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara.',
+      'Contact Peptides Nepal for editorial corrections, DDA-licensed pharmacy verification inquiries, or harm-reduction resource updates across Nepal.',
     canonicalPath: '/',
     ogType: 'website',
   },
   checkout: {
-    title: 'Checkout | Peptides Nepal',
-    description: 'Complete your order with eSewa, Khalti, or bank transfer.',
-    canonicalPath: '/',
+    title: 'Direct Checkout Unavailable for Rx & Peptides | Peptides Nepal',
+    description: 'Direct cart and checkout are disabled for prescription medications, peptides, and controlled substances.',
+    canonicalPath: '/shop/',
     noindex: true,
   },
   'order-confirmation': {
-    title: 'Order Confirmation | Peptides Nepal',
-    description: 'Your Peptides Nepal order confirmation and tracking summary.',
-    canonicalPath: '/',
+    title: 'Order Reference | Peptides Nepal',
+    description: 'Order confirmation reference summary.',
+    canonicalPath: '/shop/',
     noindex: true,
   },
   account: {
-    title: 'Your Account & Orders | Peptides Nepal',
-    description: 'Manage your Peptides Nepal profile and track orders.',
+    title: 'Your Account | Peptides Nepal',
+    description: 'Manage your Peptides Nepal profile.',
     canonicalPath: '/',
     noindex: true,
   },
   admin: {
     title: 'Admin Dashboard | Peptides Nepal',
-    description: 'Peptides Nepal store administration.',
+    description: 'Peptides Nepal directory administration.',
     canonicalPath: '/',
     noindex: true,
   },

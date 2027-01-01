@@ -24,11 +24,11 @@ export const BrandMark: React.FC<{ size?: 'md' | 'sm'; className?: string }> = (
 };
 
 const LINKS: { view: string; label: string; href: string; match: string[] }[] = [
-  { view: 'shop', label: 'Shop', href: '/shop/', match: ['shop', 'product-detail'] },
+  { view: 'shop', label: 'Directory', href: '/shop/', match: ['shop', 'product-detail'] },
+  { view: 'locations', label: 'Locations', href: '/locations/', match: ['locations'] },
   { view: 'guides', label: 'Guides', href: '/guides/', match: ['guides', 'guide-detail'] },
   { view: 'lab-results', label: 'Lab COA', href: '/#lab-results', match: ['lab-results'] },
   { view: 'quiz', label: 'Myth Quiz', href: '/myth-or-fact/', match: ['quiz'] },
-  { view: 'calculator', label: 'Calculator', href: '/#calculator', match: ['calculator'] },
   { view: 'contact', label: 'Contact', href: '/#contact', match: ['contact', 'support'] },
 ];
 
@@ -69,7 +69,7 @@ export const Navbar: React.FC = () => {
               Peptides Nepal
             </span>
             <span className="hidden sm:block text-[11px] font-medium text-[#6E7B74] tracking-wide mt-0.5">
-              Kathmandu · Pokhara · Nepal
+              Informational Directory · Nepal
             </span>
           </span>
         </a>
@@ -98,6 +98,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-1.5 sm:gap-2">
           {isAdmin && (
             <button
+              type="button"
               onClick={() => go('admin')}
               className="hidden sm:inline-flex items-center px-3 py-2 text-xs font-bold text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/30 rounded-lg hover:bg-[#F59E0B]/20 transition-colors"
             >
@@ -110,7 +111,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setIsCompareOpen(true)}
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-xl bg-[#F3F0EA] border border-[#184B3C]/40 text-[#184B3C] text-xs font-bold hover:bg-[#EAE6DD] transition-colors"
-              aria-label={`Compare ${compareSlugs.length} selected products`}
+              aria-label={`Compare ${compareSlugs.length} selected directory entries`}
             >
               <Scale className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Compare</span>
@@ -121,28 +122,33 @@ export const Navbar: React.FC = () => {
           )}
 
           <button
+            type="button"
             onClick={() => go('account')}
             className="min-w-[40px] min-h-[40px] p-2 rounded-xl text-[#4A5750] hover:text-[#16201B] hover:bg-[#F3F0EA] transition-colors flex items-center justify-center"
-            aria-label="Your account and orders"
+            aria-label="Your account"
           >
             <User className="w-5 h-5" />
           </button>
 
-          <button
-            onClick={() => setIsCartOpen(true)}
-            className="relative inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[40px] rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-bold text-xs sm:text-sm transition-colors shadow-sm"
-            aria-label={`Open cart drawer, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
-          >
-            <ShoppingBag className="w-4 h-4 shrink-0" />
-            <span className="hidden md:inline tabular-nums">
-              {cartCount > 0 ? `रू ${cartSubtotalNpr.toLocaleString()}` : 'Cart'}
-            </span>
-            <span className="tabular-nums min-w-[20px] h-5 px-1.5 rounded-md bg-[#FFFFFF] text-[#184B3C] text-[11px] font-black flex items-center justify-center">
-              {cartCount}
-            </span>
-          </button>
+          {cartCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className="relative inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[40px] rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-bold text-xs sm:text-sm transition-colors shadow-sm"
+              aria-label={`Open wellness cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
+            >
+              <ShoppingBag className="w-4 h-4 shrink-0" />
+              <span className="hidden md:inline tabular-nums">
+                रू {cartSubtotalNpr.toLocaleString()}
+              </span>
+              <span className="tabular-nums min-w-[20px] h-5 px-1.5 rounded-md bg-[#FFFFFF] text-[#184B3C] text-[11px] font-black flex items-center justify-center">
+                {cartCount}
+              </span>
+            </button>
+          )}
 
           <button
+            type="button"
             onClick={() => setOpen(!open)}
             className="lg:hidden min-w-[42px] min-h-[42px] p-2 rounded-xl text-[#16201B] bg-[#FFFFFF] border border-[#E2DDD3] hover:bg-[#F3F0EA] flex items-center justify-center"
             aria-label={open ? 'Close menu' : 'Open menu'}

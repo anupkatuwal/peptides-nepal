@@ -4,8 +4,6 @@ import {
   AUTHOR_ID,
   CONTACT_EMAIL,
   CONTACT_PHONE,
-  INSTAGRAM_URL,
-  NEPAL_SERVICE_AREAS,
   ORG_ID,
   SITE_NAME,
   SITE_URL,
@@ -13,6 +11,9 @@ import {
   absoluteAssetUrl,
   canonicalUrl,
 } from '../lib/seo';
+import { ORGANIZATION_AREA_SERVED } from '../lib/locations';
+import { SOCIAL_SAME_AS } from '../lib/socialUtm';
+import { DIRECTORY_DISCLAIMER, MEDICAL_REVIEW_METADATA } from '../lib/directoryConfig';
 
 interface JsonLdProps {
   id: string;
@@ -48,7 +49,7 @@ export const JsonLd: React.FC<JsonLdProps> = ({ id, data }) => {
   return null;
 };
 
-/** Organization + WebSite (with SearchAction) schema anchored to SITE_URL. */
+/** Organization (Nepal Tier 1–3 areaServed + social entity graph) + WebSite schema anchored to SITE_URL. */
 export const OrganizationJsonLd: React.FC = () => {
   const data = useMemo(
     () => ({
@@ -58,12 +59,12 @@ export const OrganizationJsonLd: React.FC = () => {
           '@type': 'Organization',
           '@id': ORG_ID,
           name: SITE_NAME,
-          alternateName: 'Anabolics Nepal Store',
+          alternateName: ['Anabolics Nepal Store', 'Peptides Anabolic Nepal'],
           url: `${SITE_URL}/`,
           logo: `${SITE_URL}/favicon.svg`,
           image: `${SITE_URL}/og-image.png`,
           description:
-            'Evidence-backed peptide science guides and HPLC batch-verified supply across Nepal, serving Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara.',
+            'Evidence-backed peptide science, steroid harm-reduction education, and Informational Pharmacy Directory aligned with Nepal DDA, FDA, and WHO public guidance.',
           email: CONTACT_EMAIL,
           telephone: CONTACT_PHONE,
           address: {
@@ -73,22 +74,18 @@ export const OrganizationJsonLd: React.FC = () => {
             postalCode: '44600',
             addressCountry: 'NP',
           },
-          areaServed: NEPAL_SERVICE_AREAS.map((name) =>
-            name === 'Nepal'
-              ? { '@type': 'Country', name }
-              : { '@type': 'City', name }
-          ),
+          areaServed: ORGANIZATION_AREA_SERVED,
           contactPoint: [
             {
               '@type': 'ContactPoint',
-              contactType: 'sales',
+              contactType: 'customer support',
               telephone: CONTACT_PHONE,
               email: CONTACT_EMAIL,
               areaServed: 'NP',
               availableLanguage: ['en', 'ne'],
             },
           ],
-          sameAs: [INSTAGRAM_URL],
+          sameAs: SOCIAL_SAME_AS,
         },
         {
           '@type': 'WebSite',
@@ -181,86 +178,191 @@ export const CollectionPageJsonLd: React.FC<{
   return <JsonLd id={id} data={data} />;
 };
 
+/** FAQPage JSON-LD synced to visibly rendered questions and answers. */
+export const FaqPageJsonLd: React.FC<{
+  id?: string;
+  path: string;
+  faqs: Array<{ q: string; a: string }>;
+}> = ({ id = 'faq-page', path, faqs }) => {
+  const data = useMemo(() => {
+    const url = canonicalUrl(path);
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      url,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.a,
+        },
+      })),
+    };
+  }, [path, faqs]);
+
+  if (!faqs.length) return null;
+  return <JsonLd id={id} data={data} />;
+};
+
 /**
- * Product + Offer schema strictly synced to visibly rendered UI price (NPR),
- * stock availability, brand, HPLC purity, and batch number.
- * Deliberately omits aggregateRating/review since user ratings are not rendered on screen.
+ * MedicalWebPage + Article schema for harm-reduction, directory, and localized hub pages,
+ * carrying explicit medical disclaimers and clearly marked manual-verification placeholders.
+ */
+export const MedicalWebPageJsonLd: React.FC<{
+  id?: string;
+  path: string;
+  headline: string;
+  description: string;
+  aboutName?: string;
+  dateModified?: string;
+}> = ({ id = 'medical-webpage', path, headline, description, aboutName, dateModified = '2027-01-01' }) => {
+  const data = useMemo(() => {
+    const url = canonicalUrl(path);
+    return {
+      '@context': 'https://schema.org',
+      '@type': ['MedicalWebPage', 'Article'],
+      '@id': `${url}#medical-article`,
+      url,
+      mainEntityOfPage: url,
+      headline,
+      name: headline,
+      description,
+      inLanguage: 'en',
+      image: `${SITE_URL}/og-image.png`,
+      dateModified,
+      lastReviewed: dateModified,
+      medicalAudience: { '@type': 'PeopleAudience', geographicArea: { '@type': 'Country', name: 'Nepal' } },
+      ...(aboutName ? { about: { '@type': 'Thing', name: aboutName } } : {}),
+      author: {
+        '@type': 'Organization',
+        '@id': AUTHOR_ID,
+        name: 'Peptides Nepal Editorial Team',
+        url: `${SITE_URL}/about/`,
+      },
+      reviewedBy: {
+        '@type': 'Person',
+        name: MEDICAL_REVIEW_METADATA.reviewerPlaceholder,
+      },
+      citation: [
+        {
+          '@type': 'CreativeWork',
+          name: 'Department of Drug Administration (DDA), Nepal',
+          url: 'https://www.dda.gov.np/',
+        },
+        {
+          '@type': 'CreativeWork',
+          name: 'WHO Substandard and Falsified Medical Products Guidance',
+          url: 'https://www.who.int/health-topics/substandard-and-falsified-medical-products',
+        },
+        {
+          '@type': 'CreativeWork',
+          name: 'US FDA BeSafeRx Pharmacy Verification Guidance',
+          url: 'https://www.fda.gov/drugs/quick-tips-buying-medicines-over-internet/besaferx-your-source-online-pharmacy-information',
+        },
+        {
+          '@type': 'CreativeWork',
+          name: MEDICAL_REVIEW_METADATA.sourceVerificationPlaceholder,
+        },
+      ],
+      publishingPrinciples: `${SITE_URL}/about/`,
+      usageInfo: DIRECTORY_DISCLAIMER.shortBody,
+      publisher: { '@id': ORG_ID },
+      isPartOf: { '@id': WEBSITE_ID },
+    };
+  }, [path, headline, description, aboutName, dateModified]);
+
+  return <JsonLd id={id} data={data} />;
+};
+
+/**
+ * Informational directory entry schema (MedicalWebPage + Article + FAQPage).
+ * Intentionally avoids commercial Product/Offer checkout markup for prescription
+ * medications and peptides, keeping the site framed as an Informational Pharmacy Directory.
  */
 export const ProductJsonLd: React.FC<{
   product: Product;
-  renderedPriceNpr: number;
+  renderedPriceNpr?: number;
   selectedOptionLabel?: string;
-}> = ({ product, renderedPriceNpr, selectedOptionLabel }) => {
+}> = ({ product, selectedOptionLabel }) => {
   const data = useMemo(() => {
     const url = canonicalUrl(`/products/${product.slug}/`);
     const image = product.image && product.image.startsWith('/assets/products/')
       ? absoluteAssetUrl(product.image)
       : `${SITE_URL}/og-image.png`;
 
-    const additionalProperty: Array<{ '@type': string; name: string; value: string }> = [
-      { '@type': 'PropertyValue', name: 'HPLC Purity', value: `${product.purityPercent}%` },
-      { '@type': 'PropertyValue', name: 'Batch Number', value: product.batchNumber },
+    const faqs = [
+      {
+        q: `Can I buy ${product.name} directly on anabolicsnepal.store?`,
+        a: 'No. This listing is part of our Informational Pharmacy Directory. We do not offer direct cart or checkout for prescription medications, peptides, or controlled substances. Verify licensed pharmacy status through Nepal DDA (dda.gov.np) and consult a registered physician.',
+      },
+      {
+        q: `What counterfeit or underground-lab (UGL) risks apply to ${product.name}?`,
+        a: 'Unregulated underground labs and informal social-media imports carry high risks of counterfeit packaging, wrong active ingredients, bacterial or endotoxin contamination, and inaccurate dosing.',
+      },
     ];
-    if (selectedOptionLabel) {
-      additionalProperty.push({ '@type': 'PropertyValue', name: 'Selected Option', value: selectedOptionLabel });
-    }
-    if (product.casNumber) {
-      additionalProperty.push({ '@type': 'PropertyValue', name: 'CAS Registry Number', value: product.casNumber });
-    }
-    if (product.molecularFormula) {
-      additionalProperty.push({ '@type': 'PropertyValue', name: 'Molecular Formula', value: product.molecularFormula });
-    }
 
     return {
       '@context': 'https://schema.org',
-      '@type': 'Product',
-      '@id': `${url}#product`,
-      name: product.name,
-      description: (product.description || product.shortDesc).slice(0, 500),
-      image,
-      sku: product.id,
-      ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
-      category: product.categoryLabel,
-      additionalProperty,
-      offers: {
-        '@type': 'Offer',
-        url,
-        price: String(renderedPriceNpr),
-        priceCurrency: 'NPR',
-        availability: product.inStock
-          ? 'https://schema.org/InStock'
-          : 'https://schema.org/OutOfStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        areaServed: NEPAL_SERVICE_AREAS.map((name) =>
-          name === 'Nepal'
-            ? { '@type': 'Country', name }
-            : { '@type': 'City', name }
-        ),
-        seller: { '@id': ORG_ID },
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingRate: {
-            '@type': 'MonetaryAmount',
-            value: '7200',
-            currency: 'NPR',
+      '@graph': [
+        {
+          '@type': ['MedicalWebPage', 'Article'],
+          '@id': `${url}#directory-entry`,
+          url,
+          mainEntityOfPage: url,
+          headline: `${product.name} — Informational Pharmacy Directory Entry`,
+          name: `${product.name} — Informational Pharmacy Directory Entry`,
+          description: `${(product.description || product.shortDesc).slice(0, 320)} Educational directory entry only; no direct sales.`.slice(0, 450),
+          image,
+          inLanguage: 'en',
+          about: {
+            '@type': 'Thing',
+            name: product.name,
+            alternateName: [product.scientificName, selectedOptionLabel].filter(Boolean),
           },
-          shippingDestination: {
-            '@type': 'DefinedRegion',
-            addressCountry: 'NP',
+          author: {
+            '@type': 'Organization',
+            '@id': AUTHOR_ID,
+            name: 'Peptides Nepal Editorial Team',
+            url: `${SITE_URL}/about/`,
           },
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            transitTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 10,
-              maxValue: 14,
-              unitCode: 'DAY',
+          reviewedBy: {
+            '@type': 'Person',
+            name: MEDICAL_REVIEW_METADATA.reviewerPlaceholder,
+          },
+          citation: [
+            {
+              '@type': 'CreativeWork',
+              name: 'Department of Drug Administration (DDA), Nepal',
+              url: 'https://www.dda.gov.np/',
             },
-          },
+            {
+              '@type': 'CreativeWork',
+              name: 'WHO Substandard and Falsified Medical Products Guidance',
+              url: 'https://www.who.int/health-topics/substandard-and-falsified-medical-products',
+            },
+            {
+              '@type': 'CreativeWork',
+              name: MEDICAL_REVIEW_METADATA.sourceVerificationPlaceholder,
+            },
+          ],
+          usageInfo: DIRECTORY_DISCLAIMER.shortBody,
+          publisher: { '@id': ORG_ID },
+          isPartOf: { '@id': `${SITE_URL}/shop/#collection` },
         },
-      },
+        {
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ],
     };
-  }, [product, renderedPriceNpr, selectedOptionLabel]);
+  }, [product, selectedOptionLabel]);
 
-  return <JsonLd id="product-offer" data={data} />;
+  return <JsonLd id="directory-entry-schema" data={data} />;
 };

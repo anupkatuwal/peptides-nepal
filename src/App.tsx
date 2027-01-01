@@ -11,6 +11,7 @@ import { VIEW_META, useDocumentMeta } from './lib/seo';
 import { HomePage } from './pages/HomePage';
 
 const ShopPage = lazy(() => import('./pages/ShopPage').then((m) => ({ default: m.ShopPage })));
+const LocationsPage = lazy(() => import('./pages/LocationsPage').then((m) => ({ default: m.LocationsPage })));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })));
 const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage })));
 const LabResultsPage = lazy(() => import('./pages/LabResultsPage').then((m) => ({ default: m.LabResultsPage })));
@@ -50,6 +51,8 @@ export const AppContent: React.FC = () => {
         return <HomePage />;
       case 'shop':
         return <ShopPage />;
+      case 'locations':
+        return <LocationsPage />;
       case 'product-detail':
         return <ProductDetailPage />;
       case 'guides':

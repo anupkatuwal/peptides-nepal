@@ -206,21 +206,18 @@ export const CompareModal: React.FC = () => {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-4 pr-3 font-bold text-[#6E7B74]">Action</td>
+                    <td className="py-4 pr-3 font-bold text-[#6E7B74]">Directory Action</td>
                     {items.map(p => (
                       <td key={p.slug} className="py-4 px-3 space-y-2">
-                        <button
-                          type="button"
-                          disabled={!p.inStock}
-                          onClick={() => {
-                            addToCart(p, p.defaultVialMg, 1);
-                            setIsCompareOpen(false);
-                          }}
-                          className="w-full py-2.5 px-3 rounded-xl bg-[#184B3C] hover:bg-[#11382D] disabled:bg-[#EAE6DD] disabled:text-[#6E7B74] text-[#FFFFFF] font-black flex items-center justify-center gap-1.5 transition-colors"
+                        <a
+                          href="https://www.dda.gov.np/"
+                          target="_blank"
+                          rel="noopener noreferrer nofollow"
+                          className="w-full py-2.5 px-3 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black flex items-center justify-center gap-1.5 transition-colors"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5" />
-                          <span>Add to Cart</span>
-                        </button>
+                          <span>Verify DDA Status</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
                         <button
                           type="button"
                           onClick={() => {
@@ -229,7 +226,7 @@ export const CompareModal: React.FC = () => {
                           }}
                           className="w-full py-2 px-3 rounded-xl bg-[#F3F0EA] border border-[#E2DDD3] hover:border-[#184B3C] text-[#4A5750] hover:text-[#16201B] font-semibold flex items-center justify-center gap-1 transition-colors"
                         >
-                          <span>Full Specs</span>
+                          <span>Full Directory Entry</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </button>
                       </td>

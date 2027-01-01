@@ -102,14 +102,26 @@ export const CheckoutPage: React.FC = () => {
         <div className="w-16 h-16 rounded-full bg-[#F3F0EA] text-[#16201B] mx-auto flex items-center justify-center">
           <ShoppingBag className="w-8 h-8 opacity-70" />
         </div>
-        <h1 className="text-xl font-bold text-[#16201B]">Your cart is empty</h1>
-        <p className="text-xs text-[#4A5750]">Add peptides to your cart before proceeding to checkout.</p>
-        <button
-          onClick={() => navigateTo('shop')}
-          className="px-6 py-2.5 rounded-full bg-[#184B3C] text-[#FFFFFF] text-xs font-bold"
-        >
-          Return to Catalog
-        </button>
+        <h1 className="text-xl font-bold text-[#16201B]">Direct Checkout Is Disabled for Rx &amp; Peptides</h1>
+        <p className="text-xs text-[#4A5750] leading-relaxed">
+          Peptides Nepal (anabolicsnepal.store) operates as an Informational Pharmacy Directory aligned with DDA, FDA, and WHO public guidance. We do not offer direct cart or checkout for prescription medications, peptides, controlled substances, or anabolic steroids.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onClick={() => navigateTo('shop')}
+            className="px-6 py-2.5 rounded-full bg-[#184B3C] text-[#FFFFFF] text-xs font-bold"
+          >
+            Informational Pharmacy Directory
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateTo('locations')}
+            className="px-6 py-2.5 rounded-full bg-[#F3F0EA] border border-[#C9C2B5] text-[#16201B] text-xs font-bold"
+          >
+            Nepal Cities Hub
+          </button>
+        </div>
       </div>
     );
   }

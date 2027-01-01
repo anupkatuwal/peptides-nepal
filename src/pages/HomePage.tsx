@@ -2,14 +2,15 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { COAModal } from '../components/COAModal';
+import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
 import { BatchCOA } from '../types';
 import { SequenceSpeller, KindKey, StatusChip } from '../components/design';
+import { DIRECTORY_TITLE } from '../lib/directoryConfig';
+import { SOCIAL_PROFILES } from '../lib/socialUtm';
 import {
   Search,
   ShieldCheck,
-  Truck,
-  Wallet,
-  BadgeCheck,
+  MapPin,
   ArrowRight,
   RefreshCw,
   FlaskConical,
@@ -18,10 +19,10 @@ import {
 
 type IgPost = { id: string; url: string; date: string; caption: string; images: string[] };
 
-const INSTAGRAM = 'https://www.instagram.com/peptidesnepal/';
+const INSTAGRAM = SOCIAL_PROFILES.instagram.url;
 
 const QUICK_CATEGORIES = [
-  { id: 'all', label: 'All Products' },
+  { id: 'all', label: 'All Directory Entries' },
   { id: 'recovery', label: 'BPC-157 & Recovery' },
   { id: 'hgh', label: 'HGH Somatropin' },
   { id: 'metabolic', label: 'Metabolic / GLP-1' },
@@ -110,7 +111,7 @@ export const HomePage: React.FC = () => {
       setBatchError('');
       setOpenCOA(found);
     } else {
-      setBatchError(`No lab result for "${batch.trim()}". Check the batch code printed on the box, e.g. PN-2026-BPC157.`);
+      setBatchError(`No reference record for "${batch.trim()}". Check the lot code printed on a reference record, e.g. PN-2026-BPC157.`);
     }
   };
 
@@ -123,16 +124,15 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-12">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#184B3C]">
-              Kathmandu · Lalitpur · Bhaktapur · Pokhara
+              Kathmandu · Lalitpur · Bhaktapur · Pokhara · Nepal-Wide Education
             </p>
 
             <h1 className="mt-3 text-3xl sm:text-5xl lg:text-[54px] font-black text-[#16201B] leading-[1.05] tracking-tight">
-              Peptides &amp; plain-language science for Nepal.
+              Peptide science &amp; Informational Pharmacy Directory for Nepal.
             </h1>
 
-            <p className="prose-serif mt-4 text-base sm:text-lg text-[#4A5750] max-w-[58ch]">
-              Transparent NPR pricing, batch-verifiable lab reports, and PubMed-cited guides.
-              Cold-chain dispatch across Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara in 10–15 working days.
+            <p className="prose-serif mt-4 text-base sm:text-lg text-[#4A5750] max-w-[60ch]">
+              PubMed-cited evidence guides, steroid harm reduction, counterfeit/UGL warnings, and DDA/FDA/WHO-aligned pharmacy verification across 17 Nepal cities. Informational directory only — no direct sales of prescription drugs, peptides, or controlled substances.
             </p>
           </div>
 
@@ -147,8 +147,8 @@ export const HomePage: React.FC = () => {
                   onFocus={() => setSearchFocused(true)}
                   onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
                   onChange={(e) => setHeroQuery(e.target.value)}
-                  placeholder="Search BPC-157, Retatrutide, HGH, GHRP-6, Semaglutide, or batch code..."
-                  aria-label="Instant product search"
+                  placeholder="Search BPC-157, Retatrutide, HGH, Semaglutide, or reference lot..."
+                  aria-label="Search Informational Pharmacy Directory"
                   className="w-full min-h-[48px] pl-11 pr-10 py-3 rounded-xl bg-[#FFFFFF] border border-[#E2DDD3] text-sm text-[#16201B] placeholder:text-[#6E7B74] focus:outline-none focus:border-[#184B3C] focus:ring-2 focus:ring-[#184B3C]/20"
                 />
                 {heroQuery && (
@@ -166,7 +166,7 @@ export const HomePage: React.FC = () => {
                 type="submit"
                 className="min-h-[48px] px-6 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0"
               >
-                <span>Search Catalog</span>
+                <span>Search Directory</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -174,39 +174,36 @@ export const HomePage: React.FC = () => {
             {/* Instant Search Dropdown */}
             {searchFocused && instantMatches.length > 0 && (
               <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl bg-[#FFFFFF] border border-[#C9C2B5] shadow-2xl overflow-hidden divide-y divide-[#EAE6DD]">
-                {instantMatches.map(p => {
-                  const npr = p.priceNpr || Math.round(p.priceInr * 1.6);
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onMouseDown={() => navigateTo('product-detail', { slug: p.slug })}
-                      className="w-full px-4 py-3 text-left hover:bg-[#F3F0EA] flex items-center justify-between gap-3 transition-colors"
-                    >
-                      <div className="min-w-0">
-                        <span className="text-sm font-bold text-[#16201B] block truncate">{p.name}</span>
-                        <span className="text-xs text-[#6E7B74] block truncate">
-                          {p.brand ? `${p.brand} · ` : ''}{p.purityPercent}% HPLC · Lot {p.batchNumber}
-                        </span>
-                      </div>
-                      <span className="tabular-nums text-sm font-black text-[#184B3C] shrink-0">
-                        रू {npr.toLocaleString()}
+                {instantMatches.map(p => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onMouseDown={() => navigateTo('product-detail', { slug: p.slug })}
+                    className="w-full px-4 py-3 text-left hover:bg-[#F3F0EA] flex items-center justify-between gap-3 transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <span className="text-sm font-bold text-[#16201B] block truncate">{p.name}</span>
+                      <span className="text-xs text-[#6E7B74] block truncate">
+                        {p.brand ? `${p.brand} · ` : ''}{p.categoryLabel} · Lot {p.batchNumber}
                       </span>
-                    </button>
-                  );
-                })}
+                    </div>
+                    <span className="text-xs font-bold text-[#184B3C] shrink-0">
+                      Directory →
+                    </span>
+                  </button>
+                ))}
                 <button
                   type="submit"
-                  className="w-full px-4 py-2.5 text-xs font-bold text-[#184B3C] bg-[#F3F0EA] hover:bg-[#F3F0EA] text-center"
+                  className="w-full px-4 py-2.5 text-xs font-bold text-[#184B3C] bg-[#F3F0EA] text-center"
                 >
-                  View all matches for &ldquo;{heroQuery.trim()}&rdquo; in Shop →
+                  View all matches for &ldquo;{heroQuery.trim()}&rdquo; in Directory →
                 </button>
               </div>
             )}
           </form>
 
           {/* Quick Category Pills */}
-          <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" aria-label="Quick category shortcuts">
+          <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" aria-label="Quick directory category shortcuts">
             {QUICK_CATEGORIES.map((cat) => (
               <a
                 key={cat.id}
@@ -223,53 +220,62 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          {/* Visible Trust Indicators Strip */}
+          {/* Visible Compliance & Public Guidance Strip */}
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#184B3C]/12 text-[#184B3C] flex items-center justify-center shrink-0">
-                <Wallet className="w-5 h-5" />
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-black text-[#16201B] uppercase tracking-wide">Transparent NPR Pricing</p>
-                <p className="text-xs text-[#6E7B74] mt-0.5 tabular-nums">Pegged 1:1.60 INR · eSewa, Khalti, Fonepay &amp; Bank.</p>
+                <p className="text-xs font-black text-[#16201B] uppercase tracking-wide">DDA, FDA &amp; WHO Aligned</p>
+                <p className="text-xs text-[#6E7B74] mt-0.5">Informational Pharmacy Directory only. No direct checkout for Rx drugs or peptides.</p>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 flex items-start gap-3">
+            <a
+              href="/locations/"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigateTo('locations');
+              }}
+              className="rounded-2xl bg-[#FFFFFF] hover:border-[#184B3C] border border-[#E2DDD3] p-4 flex items-start gap-3 transition-colors"
+            >
               <div className="w-9 h-9 rounded-xl bg-[#F59E0B]/12 text-[#F59E0B] flex items-center justify-center shrink-0">
-                <Truck className="w-5 h-5" />
+                <MapPin className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-black text-[#16201B] uppercase tracking-wide">Nepal Cold-Chain (10–15 days)</p>
-                <p className="text-xs text-[#6E7B74] mt-0.5">Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi &amp; Pokhara.</p>
+                <p className="text-xs font-black text-[#16201B] uppercase tracking-wide">17 Nepal Cities Hub →</p>
+                <p className="text-xs text-[#6E7B74] mt-0.5">Kathmandu, Lalitpur, Pokhara, Bharatpur, Biratnagar, Butwal, Birgunj &amp; Tier 3 cities.</p>
               </div>
-            </div>
+            </a>
 
             <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-4 flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#1D4ED8]/12 text-[#1D4ED8] flex items-center justify-center shrink-0">
-                <FlaskConical className="w-5 h-5" />
+                <FlaskConical className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
                 <p className="text-xs font-black text-[#16201B] uppercase tracking-wide">PubMed &amp; WADA Cited</p>
-                <p className="text-xs text-[#6E7B74] mt-0.5">Plain-language DDA &amp; anti-doping status on every guide.</p>
+                <p className="text-xs text-[#6E7B74] mt-0.5">Plain-language DDA, anti-doping, and fake-UGL harm-reduction guidance.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Featured Verified Catalog ── */}
+      {/* ── Featured Informational Pharmacy Directory Entries ── */}
       {featured.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-6">
+          <DirectoryDisclaimer compact />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">Lab-Tested Catalog</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#184B3C]">{DIRECTORY_TITLE}</span>
               <h2 className="mt-1 text-2xl sm:text-4xl font-black text-[#16201B] leading-tight">
-                Featured supply across Nepal
+                Featured directory reference entries
               </h2>
               <p className="mt-2 text-sm text-[#4A5750] max-w-[62ch]">
-                Compare specs side-by-side, inspect Quick View without losing scroll position, or browse all{' '}
-                <span className="tabular-nums font-bold text-[#16201B]">{products.length}</span> verified listings.
+                Inspect compound specifications, regulatory context, and DDA verification links across{' '}
+                <span className="tabular-nums font-bold text-[#16201B]">{products.length}</span> reference entries—plus clearly separated legal wellness supplements.
               </p>
             </div>
             <a
@@ -281,11 +287,11 @@ export const HomePage: React.FC = () => {
               }}
               className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#F3F0EA] border border-[#C9C2B5] hover:border-[#184B3C] text-[#16201B] hover:text-[#184B3C] font-bold text-sm inline-flex items-center gap-2 transition-colors"
             >
-              <span>See all {products.length} products</span>
+              <span>Open {DIRECTORY_TITLE}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map(p => <ProductCard key={p.id} product={p} />)}
           </div>
         </section>

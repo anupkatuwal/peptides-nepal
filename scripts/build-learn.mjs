@@ -20,8 +20,14 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, process.argv[2] || "dist");
-const SITE = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://anabolicsnepal.store").replace(/\/+$/, "");
-const IG = "https://www.instagram.com/peptidesnepal/";
+const SITE = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://anabolicsnepal.store").replace(/^http:\/\//i, "https://").replace(/\/+$/, "");
+const IG = process.env.VITE_INSTAGRAM_URL || "https://www.instagram.com/peptidesnepal/";
+const FB = process.env.VITE_FACEBOOK_URL || "https://www.facebook.com/peptidesnepal/";
+const TT = process.env.VITE_TIKTOK_URL || "https://www.tiktok.com/@peptidesanabolicnepal";
+const SOCIAL_SAME_AS = [IG, FB, TT];
+const REVIEWER_PLACEHOLDER = "[MANUAL VERIFICATION REQUIRED: Insert licensed Nepal physician or DDA-registered pharmacist reviewer name & NMC/NPC registration after clinical review]";
+const SOURCE_PLACEHOLDER = "[MANUAL VERIFICATION REQUIRED: Confirm primary DDA Nepal gazette/registry citation, FDA/EMA labeling date, and WHO reference link before clinical sign-off]";
+const MEDICAL_DISCLAIMER_SHORT = "Educational and harm-reduction information only. Not medical advice, diagnosis, prescription, or treatment. Outbound directory links point only to licensed, authorized pharmacies or official DDA/FDA/WHO guidance; we do not sell controlled substances or anabolic steroids.";
 const ORG_ID = `${SITE}/#org`;
 const LEGACY_HOSTS = [
   "https://peptides.anup-katuwal.com.np",
@@ -194,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 
 const nav = (active, { showShop = true } = {}) => `<header class="top"><div class="wrap">
 <a class="brand" href="/">Peptides Nepal</a>
-<nav aria-label="Main">${[...(showShop ? [["/shop/", "Shop"]] : []), ["/guides/", "Guides"], ["/steroids/", "Steroid safety"], ["/posts/", "Posts"], ["/myth-or-fact/", "Myth or fact"], ["/about/", "About"]].map(([h, t]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<a href="${IG}" rel="me noopener">Instagram</a></nav>
+<nav aria-label="Main">${[...(showShop ? [["/shop/", "Directory"]] : []), ["/locations/", "Locations"], ["/guides/", "Guides"], ["/steroids/", "Steroid safety"], ["/posts/", "Posts"], ["/myth-or-fact/", "Myth or fact"], ["/about/", "About"]].map(([h, t]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<a href="${IG}" rel="me noopener noreferrer">Instagram</a></nav>
 </div></header>`;
 
 const page = ({ path, title, description, image, type = "website", active, body, schema, extraHead = "", canonical }) => {
@@ -234,8 +240,9 @@ ${nav(active, { showShop })}
 ${body}
 </div></main>
 <footer><div class="wrap">
-<p><strong>Education only. Not medical advice.</strong> Talk to a doctor before using any medicine.</p>
-<p>Peptides Nepal · <a href="${IG}" rel="me noopener">@peptidesnepal on Instagram</a> · ${showShop ? '<a href="/shop/">Shop</a> · ' : ""}<a href="/guides/">Guides</a> · <a href="/steroids/">Steroid safety</a> · <a href="/posts/">Posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+<p><strong>Education &amp; Informational Pharmacy Directory only. Not medical advice.</strong> Outbound links point only to licensed, authorized pharmacies or official DDA, FDA, and WHO public guidance. We do not sell or distribute controlled substances or anabolic steroids.</p>
+<p>Peptides Nepal · <a href="${IG}" rel="me noopener noreferrer">Peptides Nepal (Instagram)</a> · <a href="${FB}" rel="me noopener noreferrer">Peptides Nepal (Facebook)</a> · <a href="${TT}" rel="me noopener noreferrer">Peptides Anabolic Nepal (TikTok)</a></p>
+<p>${showShop ? '<a href="/shop/">Informational Pharmacy Directory</a> · ' : ""}<a href="/locations/">Nepal Locations (Tier 1–3)</a> · <a href="/guides/">Guides</a> · <a href="/steroids/">Steroid safety</a> · <a href="/posts/">Posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 </div></footer>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -263,7 +270,7 @@ const EDITORIAL_AUTHOR = {
 };
 // When the guides were last re-checked against their sources. Update after each review.
 const GUIDES_REVIEWED = "2026-11-28";
-const byline = (dateIso, label = "Published") => `<p class="byline">By <a href="/about/" rel="author">Peptides Nepal Editorial Team</a> · ${label} <time datetime="${esc(dateIso)}">${fmtDate(dateIso)}</time> · Fact-checked against the sources below</p>`;
+const byline = (dateIso, label = "Published") => `<p class="byline">By <a href="/about/" rel="author">Peptides Nepal Editorial Team</a> · ${label} <time datetime="${esc(dateIso)}">${fmtDate(dateIso)}</time> · Fact-checked against the sources below · <small>Clinical review: ${esc(REVIEWER_PLACEHOLDER)}</small></p>`;
 // Old posts that cover the same thing as a newer, fuller post point search engines at the newer one.
 const DUPLICATE_OF = {
   "how-to-read-a-study-in-60-seconds": "how-to-read-a-peptide-study-in-60-seconds",
@@ -273,10 +280,10 @@ const ORG = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: "Peptides Nepal",
-  alternateName: "Anabolics Nepal Store",
+  alternateName: ["Anabolics Nepal Store", "anabolicsnepal.store", "Peptides Anabolic Nepal"],
   url: `${SITE}/`,
   logo: `${SITE}/favicon.svg`,
-  sameAs: [IG],
+  sameAs: SOCIAL_SAME_AS,
   email: "peptidesnepal2026@gmail.com",
   telephone: "+977-9808318864",
   address: {
@@ -289,10 +296,22 @@ const ORG = {
   areaServed: [
     { "@type": "Country", name: "Nepal" },
     { "@type": "City", name: "Kathmandu" },
-    { "@type": "City", name: "Lalitpur" },
+    { "@type": "City", name: "Lalitpur (Patan)", alternateName: "Patan" },
     { "@type": "City", name: "Bhaktapur" },
     { "@type": "City", name: "Madhyapur Thimi" },
     { "@type": "City", name: "Pokhara" },
+    { "@type": "City", name: "Bharatpur (Chitwan)", alternateName: "Chitwan" },
+    { "@type": "City", name: "Biratnagar" },
+    { "@type": "City", name: "Butwal" },
+    { "@type": "City", name: "Birgunj" },
+    { "@type": "City", name: "Dharan" },
+    { "@type": "City", name: "Itahari" },
+    { "@type": "City", name: "Hetauda" },
+    { "@type": "City", name: "Janakpur" },
+    { "@type": "City", name: "Nepalgunj" },
+    { "@type": "City", name: "Bhairahawa (Siddharthanagar)", alternateName: "Siddharthanagar" },
+    { "@type": "City", name: "Birtamode" },
+    { "@type": "City", name: "Dhangadhi" },
   ],
 };
 const chip = (g) => `<span class="chip ${g.status === "Approved" ? "approved" : g.status === "In trials" ? "trials" : "not"}">${esc(g.badge || g.status)}</span>`;
@@ -343,7 +362,7 @@ ${guides.filter((x) => x !== g).map(guideCard).join("\n")}`;
     schema: [
       {
         "@context": "https://schema.org",
-        "@type": "Article",
+        "@type": ["Article", "MedicalWebPage"],
         "@id": `${SITE}${path}#article`,
         headline: `${g.name}: what the research says`,
         description,
@@ -352,10 +371,15 @@ ${guides.filter((x) => x !== g).map(guideCard).join("\n")}`;
         inLanguage: "en",
         image: `${SITE}/og-image.png`,
         about: { "@type": "Thing", name: g.name, alternateName: g.aka.split(",").map((s) => s.trim()) },
-        citation: g.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })),
+        citation: [
+          ...g.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })),
+          { "@type": "CreativeWork", name: SOURCE_PLACEHOLDER },
+        ],
         dateModified: GUIDES_REVIEWED,
         lastReviewed: GUIDES_REVIEWED,
         author: EDITORIAL_AUTHOR,
+        reviewedBy: { "@type": "Person", name: REVIEWER_PLACEHOLDER },
+        usageInfo: MEDICAL_DISCLAIMER_SHORT,
         publisher: ORG,
         isPartOf: { "@type": "CollectionPage", "@id": `${SITE}/guides/`, name: "Peptide guides" },
       },
@@ -598,10 +622,15 @@ ${AAS.pages.filter((y) => y !== x).map(aasCard).join("\n")}`;
           image: `${SITE}/og-image.png`,
           about: { "@type": "Drug", name: "Anabolic-androgenic steroids", alternateName: ["AAS", "anabolic steroids"] },
           audience: { "@type": "PeopleAudience", suggestedMinAge: 18, geographicArea: { "@type": "Country", name: "Nepal" } },
-          citation: x.sources.map((q) => ({ "@type": "CreativeWork", name: q.title, url: q.url })),
+          citation: [
+            ...x.sources.map((q) => ({ "@type": "CreativeWork", name: q.title, url: q.url })),
+            { "@type": "CreativeWork", name: SOURCE_PLACEHOLDER },
+          ],
           dateModified: R,
           lastReviewed: R,
           author: EDITORIAL_AUTHOR,
+          reviewedBy: { "@type": "Person", name: REVIEWER_PLACEHOLDER },
+          usageInfo: MEDICAL_DISCLAIMER_SHORT,
           publisher: ORG,
           isPartOf: { "@id": `${SITE}${hubPath}` },
         },
@@ -612,6 +641,7 @@ ${AAS.pages.filter((y) => y !== x).map(aasCard).join("\n")}`;
     urls.push([path, R]);
   }
   const h = AAS.hub;
+  const hubFaqs = AAS.pages.flatMap((p) => (p.faq || []).slice(0, 1));
   const body = `<h1>${esc(h.title)}</h1>
 ${byline(R, "Last reviewed")}
 <p class="lede">${esc(h.summary)}</p>
@@ -621,23 +651,35 @@ ${aasNote}
 ${AAS.pages.map(aasCard).join("\n")}
 <h2 id="${slugify(AAS.sport.heading)}">${esc(AAS.sport.heading)}</h2>
 ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
+${hubFaqs.length ? `<h2 id="questions-people-ask">Key harm-reduction questions</h2>\n${hubFaqs.map((f) => `<details class="faq" open><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n")}` : ""}
 <h2>Sources</h2>
 <ul class="sources">${[...AAS.hubSources, ...AAS.sport.sources].map((q) => `<li><a href="${esc(q.url)}" rel="noopener">${esc(q.title)}</a></li>`).join("")}</ul>`;
   write(hubPath, page({
     path: hubPath, title: "Anabolic steroids: a harm reduction guide for Nepal | Peptides Nepal", description: summary(h.summary, 158), active: hubPath, body,
-    schema: [{
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": `${SITE}${hubPath}`,
-      name: h.title,
-      description: summary(h.summary, 158),
-      url: `${SITE}${hubPath}`,
-      inLanguage: "en",
-      dateModified: R,
-      author: EDITORIAL_AUTHOR,
-      publisher: ORG,
-      mainEntity: { "@type": "ItemList", itemListElement: AAS.pages.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${hubPath}${x.slug}/`, name: x.title })) },
-    }],
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": ["CollectionPage", "MedicalWebPage"],
+        "@id": `${SITE}${hubPath}`,
+        name: h.title,
+        description: summary(h.summary, 158),
+        url: `${SITE}${hubPath}`,
+        inLanguage: "en",
+        dateModified: R,
+        lastReviewed: R,
+        author: EDITORIAL_AUTHOR,
+        reviewedBy: { "@type": "Person", name: REVIEWER_PLACEHOLDER },
+        usageInfo: MEDICAL_DISCLAIMER_SHORT,
+        publisher: ORG,
+        mainEntity: { "@type": "ItemList", itemListElement: AAS.pages.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${hubPath}${x.slug}/`, name: x.title })) },
+      },
+      ...(hubFaqs.length ? [{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${SITE}${hubPath}#faq`,
+        mainEntity: hubFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }] : []),
+    ],
   }));
   urls.push([hubPath, R]);
 }
@@ -791,28 +833,29 @@ ${AAS.sport.paragraphs.map((q) => `<p>${esc(q)}</p>`).join("\n")}
 }
 
 // ── Home page text for crawlers ─────────────────────────────────────────────
-// The home page is the shop app, which starts with an empty #root. This plain
+// The home page is the React app, which starts with an empty #root. This plain
 // HTML goes inside #root (build-products.mjs puts it there last), so search
-// engines and AI tools that don't run JavaScript still find the shop, guides,
-// and posts. In a browser, the app replaces it as soon as it starts.
+// engines and AI tools that don't run JavaScript still find the Informational
+// Pharmacy Directory, Nepal Tier 1–3 Locations Hub, guides, and posts.
 writeFileSync(join(out, ".home-root.html"), `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0E2A23">
-<h1>Peptides Nepal: Lab-Verified Peptides &amp; Evidence Guides in Nepal</h1>
-<p>Plain-language peptide science and HPLC batch-verified supply across Nepal — Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, and Pokhara. Nepal bhari cold-chain delivery (10–15 working days) with transparent NPR pricing and eSewa, Khalti, or bank transfer. Education only, not medical advice.</p>
-<p><a href="/shop/">Browse all verified peptides in the shop</a> · <a href="/guides/">Read peptide evidence guides</a> · <a href="/posts/">Instagram research posts</a></p>
+<h1>Peptides Nepal: Evidence Guides &amp; Informational Pharmacy Directory for Nepal</h1>
+<p>Plain-language peptide science, steroid harm-reduction education, counterfeit/UGL warnings, and an Informational Pharmacy Directory aligned with Nepal DDA, FDA, and WHO public guidance across Kathmandu, Lalitpur (Patan), Bhaktapur, Madhyapur Thimi, Pokhara, Bharatpur (Chitwan), Biratnagar, Butwal, Birgunj, and Tier 3 Nepal cities. We do not sell or distribute prescription medications, peptides, controlled substances, or anabolic steroids.</p>
+<p><a href="/shop/">Open Informational Pharmacy Directory</a> · <a href="/locations/">Nepal Cities Hub (Tier 1–3)</a> · <a href="/guides/">Read peptide evidence guides</a> · <a href="/steroids/">Steroid harm reduction</a> · <a href="/posts/">Instagram research posts</a></p>
 <h2>Peptide guides</h2>
 <ul>${guides.map((g) => `<li><a href="/guides/${guideSlug(g)}/">${esc(g.name)}: what the research says</a></li>`).join("")}</ul>
 <h2>Steroid safety (harm reduction)</h2>
 <ul><li><a href="/steroids/">Anabolic steroids: a harm reduction guide</a></li>${AAS.pages.map((x) => `<li><a href="/steroids/${x.slug}/">${esc(x.title)}</a></li>`).join("")}</ul>
 <h2>Latest posts</h2>
 <ul>${P.filter((p) => !DUPLICATE_OF[p.slug]).slice(0, 8).map((p) => `<li><a href="/posts/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul>
-<p><a href="/shop/">Shop</a> · <a href="/posts/">All posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About and fact-checking</a> · <a href="/terms/">Nepal shipping &amp; terms</a></p>
+<p>Official channels: <a href="${IG}" rel="me noopener noreferrer">Peptides Nepal (Instagram)</a> · <a href="${FB}" rel="me noopener noreferrer">Peptides Nepal (Facebook)</a> · <a href="${TT}" rel="me noopener noreferrer">Peptides Anabolic Nepal (TikTok)</a></p>
+<p><a href="/shop/">Informational Pharmacy Directory</a> · <a href="/locations/">Nepal Locations</a> · <a href="/posts/">All posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About and fact-checking</a> · <a href="/terms/">Terms &amp; policies</a></p>
 </main></div>`);
 
 // ── /sitemap.xml ───────────────────────────────────────────────────────────
 const homeLastmod = [GUIDES_REVIEWED, P[0]?.date?.slice(0, 10), fileIsoDate("index.html")]
   .filter(Boolean)
   .sort()
-  .pop() || "2026-12-24";
+  .pop() || "2027-01-01";
 const all = [["/", homeLastmod], ...urls.map(([p, lm]) => [p, lm || homeLastmod])];
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -820,8 +863,31 @@ ${all.map(([p, lm]) => `  <url><loc>${SITE}${p}</loc><lastmod>${lm}</lastmod></u
 </urlset>
 `);
 
-// ── /robots.txt (kept in sync with SITE_URL env override) ──────────────────
-writeFileSync(join(out, "robots.txt"), `User-agent: *
+// ── /robots.txt (allows Googlebot, Bingbot, and AI search crawlers on public routes) ──
+const botBlock = (ua) => `User-agent: ${ua}
+Allow: /
+Allow: /shop/
+Allow: /products/
+Allow: /locations/
+Allow: /guides/
+Allow: /steroids/
+Allow: /posts/
+Allow: /myth-or-fact/
+Allow: /about/
+Disallow: /auth/
+Disallow: /admin
+Disallow: /account
+Disallow: /checkout
+Disallow: /cart
+Disallow: /order-confirmation`;
+
+writeFileSync(join(out, "robots.txt"), `# Crawl directives for ${SITE}
+# Allow search engines and AI search crawlers on public/educational routes while
+# keeping private, account, checkout, and admin routes blocked.
+
+${["Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Google-Extended"].map(botBlock).join("\n\n")}
+
+User-agent: *
 Allow: /
 Disallow: /auth/
 Disallow: /admin
@@ -836,7 +902,15 @@ Sitemap: ${SITE}/sitemap.xml
 // ── /llms.txt (a plain map of the site for AI assistants) ──────────────────
 writeFileSync(join(out, "llms.txt"), `# Peptides Nepal
 
-> Peptide science in plain language and HPLC batch-verified supply across Nepal (Kathmandu, Lalitpur, Bhaktapur, Madhyapur Thimi, Pokhara). Primary domain: ${SITE}. Education only, not medical advice.
+> Peptide science in plain language, steroid harm-reduction education, and an Informational Pharmacy Directory aligned with Nepal DDA, FDA, and WHO public guidance across Nepal (Tier 1–3 cities including Kathmandu, Lalitpur/Patan, Bhaktapur, Madhyapur Thimi, Pokhara, Bharatpur/Chitwan, Biratnagar, Butwal, Birgunj, Dharan, Itahari, Hetauda, Janakpur, Nepalgunj, Bhairahawa, Birtamode, and Dhangadhi). Primary domain: ${SITE}. Informational directory only — no direct checkout or sales of prescription drugs, peptides, controlled substances, or anabolic steroids.
+
+## Official Social Profiles
+- [Peptides Nepal (Instagram)](${IG})
+- [Peptides Nepal (Facebook)](${FB})
+- [Peptides Anabolic Nepal (TikTok)](${TT})
+
+## Locations Hub
+- [Nepal Cities Hub (Tier 1–3)](${SITE}/locations/): City-specific pharmacy verification, climate/storage context, harm reduction, and bloodwork guidance across 17 Nepal cities.
 
 ## Guides
 ${guides.map((g) => `- [${g.name}](${SITE}/guides/${guideSlug(g)}/): ${clip(g.facts[0]?.text || g.aka, 140)}`).join("\n")}
