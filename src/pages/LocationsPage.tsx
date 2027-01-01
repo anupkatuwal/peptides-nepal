@@ -25,6 +25,7 @@ import {
 import { trackOutboundDirectoryClick } from '../lib/analytics';
 import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
 import { FakeUglWarning } from '../components/FakeUglWarning';
+import { AskUsNote } from '../components/AskUsNote';
 import {
   BreadcrumbJsonLd,
   FaqPageJsonLd,
@@ -280,6 +281,9 @@ export const LocationsPage: React.FC = () => {
           </article>
         ))}
       </section>
+
+      {/* Can't find something? Just ask */}
+      <AskUsNote contextLabel="locations_hub" />
 
       {/* Social Entity Links & UTM Routing Helper */}
       <section aria-labelledby="social-utm-heading" className="rounded-2xl bg-[#FFFFFF] border border-[#E2DDD3] p-6 space-y-5">

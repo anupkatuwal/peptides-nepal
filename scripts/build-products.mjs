@@ -119,6 +119,11 @@ const renderFakeUglWarningHtml = () => `<section aria-label="Counterfeit and und
   <p>${esc(FAKE_UGL_WARNING.actionNote)}</p>
 </section>`;
 
+const renderAskUsNoteHtml = () => `<aside aria-label="Ask us if you cannot find something" style="border:1px solid #CBD5CF;background:#FFFFFF;padding:12px 14px;border-radius:10px;margin:16px 0">
+  <strong>Can’t find what you’re looking for? Just ask.</strong>
+  <p>Looking for a specific compound guide, directory reference, Nepal city info, or anything else not listed yet? Send us a direct message on <a href="https://wa.me/9779808318864?text=Namaste%20Peptides%20Nepal!%20I%20could%20not%20find%20what%20I%20was%20looking%20for%20on%20the%20website%20%E2%80%94%20could%20you%20help%20look%20it%20up%3F" target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href="${esc(SOCIAL_PROFILES.instagram.url)}" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="${esc(SOCIAL_PROFILES.facebook.url)}" target="_blank" rel="noopener noreferrer">Facebook</a>, or <a href="${esc(SOCIAL_PROFILES.tiktok.url)}" target="_blank" rel="noopener noreferrer">TikTok</a> and we’ll look it up for you.</p>
+</aside>`;
+
 const ORG_NODE = {
   "@type": "Organization",
   "@id": `${SITE}/#org`,
@@ -218,6 +223,7 @@ const REGULATORY_CITATIONS = [
       ${renderDisclaimerHtml()}
       <p><a href="${esc(primaryOutbound.url)}" target="_blank" rel="${esc(primaryOutbound.rel)}">${esc(primaryOutbound.label)}</a> · <a href="/locations/">Nepal Cities Hub (Tier 1–3)</a></p>
       ${renderFakeUglWarningHtml()}
+      ${renderAskUsNoteHtml()}
       <h2>All ${products.length} Informational Directory Entries</h2>
       <ul>
         ${products.map((p) => `<li><a href="/products/${esc(p.slug)}/">${esc(p.name)}</a>${p.brand ? ` (${esc(p.brand)})` : ""} · ${esc(p.categoryLabel)}${isPrescriptionOnly(p) ? " · ℞ Prescription Only" : ""} · <a href="${esc(primaryOutbound.url)}" target="_blank" rel="${esc(primaryOutbound.rel)}">Verify DDA</a></li>`).join("\n        ")}
@@ -310,6 +316,7 @@ const REGULATORY_CITATIONS = [
       <h1>Nepal Cities Hub: Pharmacy Verification &amp; Harm Reduction (Tier 1–3)</h1>
       ${renderDisclaimerHtml()}
       ${renderFakeUglWarningHtml()}
+      ${renderAskUsNoteHtml()}
       ${NEPAL_CITY_TIERS.map((t) => `<section><h2>${esc(t.label)}</h2><p>${esc(t.summary)}</p>${NEPAL_LOCATIONS.filter((l) => l.tier === t.tier).map((loc) => `<article id="${esc(loc.slug)}"><h3>${esc(loc.alternateName ? `${loc.name} (${loc.alternateName})` : loc.name)} — ${esc(loc.province)}</h3><p><strong>Climate &amp; Storage:</strong> ${esc(loc.climateNote)}</p><p><strong>Licensed Pharmacy Verification:</strong> ${esc(loc.pharmacyGuidance)}</p><p><strong>Harm Reduction &amp; Bloodwork:</strong> ${esc(loc.harmReductionNote)} ${esc(loc.bloodworkContext)}</p><details open><summary>${esc(loc.localFaq.q)}</summary><p>${esc(loc.localFaq.a)}</p></details><p><a href="${esc(primaryOutbound.url)}" target="_blank" rel="${esc(primaryOutbound.rel)}">Verify DDA Pharmacy Status</a></p></article>`).join("\n")}</section>`).join("\n")}
       <section>
         <h2>Official Social Channels &amp; UTM Routing</h2>
@@ -423,6 +430,7 @@ for (const p of products) {
       <p><strong>Informational Directory Reference Only</strong> · No direct cart or checkout on this site.</p>
       <p><a href="${esc(outbound.url)}" target="_blank" rel="${esc(outbound.rel)}">${esc(outbound.label)}</a></p>
       ${renderFakeUglWarningHtml()}
+      ${renderAskUsNoteHtml()}
       ${p.brand ? `<p>Manufacturer / Brand Reference: ${esc(p.brand)}</p>` : ""}
       <p>Reference Lot: ${esc(p.batchNumber)}</p>
       <p>${esc(p.shortDesc)}</p>

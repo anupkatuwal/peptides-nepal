@@ -5,6 +5,7 @@ import { SearchBar } from '../components/SearchBar';
 import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
 import { FakeUglWarning } from '../components/FakeUglWarning';
 import { LegalWellnessSection } from '../components/LegalWellnessSection';
+import { AskUsNote } from '../components/AskUsNote';
 import {
   BreadcrumbJsonLd,
   CollectionPageJsonLd,
@@ -591,10 +592,10 @@ export const ShopPage: React.FC = () => {
 
       {/* Directory Entries Grid or Table */}
       {sortedProducts.length === 0 ? (
-        <div className="bg-[#FFFFFF] rounded-3xl p-12 text-center border border-[#E2DDD3] space-y-3">
+        <div className="bg-[#FFFFFF] rounded-3xl p-8 sm:p-12 text-center border border-[#E2DDD3] space-y-4">
           <p className="text-lg font-black text-[#16201B]">No directory entries match your current filters</p>
           <p className="text-xs text-[#6E7B74] max-w-md mx-auto">
-            Try widening your search terms or resetting all filters.
+            Try widening your search terms, resetting filters, or message us on WhatsApp, Instagram, Facebook, or TikTok and we&rsquo;ll look it up for you.
           </p>
           <button
             type="button"
@@ -604,6 +605,9 @@ export const ShopPage: React.FC = () => {
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Clear all filters</span>
           </button>
+          <div className="pt-4 text-left max-w-3xl mx-auto">
+            <AskUsNote contextLabel="directory_empty_search" />
+          </div>
         </div>
       ) : viewMode === 'table' ? (
         <CatalogTable products={sortedProducts} onOpenDetails={setDrawerProduct} />
@@ -614,6 +618,9 @@ export const ShopPage: React.FC = () => {
           ))}
         </div>
       )}
+
+      {/* Can't find something? Just ask via WhatsApp, Instagram, Facebook, or TikTok */}
+      <AskUsNote contextLabel="directory_page" />
 
       {/* Directory FAQs (native accessible <details> synced with FAQPage JSON-LD) */}
       <section aria-labelledby="directory-faq-heading" className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#E2DDD3] space-y-4">

@@ -3,6 +3,7 @@ import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { COAModal } from '../components/COAModal';
 import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
+import { AskUsNote } from '../components/AskUsNote';
 import { BatchCOA } from '../types';
 import { SequenceSpeller, KindKey, StatusChip } from '../components/design';
 import { DIRECTORY_TITLE } from '../lib/directoryConfig';
@@ -294,6 +295,7 @@ export const HomePage: React.FC = () => {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map(p => <ProductCard key={p.id} product={p} />)}
           </div>
+          <AskUsNote contextLabel="home_featured" />
         </section>
       )}
 

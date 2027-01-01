@@ -3,6 +3,7 @@ import { useStore } from '../context/StoreContext';
 import { COAModal } from '../components/COAModal';
 import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
 import { FakeUglWarning } from '../components/FakeUglWarning';
+import { AskUsNote } from '../components/AskUsNote';
 import { BreadcrumbJsonLd, ProductJsonLd } from '../components/JsonLd';
 import { useDocumentMeta } from '../lib/seo';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
@@ -437,6 +438,9 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Visible Fake-UGL Warning Block Placed Directly Near Outbound Links */}
           <FakeUglWarning />
+
+          {/* Can't find something? Just ask */}
+          <AskUsNote compact contextLabel={`product_${product.slug}`} />
 
           {/* Batch COA Reference Quick Action */}
           {coa && (
