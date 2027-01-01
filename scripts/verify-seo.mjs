@@ -52,14 +52,32 @@ function listHtml(dir, acc = []) {
 }
 
 const htmlFiles = listHtml(out);
-// Google verification, TikTok auth callback, 404, and legacy app privacy.html are excluded from indexable page checks
+// Google verification, TikTok auth callback, 404, legacy app pages, and gated members-only /shop/ are excluded from public indexable checks
 const SKIP_INDEX_CHECKS = new Set([
   "googlebe5c6877a9634ad2.html",
   "404.html",
   "privacy.html",
   "support.html",
   "auth/tiktok/callback/index.html",
+  "shop/index.html",
 ]);
+
+// ── 0. Members-only product privacy checks ─────────────────────────────────
+if (existsSync(join(out, "products"))) {
+  fail("dist/products/ must not exist — all product pages and photos must stay behind owner-approved registration");
+}
+const shopGatePath = join(out, "shop", "index.html");
+if (!existsSync(shopGatePath)) {
+  fail("dist/shop/index.html (members-only gate) is missing");
+} else {
+  const shopGateHtml = readFileSync(shopGatePath, "utf8");
+  if (!/noindex/i.test(shopGateHtml)) {
+    fail("dist/shop/index.html must include noindex so gated catalog page is not indexed");
+  }
+  if (shopGateHtml.includes("/assets/products/") || shopGateHtml.includes("/products/")) {
+    fail("dist/shop/index.html leaked public product links or product images");
+  }
+}
 
 // ── 1. vercel.json redirect & rewrite checks ───────────────────────────────
 const vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
@@ -97,7 +115,7 @@ if (!existsSync(robotsPath)) {
       fail(`dist/robots.txt missing explicit crawler block for ${bot}`);
     }
   }
-  for (const blocked of ["/auth/", "/admin", "/checkout", "/account", "/cart", "/order-confirmation"]) {
+  for (const blocked of ["/shop/", "/products/", "/auth/", "/admin", "/checkout", "/account", "/cart", "/order-confirmation"]) {
     if (!robots.includes(`Disallow: ${blocked}`)) {
       fail(`dist/robots.txt missing Disallow: ${blocked}`);
     }
@@ -130,6 +148,9 @@ if (!existsSync(sitemapPath)) {
     if (!loc.startsWith("https://")) fail(`sitemap <loc> is not HTTPS: ${loc}`);
     if (!loc.startsWith(`${SITE}/`)) fail(`sitemap <loc> not on ${SITE}: ${loc}`);
     if (loc.includes("#") || loc.includes("?")) fail(`sitemap <loc> contains fragment or query: ${loc}`);
+    if (loc.includes("/products/") || loc === `${SITE}/shop/`) {
+      fail(`sitemap <loc> must not include gated route: ${loc}`);
+    }
     if (seen.has(loc)) fail(`duplicate sitemap <loc>: ${loc}`);
     seen.add(loc);
     sitemapUrls.push(loc);
@@ -142,7 +163,7 @@ if (!existsSync(sitemapPath)) {
       fail(`sitemap <loc> ${loc} does not resolve to built file ${relative(out, filePath)}`);
     }
   }
-  for (const required of [`${SITE}/`, `${SITE}/shop/`, `${SITE}/locations/`, `${SITE}/guides/`, `${SITE}/steroids/`]) {
+  for (const required of [`${SITE}/`, `${SITE}/locations/`, `${SITE}/guides/`, `${SITE}/steroids/`]) {
     if (!seen.has(required)) fail(`dist/sitemap.xml missing required canonical URL: ${required}`);
   }
 }
@@ -270,11 +291,12 @@ for (const file of htmlFiles) {
     }
   }
 
-  // Informational Pharmacy Directory & /locations/ pages checks
-  const isDirectoryOrLocation =
-    rel === "shop/index.html" ||
-    rel === "locations/index.html" ||
-    (rel.startsWith("products/") && rel.endsWith("/index.html"));
+  if (html.includes("/assets/products/")) {
+    fail(`${rel}: public HTML leaked product photo (/assets/products/)`);
+  }
+
+  // /locations/ hub compliance & schema checks
+  const isDirectoryOrLocation = rel === "locations/index.html";
 
   if (isDirectoryOrLocation) {
     checkedDirectoryPages++;
@@ -296,12 +318,15 @@ for (const file of htmlFiles) {
   }
 }
 
-// ── 5. llms.txt legacy check ───────────────────────────────────────────────
+// ── 5. llms.txt legacy & privacy check ─────────────────────────────────────
 const llmsPath = join(out, "llms.txt");
 if (existsSync(llmsPath)) {
   const llms = readFileSync(llmsPath, "utf8");
   for (const legacy of LEGACY_PATTERNS) {
     if (llms.includes(legacy)) fail(`dist/llms.txt contains legacy domain: ${legacy}`);
+  }
+  if (llms.includes("/products/")) {
+    fail("dist/llms.txt must not expose private /products/ URLs");
   }
 }
 

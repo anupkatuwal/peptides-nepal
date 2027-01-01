@@ -843,8 +843,8 @@ ${hubFaqs.length ? `<h2 id="questions-people-ask">Key harm-reduction questions</
 // Pharmacy Directory, Nepal Tier 1–3 Locations Hub, guides, and posts.
 writeFileSync(join(out, ".home-root.html"), `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0E2A23">
 <h1>Peptides Nepal: Evidence Guides &amp; Informational Pharmacy Directory for Nepal</h1>
-<p>Plain-language peptide science, steroid harm-reduction education, counterfeit/UGL warnings, and an Informational Pharmacy Directory aligned with Nepal DDA, FDA, and WHO public guidance across Kathmandu, Lalitpur (Patan), Bhaktapur, Madhyapur Thimi, Pokhara, Bharatpur (Chitwan), Biratnagar, Butwal, Birgunj, and Tier 3 Nepal cities. We do not sell or distribute prescription medications, peptides, controlled substances, or anabolic steroids.</p>
-<p><a href="/shop/">Open Informational Pharmacy Directory</a> · <a href="/locations/">Nepal Cities Hub (Tier 1–3)</a> · <a href="/guides/">Read peptide evidence guides</a> · <a href="/steroids/">Steroid harm reduction</a> · <a href="/posts/">Instagram research posts</a></p>
+<p>Plain-language peptide science, steroid harm-reduction education, counterfeit/UGL warnings, and DDA, FDA, and WHO public guidance across Kathmandu, Lalitpur (Patan), Bhaktapur, Madhyapur Thimi, Pokhara, Bharatpur (Chitwan), Biratnagar, Butwal, Birgunj, and Tier 3 Nepal cities. Product listings and photos are private and require website registration approved by Peptides Nepal.</p>
+<p><a href="/#account">Register for Members-Only Access</a> · <a href="/locations/">Nepal Cities Hub (Tier 1–3)</a> · <a href="/guides/">Read peptide evidence guides</a> · <a href="/steroids/">Steroid harm reduction</a> · <a href="/posts/">Instagram research posts</a> · <a href="/#contact">Ask us a question</a></p>
 <h2>Peptide guides</h2>
 <ul>${guides.map((g) => `<li><a href="/guides/${guideSlug(g)}/">${esc(g.name)}: what the research says</a></li>`).join("")}</ul>
 <h2>Steroid safety (harm reduction)</h2>
@@ -852,7 +852,7 @@ writeFileSync(join(out, ".home-root.html"), `<div id="root"><main style="max-wid
 <h2>Latest posts</h2>
 <ul>${P.filter((p) => !DUPLICATE_OF[p.slug]).slice(0, 8).map((p) => `<li><a href="/posts/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul>
 <p>Official channels: <a href="${IG}" rel="me noopener noreferrer">Peptides Nepal (Instagram)</a> · <a href="${FB}" rel="me noopener noreferrer">Peptides Nepal (Facebook)</a> · <a href="${TT}" rel="me noopener noreferrer">Peptides Anabolic Nepal (TikTok)</a></p>
-<p><a href="/shop/">Informational Pharmacy Directory</a> · <a href="/locations/">Nepal Locations</a> · <a href="/posts/">All posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About and fact-checking</a> · <a href="/terms/">Terms &amp; policies</a></p>
+<p><a href="/locations/">Nepal Locations</a> · <a href="/posts/">All posts</a> · <a href="/myth-or-fact/">Myth or fact</a> · <a href="/about/">About and fact-checking</a> · <a href="/terms/">Terms &amp; policies</a></p>
 </main></div>`);
 
 // ── /sitemap.xml ───────────────────────────────────────────────────────────
@@ -870,14 +870,14 @@ ${all.map(([p, lm]) => `  <url><loc>${SITE}${p}</loc><lastmod>${lm}</lastmod></u
 // ── /robots.txt (allows Googlebot, Bingbot, and AI search crawlers on public routes) ──
 const botBlock = (ua) => `User-agent: ${ua}
 Allow: /
-Allow: /shop/
-Allow: /products/
 Allow: /locations/
 Allow: /guides/
 Allow: /steroids/
 Allow: /posts/
 Allow: /myth-or-fact/
 Allow: /about/
+Disallow: /shop/
+Disallow: /products/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /account
@@ -887,12 +887,14 @@ Disallow: /order-confirmation`;
 
 writeFileSync(join(out, "robots.txt"), `# Crawl directives for ${SITE}
 # Allow search engines and AI search crawlers on public/educational routes while
-# keeping private, account, checkout, and admin routes blocked.
+# keeping members-only catalog, product, account, checkout, and admin routes blocked.
 
 ${["Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Google-Extended"].map(botBlock).join("\n\n")}
 
 User-agent: *
 Allow: /
+Disallow: /shop/
+Disallow: /products/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /account

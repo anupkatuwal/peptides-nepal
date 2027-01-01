@@ -7,7 +7,7 @@ const DISMISS_KEY = 'pn_festive_banner_dismissed';
 
 // Dashain–Tihar offer strip. Hides itself after the offer ends (see lib/festiveOffer).
 export const FestiveOfferBanner: React.FC = () => {
-  const { navigateTo } = useStore();
+  const { navigateTo, isApprovedMember } = useStore();
   const [hidden, setHidden] = useState(() => {
     try {
       return sessionStorage.getItem(DISMISS_KEY) === '1';
@@ -16,7 +16,7 @@ export const FestiveOfferBanner: React.FC = () => {
     }
   });
 
-  if (hidden || !isFestiveOfferActive()) return null;
+  if (!isApprovedMember || hidden || !isFestiveOfferActive()) return null;
 
   const close = () => {
     setHidden(true);

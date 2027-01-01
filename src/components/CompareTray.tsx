@@ -5,6 +5,7 @@ import { Scale, X, ArrowRight } from 'lucide-react';
 export const CompareTray: React.FC = () => {
   const {
     products,
+    isApprovedMember,
     compareSlugs,
     removeFromCompare,
     clearCompare,
@@ -12,7 +13,7 @@ export const CompareTray: React.FC = () => {
     currentView,
   } = useStore();
 
-  if (compareSlugs.length === 0) return null;
+  if (!isApprovedMember || compareSlugs.length === 0) return null;
   if (['checkout', 'order-confirmation', 'admin'].includes(currentView)) return null;
 
   const items = compareSlugs

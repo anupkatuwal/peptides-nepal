@@ -18,6 +18,7 @@ import {
 export const ProductQuickViewModal: React.FC = () => {
   const {
     products,
+    isApprovedMember,
     quickViewSlug,
     setQuickViewSlug,
     navigateTo,
@@ -25,7 +26,7 @@ export const ProductQuickViewModal: React.FC = () => {
     toggleCompare,
   } = useStore();
 
-  const product = quickViewSlug ? products.find(p => p.slug === quickViewSlug) || null : null;
+  const product = isApprovedMember && quickViewSlug ? products.find(p => p.slug === quickViewSlug) || null : null;
   const [compareNotice, setCompareNotice] = useState('');
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export const ProductQuickViewModal: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [product, setQuickViewSlug]);
 
-  if (!product) return null;
+  if (!isApprovedMember || !product) return null;
 
   const brandImage = (product.image && !product.image.includes('unsplash'))
     ? product.image

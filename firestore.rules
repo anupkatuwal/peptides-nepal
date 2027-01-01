@@ -1,30 +1,125 @@
 rules_version = '2';
 
-// Security rules for the store's Firestore database.
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
 //
-// Who can do what:
-// - Anyone: read the product catalogue, place an order, send a contact message.
-// - A signed-in customer (confirmed email): read and edit their own profile, and read
-//   orders placed with their account's email.
-// - Only the shop admin (signed in with Google as the address below): read all orders
-//   and messages, change order and payment status, edit products.
-// - Nobody: read other people's orders, change prices, or delete anything.
+// This security rules file assumes the following Firestore data structures:
 //
-// These rules only take effect once they are published to Firebase
-// (Firebase console -> Firestore -> Rules, or `firebase deploy --only firestore:rules`).
+// Path: /test/connection
+// Document ID: connection (fixed singleton)
+// Fields: none required (read-only connectivity check on app boot)
+//
+// Collection: /products/{productId}
+// Document ID: productId (string, matches data.id when present; id immutable on update)
+// Fields:
+//   - id: string (optional, 1..120 chars, == productId when present; immutable on update)
+//   - name: string (required, 1..200 chars)
+//   - priceInr: number (required, 0..10000000)
+//   - slug, brand, format, scientificName, category, categoryLabel, batchNumber,
+//     casNumber, molecularFormula, molecularWeight, sequence, shortDesc,
+//     description, storageInstructions, reconstitutionInstructions, dosageExample,
+//     coaUrl, image, deliveryTimeline, activeOffer, sourcePartner: optional bounded strings
+//   - originalPriceInr, priceNpr, originalPriceNpr, stockCount: optional numbers (0..10000000)
+//   - defaultVialMg: optional number (0..100000)
+//   - purityPercent: optional number (0..100)
+//   - reconstitutionWaterMl: optional number (0..1000)
+//   - rating: optional number (0..5)
+//   - reviewsCount: optional number (0..1000000)
+//   - inStock, isPopular, isFeatured, priceOnRequest: optional booleans
+//   - highlights: optional list (<= 10 strings, each <= 250 chars)
+//   - vialOptions: optional list (<= 10 maps with strict keys & bounded types)
+//
+// Collection: /users/{uid}
+// Document ID: Firebase Auth UID
+// Fields:
+//   - name: string (optional, <= 120 chars; owner-editable)
+//   - email: string (required on create, 3..254 chars, matches verified auth token email; immutable)
+//   - phone: string (optional, <= 120 chars; owner-editable)
+//   - address: string (optional, <= 300 chars; owner-editable)
+//   - city: string (optional, <= 120 chars; owner-editable)
+//   - district: string (optional, <= 120 chars; owner-editable)
+//   - approvalStatus: string (required on create == 'pending'; admin-only update in
+//     ['pending', 'approved', 'rejected'])
+//   - createdAt: timestamp (required on create == request.time via serverTimestamp(); immutable)
+//   - approvedAt: string (admin-only on update, <= 64 chars)
+//   - approvedBy: string (admin-only on update, <= 254 chars)
+//   - reviewNote: string (admin-only on update, <= 500 chars)
+//
+// Collection: /orders/{orderId}
+// Document ID: orderId (must equal data.id)
+// Fields:
+//   - id: string (required, == orderId, 1..120 chars; immutable)
+//   - userId: string (required on create, == request.auth.uid; immutable)
+//   - customerName, email, phone, address, city: required bounded strings (email matches auth token; immutable)
+//   - orderNumber, district, deliveryNotes, deliveryTimeline,
+//     transactionRef, trackingNumber: optional bounded strings
+//   - currency: optional string in ['INR', 'NPR'] (immutable)
+//   - items: list (required, 1..10 validated OrderItem maps; immutable)
+//   - subtotalInr, deliveryFeeInr, discountInr, totalInr, subtotalNpr,
+//     deliveryFeeNpr, discountNpr: optional numbers (0..100000000; immutable)
+//   - totalNpr: number (required, > 0 and <= 100000000; immutable)
+//   - paymentMethod: string (required, in ['esewa', 'khalti', 'cod', 'bank_transfer']; immutable)
+//   - paymentStatus: string (required, 'pending' on create; admin update in ['pending', 'verified', 'failed'])
+//   - orderStatus: string (required, 'pending' on create; admin update in ['pending', 'processing', 'shipped', 'delivered', 'cancelled'])
+//   - createdAt: timestamp (required on create == request.time via serverTimestamp(); immutable)
+//
+// Collection: /messages/{messageId}
+// Document ID: messageId (must equal data.id)
+// Fields:
+//   - id: string (required, == messageId, 1..120 chars; immutable)
+//   - name, email, message: required bounded strings (immutable)
+//   - phone, subject: optional bounded strings (immutable)
+//   - createdAt: timestamp (required on create == request.time via serverTimestamp(); immutable)
+//   - isRead: bool (required, false on create; admin-only bool update)
+//
+// ===============================================================
+//
+// Access summary:
+// - Anyone: connectivity check on /test/connection, submit a contact message on /messages.
+// - Signed-in verified user: create their own /users/{uid} registration with approvalStatus == 'pending',
+//   read and edit their own contact/delivery fields, create orders bound to their own userId & email,
+//   and read orders matching their userId.
+// - Approved verified member (/users/{uid}.approvalStatus == 'approved'): read /products.
+// - Store admin (verified Google account katuwalanup@gmail.com): read/write /products,
+//   list/read /users and update membership approval fields, read/update /orders and /messages.
+// - Everything else is denied by default.
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
     function isAdmin() {
-      return request.auth != null
+      return isAuthenticated()
+        && 'email_verified' in request.auth.token
         && request.auth.token.email_verified == true
+        && 'email' in request.auth.token
         && request.auth.token.email == 'katuwalanup@gmail.com';
     }
 
     function signedInVerified() {
-      return request.auth != null
+      return isAuthenticated()
+        && 'email_verified' in request.auth.token
         && request.auth.token.email_verified == true
+        && 'email' in request.auth.token
         && request.auth.token.email is string;
+    }
+
+    function isApprovedMember() {
+      return signedInVerified()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('approvalStatus', '') == 'approved';
     }
 
     function shortString(v, max) {
@@ -39,88 +134,332 @@ service cloud.firestore {
       return !(key in data) || shortString(data[key], max);
     }
 
-    // Connection check on page load.
-    match /test/{docId} {
-      allow read: if true;
-      allow write: if false;
+    function optionalNumberRange(data, key, min, max) {
+      return !(key in data)
+        || (data[key] is number && data[key] >= min && data[key] <= max);
     }
 
-    // Catalogue: everyone can read; only the admin can add or edit.
+    function optionalBool(data, key) {
+      return !(key in data) || data[key] is bool;
+    }
+
+    // ===============================================================
+    // Nested Element Validators
+    // ===============================================================
+
+    function isValidHighlights(listData) {
+      return listData is list
+        && listData.size() <= 10
+        && (listData.size() < 1 || shortString(listData[0], 250))
+        && (listData.size() < 2 || shortString(listData[1], 250))
+        && (listData.size() < 3 || shortString(listData[2], 250))
+        && (listData.size() < 4 || shortString(listData[3], 250))
+        && (listData.size() < 5 || shortString(listData[4], 250))
+        && (listData.size() < 6 || shortString(listData[5], 250))
+        && (listData.size() < 7 || shortString(listData[6], 250))
+        && (listData.size() < 8 || shortString(listData[7], 250))
+        && (listData.size() < 9 || shortString(listData[8], 250))
+        && (listData.size() < 10 || shortString(listData[9], 250));
+    }
+
+    function isValidVialOption(opt) {
+      return opt is map
+        && opt.keys().hasOnly([
+             'mg', 'label', 'priceInr', 'originalPriceInr', 'priceNpr', 'originalPriceNpr'
+           ])
+        && 'mg' in opt && opt.mg is number && opt.mg >= 0 && opt.mg <= 100000
+        && 'label' in opt && requiredString(opt.label, 1, 120)
+        && 'priceInr' in opt && opt.priceInr is number && opt.priceInr >= 0 && opt.priceInr <= 10000000
+        && optionalNumberRange(opt, 'originalPriceInr', 0, 10000000)
+        && optionalNumberRange(opt, 'priceNpr', 0, 10000000)
+        && optionalNumberRange(opt, 'originalPriceNpr', 0, 10000000);
+    }
+
+    function isValidVialOptions(listData) {
+      return listData is list
+        && listData.size() <= 10
+        && (listData.size() < 1 || isValidVialOption(listData[0]))
+        && (listData.size() < 2 || isValidVialOption(listData[1]))
+        && (listData.size() < 3 || isValidVialOption(listData[2]))
+        && (listData.size() < 4 || isValidVialOption(listData[3]))
+        && (listData.size() < 5 || isValidVialOption(listData[4]))
+        && (listData.size() < 6 || isValidVialOption(listData[5]))
+        && (listData.size() < 7 || isValidVialOption(listData[6]))
+        && (listData.size() < 8 || isValidVialOption(listData[7]))
+        && (listData.size() < 9 || isValidVialOption(listData[8]))
+        && (listData.size() < 10 || isValidVialOption(listData[9]));
+    }
+
+    function isValidOrderItem(item) {
+      return item is map
+        && item.keys().hasOnly([
+             'productId', 'productName', 'vialMg', 'unitPriceInr',
+             'unitPriceNpr', 'quantity', 'totalInr', 'totalNpr'
+           ])
+        && 'productId' in item && requiredString(item.productId, 1, 120)
+        && 'productName' in item && requiredString(item.productName, 1, 240)
+        && 'vialMg' in item && item.vialMg is number && item.vialMg >= 0 && item.vialMg <= 100000
+        && 'unitPriceInr' in item && item.unitPriceInr is number && item.unitPriceInr >= 0 && item.unitPriceInr <= 100000000
+        && optionalNumberRange(item, 'unitPriceNpr', 0, 100000000)
+        && 'quantity' in item && item.quantity is int && item.quantity >= 1 && item.quantity <= 100
+        && 'totalInr' in item && item.totalInr is number && item.totalInr >= 0 && item.totalInr <= 100000000
+        && optionalNumberRange(item, 'totalNpr', 0, 100000000);
+    }
+
+    function isValidOrderItems(items) {
+      return items is list
+        && items.size() >= 1
+        && items.size() <= 10
+        && isValidOrderItem(items[0])
+        && (items.size() < 2 || isValidOrderItem(items[1]))
+        && (items.size() < 3 || isValidOrderItem(items[2]))
+        && (items.size() < 4 || isValidOrderItem(items[3]))
+        && (items.size() < 5 || isValidOrderItem(items[4]))
+        && (items.size() < 6 || isValidOrderItem(items[5]))
+        && (items.size() < 7 || isValidOrderItem(items[6]))
+        && (items.size() < 8 || isValidOrderItem(items[7]))
+        && (items.size() < 9 || isValidOrderItem(items[8]))
+        && (items.size() < 10 || isValidOrderItem(items[9]));
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidProduct(data, productId) {
+      return data.keys().hasOnly([
+            'id', 'slug', 'name', 'brand', 'format', 'scientificName', 'category',
+            'categoryLabel', 'priceInr', 'originalPriceInr', 'priceNpr', 'originalPriceNpr',
+            'vialOptions', 'defaultVialMg', 'inStock', 'stockCount', 'purityPercent',
+            'batchNumber', 'casNumber', 'molecularFormula', 'molecularWeight', 'sequence',
+            'shortDesc', 'description', 'highlights', 'reconstitutionWaterMl',
+            'storageInstructions', 'reconstitutionInstructions', 'dosageExample',
+            'coaUrl', 'rating', 'reviewsCount', 'isPopular', 'isFeatured', 'image',
+            'deliveryTimeline', 'activeOffer', 'sourcePartner', 'priceOnRequest'
+          ])
+        && (!('id' in data) || (requiredString(data.id, 1, 120) && data.id == productId))
+        && 'name' in data && requiredString(data.name, 1, 200)
+        && 'priceInr' in data && data.priceInr is number && data.priceInr >= 0 && data.priceInr <= 10000000
+        && optionalString(data, 'slug', 200)
+        && optionalString(data, 'brand', 120)
+        && optionalString(data, 'format', 120)
+        && optionalString(data, 'scientificName', 240)
+        && (!('category' in data) || data.category in ['recovery', 'hgh', 'secretagogues', 'metabolic', 'longevity', 'supplies', 'anabolic'])
+        && optionalString(data, 'categoryLabel', 120)
+        && optionalNumberRange(data, 'originalPriceInr', 0, 10000000)
+        && optionalNumberRange(data, 'priceNpr', 0, 10000000)
+        && optionalNumberRange(data, 'originalPriceNpr', 0, 10000000)
+        && (!('vialOptions' in data) || isValidVialOptions(data.vialOptions))
+        && optionalNumberRange(data, 'defaultVialMg', 0, 100000)
+        && optionalBool(data, 'inStock')
+        && optionalNumberRange(data, 'stockCount', 0, 10000000)
+        && optionalNumberRange(data, 'purityPercent', 0, 100)
+        && optionalString(data, 'batchNumber', 120)
+        && optionalString(data, 'casNumber', 120)
+        && optionalString(data, 'molecularFormula', 120)
+        && optionalString(data, 'molecularWeight', 120)
+        && optionalString(data, 'sequence', 500)
+        && optionalString(data, 'shortDesc', 1000)
+        && optionalString(data, 'description', 5000)
+        && (!('highlights' in data) || isValidHighlights(data.highlights))
+        && optionalNumberRange(data, 'reconstitutionWaterMl', 0, 1000)
+        && optionalString(data, 'storageInstructions', 1000)
+        && optionalString(data, 'reconstitutionInstructions', 1000)
+        && optionalString(data, 'dosageExample', 1000)
+        && optionalString(data, 'coaUrl', 500)
+        && optionalNumberRange(data, 'rating', 0, 5)
+        && optionalNumberRange(data, 'reviewsCount', 0, 1000000)
+        && optionalBool(data, 'isPopular')
+        && optionalBool(data, 'isFeatured')
+        && optionalString(data, 'image', 2000)
+        && optionalString(data, 'deliveryTimeline', 200)
+        && optionalString(data, 'activeOffer', 200)
+        && optionalString(data, 'sourcePartner', 200)
+        && optionalBool(data, 'priceOnRequest');
+    }
+
+    function isValidUserCreate(data) {
+      return data.keys().hasOnly([
+            'name', 'email', 'phone', 'address', 'city', 'district', 'approvalStatus', 'createdAt'
+          ])
+        && 'approvalStatus' in data && data.approvalStatus == 'pending'
+        && 'email' in data && requiredString(data.email, 3, 254)
+        && data.email.lower() == request.auth.token.email.lower()
+        && 'createdAt' in data && data.createdAt == request.time
+        && optionalString(data, 'name', 120)
+        && optionalString(data, 'phone', 120)
+        && optionalString(data, 'address', 300)
+        && optionalString(data, 'city', 120)
+        && optionalString(data, 'district', 120);
+    }
+
+    function isValidUserProfileUpdate(data) {
+      return data.keys().hasOnly([
+            'name', 'email', 'phone', 'address', 'city', 'district',
+            'approvalStatus', 'createdAt', 'approvedAt', 'approvedBy', 'reviewNote'
+          ])
+        && optionalString(data, 'name', 120)
+        && optionalString(data, 'phone', 120)
+        && optionalString(data, 'address', 300)
+        && optionalString(data, 'city', 120)
+        && optionalString(data, 'district', 120);
+    }
+
+    function isValidUserAdminReview(data) {
+      return data.keys().hasOnly([
+            'name', 'email', 'phone', 'address', 'city', 'district',
+            'approvalStatus', 'createdAt', 'approvedAt', 'approvedBy', 'reviewNote'
+          ])
+        && 'approvalStatus' in data && data.approvalStatus in ['pending', 'approved', 'rejected']
+        && optionalString(data, 'approvedAt', 64)
+        && optionalString(data, 'approvedBy', 254)
+        && optionalString(data, 'reviewNote', 500);
+    }
+
+    function isValidOrderCreate(data, orderId) {
+      return data.keys().hasOnly([
+            'id', 'userId', 'orderNumber', 'customerName', 'email', 'phone', 'address', 'city', 'district',
+            'deliveryNotes', 'items', 'subtotalInr', 'deliveryFeeInr', 'discountInr', 'totalInr',
+            'subtotalNpr', 'deliveryFeeNpr', 'discountNpr', 'totalNpr', 'currency', 'deliveryTimeline',
+            'paymentMethod', 'paymentStatus', 'orderStatus', 'transactionRef', 'trackingNumber', 'createdAt'
+          ])
+        && 'id' in data && requiredString(data.id, 1, 120) && data.id == orderId
+        && 'userId' in data && data.userId is string && data.userId == request.auth.uid
+        && optionalString(data, 'orderNumber', 60)
+        && 'customerName' in data && requiredString(data.customerName, 2, 120)
+        && 'email' in data && requiredString(data.email, 3, 254)
+        && data.email.lower() == request.auth.token.email.lower()
+        && 'phone' in data && requiredString(data.phone, 7, 20)
+        && 'address' in data && requiredString(data.address, 3, 300)
+        && 'city' in data && requiredString(data.city, 2, 80)
+        && optionalString(data, 'district', 80)
+        && optionalString(data, 'deliveryNotes', 500)
+        && (!('currency' in data) || data.currency in ['INR', 'NPR'])
+        && optionalString(data, 'deliveryTimeline', 200)
+        && optionalString(data, 'transactionRef', 100)
+        && optionalString(data, 'trackingNumber', 100)
+        && 'createdAt' in data && data.createdAt == request.time
+        && 'items' in data && isValidOrderItems(data.items)
+        && optionalNumberRange(data, 'subtotalInr', 0, 100000000)
+        && optionalNumberRange(data, 'deliveryFeeInr', 0, 100000000)
+        && optionalNumberRange(data, 'discountInr', 0, 100000000)
+        && optionalNumberRange(data, 'totalInr', 0, 100000000)
+        && optionalNumberRange(data, 'subtotalNpr', 0, 100000000)
+        && optionalNumberRange(data, 'deliveryFeeNpr', 0, 100000000)
+        && optionalNumberRange(data, 'discountNpr', 0, 100000000)
+        && 'totalNpr' in data && data.totalNpr is number && data.totalNpr > 0 && data.totalNpr <= 100000000
+        && 'paymentMethod' in data && data.paymentMethod in ['esewa', 'khalti', 'cod', 'bank_transfer']
+        && 'paymentStatus' in data && data.paymentStatus == 'pending'
+        && 'orderStatus' in data && data.orderStatus == 'pending';
+    }
+
+    function isValidOrderUpdate(data) {
+      return data.keys().hasOnly([
+            'id', 'userId', 'orderNumber', 'customerName', 'email', 'phone', 'address', 'city', 'district',
+            'deliveryNotes', 'items', 'subtotalInr', 'deliveryFeeInr', 'discountInr', 'totalInr',
+            'subtotalNpr', 'deliveryFeeNpr', 'discountNpr', 'totalNpr', 'currency', 'deliveryTimeline',
+            'paymentMethod', 'paymentStatus', 'orderStatus', 'transactionRef', 'trackingNumber', 'createdAt'
+          ])
+        && 'orderStatus' in data
+        && data.orderStatus in ['pending', 'processing', 'shipped', 'delivered', 'cancelled']
+        && 'paymentStatus' in data
+        && data.paymentStatus in ['pending', 'verified', 'failed']
+        && optionalString(data, 'transactionRef', 100)
+        && optionalString(data, 'trackingNumber', 100);
+    }
+
+    function isValidMessageCreate(data, messageId) {
+      return data.keys().hasOnly([
+            'id', 'name', 'email', 'phone', 'subject', 'message', 'createdAt', 'isRead'
+          ])
+        && 'id' in data && requiredString(data.id, 1, 120) && data.id == messageId
+        && 'name' in data && requiredString(data.name, 2, 120)
+        && 'email' in data && requiredString(data.email, 3, 254)
+        && optionalString(data, 'phone', 30)
+        && optionalString(data, 'subject', 150)
+        && 'message' in data && requiredString(data.message, 5, 4000)
+        && 'createdAt' in data && data.createdAt == request.time
+        && 'isRead' in data && data.isRead == false;
+    }
+
+    function isValidMessageUpdate(data) {
+      return data.keys().hasOnly([
+            'id', 'name', 'email', 'phone', 'subject', 'message', 'createdAt', 'isRead'
+          ])
+        && 'isRead' in data && data.isRead is bool;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Single read-only document used for connectivity check on page load.
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Product catalogue: strictly gated to admin and verified admin-approved members.
     match /products/{productId} {
-      allow read: if true;
-      allow create, update: if isAdmin()
-        && request.resource.data.name is string
-        && request.resource.data.priceInr is number
-        && request.resource.data.priceInr >= 0;
+      allow read: if isAdmin() || isApprovedMember();
+      allow create: if isAdmin() && isValidProduct(request.resource.data, productId);
+      allow update: if isAdmin()
+        && isValidProduct(request.resource.data, productId)
+        && (!('id' in resource.data)
+            || ('id' in request.resource.data && request.resource.data.id == resource.data.id));
       allow delete: if isAdmin();
     }
 
-    // Orders: a customer can place one. Only the admin can read or change orders,
-    // so customers' names, phones and addresses are never public.
-    // A new order always starts unpaid and pending: payment is confirmed by the admin.
+    // Member registration & approval profiles, keyed by Firebase Auth uid.
+    // New registrations require verified email, serverTimestamp() createdAt, and start as 'pending'.
+    // Only the admin can approve or reject membership.
+    match /users/{uid} {
+      allow get: if isAdmin() || isOwner(uid);
+      allow list: if isAdmin();
+      allow create: if isOwner(uid) && signedInVerified() && isValidUserCreate(request.resource.data);
+      allow update: if
+        (
+          isOwner(uid)
+          && signedInVerified()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['name', 'phone', 'address', 'city', 'district'])
+          && isValidUserProfileUpdate(request.resource.data)
+        )
+        || (
+          isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['approvalStatus', 'approvedAt', 'approvedBy', 'reviewNote'])
+          && isValidUserAdminReview(request.resource.data)
+        );
+      allow delete: if false;
+    }
+
+    // Orders: only signed-in verified users can create orders bound to their own userId & email,
+    // always starting unpaid and pending with serverTimestamp(). Only the admin or the owning
+    // verified user can read; only the admin can update fulfillment/payment status fields.
     match /orders/{orderId} {
-      allow create: if request.resource.data.keys().hasOnly([
-            'id', 'orderNumber', 'customerName', 'email', 'phone', 'address', 'city', 'district',
-            'deliveryNotes', 'items', 'subtotalInr', 'deliveryFeeInr', 'discountInr', 'totalInr',
-            'subtotalNpr', 'deliveryFeeNpr', 'discountNpr', 'totalNpr', 'currency', 'deliveryTimeline',
-            'paymentMethod', 'paymentStatus', 'orderStatus', 'transactionRef', 'trackingNumber', 'createdAt'])
-        && request.resource.data.id == orderId
-        && requiredString(request.resource.data.customerName, 2, 120)
-        && requiredString(request.resource.data.email, 3, 254)
-        && requiredString(request.resource.data.phone, 7, 20)
-        && requiredString(request.resource.data.address, 3, 300)
-        && requiredString(request.resource.data.city, 2, 80)
-        && optionalString(request.resource.data, 'district', 80)
-        && optionalString(request.resource.data, 'deliveryNotes', 500)
-        && optionalString(request.resource.data, 'transactionRef', 100)
-        && request.resource.data.items is list
-        && request.resource.data.items.size() >= 1
-        && request.resource.data.items.size() <= 30
-        && request.resource.data.totalNpr is number
-        && request.resource.data.totalNpr > 0
-        && request.resource.data.paymentMethod in ['esewa', 'khalti', 'cod', 'bank_transfer']
-        && request.resource.data.paymentStatus == 'pending'
-        && request.resource.data.orderStatus == 'pending';
+      allow create: if signedInVerified() && isValidOrderCreate(request.resource.data, orderId);
       allow read: if isAdmin()
-        || (signedInVerified() && resource.data.email == request.auth.token.email);
+        || (signedInVerified() && resource.data.userId == request.auth.uid);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['orderStatus', 'paymentStatus', 'transactionRef', 'trackingNumber']);
+             .hasOnly(['orderStatus', 'paymentStatus', 'transactionRef', 'trackingNumber'])
+        && isValidOrderUpdate(request.resource.data);
       allow delete: if false;
     }
 
-    // Contact form: anyone can send; only the admin can read or mark as read.
+    // Contact form: public inquiry submission with serverTimestamp() and strict bounds;
+    // only the admin can read or mark as read.
     match /messages/{messageId} {
-      allow create: if request.resource.data.keys().hasOnly(
-            ['id', 'name', 'email', 'phone', 'subject', 'message', 'createdAt', 'isRead'])
-        && request.resource.data.id == messageId
-        && requiredString(request.resource.data.name, 2, 120)
-        && requiredString(request.resource.data.email, 3, 254)
-        && optionalString(request.resource.data, 'phone', 30)
-        && optionalString(request.resource.data, 'subject', 150)
-        && requiredString(request.resource.data.message, 5, 4000)
-        && request.resource.data.isRead == false;
+      allow create: if isValidMessageCreate(request.resource.data, messageId);
       allow read: if isAdmin();
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead'])
+        && isValidMessageUpdate(request.resource.data);
       allow delete: if false;
     }
 
-    // Customer profiles (delivery details that prefill checkout). Each customer can
-    // only read and write their own, keyed by their Firebase Auth uid.
-    match /users/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'phone', 'address', 'city', 'district'])
-        && optionalString(request.resource.data, 'name', 120)
-        && optionalString(request.resource.data, 'phone', 120)
-        && optionalString(request.resource.data, 'address', 300)
-        && optionalString(request.resource.data, 'city', 120)
-        && optionalString(request.resource.data, 'district', 120);
-      allow delete: if false;
-    }
-
-    // Everything else is closed.
+    // Everything else is denied by default.
     match /{document=**} {
       allow read, write: if false;
     }

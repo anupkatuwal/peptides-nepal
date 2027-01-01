@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { ShoppingBag, Menu, X, User, Scale } from 'lucide-react';
+import { ShoppingBag, Menu, X, User, Scale, Lock } from 'lucide-react';
 
 // The Peptides Nepal logo (also the Instagram profile picture and trademark).
 // Colours and geometry are fixed: do not restyle this with the site palette.
@@ -23,8 +23,8 @@ export const BrandMark: React.FC<{ size?: 'md' | 'sm'; className?: string }> = (
   );
 };
 
-const LINKS: { view: string; label: string; href: string; match: string[] }[] = [
-  { view: 'shop', label: 'Directory', href: '/shop/', match: ['shop', 'product-detail'] },
+const LINKS: { view: string; label: string; href: string; match: string[]; membersOnly?: boolean }[] = [
+  { view: 'shop', label: 'Members Catalog', href: '/shop/', match: ['shop', 'product-detail'], membersOnly: true },
   { view: 'locations', label: 'Locations', href: '/locations/', match: ['locations'] },
   { view: 'guides', label: 'Guides', href: '/guides/', match: ['guides', 'guide-detail'] },
   { view: 'lab-results', label: 'Lab COA', href: '/#lab-results', match: ['lab-results'] },
@@ -40,6 +40,7 @@ export const Navbar: React.FC = () => {
     currentView,
     navigateTo,
     currentUser,
+    isApprovedMember,
     switchUserRole,
     compareSlugs,
     setIsCompareOpen,
@@ -83,13 +84,14 @@ export const Navbar: React.FC = () => {
                 href={l.href}
                 onClick={handleLinkClick(l.view)}
                 aria-current={active ? 'page' : undefined}
-                className={`px-3.5 py-2 text-sm rounded-lg transition-colors ${
+                className={`px-3.5 py-2 text-sm rounded-lg transition-colors inline-flex items-center gap-1.5 ${
                   active
                     ? 'bg-[#EAE6DD] text-[#184B3C] font-bold'
                     : 'text-[#4A5750] font-medium hover:text-[#16201B] hover:bg-[#F3F0EA]'
                 }`}
               >
-                {l.label}
+                {l.membersOnly && !isApprovedMember && <Lock className="w-3.5 h-3.5 text-[#184B3C]" aria-hidden="true" />}
+                <span>{l.label}</span>
               </a>
             );
           })}
@@ -106,7 +108,7 @@ export const Navbar: React.FC = () => {
             </button>
           )}
 
-          {compareSlugs.length > 0 && (
+          {isApprovedMember && compareSlugs.length > 0 && (
             <button
               type="button"
               onClick={() => setIsCompareOpen(true)}
@@ -121,16 +123,27 @@ export const Navbar: React.FC = () => {
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => go('account')}
-            className="min-w-[40px] min-h-[40px] p-2 rounded-xl text-[#4A5750] hover:text-[#16201B] hover:bg-[#F3F0EA] transition-colors flex items-center justify-center"
-            aria-label="Your account"
-          >
-            <User className="w-5 h-5" />
-          </button>
+          {!currentUser ? (
+            <button
+              type="button"
+              onClick={() => go('account')}
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 min-h-[40px] rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] text-xs font-bold transition-colors"
+            >
+              <User className="w-4 h-4 shrink-0" />
+              <span>Register / Sign In</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => go('account')}
+              className="min-w-[40px] min-h-[40px] p-2 rounded-xl text-[#4A5750] hover:text-[#16201B] hover:bg-[#F3F0EA] transition-colors flex items-center justify-center"
+              aria-label="Your account"
+            >
+              <User className="w-5 h-5" />
+            </button>
+          )}
 
-          {cartCount > 0 && (
+          {isApprovedMember && cartCount > 0 && (
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}

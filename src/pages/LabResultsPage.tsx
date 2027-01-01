@@ -5,10 +5,10 @@ import { BatchCOA } from '../types';
 import { Search, ShieldCheck, Award, CheckCircle2, FileText, ExternalLink, HelpCircle } from 'lucide-react';
 
 export const LabResultsPage: React.FC = () => {
-  const { coas, selectedBatch, getCOAByBatch } = useStore();
+  const { coas, selectedBatch, getCOAByBatch, isApprovedMember, navigateTo } = useStore();
   const [searchTerm, setSearchTerm] = useState(selectedBatch || '');
   const [activeCOA, setActiveCOA] = useState<BatchCOA | null>(() => {
-    if (selectedBatch) {
+    if (isApprovedMember && selectedBatch) {
       return getCOAByBatch(selectedBatch) || null;
     }
     return null;
@@ -104,91 +104,108 @@ export const LabResultsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Search Bar & Quick Buttons */}
-      <div className="bg-[#FFFFFF] p-6 rounded-3xl border border-[#E2DDD3] shadow-xs space-y-4">
-        <div className="relative">
-          <Search className="w-5 h-5 text-[#6E7B74] absolute left-4 top-3.5" />
-          <input
-            type="search"
-            placeholder="Search by lot number (e.g. PN-2026-BPC157) or product name..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-[#FAF8F4] border border-[#E2DDD3] rounded-2xl text-sm font-semibold text-[#16201B] focus:outline-none focus:border-[#184B3C]"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#4A5750]">
-          <span className="font-semibold">Quick Batch Lookup:</span>
-          {coas.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => {
-                setSearchTerm(c.batchNumber);
-                setActiveCOA(c);
-              }}
-              className="px-2.5 py-1 rounded-lg bg-[#FAF8F4] hover:bg-[#F3F0EA] text-[#16201B] font-mono text-[11px] font-bold border border-[#E2DDD3]"
-            >
-              {c.batchNumber}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Certificates List / Grid */}
-      <div className="space-y-4">
-        <h2 className="text-lg font-bold text-[#16201B]">
-          Active Batch Reports ({filteredCOAs.length})
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredCOAs.map((coa) => (
-            <div
-              key={coa.id}
-              className="bg-[#FFFFFF] rounded-3xl p-6 border border-[#E2DDD3] shadow-xs flex flex-col justify-between space-y-4 hover:border-[#C9C2B5] transition-all"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2 border-b border-[#EAE6DD] pb-3">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold text-[#6E7B74] font-mono">
-                      Batch #{coa.batchNumber}
-                    </span>
-                    <h3 className="text-lg font-bold text-[#16201B]">{coa.productName}</h3>
-                    <p className="text-xs text-[#4A5750]">Vial Size: {coa.vialSize}</p>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-full bg-[#10B981]/15 text-[#184B3C] text-xs font-black border border-[#184B3C]/45">
-                    {coa.status}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 pt-3 text-xs">
-                  <div className="bg-[#F3F0EA] p-3 rounded-xl border border-[#E2DDD3]">
-                    <span className="text-[#6E7B74] block text-[10px] uppercase">HPLC Purity</span>
-                    <span className="text-xl font-black text-[#184B3C]">{coa.purityPercent}%</span>
-                  </div>
-                  <div className="bg-[#F3F0EA] p-3 rounded-xl border border-[#E2DDD3]">
-                    <span className="text-[#6E7B74] block text-[10px] uppercase">Test Date</span>
-                    <span className="text-xs font-bold text-[#16201B] mt-1 block">{coa.testDate}</span>
-                  </div>
-                </div>
-
-                <div className="mt-3 space-y-1 text-xs text-[#4A5750]">
-                  <p><strong>Testing Lab:</strong> {coa.testingLab}</p>
-                  <p><strong>Method:</strong> {coa.testMethod}</p>
-                  <p><strong>Mass Conformance:</strong> {coa.molecularMassFound} (Expected: {coa.expectedMass})</p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setActiveCOA(coa)}
-                className="w-full py-2.5 rounded-xl bg-[#184B3C] text-[#FFFFFF] font-bold text-xs hover:bg-[#10241E] transition-colors flex items-center justify-center gap-1.5 shadow-xs"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Inspect Full Analytical Certificate (PDF)</span>
-              </button>
+      {/* Search Bar & Active Batch Reports (Approved Members Only) */}
+      {isApprovedMember ? (
+        <>
+          <div className="bg-[#FFFFFF] p-6 rounded-3xl border border-[#E2DDD3] shadow-xs space-y-4">
+            <div className="relative">
+              <Search className="w-5 h-5 text-[#6E7B74] absolute left-4 top-3.5" />
+              <input
+                type="search"
+                placeholder="Search by lot number (e.g. PN-2026-BPC157) or product name..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-12 pr-4 py-3 bg-[#FAF8F4] border border-[#E2DDD3] rounded-2xl text-sm font-semibold text-[#16201B] focus:outline-none focus:border-[#184B3C]"
+              />
             </div>
-          ))}
+
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#4A5750]">
+              <span className="font-semibold">Quick Batch Lookup:</span>
+              {coas.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => {
+                    setSearchTerm(c.batchNumber);
+                    setActiveCOA(c);
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-[#FAF8F4] hover:bg-[#F3F0EA] text-[#16201B] font-mono text-[11px] font-bold border border-[#E2DDD3]"
+                >
+                  {c.batchNumber}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="text-lg font-bold text-[#16201B]">
+              Active Batch Reports ({filteredCOAs.length})
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {filteredCOAs.map((coa) => (
+                <div
+                  key={coa.id}
+                  className="bg-[#FFFFFF] rounded-3xl p-6 border border-[#E2DDD3] shadow-xs flex flex-col justify-between space-y-4 hover:border-[#C9C2B5] transition-all"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 border-b border-[#EAE6DD] pb-3">
+                      <div>
+                        <span className="text-[10px] uppercase font-bold text-[#6E7B74] font-mono">
+                          Batch #{coa.batchNumber}
+                        </span>
+                        <h3 className="text-lg font-bold text-[#16201B]">{coa.productName}</h3>
+                        <p className="text-xs text-[#4A5750]">Vial Size: {coa.vialSize}</p>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-[#10B981]/15 text-[#184B3C] text-xs font-black border border-[#184B3C]/45">
+                        {coa.status}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 pt-3 text-xs">
+                      <div className="bg-[#F3F0EA] p-3 rounded-xl border border-[#E2DDD3]">
+                        <span className="text-[#6E7B74] block text-[10px] uppercase">HPLC Purity</span>
+                        <span className="text-xl font-black text-[#184B3C]">{coa.purityPercent}%</span>
+                      </div>
+                      <div className="bg-[#F3F0EA] p-3 rounded-xl border border-[#E2DDD3]">
+                        <span className="text-[#6E7B74] block text-[10px] uppercase">Test Date</span>
+                        <span className="text-xs font-bold text-[#16201B] mt-1 block">{coa.testDate}</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 space-y-1 text-xs text-[#4A5750]">
+                      <p><strong>Testing Lab:</strong> {coa.testingLab}</p>
+                      <p><strong>Method:</strong> {coa.testMethod}</p>
+                      <p><strong>Mass Conformance:</strong> {coa.molecularMassFound} (Expected: {coa.expectedMass})</p>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setActiveCOA(coa)}
+                    className="w-full py-2.5 rounded-xl bg-[#184B3C] text-[#FFFFFF] font-bold text-xs hover:bg-[#10241E] transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Inspect Full Analytical Certificate (PDF)</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border-2 border-[#184B3C]/25 text-center space-y-3">
+          <h2 className="text-xl font-black text-[#16201B]">Product Batch Reports Are Members-Only</h2>
+          <p className="text-sm text-[#4A5750] max-w-xl mx-auto">
+            Specific product listings, photos, and batch sheets are hidden until your website registration is approved by Peptides Nepal.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigateTo('shop')}
+            className="px-5 py-2.5 rounded-xl bg-[#184B3C] hover:bg-[#10241E] text-white text-xs font-black"
+          >
+            Register or Check Approval Status →
+          </button>
         </div>
-      </div>
+      )}
 
       {/* Educational Guide on Reading a COA */}
       <div className="bg-[#F3F0EA] rounded-3xl p-6 sm:p-10 border border-[#E2DDD3] space-y-6">

@@ -27,18 +27,18 @@ interface ProductDrawerProps {
  * DDA/licensed pharmacy verification links (no direct cart/checkout).
  */
 export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }) => {
-  const { navigateTo } = useStore();
+  const { navigateTo, isApprovedMember } = useStore();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (product) {
+    if (product && isApprovedMember) {
       closeRef.current?.focus();
     }
-  }, [product]);
+  }, [product, isApprovedMember]);
 
   // Escape closes, and the page behind does not scroll while the panel is open.
   useEffect(() => {
-    if (!product) return;
+    if (!product || !isApprovedMember) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -49,9 +49,9 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({ product, onClose }
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKey);
     };
-  }, [product, onClose]);
+  }, [product, isApprovedMember, onClose]);
 
-  if (!product) return null;
+  if (!isApprovedMember || !product) return null;
 
   const code = productCode(product);
   const outbound = resolveOutboundPharmacyLink(product);

@@ -7,6 +7,7 @@ import { WalletPaymentCard, WALLETS, isWallet } from '../components/WalletPaymen
 import { CatalogPricingNote } from '../components/CatalogPricingNote';
 import { makeOrderNumber } from '../lib/orderNumber';
 import { isPrescriptionOnly } from '../lib/prescription';
+import { MemberApprovalGate } from '../components/MemberApprovalGate';
 import { 
   ShieldCheck, 
   ArrowLeft, 
@@ -23,6 +24,19 @@ import {
 } from 'lucide-react';
 
 export const CheckoutPage: React.FC = () => {
+  const { isApprovedMember } = useStore();
+  if (!isApprovedMember) {
+    return (
+      <MemberApprovalGate
+        title="Members-Only Access Required"
+        subtitle="Please register on this website and wait for owner approval before accessing catalog or checkout pages."
+      />
+    );
+  }
+  return <ApprovedCheckoutPage />;
+};
+
+const ApprovedCheckoutPage: React.FC = () => {
   const { 
     cart, 
     cartSubtotal, 

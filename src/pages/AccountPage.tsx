@@ -1,11 +1,24 @@
 import React, { useState } from 'react';
 import { useStore, authErrorMessage } from '../context/StoreContext';
 import { AuthPanel } from '../components/AuthPanel';
-import { Package, MapPin, Phone, Mail, LogOut } from 'lucide-react';
+import { WHATSAPP_HELP_URL } from '../components/AskUsNote';
+import { Package, MapPin, Phone, Mail, LogOut, ShieldCheck, Clock, ShieldAlert, RefreshCw } from 'lucide-react';
 import { Order } from '../types';
 
 export const AccountPage: React.FC = () => {
-  const { currentUser, authReady, emailVerified, resendVerification, orders, customerOrders, logout, navigateTo } = useStore();
+  const {
+    currentUser,
+    authReady,
+    emailVerified,
+    approvalStatus,
+    isApprovedMember,
+    resendVerification,
+    refreshAuthUser,
+    orders,
+    customerOrders,
+    logout,
+    navigateTo,
+  } = useStore();
   const [trackInput, setTrackInput] = useState('');
   const [trackedOrder, setTrackedOrder] = useState<any>(null);
   const [trackError, setTrackError] = useState('');
@@ -24,10 +37,15 @@ export const AccountPage: React.FC = () => {
   const handleResend = async () => {
     try {
       await resendVerification();
-      setVerifyNote('Sent. Check your inbox and spam folder, then reload this page.');
+      setVerifyNote('Sent. Check your inbox and spam folder, then click "I verified my email".');
     } catch (e) {
       setVerifyNote(authErrorMessage(e));
     }
+  };
+
+  const handleRefreshVerify = async () => {
+    const ok = await refreshAuthUser();
+    setVerifyNote(ok ? 'Email confirmed! Your registration is now submitted for owner approval.' : 'Still unverified — open the link from your inbox first.');
   };
 
   const handleTrack = (e: React.FormEvent) => {
@@ -59,7 +77,7 @@ export const AccountPage: React.FC = () => {
   }
 
   if (!currentUser) {
-    return <AuthPanel />;
+    return <AuthPanel initialMode="signup" />;
   }
 
   return (
@@ -68,12 +86,49 @@ export const AccountPage: React.FC = () => {
       {!emailVerified && (
         <div className="bg-[#F59E0B]/10 border border-[#F59E0B]/35 rounded-2xl p-4 text-sm text-[#92400E] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <span>
-            Please confirm your email. We sent a link to <strong>{currentUser.email}</strong>. Your past orders show here once it is confirmed.
+            Please confirm your email. We sent a link to <strong>{currentUser.email}</strong>. Once confirmed, your registration enters the owner approval queue.
             {verifyNote && <span className="block mt-1 font-medium">{verifyNote}</span>}
           </span>
-          <button onClick={handleResend} className="shrink-0 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#F59E0B]/45 text-xs font-bold hover:bg-[#F59E0B]/15">
-            Resend link
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button onClick={handleRefreshVerify} className="px-3.5 py-1.5 rounded-full bg-[#184B3C] text-white text-xs font-bold hover:bg-[#10241E] inline-flex items-center gap-1">
+              <RefreshCw className="w-3 h-3" />
+              <span>I verified my email</span>
+            </button>
+            <button onClick={handleResend} className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#F59E0B]/45 text-xs font-bold hover:bg-[#F59E0B]/15">
+              Resend link
+            </button>
+          </div>
+        </div>
+      )}
+
+      {emailVerified && !isApprovedMember && (
+        <div className={`rounded-2xl p-4 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 border ${
+          approvalStatus === 'rejected'
+            ? 'bg-[#EF4444]/10 border-[#EF4444]/35 text-[#991B1B]'
+            : 'bg-[#F3F0EA] border-[#184B3C]/30 text-[#16201B]'
+        }`}>
+          <div className="flex items-start gap-2.5">
+            {approvalStatus === 'rejected' ? (
+              <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5 text-[#991B1B]" />
+            ) : (
+              <Clock className="w-5 h-5 shrink-0 mt-0.5 text-[#184B3C]" />
+            )}
+            <span>
+              {approvalStatus === 'rejected' ? (
+                <>Your registration was not approved for members-only catalog access. Message us if you think this is a mistake.</>
+              ) : (
+                <><strong>Registration Pending Owner Approval:</strong> Your account is verified and awaiting manual approval from Peptides Nepal before products and photos unlock.</>
+              )}
+            </span>
+          </div>
+          <a
+            href={WHATSAPP_HELP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 px-3.5 py-1.5 rounded-full bg-[#184B3C] text-white text-xs font-bold hover:bg-[#10241E]"
+          >
+            Message on WhatsApp
+          </a>
         </div>
       )}
       
@@ -81,14 +136,22 @@ export const AccountPage: React.FC = () => {
       <div className="border-b border-[#E2DDD3] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[#4A5750]">
-            Customer Portal
+            Member Portal
           </span>
           <h1 className="text-3xl font-black text-[#16201B] tracking-tight mt-1">
-            My Account &amp; Order History
+            My Account &amp; Access Status
           </h1>
         </div>
 
         <div className="flex items-center gap-3">
+          {isApprovedMember && (
+            <button
+              onClick={() => navigateTo('shop')}
+              className="px-3.5 py-1.5 rounded-full bg-[#184B3C] text-[#FFFFFF] text-xs font-bold hover:bg-[#10241E]"
+            >
+              Open Members Directory →
+            </button>
+          )}
           <button
             onClick={logout}
             className="px-3.5 py-1.5 rounded-full bg-[#EF4444]/12 text-[#991B1B] border border-[#EF4444]/35 text-xs font-bold hover:bg-[#EF4444]/15 flex items-center gap-1"
@@ -112,9 +175,27 @@ export const AccountPage: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-bold text-base text-[#16201B]">{currentUser?.name}</h2>
-                <span className="inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#10B981]/15 text-[#184B3C]">
-                  {currentUser?.role === 'admin' ? 'Administrator' : 'Customer'}
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                  <span className="inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#10B981]/15 text-[#184B3C]">
+                    {currentUser?.role === 'admin' ? 'Administrator' : 'Member'}
+                  </span>
+                  <span className={`inline-flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full ${
+                    isApprovedMember
+                      ? 'bg-[#10B981]/15 text-[#184B3C]'
+                      : approvalStatus === 'rejected'
+                      ? 'bg-[#EF4444]/15 text-[#991B1B]'
+                      : 'bg-[#F59E0B]/15 text-[#92400E]'
+                  }`}>
+                    {isApprovedMember && <ShieldCheck className="w-3 h-3" />}
+                    {isApprovedMember
+                      ? 'Approved'
+                      : !emailVerified
+                      ? 'Verify Email'
+                      : approvalStatus === 'rejected'
+                      ? 'Not Approved'
+                      : 'Pending Approval'}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -125,11 +206,11 @@ export const AccountPage: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#4A5750]" />
-                <span>{currentUser?.phone || 'Add your phone at checkout'}</span>
+                <span>{currentUser?.phone || 'Not provided yet'}</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#4A5750]" />
-                <span>{[currentUser?.address, currentUser?.city].filter(Boolean).join(', ') || 'Add your address at checkout'}</span>
+                <span>{[currentUser?.address, currentUser?.city].filter(Boolean).join(', ') || 'Not provided yet'}</span>
               </div>
             </div>
           </div>

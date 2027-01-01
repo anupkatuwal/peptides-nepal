@@ -15,6 +15,7 @@ import {
   ArrowRight,
   RefreshCw,
   FlaskConical,
+  Lock,
   X,
 } from 'lucide-react';
 
@@ -45,13 +46,14 @@ function shortDate(iso: string) {
 }
 
 export const HomePage: React.FC = () => {
-  const { products, guides, quizQuestions, getCOAByBatch, navigateTo } = useStore();
+  const { products, isApprovedMember, currentUser, approvalStatus, guides, quizQuestions, getCOAByBatch, navigateTo } = useStore();
 
-  // Hero instant search
+  // Hero instant search (only active for owner-approved members)
   const [heroQuery, setHeroQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
 
   const instantMatches = useMemo(() => {
+    if (!isApprovedMember) return [];
     const q = heroQuery.trim().toLowerCase();
     if (!q) return [];
     return products
@@ -63,7 +65,7 @@ export const HomePage: React.FC = () => {
         p.categoryLabel.toLowerCase().includes(q)
       )
       .slice(0, 5);
-  }, [heroQuery, products]);
+  }, [heroQuery, products, isApprovedMember]);
 
   const submitHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,11 +118,11 @@ export const HomePage: React.FC = () => {
     }
   };
 
-  const featured = products.filter(p => p.inStock !== false).slice(0, 6);
+  const featured = isApprovedMember ? products.filter(p => p.inStock !== false).slice(0, 6) : [];
 
   return (
     <div className="pb-12">
-      {/* ── Above-the-Fold Hero: Editorial Value Prop + Search + Quick Categories ── */}
+      {/* ── Above-the-Fold Hero: Editorial Value Prop + Member Access or Search ── */}
       <section className="border-b border-[#E2DDD3] bg-[#FAF8F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-12">
           <div className="max-w-3xl">
@@ -133,93 +135,127 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <p className="prose-serif mt-4 text-base sm:text-lg text-[#4A5750] max-w-[60ch]">
-              PubMed-cited evidence guides, steroid harm reduction, counterfeit/UGL warnings, and DDA/FDA/WHO-aligned pharmacy verification across 17 Nepal cities. Informational directory only — no direct sales of prescription drugs, peptides, or controlled substances.
+              PubMed-cited evidence guides, steroid harm reduction, counterfeit/UGL warnings, and DDA/FDA/WHO-aligned pharmacy verification across 17 Nepal cities. Product listings and photos are private and unlocked only after owner-approved website registration.
             </p>
           </div>
 
-          {/* Instant Search Bar */}
-          <form onSubmit={submitHeroSearch} className="mt-7 max-w-2xl relative">
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#184B3C] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="search"
-                  value={heroQuery}
-                  onFocus={() => setSearchFocused(true)}
-                  onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
-                  onChange={(e) => setHeroQuery(e.target.value)}
-                  placeholder="Search BPC-157, Retatrutide, HGH, Semaglutide, or reference lot..."
-                  aria-label="Search Informational Pharmacy Directory"
-                  className="w-full min-h-[48px] pl-11 pr-10 py-3 rounded-xl bg-[#FFFFFF] border border-[#E2DDD3] text-sm text-[#16201B] placeholder:text-[#6E7B74] focus:outline-none focus:border-[#184B3C] focus:ring-2 focus:ring-[#184B3C]/20"
-                />
-                {heroQuery && (
+          {isApprovedMember ? (
+            <>
+              {/* Instant Search Bar (Approved Members Only) */}
+              <form onSubmit={submitHeroSearch} className="mt-7 max-w-2xl relative">
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <div className="relative flex-1">
+                    <Search className="w-4 h-4 text-[#184B3C] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="search"
+                      value={heroQuery}
+                      onFocus={() => setSearchFocused(true)}
+                      onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
+                      onChange={(e) => setHeroQuery(e.target.value)}
+                      placeholder="Search BPC-157, Retatrutide, HGH, Semaglutide, or reference lot..."
+                      aria-label="Search Informational Pharmacy Directory"
+                      className="w-full min-h-[48px] pl-11 pr-10 py-3 rounded-xl bg-[#FFFFFF] border border-[#E2DDD3] text-sm text-[#16201B] placeholder:text-[#6E7B74] focus:outline-none focus:border-[#184B3C] focus:ring-2 focus:ring-[#184B3C]/20"
+                    />
+                    {heroQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setHeroQuery('')}
+                        aria-label="Clear search"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#6E7B74] hover:text-[#16201B]"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
                   <button
-                    type="button"
-                    onClick={() => setHeroQuery('')}
-                    aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#6E7B74] hover:text-[#16201B]"
+                    type="submit"
+                    className="min-h-[48px] px-6 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0"
                   >
-                    <X className="w-4 h-4" />
+                    <span>Search Directory</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
+                </div>
+
+                {/* Instant Search Dropdown */}
+                {searchFocused && instantMatches.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl bg-[#FFFFFF] border border-[#C9C2B5] shadow-2xl overflow-hidden divide-y divide-[#EAE6DD]">
+                    {instantMatches.map(p => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onMouseDown={() => navigateTo('product-detail', { slug: p.slug })}
+                        className="w-full px-4 py-3 text-left hover:bg-[#F3F0EA] flex items-center justify-between gap-3 transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <span className="text-sm font-bold text-[#16201B] block truncate">{p.name}</span>
+                          <span className="text-xs text-[#6E7B74] block truncate">
+                            {p.brand ? `${p.brand} · ` : ''}{p.categoryLabel} · Lot {p.batchNumber}
+                          </span>
+                        </div>
+                        <span className="text-xs font-bold text-[#184B3C] shrink-0">
+                          Directory →
+                        </span>
+                      </button>
+                    ))}
+                    <button
+                      type="submit"
+                      className="w-full px-4 py-2.5 text-xs font-bold text-[#184B3C] bg-[#F3F0EA] text-center"
+                    >
+                      View all matches for &ldquo;{heroQuery.trim()}&rdquo; in Directory →
+                    </button>
+                  </div>
                 )}
+              </form>
+
+              {/* Quick Category Pills */}
+              <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" aria-label="Quick directory category shortcuts">
+                {QUICK_CATEGORIES.map((cat) => (
+                  <a
+                    key={cat.id}
+                    href="/shop/"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      navigateTo('shop', { category: cat.id, query: '' });
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F3F0EA] border border-[#E2DDD3] hover:border-[#184B3C] text-xs font-bold text-[#4A5750] hover:text-[#16201B] whitespace-nowrap transition-colors"
+                  >
+                    {cat.label}
+                  </a>
+                ))}
               </div>
+            </>
+          ) : (
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
-                type="submit"
-                className="min-h-[48px] px-6 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0"
+                type="button"
+                onClick={() => navigateTo('shop')}
+                className="min-h-[48px] px-6 rounded-xl bg-[#184B3C] hover:bg-[#11382D] text-[#FFFFFF] font-black text-sm inline-flex items-center gap-2 transition-colors shadow-xs"
               >
-                <span>Search Directory</span>
+                <Lock className="w-4 h-4" />
+                <span>
+                  {!currentUser
+                    ? 'Register for Members-Only Access'
+                    : approvalStatus === 'rejected'
+                    ? 'View Access Status'
+                    : 'Check Registration Approval Status'}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </div>
-
-            {/* Instant Search Dropdown */}
-            {searchFocused && instantMatches.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl bg-[#FFFFFF] border border-[#C9C2B5] shadow-2xl overflow-hidden divide-y divide-[#EAE6DD]">
-                {instantMatches.map(p => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onMouseDown={() => navigateTo('product-detail', { slug: p.slug })}
-                    className="w-full px-4 py-3 text-left hover:bg-[#F3F0EA] flex items-center justify-between gap-3 transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <span className="text-sm font-bold text-[#16201B] block truncate">{p.name}</span>
-                      <span className="text-xs text-[#6E7B74] block truncate">
-                        {p.brand ? `${p.brand} · ` : ''}{p.categoryLabel} · Lot {p.batchNumber}
-                      </span>
-                    </div>
-                    <span className="text-xs font-bold text-[#184B3C] shrink-0">
-                      Directory →
-                    </span>
-                  </button>
-                ))}
-                <button
-                  type="submit"
-                  className="w-full px-4 py-2.5 text-xs font-bold text-[#184B3C] bg-[#F3F0EA] text-center"
-                >
-                  View all matches for &ldquo;{heroQuery.trim()}&rdquo; in Directory →
-                </button>
-              </div>
-            )}
-          </form>
-
-          {/* Quick Category Pills */}
-          <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" aria-label="Quick directory category shortcuts">
-            {QUICK_CATEGORIES.map((cat) => (
               <a
-                key={cat.id}
-                href="/shop/"
+                href="/locations/"
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
-                  navigateTo('shop', { category: cat.id, query: '' });
+                  navigateTo('locations');
                 }}
-                className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F3F0EA] border border-[#E2DDD3] hover:border-[#184B3C] text-xs font-bold text-[#4A5750] hover:text-[#16201B] whitespace-nowrap transition-colors"
+                className="min-h-[48px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#F3F0EA] border border-[#C9C2B5] text-[#16201B] font-bold text-sm inline-flex items-center gap-2 transition-colors"
               >
-                {cat.label}
+                <MapPin className="w-4 h-4 text-[#184B3C]" />
+                <span>Explore 17 Nepal Cities Hub</span>
               </a>
-            ))}
-          </div>
+            </div>
+          )}
 
           {/* Visible Compliance & Public Guidance Strip */}
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -264,8 +300,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── Featured Informational Pharmacy Directory Entries ── */}
-      {featured.length > 0 && (
+      {/* ── Members-Only Catalog Notice (Guests/Unapproved) OR Featured Entries (Approved Members) ── */}
+      {isApprovedMember && featured.length > 0 ? (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-6">
           <DirectoryDisclaimer compact />
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -296,6 +332,42 @@ export const HomePage: React.FC = () => {
             {featured.map(p => <ProductCard key={p.id} product={p} />)}
           </div>
           <AskUsNote contextLabel="home_featured" />
+        </section>
+      ) : (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 space-y-6">
+          <DirectoryDisclaimer compact />
+          <div className="rounded-3xl bg-[#0A1F19] text-[#F2F7F4] border border-[#184B3C] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#184B3C] text-[#34D399] text-[11px] font-black uppercase tracking-wider">
+                <Lock className="w-3.5 h-3.5" />
+                <span>Private · Registration &amp; Owner Approval Required</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Product listings &amp; photos are for approved members only
+              </h2>
+              <p className="text-sm text-[#C7D6CE] leading-relaxed">
+                To view products, pictures, and catalog listings, register an account on this website and wait for manual approval from the Peptides Nepal owner. Public educational guides, Nepal city resources, and our inquiry desk remain open to everyone.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => navigateTo('shop')}
+                className="min-h-[46px] px-6 py-3 rounded-xl bg-[#34D399] hover:bg-[#10B981] text-[#062018] font-black text-sm inline-flex items-center gap-2 transition-colors"
+              >
+                <span>{currentUser ? 'Check Approval Status' : 'Register / Sign In'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('contact')}
+                className="min-h-[46px] px-5 py-3 rounded-xl bg-[#162D25] hover:bg-[#1E3B31] border border-[#2C4F43] text-white font-bold text-sm transition-colors"
+              >
+                Ask Us a Question
+              </button>
+            </div>
+          </div>
+          <AskUsNote contextLabel="home_locked" />
         </section>
       )}
 

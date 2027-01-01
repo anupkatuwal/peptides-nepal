@@ -64,11 +64,12 @@ export const VIEW_META: Record<string, DocumentMeta> = {
     ogType: 'website',
   },
   shop: {
-    title: 'Informational Pharmacy Directory for Nepal | Peptides Nepal',
+    title: 'Members-Only Directory & Catalog | Peptides Nepal',
     description:
-      'Informational Pharmacy Directory for Nepal with DDA, FDA, and WHO safety context, fake-UGL risk warnings, and separated legal wellness supplements. No direct checkout for prescription medications or peptides.',
+      'Product listings and photos are private and require website registration approved by Peptides Nepal.',
     canonicalPath: '/shop/',
     ogType: 'website',
+    noindex: true,
   },
   locations: {
     title: 'Nepal City Guides & Harm-Reduction Hub (Tier 1–3 Cities) | Peptides Nepal',

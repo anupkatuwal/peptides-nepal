@@ -23,12 +23,21 @@ import {
   getDocs,
   onSnapshot,
   query,
-  where
+  where,
+  serverTimestamp
 } from 'firebase/firestore';
 
 // Firestore rejects fields set to undefined, which silently dropped orders with no
 // delivery notes. Copy through JSON to remove them.
 const clean = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
+
+const toIsoString = (value: unknown): string => {
+  if (typeof value === 'string' && value.trim()) return value;
+  if (value && typeof (value as { toDate?: () => Date }).toDate === 'function') {
+    return (value as { toDate: () => Date }).toDate().toISOString();
+  }
+  return new Date().toISOString();
+};
 import { 
   Product, 
   CartItem, 
@@ -39,7 +48,9 @@ import {
   GuideItem, 
   QuizQuestion, 
   User, 
-  ContactMessage 
+  ContactMessage,
+  ApprovalStatus,
+  MemberRegistration
 } from '../types';
 import { getBrandImage, withProductPhoto } from '../assets/productImages';
 import { makeOrderNumber, isOrderNumber } from '../lib/orderNumber';
@@ -139,8 +150,17 @@ interface StoreContextType {
   currentUser: User | null;
   // False until Firebase has said whether someone is signed in.
   authReady: boolean;
-  // Email/password accounts must confirm their address before they can see past orders.
+  // Email/password accounts must confirm their address before registration enters the approval queue.
   emailVerified: boolean;
+  approvalStatus: ApprovalStatus | null;
+  approvalLoading: boolean;
+  // True only when the owner (admin) or an owner-approved verified member is signed in.
+  isApprovedMember: boolean;
+  registeredUsers: MemberRegistration[];
+  approveUser: (uid: string, note?: string) => Promise<void>;
+  rejectUser: (uid: string, note?: string) => Promise<void>;
+  setPendingUser: (uid: string) => Promise<void>;
+  refreshAuthUser: () => Promise<boolean>;
   signUpWithEmail: (data: { name: string; email: string; password: string; phone: string }) => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
@@ -187,12 +207,9 @@ interface StoreContextType {
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Products - V9 with verified authentic Brand Packshots (Gold Bond Rado, Denik, Enhanced, GHRP Kits, etc.)
-  // Seeded from the build, never from this browser's last visit: a cached copy
-  // outlived each deploy and showed the previous prices on the first paint.
-  const [products, setProducts] = useState<Product[]>(
-    () => applyCatalogueFixes(INITIAL_PRODUCTS).map(withProductPhoto),
-  );
+  // Products are strictly hidden (empty) until the visitor is an owner-approved
+  // verified member or the store admin. Firestore rules enforce the same gate.
+  const [products, setProducts] = useState<Product[]>([]);
 
   // Cart (never retains prescription medications, peptides, or directory-only entries)
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -235,13 +252,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // User Auth: customers and the admin both sign in with Firebase Auth.
   // Nobody is signed in until Firebase says so; there is no demo account.
+  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [emailVerified, setEmailVerified] = useState(false);
+  const [approvalStatus, setApprovalStatus] = useState<ApprovalStatus | null>(null);
+  const [approvalLoading, setApprovalLoading] = useState(false);
   const [customerOrders, setCustomerOrders] = useState<Order[]>([]);
+  const [registeredUsers, setRegisteredUsers] = useState<MemberRegistration[]>([]);
 
   // Shop admin: signed in with Google as ADMIN_EMAIL. Firestore rules enforce the same check.
   const [isAdmin, setIsAdmin] = useState(false);
+
+  // Only the owner (admin) or a verified, owner-approved member can see products/photos.
+  const isApprovedMember = isAdmin || (Boolean(firebaseUser) && emailVerified && approvalStatus === 'approved');
 
   // Side-by-side comparison state (up to 3 products), Quick View modal, and Delivery Zone preference.
   const [compareSlugs, setCompareSlugs] = useState<string[]>(() => {
@@ -283,6 +307,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const toggleCompare = (slug: string): { added: boolean; limitReached?: boolean } => {
+    if (!isApprovedMember) return { added: false };
     if (compareSlugs.includes(slug)) {
       setCompareSlugs(prev => prev.filter(s => s !== slug));
       return { added: false };
@@ -303,29 +328,26 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setIsCompareOpen(false);
   };
 
-  // Saved delivery details: Firestore first (works on every device), this browser as fallback.
-  const loadProfile = async (uid: string): Promise<Partial<CustomerProfile>> => {
-    let local: Partial<CustomerProfile> = {};
+  const readLocalProfile = (uid: string): Partial<CustomerProfile> => {
     try {
-      local = JSON.parse(localStorage.getItem(profileKey(uid)) || '{}');
+      return JSON.parse(localStorage.getItem(profileKey(uid)) || '{}');
     } catch {
-      // ignore
+      return {};
     }
-    try {
-      const snap = await getDoc(doc(db, 'users', uid));
-      if (snap.exists()) return { ...local, ...(snap.data() as Partial<CustomerProfile>) };
-    } catch (e) {
-      console.warn('Profile load note:', (e as Error).message);
-    }
-    return local;
   };
 
-  const toUser = (fbUser: FirebaseUser, profile: Partial<CustomerProfile>, admin: boolean): User => ({
+  const toUser = (
+    fbUser: FirebaseUser,
+    profile: Partial<CustomerProfile>,
+    admin: boolean,
+    status?: ApprovalStatus
+  ): User => ({
     id: admin ? 'user-admin' : fbUser.uid,
-    name: profile.name || fbUser.displayName || (fbUser.email || '').split('@')[0] || 'Customer',
+    name: profile.name || fbUser.displayName || (fbUser.email || '').split('@')[0] || 'Member',
     email: fbUser.email || '',
     phone: profile.phone || '',
     role: admin ? 'admin' : 'customer',
+    approvalStatus: admin ? 'approved' : status,
     address: profile.address,
     city: profile.city,
     district: profile.district
@@ -335,22 +357,34 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     // Clear what older versions of the site saved (including the old demo account).
     try { localStorage.removeItem('pn_user'); } catch { /* ignore */ }
     try {
-      return onAuthStateChanged(auth, async (fbUser) => {
+      return onAuthStateChanged(auth, (fbUser) => {
         if (!fbUser) {
+          setFirebaseUser(null);
           setIsAdmin(false);
           setEmailVerified(false);
+          setApprovalStatus(null);
+          setApprovalLoading(false);
           setCurrentUser(null);
+          setRegisteredUsers([]);
           setAuthReady(true);
           return;
         }
         const ok = fbUser.emailVerified && (fbUser.email || '').toLowerCase() === ADMIN_EMAIL;
+        const local = readLocalProfile(fbUser.uid);
+        setFirebaseUser(fbUser);
         setIsAdmin(ok);
         setEmailVerified(fbUser.emailVerified);
-        // Show the account straight away, then fill in saved delivery details.
-        setCurrentUser(toUser(fbUser, {}, ok));
+        if (ok) {
+          setApprovalStatus('approved');
+          setApprovalLoading(false);
+        } else if (!fbUser.emailVerified) {
+          setApprovalStatus(null);
+          setApprovalLoading(false);
+        } else {
+          setApprovalLoading(true);
+        }
+        setCurrentUser(toUser(fbUser, local, ok, ok ? 'approved' : undefined));
         setAuthReady(true);
-        const profile = await loadProfile(fbUser.uid);
-        if (auth.currentUser?.uid === fbUser.uid) setCurrentUser(toUser(fbUser, profile, ok));
       });
     } catch (e) {
       console.warn('Could not start sign-in listener:', e);
@@ -359,20 +393,92 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, []);
 
-  // A signed-in customer with a confirmed email sees their own orders from every device.
-  // Firestore rules only return orders whose email matches the signed-in account.
+  // Listen to the signed-in verified user's /users/{uid} record in real time.
+  // If this is their first verified sign-in, create the registration doc with
+  // approvalStatus: 'pending' so the owner sees it in the Admin Dashboard.
   useEffect(() => {
-    if (!currentUser || isAdmin || !emailVerified || !currentUser.email) {
+    if (!firebaseUser) return;
+    if (isAdmin) {
+      setApprovalStatus('approved');
+      setApprovalLoading(false);
+      return;
+    }
+    if (!emailVerified || !firebaseUser.email) {
+      setApprovalStatus(null);
+      setApprovalLoading(false);
+      return;
+    }
+
+    let createdOnce = false;
+    setApprovalLoading(true);
+    const userRef = doc(db, 'users', firebaseUser.uid);
+
+    const unsubscribe = onSnapshot(
+      userRef,
+      (snap) => {
+        if (!snap.exists()) {
+          if (!createdOnce) {
+            createdOnce = true;
+            const local = readLocalProfile(firebaseUser.uid);
+            const registrationPayload: Record<string, unknown> = {
+              name: (local.name || firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Member').trim().slice(0, 120),
+              email: (firebaseUser.email || '').trim().slice(0, 254),
+              phone: (local.phone || '').trim().slice(0, 120),
+              approvalStatus: 'pending',
+              createdAt: serverTimestamp(),
+            };
+            if (local.address) registrationPayload.address = local.address.trim().slice(0, 300);
+            if (local.city) registrationPayload.city = local.city.trim().slice(0, 120);
+            if (local.district) registrationPayload.district = local.district.trim().slice(0, 120);
+            setDoc(userRef, registrationPayload).catch((err) => {
+              createdOnce = false;
+              console.warn('Registration record create note:', err.message);
+              setApprovalStatus('pending');
+              setApprovalLoading(false);
+            });
+          }
+          return;
+        }
+        const data = snap.data() as Partial<CustomerProfile & { approvalStatus?: ApprovalStatus }>;
+        const status: ApprovalStatus =
+          data.approvalStatus === 'approved' || data.approvalStatus === 'rejected'
+            ? data.approvalStatus
+            : 'pending';
+        setApprovalStatus(status);
+        setApprovalLoading(false);
+        const mergedProfile: Partial<CustomerProfile> = {
+          ...readLocalProfile(firebaseUser.uid),
+          name: data.name,
+          phone: data.phone,
+          address: data.address,
+          city: data.city,
+          district: data.district,
+        };
+        setCurrentUser(toUser(firebaseUser, mergedProfile, false, status));
+      },
+      (err) => {
+        console.warn('Approval status sync note:', err.message);
+        setApprovalStatus('pending');
+        setApprovalLoading(false);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [firebaseUser, isAdmin, emailVerified]);
+
+  // A signed-in verified customer sees only their own orders (bound by userId).
+  useEffect(() => {
+    if (!firebaseUser || isAdmin || !emailVerified) {
       setCustomerOrders([]);
       return;
     }
     try {
-      const q = query(collection(db, 'orders'), where('email', '==', currentUser.email));
+      const q = query(collection(db, 'orders'), where('userId', '==', firebaseUser.uid));
       return onSnapshot(q, (snapshot) => {
         const mine: Order[] = [];
         snapshot.forEach(d => {
-          const data = d.data() as Order;
-          if (data && data.id) mine.push(data);
+          const data = d.data() as Order & { createdAt?: unknown };
+          if (data && data.id) mine.push({ ...data, createdAt: toIsoString(data.createdAt) });
         });
         setCustomerOrders(mine);
       }, (err) => console.warn('My orders sync note:', err.message));
@@ -380,23 +486,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       console.warn('Could not load my orders:', e);
       return undefined;
     }
-  }, [currentUser?.email, isAdmin, emailVerified]);
+  }, [firebaseUser, isAdmin, emailVerified]);
 
   // Contact Messages
   const [messages, setMessages] = useState<ContactMessage[]>(() => {
     const saved = localStorage.getItem('pn_messages');
-    return saved ? JSON.parse(saved) : [
-      {
-        id: 'msg-1',
-        name: 'Suman Adhikari',
-        email: 'suman@example.com',
-        phone: '9841000000',
-        subject: 'BPC-157 delivery from Delhi to Pokhara',
-        message: 'Namaste! Does the 10-15 working day delivery window include cold chain packaging all the way from Delhi and Mumbai?',
-        createdAt: '2026-09-27T08:00:00Z',
-        isRead: false
-      }
-    ];
+    return saved ? JSON.parse(saved) : [];
   });
 
   // Navigation
@@ -419,8 +514,35 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('pn_messages', JSON.stringify(messages));
   }, [messages]);
 
-  // Live product catalogue for everyone.
+  // Live product catalogue: ONLY loaded for the admin or owner-approved verified members.
   useEffect(() => {
+    if (!authReady || !isApprovedMember) {
+      setProducts([]);
+      setQuickViewSlug(null);
+      setIsCompareOpen(false);
+      setIsCartOpen(false);
+      return;
+    }
+
+    const dress = (p: Product) => withProductPhoto({
+      ...p,
+      image: (!p.image || p.image.includes('unsplash'))
+        ? getBrandImage(p.brand, p.name, p.category)
+        : p.image
+    });
+    const buildCatalogue = (remoteProducts: Product[] = []) => {
+      const remoteById = new Map(remoteProducts.map(p => [p.id, p]));
+      const fromBuild = applyCatalogueFixes(INITIAL_PRODUCTS).map(p => {
+        const remote = remoteById.get(p.id);
+        remoteById.delete(p.id);
+        return dress(remote
+          ? { ...p, inStock: remote.inStock, stockCount: remote.stockCount }
+          : p);
+      });
+      const dashboardOnly = applyCatalogueFixes([...remoteById.values()]).map(dress);
+      return [...fromBuild, ...dashboardOnly];
+    };
+
     let unsubscribeProducts: (() => void) | undefined;
     try {
       unsubscribeProducts = onSnapshot(collection(db, 'products'), (snapshot) => {
@@ -429,51 +551,61 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const data = docSnap.data() as Product;
           if (data && data.id) remoteProducts.push(data);
         });
-        // The build is the catalogue of record: it ships the agreed prices,
-        // photos and listings, so a product that exists in both places takes
-        // its details from the code and only its live stock state from the
-        // cloud. Before this, the cloud copy replaced the catalogue outright,
-        // which meant a new price or a new listing never reached the shop.
-        const remoteById = new Map(remoteProducts.map(p => [p.id, p]));
-        const dress = (p: Product) => withProductPhoto({
-          ...p,
-          image: (!p.image || p.image.includes('unsplash'))
-            ? getBrandImage(p.brand, p.name, p.category)
-            : p.image
-        });
-
-        const fromBuild = applyCatalogueFixes(INITIAL_PRODUCTS).map(p => {
-          const remote = remoteById.get(p.id);
-          remoteById.delete(p.id);
-          return dress(remote
-            ? { ...p, inStock: remote.inStock, stockCount: remote.stockCount }
-            : p);
-        });
-
-        // Anything added from the dashboard that this build does not know about
-        // still belongs in the shop.
-        const dashboardOnly = applyCatalogueFixes([...remoteById.values()]).map(dress);
-
-        setProducts([...fromBuild, ...dashboardOnly]);
+        setProducts(buildCatalogue(remoteProducts));
       }, (err) => {
         console.warn('Products Firestore sync note:', err.message);
+        // Only fall back to local catalogue for confirmed admin/approved member.
+        if (isApprovedMember) setProducts(buildCatalogue([]));
       });
     } catch (e) {
       console.warn('Could not initialize products listener:', e);
+      if (isApprovedMember) setProducts(buildCatalogue([]));
     }
     return () => { if (unsubscribeProducts) unsubscribeProducts(); };
-  }, []);
+  }, [authReady, isApprovedMember]);
 
-  // Orders and messages hold customers' personal details, so only the admin loads them.
+  // Orders, messages, and member registration records hold personal details, so only the admin loads them.
   useEffect(() => {
     if (!isAdmin) return;
     const unsubs: Array<() => void> = [];
     try {
+      unsubs.push(onSnapshot(collection(db, 'users'), (snapshot) => {
+        const members: MemberRegistration[] = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data() as Record<string, unknown>;
+          const status: ApprovalStatus =
+            data.approvalStatus === 'approved' || data.approvalStatus === 'rejected'
+              ? data.approvalStatus
+              : 'pending';
+          members.push({
+            uid: docSnap.id,
+            name: typeof data.name === 'string' && data.name ? data.name : 'Unnamed Member',
+            email: typeof data.email === 'string' ? data.email : '',
+            phone: typeof data.phone === 'string' ? data.phone : '',
+            approvalStatus: status,
+            createdAt: toIsoString(data.createdAt),
+            approvedAt: typeof data.approvedAt === 'string' ? data.approvedAt : undefined,
+            approvedBy: typeof data.approvedBy === 'string' ? data.approvedBy : undefined,
+            reviewNote: typeof data.reviewNote === 'string' ? data.reviewNote : undefined,
+            address: typeof data.address === 'string' ? data.address : undefined,
+            city: typeof data.city === 'string' ? data.city : undefined,
+            district: typeof data.district === 'string' ? data.district : undefined,
+          });
+        });
+        const orderRank: Record<ApprovalStatus, number> = { pending: 0, approved: 1, rejected: 2 };
+        members.sort((a, b) => {
+          const rankDiff = orderRank[a.approvalStatus] - orderRank[b.approvalStatus];
+          if (rankDiff !== 0) return rankDiff;
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+        setRegisteredUsers(members);
+      }, (err) => console.warn('Users Firestore sync note:', err.message)));
+
       unsubs.push(onSnapshot(collection(db, 'orders'), (snapshot) => {
         const remoteOrders: Order[] = [];
         snapshot.forEach((docSnap) => {
-          const data = docSnap.data() as Order;
-          if (data && data.id) remoteOrders.push(data);
+          const data = docSnap.data() as Order & { createdAt?: unknown };
+          if (data && data.id) remoteOrders.push({ ...data, createdAt: toIsoString(data.createdAt) });
         });
         remoteOrders.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         setOrders(remoteOrders);
@@ -482,8 +614,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       unsubs.push(onSnapshot(collection(db, 'messages'), (snapshot) => {
         const remoteMsgs: ContactMessage[] = [];
         snapshot.forEach((docSnap) => {
-          const data = docSnap.data() as ContactMessage;
-          if (data && data.id) remoteMsgs.push(data);
+          const data = docSnap.data() as ContactMessage & { createdAt?: unknown };
+          if (data && data.id) remoteMsgs.push({ ...data, createdAt: toIsoString(data.createdAt) });
         });
         remoteMsgs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         setMessages(remoteMsgs);
@@ -819,7 +951,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       : makeOrderNumber();
     const trackingNumber = `DEL-NP-${orderData.city.substring(0, 3).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    const orderItems = cart.map(item => ({
+    const orderItems = cart.slice(0, 10).map(item => ({
       productId: item.productId,
       productName: `${item.product.name} (${item.selectedVialMg}mg)`,
       vialMg: item.selectedVialMg,
@@ -832,9 +964,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const newOrder: Order = {
       id: `ord-${Date.now()}`,
+      userId: auth.currentUser?.uid,
       orderNumber,
       customerName: orderData.customerName,
-      email: orderData.email,
+      email: auth.currentUser?.email || orderData.email,
       phone: orderData.phone,
       address: orderData.address,
       city: orderData.city,
@@ -864,13 +997,19 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setLastOrder(newOrder);
     clearCart();
 
-    // Persist to Firebase Firestore for multi-device live sync
-    try {
-      setDoc(doc(db, 'orders', newOrder.id), clean(newOrder)).catch(err => {
-        console.warn('Firestore order sync warning:', err.message);
-      });
-    } catch (e) {
-      console.warn('Firestore order sync error:', e);
+    // Persist to Firebase Firestore for multi-device live sync (authenticated verified users only).
+    if (auth.currentUser && auth.currentUser.emailVerified && newOrder.userId) {
+      try {
+        const firestorePayload = {
+          ...clean(newOrder),
+          createdAt: serverTimestamp(),
+        };
+        setDoc(doc(db, 'orders', newOrder.id), firestorePayload).catch(err => {
+          console.warn('Firestore order sync warning:', err.message);
+        });
+      } catch (e) {
+        console.warn('Firestore order sync error:', e);
+      }
     }
 
     return newOrder;
@@ -931,18 +1070,73 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       // ignore
     }
     setCurrentUser(prev => prev ? { ...prev, ...fields } : prev);
+    // Only update Firestore once the verified user's /users/{uid} registration document exists.
+    if (!fbUser.emailVerified || Object.keys(fields).length === 0) return;
     try {
-      await setDoc(doc(db, 'users', fbUser.uid), fields, { merge: true });
+      const userRef = doc(db, 'users', fbUser.uid);
+      const existing = await getDoc(userRef);
+      if (existing.exists()) {
+        await updateDoc(userRef, fields);
+      }
     } catch (e) {
       console.warn('Profile save note:', (e as Error).message);
     }
   };
 
+  const refreshAuthUser = async (): Promise<boolean> => {
+    const fbUser = auth.currentUser;
+    if (!fbUser) return false;
+    try {
+      await fbUser.reload();
+      const verified = Boolean(auth.currentUser?.emailVerified);
+      if (verified && auth.currentUser) {
+        await auth.currentUser.getIdToken(true);
+      }
+      setEmailVerified(verified);
+      const ok = verified && (auth.currentUser?.email || '').toLowerCase() === ADMIN_EMAIL;
+      setIsAdmin(ok);
+      if (ok) {
+        setApprovalStatus('approved');
+        setApprovalLoading(false);
+      }
+      return verified;
+    } catch (e) {
+      console.warn('Auth refresh note:', (e as Error).message);
+      return Boolean(fbUser.emailVerified);
+    }
+  };
+
+  const updateMemberApproval = async (uid: string, status: ApprovalStatus, note?: string) => {
+    if (!isAdmin) return;
+    const payload = {
+      approvalStatus: status,
+      approvedAt: new Date().toISOString(),
+      approvedBy: ADMIN_EMAIL,
+      reviewNote: (note || '').trim().slice(0, 500),
+    };
+    setRegisteredUsers(prev =>
+      prev.map(u => (u.uid === uid ? { ...u, ...payload } : u))
+    );
+    await updateDoc(doc(db, 'users', uid), payload);
+  };
+
+  const approveUser = async (uid: string, note?: string) => {
+    await updateMemberApproval(uid, 'approved', note);
+  };
+
+  const rejectUser = async (uid: string, note?: string) => {
+    await updateMemberApproval(uid, 'rejected', note);
+  };
+
+  const setPendingUser = async (uid: string) => {
+    await updateMemberApproval(uid, 'pending', '');
+  };
+
   const signUpWithEmail = async ({ name, email, password, phone }: { name: string; email: string; password: string; phone: string }) => {
     const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
     await updateAuthProfile(cred.user, { displayName: name.trim() }).catch(() => undefined);
-    await sendEmailVerification(cred.user).catch(e => console.warn('Verification email note:', e));
     await saveProfile({ name, phone });
+    await sendEmailVerification(cred.user).catch(e => console.warn('Verification email note:', e));
   };
 
   const signInWithEmail = async (email: string, password: string) => {
@@ -979,19 +1173,22 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const sendMessage = (msg: { name: string; email: string; phone: string; subject: string; message: string }) => {
     const newMsg: ContactMessage = {
       id: `msg-${Date.now()}`,
-      name: msg.name,
-      email: msg.email,
-      phone: msg.phone,
-      subject: msg.subject,
-      message: msg.message,
+      name: msg.name.trim().slice(0, 120),
+      email: msg.email.trim().slice(0, 254),
+      phone: msg.phone.trim().slice(0, 30),
+      subject: msg.subject.trim().slice(0, 150),
+      message: msg.message.trim().slice(0, 4000),
       createdAt: new Date().toISOString(),
       isRead: false
     };
     setMessages(prev => [newMsg, ...prev]);
 
-    // Persist to Firestore
+    // Persist to Firestore with server timestamp
     try {
-      setDoc(doc(db, 'messages', newMsg.id), clean(newMsg)).catch(err => {
+      setDoc(doc(db, 'messages', newMsg.id), {
+        ...clean(newMsg),
+        createdAt: serverTimestamp(),
+      }).catch(err => {
         console.warn('Firestore message sync note:', err.message);
       });
     } catch (e) {
@@ -1052,6 +1249,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         currentUser,
         authReady,
         emailVerified,
+        approvalStatus,
+        approvalLoading,
+        isApprovedMember,
+        registeredUsers,
+        approveUser,
+        rejectUser,
+        setPendingUser,
+        refreshAuthUser,
         signUpWithEmail,
         signInWithEmail,
         signInWithGoogle,

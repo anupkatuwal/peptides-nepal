@@ -86,6 +86,7 @@ export interface OrderItem {
 
 export interface Order {
   id: string;
+  userId?: string;
   orderNumber: string;
   customerName: string;
   email: string;
@@ -163,12 +164,30 @@ export interface QuizQuestion {
   reference: string;
 }
 
+export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
+
+export interface MemberRegistration {
+  uid: string;
+  name: string;
+  email: string;
+  phone: string;
+  approvalStatus: ApprovalStatus;
+  createdAt: string;
+  approvedAt?: string;
+  approvedBy?: string;
+  reviewNote?: string;
+  address?: string;
+  city?: string;
+  district?: string;
+}
+
 export interface User {
   id: string;
   name: string;
   email: string;
   phone: string;
   role: 'customer' | 'admin';
+  approvalStatus?: ApprovalStatus;
   address?: string;
   city?: string;
   district?: string;

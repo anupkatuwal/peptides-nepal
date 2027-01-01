@@ -36,21 +36,22 @@ export const CartDrawer: React.FC = () => {
     deliveryZone,
     setDeliveryZone,
     currentUser,
+    isApprovedMember,
   } = useStore();
 
   const [promoInput, setPromoInput] = useState('');
   const [promoFeedback, setPromoFeedback] = useState<{ success: boolean; message: string } | null>(null);
 
   useEffect(() => {
-    if (!isCartOpen) return;
+    if (!isCartOpen || !isApprovedMember) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsCartOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isCartOpen, setIsCartOpen]);
+  }, [isCartOpen, isApprovedMember, setIsCartOpen]);
 
-  if (!isCartOpen) return null;
+  if (!isApprovedMember || !isCartOpen) return null;
 
   const subtotalNpr = Math.round(cartSubtotal * 1.6);
   const deliveryFeeNpr = Math.round(cartDeliveryFee * 1.6);

@@ -1,17 +1,17 @@
 # Crawl directives for https://anabolicsnepal.store
 # Allow search engines and AI search crawlers on public/educational routes while
-# keeping private, account, checkout, and admin routes blocked.
+# keeping members-only catalog, product, account, checkout, and admin routes blocked.
 
 User-agent: Googlebot
 Allow: /
-Allow: /shop/
-Allow: /products/
 Allow: /locations/
 Allow: /guides/
 Allow: /steroids/
 Allow: /posts/
 Allow: /myth-or-fact/
 Allow: /about/
+Disallow: /shop/
+Disallow: /products/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /account
@@ -21,14 +21,14 @@ Disallow: /order-confirmation
 
 User-agent: Bingbot
 Allow: /
-Allow: /shop/
-Allow: /products/
 Allow: /locations/
 Allow: /guides/
 Allow: /steroids/
 Allow: /posts/
 Allow: /myth-or-fact/
 Allow: /about/
+Disallow: /shop/
+Disallow: /products/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /account
@@ -38,14 +38,14 @@ Disallow: /order-confirmation
 
 User-agent: OAI-SearchBot
 Allow: /
-Allow: /shop/
-Allow: /products/
 Allow: /locations/
 Allow: /guides/
 Allow: /steroids/
 Allow: /posts/
 Allow: /myth-or-fact/
 Allow: /about/
+Disallow: /shop/
+Disallow: /products/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /account
@@ -55,14 +55,14 @@ Disallow: /order-confirmation
 
 User-agent: PerplexityBot
 Allow: /
-Allow: /shop/
-Allow: /products/
 Allow: /locations/
 Allow: /guides/
 Allow: /steroids/
 Allow: /posts/
 Allow: /myth-or-fact/
 Allow: /about/
+Disallow: /shop/
+Disallow: /products/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /account
@@ -72,14 +72,14 @@ Disallow: /order-confirmation
 
 User-agent: Google-Extended
 Allow: /
-Allow: /shop/
-Allow: /products/
 Allow: /locations/
 Allow: /guides/
 Allow: /steroids/
 Allow: /posts/
 Allow: /myth-or-fact/
 Allow: /about/
+Disallow: /shop/
+Disallow: /products/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /account
@@ -89,6 +89,8 @@ Disallow: /order-confirmation
 
 User-agent: *
 Allow: /
+Disallow: /shop/
+Disallow: /products/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /account

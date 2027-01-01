@@ -29,6 +29,10 @@ export const AdminDashboardPage: React.FC = () => {
     products, 
     orders, 
     messages, 
+    registeredUsers,
+    approveUser,
+    rejectUser,
+    setPendingUser,
     updateProduct, 
     publishCatalogue,
     addProduct, 
@@ -42,11 +46,28 @@ export const AdminDashboardPage: React.FC = () => {
     adminSignOut
   } = useStore();
 
-  const [activeTab, setActiveTab] = useState<'orders' | 'products' | 'messages'>('orders');
+  const [activeTab, setActiveTab] = useState<'approvals' | 'orders' | 'products' | 'messages'>('approvals');
+  const [memberFilter, setMemberFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
+  const [memberActionUid, setMemberActionUid] = useState<string | null>(null);
+  const [memberError, setMemberError] = useState('');
   const [orderFilter, setOrderFilter] = useState<string>('all');
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [newProductModalOpen, setNewProductModalOpen] = useState(false);
   const [publishState, setPublishState] = useState<'idle' | 'working' | string>('idle');
+
+  const handleMemberDecision = async (uid: string, decision: 'approved' | 'rejected' | 'pending') => {
+    setMemberActionUid(uid);
+    setMemberError('');
+    try {
+      if (decision === 'approved') await approveUser(uid);
+      else if (decision === 'rejected') await rejectUser(uid);
+      else await setPendingUser(uid);
+    } catch (e) {
+      setMemberError((e as Error).message || 'Could not update member status.');
+    } finally {
+      setMemberActionUid(null);
+    }
+  };
 
   // Visitors see the Firestore catalogue, not the one in the code, so new
   // prices and new listings only go live once they are pushed up.
@@ -99,6 +120,9 @@ export const AdminDashboardPage: React.FC = () => {
 
   const totalRevenueNpr = Math.round(totalRevenueInr * 1.6);
 
+  const pendingMembersCount = registeredUsers.filter(u => u.approvalStatus === 'pending').length;
+  const approvedMembersCount = registeredUsers.filter(u => u.approvalStatus === 'approved').length;
+  const filteredMembers = registeredUsers.filter(u => memberFilter === 'all' || u.approvalStatus === memberFilter);
   const pendingOrdersCount = orders.filter(o => o.orderStatus === 'processing' || o.orderStatus === 'pending').length;
   const unreadMessagesCount = messages.filter(m => !m.isRead).length;
 
@@ -304,7 +328,23 @@ export const AdminDashboardPage: React.FC = () => {
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div
+          onClick={() => setActiveTab('approvals')}
+          className="cursor-pointer bg-[#FFFFFF] p-5 rounded-2xl border-2 border-[#184B3C]/40 shadow-xs space-y-1 hover:border-[#184B3C] transition-colors"
+        >
+          <span className="text-xs text-[#4A5750] font-medium flex items-center justify-between">
+            <span>Member Approvals</span>
+            <Users className="w-4 h-4 text-[#184B3C]" />
+          </span>
+          <strong className="text-2xl font-black text-[#16201B] block">
+            {pendingMembersCount} pending
+          </strong>
+          <span className="text-[11px] text-[#184B3C] font-semibold">
+            {approvedMembersCount} approved · {registeredUsers.length} total
+          </span>
+        </div>
+
         <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E2DDD3] shadow-xs space-y-1">
           <span className="text-xs text-[#4A5750] font-medium flex items-center justify-between">
             <span>Total Sales Revenue</span>
@@ -335,7 +375,7 @@ export const AdminDashboardPage: React.FC = () => {
           <strong className="text-2xl font-black text-[#16201B] block">
             {products.length}
           </strong>
-          <span className="text-[11px] text-[#6E7B74] font-medium">All HPLC batch linked</span>
+          <span className="text-[11px] text-[#6E7B74] font-medium">Owner-approved members only</span>
         </div>
 
         <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E2DDD3] shadow-xs space-y-1">
@@ -352,6 +392,22 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Tabs */}
       <div className="flex border-b border-[#E2DDD3] gap-2 overflow-x-auto">
+        <button
+          onClick={() => setActiveTab('approvals')}
+          className={`px-5 py-3 text-xs font-bold border-b-2 transition-colors whitespace-nowrap inline-flex items-center gap-2 ${
+            activeTab === 'approvals'
+              ? 'border-[#184B3C] text-[#16201B] bg-[#FFFFFF] rounded-t-xl'
+              : 'border-transparent text-[#4A5750] hover:text-[#16201B]'
+          }`}
+        >
+          <span>Member Approvals ({registeredUsers.length})</span>
+          {pendingMembersCount > 0 && (
+            <span className="px-2 py-0.5 rounded-full bg-[#F59E0B] text-white text-[10px] font-black">
+              {pendingMembersCount} new
+            </span>
+          )}
+        </button>
+
         <button
           onClick={() => setActiveTab('orders')}
           className={`px-5 py-3 text-xs font-bold border-b-2 transition-colors whitespace-nowrap ${
@@ -385,6 +441,135 @@ export const AdminDashboardPage: React.FC = () => {
           Inquiries &amp; Messages ({messages.length})
         </button>
       </div>
+
+      {/* ── TAB 0: MEMBER REGISTRATION APPROVALS ── */}
+      {activeTab === 'approvals' && (
+        <div className="bg-[#FFFFFF] rounded-3xl border border-[#E2DDD3] overflow-hidden shadow-xs space-y-4 p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-base font-bold text-[#16201B]">Registered Website Members</h2>
+              <p className="text-xs text-[#4A5750]">
+                Products and photos stay completely hidden until you approve a user here. Changes take effect in real time.
+              </p>
+            </div>
+            <div className="flex gap-1 overflow-x-auto text-xs">
+              {(['all', 'pending', 'approved', 'rejected'] as const).map((st) => (
+                <button
+                  key={st}
+                  onClick={() => setMemberFilter(st)}
+                  className={`px-2.5 py-1 rounded-lg font-bold capitalize transition-colors ${
+                    memberFilter === st
+                      ? 'bg-[#184B3C] text-[#FFFFFF]'
+                      : 'bg-[#FAF8F4] text-[#16201B] hover:bg-[#F3F0EA]'
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {memberError && (
+            <p className="text-xs font-semibold text-[#991B1B] bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl px-3 py-2" role="alert">
+              {memberError}
+            </p>
+          )}
+
+          {filteredMembers.length === 0 ? (
+            <div className="py-12 text-center text-sm text-[#6E7B74]">
+              {registeredUsers.length === 0
+                ? 'No registered members yet. When someone registers and verifies their email on the website, they will appear here for your approval.'
+                : `No members with status "${memberFilter}".`}
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#E2DDD3] text-[#4A5750] bg-[#F3F0EA]">
+                    <th className="p-3 font-bold">Member</th>
+                    <th className="p-3 font-bold">Email &amp; Phone</th>
+                    <th className="p-3 font-bold">Registered</th>
+                    <th className="p-3 font-bold">Access Status</th>
+                    <th className="p-3 font-bold text-right">Owner Decision</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EAE6DD]">
+                  {filteredMembers.map((member) => {
+                    const busy = memberActionUid === member.uid;
+                    return (
+                      <tr key={member.uid} className="hover:bg-[#F3F0EA]/60 transition-colors">
+                        <td className="p-3">
+                          <strong className="block text-[#16201B]">{member.name}</strong>
+                          <span className="text-[10px] font-mono text-[#6E7B74]">{member.uid.slice(0, 12)}…</span>
+                        </td>
+                        <td className="p-3">
+                          <span className="block font-medium text-[#16201B]">{member.email || '—'}</span>
+                          <span className="text-[11px] font-mono text-[#6E7B74]">{member.phone || 'No phone provided'}</span>
+                        </td>
+                        <td className="p-3 text-[#4A5750]">
+                          {new Date(member.createdAt).toLocaleDateString('en-GB', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </td>
+                        <td className="p-3">
+                          <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                            member.approvalStatus === 'approved'
+                              ? 'bg-[#10B981]/15 text-[#184B3C]'
+                              : member.approvalStatus === 'rejected'
+                              ? 'bg-[#EF4444]/15 text-[#991B1B]'
+                              : 'bg-[#F59E0B]/15 text-[#92400E]'
+                          }`}>
+                            {member.approvalStatus === 'approved' && <CheckCircle2 className="w-3 h-3" />}
+                            {member.approvalStatus === 'pending' && <Clock className="w-3 h-3" />}
+                            {member.approvalStatus === 'rejected' && <AlertCircle className="w-3 h-3" />}
+                            <span>{member.approvalStatus}</span>
+                          </span>
+                        </td>
+                        <td className="p-3 text-right">
+                          <div className="inline-flex items-center justify-end gap-2">
+                            {member.approvalStatus !== 'approved' && (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => void handleMemberDecision(member.uid, 'approved')}
+                                className="px-3 py-1.5 rounded-lg bg-[#184B3C] hover:bg-[#10241E] text-white font-bold text-xs disabled:opacity-50 transition-colors"
+                              >
+                                {busy ? 'Saving…' : 'Approve Access'}
+                              </button>
+                            )}
+                            {member.approvalStatus !== 'rejected' && (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => void handleMemberDecision(member.uid, 'rejected')}
+                                className="px-3 py-1.5 rounded-lg bg-[#EF4444]/12 hover:bg-[#EF4444]/20 text-[#991B1B] border border-[#EF4444]/35 font-bold text-xs disabled:opacity-50 transition-colors"
+                              >
+                                {member.approvalStatus === 'approved' ? 'Revoke' : 'Reject'}
+                              </button>
+                            )}
+                            {member.approvalStatus === 'rejected' && (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => void handleMemberDecision(member.uid, 'pending')}
+                                className="px-3 py-1.5 rounded-lg bg-[#F3F0EA] hover:bg-[#EAE6DD] text-[#4A5750] font-bold text-xs disabled:opacity-50 transition-colors"
+                              >
+                                Set Pending
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* ── TAB 1: ORDERS MANAGEMENT ── */}
       {activeTab === 'orders' && (

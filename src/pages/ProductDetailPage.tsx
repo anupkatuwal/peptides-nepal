@@ -4,6 +4,7 @@ import { COAModal } from '../components/COAModal';
 import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
 import { FakeUglWarning } from '../components/FakeUglWarning';
 import { AskUsNote } from '../components/AskUsNote';
+import { MemberApprovalGate } from '../components/MemberApprovalGate';
 import { BreadcrumbJsonLd, ProductJsonLd } from '../components/JsonLd';
 import { useDocumentMeta } from '../lib/seo';
 import { isPrescriptionOnly, rxNotice } from '../lib/prescription';
@@ -31,6 +32,46 @@ import {
 } from 'lucide-react';
 
 export const ProductDetailPage: React.FC = () => {
+  const { isApprovedMember, products } = useStore();
+
+  useDocumentMeta(
+    {
+      title: 'Members-Only Access Required | Peptides Nepal',
+      description: 'Register on Peptides Nepal and await owner approval to view product listings and photos.',
+      canonicalPath: '/shop/',
+      noindex: true,
+    },
+    !isApprovedMember
+  );
+
+  if (!isApprovedMember) {
+    return (
+      <MemberApprovalGate
+        title="Members-Only Product Details"
+        subtitle="Product pages, photos, and specifications are hidden from public visitors. Register on this website and wait for owner approval to view them."
+      />
+    );
+  }
+
+  if (products.length === 0) {
+    return (
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-6" aria-busy="true" aria-label="Loading product details">
+        <div className="h-8 w-64 rounded-xl skeleton" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="aspect-4/3 rounded-3xl skeleton" />
+          <div className="space-y-4">
+            <div className="h-8 w-3/4 rounded-xl skeleton" />
+            <div className="h-24 rounded-2xl skeleton" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return <ApprovedProductDetailPage />;
+};
+
+const ApprovedProductDetailPage: React.FC = () => {
   const { 
     products, 
     selectedProductSlug, 
@@ -58,13 +99,14 @@ export const ProductDetailPage: React.FC = () => {
   const coa = getCOAByBatch(product.batchNumber);
   const outbound = useMemo(() => resolveOutboundPharmacyLink(product), [product]);
 
-  // Sync tab title, canonical, OG/Twitter tags to the active directory entry.
+  // Sync tab title, canonical, OG/Twitter tags to the active directory entry (noindex for members-only page).
   useDocumentMeta({
     title: `${product.name} — ${DIRECTORY_TITLE} | Peptides Nepal`,
     description: `${product.brand && !product.name.toLowerCase().startsWith(product.brand.toLowerCase()) ? `${product.brand} ` : ''}${product.name}: informational pharmacy directory entry, DDA/FDA/WHO regulatory verification guidance, and counterfeit/UGL risk warnings for Nepal.`.slice(0, 160),
     canonicalPath: `/products/${product.slug}/`,
     image: product.image && product.image.startsWith('/assets/products/') ? product.image : undefined,
     ogType: 'article',
+    noindex: true,
   });
 
   return (

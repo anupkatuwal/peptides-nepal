@@ -6,6 +6,7 @@ import { DirectoryDisclaimer } from '../components/DirectoryDisclaimer';
 import { FakeUglWarning } from '../components/FakeUglWarning';
 import { LegalWellnessSection } from '../components/LegalWellnessSection';
 import { AskUsNote } from '../components/AskUsNote';
+import { MemberApprovalGate } from '../components/MemberApprovalGate';
 import {
   BreadcrumbJsonLd,
   CollectionPageJsonLd,
@@ -82,6 +83,14 @@ const PRICE_PRESETS = [
 ] as const;
 
 export const ShopPage: React.FC = () => {
+  const { isApprovedMember } = useStore();
+  if (!isApprovedMember) {
+    return <MemberApprovalGate />;
+  }
+  return <ApprovedShopPage />;
+};
+
+const ApprovedShopPage: React.FC = () => {
   const {
     products,
     initialShopCategory,

@@ -21,10 +21,20 @@ const Field: React.FC<{
   </label>
 );
 
+interface AuthPanelProps {
+  initialMode?: 'signin' | 'signup';
+  portalHeading?: string;
+  compact?: boolean;
+}
+
 // Sign in, create an account, or get a password reset link.
-export const AuthPanel: React.FC = () => {
+export const AuthPanel: React.FC<AuthPanelProps> = ({
+  initialMode = 'signin',
+  portalHeading = 'Members-Only Registration',
+  compact = false,
+}) => {
   const { signInWithEmail, signUpWithEmail, signInWithGoogle, resetPassword } = useStore();
-  const [mode, setMode] = useState<Mode>('signin');
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -78,17 +88,23 @@ export const AuthPanel: React.FC = () => {
     }
   };
 
-  const title = mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create your account' : 'Reset your password';
+  const title = mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Register for member access' : 'Reset your password';
 
   return (
-    <div className="max-w-md mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div className={compact ? 'w-full' : 'max-w-md mx-auto px-4 sm:px-6 py-10 sm:py-14'}>
       <div className="bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border border-[#E2DDD3] shadow-xs space-y-6">
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#4A5750]">Customer Portal</span>
-          <h1 className="text-2xl font-black text-[#16201B] tracking-tight">{title}</h1>
-          {mode === 'signup' && (
-            <p className="text-sm text-[#4A5750]">Save your delivery details and see your orders.</p>
-          )}
+          <span className="text-xs font-bold uppercase tracking-wider text-[#184B3C]">{portalHeading}</span>
+          <h2 className="text-2xl font-black text-[#16201B] tracking-tight">{title}</h2>
+          {mode === 'signup' ? (
+            <p className="text-sm text-[#4A5750]">
+              New registrations are manually reviewed and approved by the Peptides Nepal owner before products, pictures, and catalog listings unlock.
+            </p>
+          ) : mode === 'signin' ? (
+            <p className="text-sm text-[#4A5750]">
+              Sign in to check your approval status or access the members-only catalog once approved.
+            </p>
+          ) : null}
         </div>
 
         {mode !== 'reset' && (

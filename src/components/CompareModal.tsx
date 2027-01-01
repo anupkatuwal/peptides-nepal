@@ -7,6 +7,7 @@ import { X, Scale, ShoppingBag, Trash2, ShieldCheck, ArrowUpRight } from 'lucide
 export const CompareModal: React.FC = () => {
   const {
     products,
+    isApprovedMember,
     compareSlugs,
     isCompareOpen,
     setIsCompareOpen,
@@ -17,15 +18,15 @@ export const CompareModal: React.FC = () => {
   } = useStore();
 
   useEffect(() => {
-    if (!isCompareOpen) return;
+    if (!isCompareOpen || !isApprovedMember) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsCompareOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isCompareOpen, setIsCompareOpen]);
+  }, [isCompareOpen, isApprovedMember, setIsCompareOpen]);
 
-  if (!isCompareOpen) return null;
+  if (!isApprovedMember || !isCompareOpen) return null;
 
   const items = compareSlugs
     .map(slug => products.find(p => p.slug === slug))
