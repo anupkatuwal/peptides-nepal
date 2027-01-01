@@ -238,6 +238,10 @@ ${schema.map(ld).join("\n")}
 ${nav(active, { showShop })}
 <main><div class="wrap">
 ${body}
+<aside class="card" aria-label="Ask us any question" style="border:2px solid var(--ink);margin-top:28px">
+<p style="margin:0 0 .35em"><strong>Looking for anything or have any questions? Just ask.</strong></p>
+<p style="margin:0">Whether you’re looking for something, have a question, or want to share a story or topic request, send us a message <a href="/#contact">directly on the website</a> or reach us on <a href="https://wa.me/9779808318864?text=Namaste%20Peptides%20Nepal!%20I%20have%20a%20question%20%2F%20am%20looking%20for%20something%20%E2%80%94%20could%20you%20help%3F" rel="noopener noreferrer">WhatsApp</a>, <a href="${IG}" rel="me noopener noreferrer">Instagram</a>, <a href="${FB}" rel="me noopener noreferrer">Facebook</a>, or <a href="${TT}" rel="me noopener noreferrer">TikTok</a>.</p>
+</aside>
 </div></main>
 <footer><div class="wrap">
 <p><strong>Education &amp; Informational Pharmacy Directory only. Not medical advice.</strong> Outbound links point only to licensed, authorized pharmacies or official DDA, FDA, and WHO public guidance. We do not sell or distribute controlled substances or anabolic steroids.</p>

@@ -3,6 +3,7 @@ import { useStore } from './context/StoreContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { InstagramBanner } from './components/InstagramBanner';
+import { AskUsTopBar, FloatingAskButton } from './components/AskUsNote';
 import { FestiveOfferBanner } from './components/FestiveOfferBanner';
 import { OrganizationJsonLd } from './components/JsonLd';
 import { CompareTray } from './components/CompareTray';
@@ -89,6 +90,7 @@ export const AppContent: React.FC = () => {
       </a>
       <OrganizationJsonLd />
       <Navbar />
+      {!['checkout', 'order-confirmation', 'admin'].includes(currentView) && <AskUsTopBar />}
       {!['checkout', 'order-confirmation', 'admin'].includes(currentView) && <FestiveOfferBanner />}
       {/* Not on checkout, account or admin screens, where it would distract. */}
       {!['checkout', 'order-confirmation', 'account', 'admin'].includes(currentView) && <InstagramBanner />}
@@ -98,6 +100,7 @@ export const AppContent: React.FC = () => {
         </Suspense>
       </main>
       <Footer />
+      {!['contact', 'checkout', 'order-confirmation', 'admin'].includes(currentView) && <FloatingAskButton />}
       <Suspense fallback={null}>
         <CartDrawer />
         <ProductQuickViewModal />

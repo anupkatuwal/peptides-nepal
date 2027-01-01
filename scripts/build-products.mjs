@@ -119,9 +119,9 @@ const renderFakeUglWarningHtml = () => `<section aria-label="Counterfeit and und
   <p>${esc(FAKE_UGL_WARNING.actionNote)}</p>
 </section>`;
 
-const renderAskUsNoteHtml = () => `<aside aria-label="Ask us if you cannot find something" style="border:1px solid #CBD5CF;background:#FFFFFF;padding:12px 14px;border-radius:10px;margin:16px 0">
-  <strong>Can’t find what you’re looking for? Just ask.</strong>
-  <p>Looking for a specific compound guide, directory reference, Nepal city info, or anything else not listed yet? Send us a direct message on <a href="https://wa.me/9779808318864?text=Namaste%20Peptides%20Nepal!%20I%20could%20not%20find%20what%20I%20was%20looking%20for%20on%20the%20website%20%E2%80%94%20could%20you%20help%20look%20it%20up%3F" target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href="${esc(SOCIAL_PROFILES.instagram.url)}" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="${esc(SOCIAL_PROFILES.facebook.url)}" target="_blank" rel="noopener noreferrer">Facebook</a>, or <a href="${esc(SOCIAL_PROFILES.tiktok.url)}" target="_blank" rel="noopener noreferrer">TikTok</a> and we’ll look it up for you.</p>
+const renderAskUsNoteHtml = () => `<aside aria-label="Ask us any question or message us" style="border:2px solid #184B3C;background:#FFFFFF;padding:14px 16px;border-radius:10px;margin:16px 0">
+  <strong>Looking for anything or have any questions? Just ask.</strong>
+  <p>Whether you’re looking for something not listed yet, have any questions, or want to share a topic or story, send us a message right here <a href="/#contact">on the website</a> or reach us anywhere on <a href="https://wa.me/9779808318864?text=Namaste%20Peptides%20Nepal!%20I%20have%20a%20question%20%2F%20am%20looking%20for%20something%20%E2%80%94%20could%20you%20help%3F" target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href="${esc(SOCIAL_PROFILES.instagram.url)}" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="${esc(SOCIAL_PROFILES.facebook.url)}" target="_blank" rel="noopener noreferrer">Facebook</a>, or <a href="${esc(SOCIAL_PROFILES.tiktok.url)}" target="_blank" rel="noopener noreferrer">TikTok</a> — we’ll look into it for you.</p>
 </aside>`;
 
 const ORG_NODE = {
